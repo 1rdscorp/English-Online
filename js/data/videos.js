@@ -73,7 +73,16 @@ EO.videos = {
   'adults/questions':           null,
   'adults/ing-or-to':           null,
   'adults/articles':            null,
-  'adults/phrasal-verbs':       null
+  'adults/phrasal-verbs':       null,
+  /* Advanced (Stage 5) */
+  'adults/relative-clauses':    null,
+  'adults/linking-ideas':       null,
+  'adults/past-modals':         null,
+  'adults/formal-informal':     null,
+  'adults/emails':              null,
+  'adults/paragraphs-essays':   null,
+  'adults/stress-rhythm':       null,
+  'adults/idioms':              null
 };
 
 /* Apply the table above to the lessons. */

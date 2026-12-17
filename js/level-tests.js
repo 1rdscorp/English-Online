@@ -19,7 +19,8 @@ EO.levelTests = (function () {
     { key: 'adults-beginner', aud: 'adults', title: 'Beginner Level Test', icon: '📘', levels: ['Beginner'], n: 15, character: 'zara' },
     { key: 'adults-elementary', aud: 'adults', title: 'Elementary Level Test', icon: '📗', levels: ['Elementary'], n: 15, character: 'zara' },
     { key: 'adults-pre-intermediate', aud: 'adults', title: 'Pre-Intermediate Level Test', icon: '📙', levels: ['Pre-Intermediate'], n: 15, character: 'zara' },
-    { key: 'adults-intermediate', aud: 'adults', title: 'Intermediate Level Test', icon: '📕', levels: ['Intermediate'], n: 15, character: 'zara' }
+    { key: 'adults-intermediate', aud: 'adults', title: 'Intermediate Level Test', icon: '📕', levels: ['Intermediate'], n: 15, character: 'zara' },
+    { key: 'adults-advanced', aud: 'adults', title: 'Advanced Level Test', icon: '🎓', levels: ['Advanced'], n: 15, character: 'zara' }
   ];
 
   const lessonsOf = t => (t.aud === 'kids' ? EO.kidsLessons : EO.adultLessons).filter(l => t.levels.includes(l.level));
@@ -30,7 +31,7 @@ EO.levelTests = (function () {
   function build(t) {
     const lessons = lessonsOf(t);
     const pools = U.shuffle(lessons).map(l => ({
-      l, qs: U.shuffle((l.exercises || []).filter(q => q.type !== 'say')).map(q => Object.assign({}, q, { lesson: l.id }))
+      l, qs: U.shuffle((l.exercises || []).filter(q => q.type !== 'say' && q.type !== 'write')).map(q => Object.assign({}, q, { lesson: l.id }))
     })).filter(p => p.qs.length);
     const out = [];
     const want = t.n - (t.vocab || 0);

@@ -13,6 +13,8 @@
  *   spell         { word: 'cat', pic: '🐱' }                             tap letters to spell the word
  *   say           { word, pic? }        say the word into the microphone (speech recognition);
  *                                       without a microphone it becomes "listen and repeat"
+ *   write         { prompt, minWords, maxWords, mustUse?, formal?, email?, subject?, model }
+ *                                       a short writing task checked by EO.writing (js/writing.js)
  */
 window.EO = window.EO || {};
 
@@ -302,6 +304,28 @@ EO.exercises = (function () {
             input.classList.add(ok ? 'right' : 'wrong');
             form.querySelector('button').remove();
             answered(ok, ok ? '' : answers[0]);
+          });
+          break;
+        }
+        case 'write': {
+          // short writing task, checked by EO.writing (js/writing.js); "right" when every checklist item passes
+          const goal = `${q.minWords || 1}${q.maxWords ? '–' + q.maxWords : '+'} words`;
+          shell(`<div class="ex-q"><p class="ex-label">✍️ Writing · ${goal}</p><h3>${U.esc(q.prompt)}</h3></div>
+            ${q.subject ? '<label class="wr-subject">Subject: <input class="wr-subj" autocomplete="off"></label>' : ''}
+            <textarea class="wr-text ex-write" rows="7" spellcheck="true" lang="en-US" aria-label="Your writing"></textarea>
+            <div class="wr-bar"><span class="wr-count">0 words · goal ${goal}</span><span class="grow"></span>
+              <button class="btn primary wr-go">Check my writing ✔</button></div>
+            <div class="wr-result"></div>`);
+          const ta = el.querySelector('.ex-write'), cnt = el.querySelector('.wr-count'), subj = el.querySelector('.wr-subj');
+          ta.addEventListener('input', () => { const n = EO.writing.countWords(ta.value); cnt.textContent = `${n} word${n === 1 ? '' : 's'} · goal ${goal}`; });
+          ta.focus({ preventScroll: true });
+          el.querySelector('.wr-go').addEventListener('click', function () {
+            if (!ta.value.trim()) { ta.focus(); return; }
+            const r = EO.writing.check(ta.value, q, { subject: subj ? subj.value : '' });
+            this.remove(); ta.readOnly = true; if (subj) subj.readOnly = true;
+            el.querySelector('.wr-result').innerHTML = `${EO.writing.reportHTML(r, ta.value)}
+              <details class="wr-model"${r.allOk ? '' : ' open'}><summary>👀 Model answer</summary><div class="wr-model-text">${U.esc(q.model || '').replace(/\n/g, '<br>')}</div></details>`;
+            answered(r.allOk, '');
           });
           break;
         }

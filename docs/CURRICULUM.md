@@ -110,8 +110,19 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | A33 | Articles: a/an/the | 69–78; Swick U2 | ✅ Stage 4 |
 | A34 | Phrasal verbs (American everyday) | 137–145; Collins | ✅ Stage 4 |
 
-### Advanced (Oxford Advanced + Cody)
-Stage 5: complex sentences, relative clauses, formal vs. informal style, writing emails and essays, pronunciation and stress.
+### Advanced (*Oxford English Grammar Course — Advanced* + Cody, modernized)
+| # | Lesson | Source focus | Status |
+|---|---|---|---|
+| A35 | Relative clauses (who, which, that, whose, where; defining vs. non-defining) | Oxford Adv. — relative clauses; American “that” | ✅ Stage 5 |
+| A36 | Linking ideas (although, however, despite, unless, therefore) | Oxford Adv. — conjunctions & discourse markers | ✅ Stage 5 |
+| A37 | Past modals & the third conditional (should have, must have, If I had known…) | Oxford Adv. — modals; GIU 41 | ✅ Stage 5 |
+| A38 | Formal vs. informal style (register) | Oxford Adv. — formality; Cody — style | ✅ Stage 5 |
+| A39 | Writing emails (American format) | Cody — letter writing, modernized for email | ✅ Stage 5 |
+| A40 | Paragraphs & the five-paragraph essay | Cody — composition; U.S. school essay model | ✅ Stage 5 |
+| A41 | Stress & rhythm (word stress, flap T, can/can’t) | Cody — pronunciation, modernized for American English | ✅ Stage 5 |
+| A42 | American idioms & expressions | everyday U.S. usage | ✅ Stage 5 |
+
+**Writing Studio** (Stage 5): 16 writing tasks (5 kids, 11 adults, Beginner → Advanced) with an automatic checklist, American-spelling and common-mistake checks, formal-style checks and model answers. Each Advanced lesson also ends with a short writing task.
 
 ---
 
@@ -123,5 +134,6 @@ Stage 5: complex sentences, relative clauses, formal vs. informal style, writing
 | **2** | Kids K9–K16 (phonics, sight words, body, clothes, weather, feelings, school); Adults A6–A9, A16–A19; microphone "say it" pronunciation practice on every lesson; new exercise type "spell the word"; 4 new review quizzes; game #2: Memory Match | ✅ Done |
 | **3** | Kids K17–K22 (Explorer level); Adults A20–A24 (A22–A24 as a new Pre-Intermediate level); 4 new quizzes; game #3: Spelling Bee; printable worksheets for every lesson + the alphabet (with answer keys); printable certificates for each level | ✅ Done |
 | **4** | Adults intermediate A25–A34; Kids K23 picture stories; Verb Lab (138-verb reference with American forms and tables for 9 tenses, plus an irregular-verbs game with Forms and Speed modes); 7 level review tests with a per-lesson report; 2 new Memory Match sets; Intermediate certificate | ✅ Done |
-| **5** | Advanced track; writing practice; optional accounts so progress syncs across devices; works offline (installable app) | Next |
+| **5** | Advanced A35–A42 + Advanced quiz, level test and certificate; Writing Studio (16 tasks) + “write” exercises in lessons; several learners per device; move progress with a transfer code or backup file; installable app that works offline | ✅ Done |
+| **6** (proposed) | Real cloud accounts (needs a sign-in service — see README “Accounts & sync”); games: Word Search, Sentence Builder; more kids reading (phonics: long vowels, blends, digraphs); teacher view | Next |
 | ongoing | Your videos for each section (see `docs/VIDEO_PLAN.md`), more games | |

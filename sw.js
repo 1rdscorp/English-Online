@@ -1,0 +1,64 @@
+/*
+ * SERVICE WORKER — keeps a copy of the site so it works offline (installable app).
+ *
+ * How it works:
+ *   - On install it saves every file in FILES below.
+ *   - Pages and files are served from the saved copy right away, and updated in the background,
+ *     so changes you publish show up the next time the app is opened.
+ *   - Videos are NOT saved (too big); they need the internet.
+ *
+ * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
+ */
+const VERSION = 'eo-v5.0';
+const FONTS = 'eo-fonts';
+const FILES = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'css/styles.css',
+  'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
+  'js/characters.js', 'js/core.js',
+  'js/data/alphabet.js', 'js/data/kids-lessons.js', 'js/data/adult-lessons.js', 'js/data/quizzes.js',
+  'js/data/videos.js', 'js/data/verbs.js', 'js/data/writing.js',
+  'js/exercises.js', 'js/worksheets.js', 'js/certificates.js', 'js/level-tests.js', 'js/verb-lab.js',
+  'js/writing.js', 'js/profiles.js',
+  'js/games/registry.js', 'js/games/dino-catch.js', 'js/games/memory-match.js', 'js/games/spelling-bee.js', 'js/games/verb-lab.js',
+  'js/app.js'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== FONTS).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+/* serve the saved copy now, refresh it in the background */
+function staleWhileRevalidate(event, cacheName, fallbackUrl) {
+  const req = event.request;
+  return caches.open(cacheName).then(cache => cache.match(req, { ignoreSearch: true }).then(hit => {
+    const net = fetch(req).then(res => {
+      if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
+      return res;
+    }).catch(() => null);
+    event.waitUntil(net);
+    if (hit) return hit;
+    return net.then(res => res || (fallbackUrl ? cache.match(fallbackUrl) : Response.error()));
+  }));
+}
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin === self.location.origin) {
+    if (/\/videos\//.test(url.pathname) || req.headers.get('range')) return; // videos: always from the network
+    const page = req.mode === 'navigate';
+    event.respondWith(staleWhileRevalidate(event, VERSION, page ? 'index.html' : null));
+  } else if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    event.respondWith(staleWhileRevalidate(event, FONTS));
+  }
+});

@@ -1723,5 +1723,404 @@ EO.adultLessons = [
       { type: 'match', title: 'Match the phrasal verb to the formal word', pairs: [['call off', 'cancel'], ['put off', 'postpone'], ['find out', 'discover'], ['show up', 'arrive']] },
       { type: 'type', q: 'Don’t give ___! You can do it.', answer: 'up' }
     ]
+  },
+
+  /* =========================================================
+     ADVANCED (Stage 5) — Oxford advanced grammar order + writing and speaking
+     ========================================================= */
+  {
+    id: 'relative-clauses', title: 'The Person Who… (Relative Clauses)', icon: '🔗', level: 'Advanced',
+    video: null,
+    intro: 'Relative clauses add information about a person or thing: “the woman who lives next door”, “the car that I bought”. They make your English sound natural and precise.',
+    sections: [
+      {
+        type: 'vocab', title: 'Relative Words',
+        items: [
+          { word: 'who',   pic: '🧑', sentence: 'for people: “The nurse who helped me was very kind.”' },
+          { word: 'which', pic: '📦', sentence: 'for things: “The package, which came yesterday, was damaged.”' },
+          { word: 'that',  pic: '🔗', sentence: 'people or things (defining only): “The phone that I bought is great.”' },
+          { word: 'whose', pic: '🔑', sentence: 'possession: “That’s the guy whose dog bit me.”' },
+          { word: 'where', pic: '📍', sentence: 'places: “This is the café where we met.”' },
+          { word: 'when',  pic: '🕰️', sentence: 'times: “I remember the day when we moved here.”' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Defining vs. Non-Defining Clauses',
+        html: `<table class="grammar">
+          <tr><th></th><th>Defining (no commas)</th><th>Non-defining (commas)</th></tr>
+          <tr><td>Job</td><td>tells you <b>which one</b></td><td>adds <b>extra</b> information</td></tr>
+          <tr><td>Example</td><td>The students <b>who passed</b> got a certificate.</td><td>My brother, <b>who lives in Ohio</b>, is a teacher.</td></tr>
+          <tr><td>“that”?</td><td>✓ yes</td><td>✗ never</td></tr>
+          <tr><td>Leave out the word?</td><td>✓ if it’s the object: the movie (that) I saw</td><td>✗ no</td></tr>
+        </table>
+        🇺🇸 <b>American tip:</b> in defining clauses about things, Americans usually prefer <b>that</b>: “the book <b>that</b> I read” (British English often uses <i>which</i> here).`
+      },
+      {
+        type: 'dialogue', title: 'At a Party',
+        lines: [
+          { who: 'Maya', text: 'Who’s the woman who’s talking to Sam?' },
+          { who: 'Leo',  text: 'That’s Rachel, the architect who designed the new library.' },
+          { who: 'Maya', text: 'The library that opened last month? It’s beautiful!' },
+          { who: 'Leo',  text: 'Yeah. Her husband, whose restaurant is on Main Street, is here too.' },
+          { who: 'Maya', text: 'Oh, the place where we had tacos? I love that place.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'The doctor ___ treated me was very patient.', options: ['who', 'which', 'whose'], answer: 'who' },
+      { type: 'fill', sentence: 'This is the town ___ I grew up.', options: ['where', 'which', 'who'], answer: 'where' },
+      { type: 'fill', sentence: 'I have a friend ___ sister is a pilot.', options: ['whose', 'who', 'that'], answer: 'whose' },
+      { type: 'choice', q: 'Which sentence is correct?', options: ['My mom, who is 60, still runs every day.', 'My mom, that is 60, still runs every day.', 'My mom who is 60, still runs every day.'], answer: 'My mom, who is 60, still runs every day.' },
+      { type: 'choice', q: 'In which sentence can you leave out “that”?', options: ['The movie that we watched was long.', 'The movie that won the award was long.'], answer: 'The movie that we watched was long.' },
+      { type: 'order', words: ['The', 'car', 'that', 'I', 'bought', 'is', 'red.'] },
+      { type: 'write', prompt: 'Describe a person or a place that is important to you. Use at least two relative clauses.', minWords: 25, maxWords: 90,
+        mustUse: [['who', 'which', 'that', 'whose', 'where', 'when']],
+        model: 'My grandmother, who lives in Arizona, is the person who taught me to cook. She has a small house where we spend every Thanksgiving. The recipe that I love most is her apple pie, which she makes with cinnamon and a little lemon.' }
+    ]
+  },
+  {
+    id: 'linking-ideas', title: 'Although, However, Despite (Linking Ideas)', icon: '🧩', level: 'Advanced',
+    video: null,
+    intro: 'Linking words connect your ideas and show how they relate: contrast, reason, result, purpose and condition. They are the key to clear writing.',
+    sections: [
+      {
+        type: 'vocab', title: 'Linking Words',
+        items: [
+          { word: 'although',    pic: '↔️', sentence: 'contrast + clause: “Although it was raining, we went out.”' },
+          { word: 'however',     pic: '🔀', sentence: 'contrast between sentences: “It’s expensive. However, it’s worth it.”' },
+          { word: 'despite',     pic: '🧱', sentence: 'contrast + noun / -ing: “Despite the rain, we went out.”' },
+          { word: 'because of',  pic: '🎯', sentence: 'reason + noun: “The game was canceled because of the storm.”' },
+          { word: 'so that',     pic: '🎁', sentence: 'purpose: “I left early so that I could catch the bus.”' },
+          { word: 'unless',      pic: '🚫', sentence: '= if not: “You can’t enter unless you have a ticket.”' },
+          { word: 'therefore',   pic: '➡️', sentence: 'result (formal): “Sales fell. Therefore, prices went down.”' },
+          { word: 'in addition', pic: '➕', sentence: 'adding (formal): “In addition, the job offers good benefits.”' }
+        ]
+      },
+      {
+        type: 'tip', title: 'What Comes After the Linking Word?',
+        html: `<table class="grammar">
+          <tr><th>Idea</th><th>+ clause (subject + verb)</th><th>+ noun / -ing</th><th>Starts a new sentence</th></tr>
+          <tr><td>Contrast</td><td>although, even though, while</td><td>despite, in spite of</td><td>However, … / Still, …</td></tr>
+          <tr><td>Reason</td><td>because, since</td><td>because of, due to</td><td>That’s why…</td></tr>
+          <tr><td>Result</td><td>so</td><td>—</td><td>Therefore, … / As a result, …</td></tr>
+          <tr><td>Purpose</td><td>so that</td><td>to + verb, in order to</td><td>—</td></tr>
+          <tr><td>Adding</td><td>and</td><td>as well as</td><td>In addition, … / Also, …</td></tr>
+        </table>
+        ✗ Despite <s>it was cold</s> → ✓ Despite <b>the cold</b> / ✓ Despite <b>being</b> cold / ✓ Although <b>it was</b> cold.<br>
+        Punctuation: put a comma after <b>However,</b> and <b>Therefore,</b> at the start of a sentence.`
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: '___ it was late, she kept working.', options: ['Although', 'Despite', 'However'], answer: 'Although' },
+      { type: 'fill', sentence: '___ the traffic, we arrived on time.', options: ['Despite', 'Although', 'Unless'], answer: 'Despite' },
+      { type: 'fill', sentence: 'The flight was delayed ___ the snow.', options: ['because of', 'because', 'so that'], answer: 'because of' },
+      { type: 'fill', sentence: 'I’ll be there at six ___ my meeting runs late.', options: ['unless', 'despite', 'therefore'], answer: 'unless' },
+      { type: 'fill', sentence: 'She saved money ___ she could buy a car.', options: ['so that', 'because of', 'although'], answer: 'so that' },
+      { type: 'choice', q: 'Which sentence is correct?', options: ['The hotel was nice. However, it was noisy.', 'The hotel was nice, however it was noisy.', 'The hotel was nice. However it was noisy, too however.'], answer: 'The hotel was nice. However, it was noisy.' },
+      { type: 'match', title: 'Match the linking word to its job', pairs: [['although', 'contrast'], ['therefore', 'result'], ['in addition', 'adding'], ['so that', 'purpose']] },
+      { type: 'write', prompt: 'Should people work from home? Give your opinion in a short paragraph. Use at least three different linking words.', minWords: 50, maxWords: 140, formal: true,
+        mustUse: [['although', 'even though', 'however', 'despite', 'in spite of', 'while'], ['because', 'because of', 'since', 'due to'], ['therefore', 'as a result', 'in addition', 'also', 'so']],
+        model: 'In my opinion, working from home is a good option for many people. Although some workers feel lonely, most people save time because they do not have to commute. In addition, they can often focus better in a quiet room. However, teams still need to meet in person sometimes. Therefore, I believe a mix of home and office work is the best solution.' }
+    ]
+  },
+  {
+    id: 'past-modals', title: 'I Should Have… (Past Modals & Regrets)', icon: '⏪', level: 'Advanced',
+    video: null,
+    intro: 'How do you talk about regrets, guesses about the past and things that didn’t happen? With past modals (should have gone, might have left) and the third conditional (If I had known, I would have…).',
+    sections: [
+      {
+        type: 'vocab', title: 'Past Modals',
+        items: [
+          { word: 'should have + past participle', pic: '😔', sentence: 'regret / criticism: “I should have studied more.”' },
+          { word: 'could have + past participle',  pic: '🚪', sentence: 'a possibility that didn’t happen: “We could have taken a cab.”' },
+          { word: 'might have + past participle',  pic: '🤔', sentence: 'a guess about the past: “She might have missed the bus.”' },
+          { word: 'must have + past participle',   pic: '🔍', sentence: 'a confident guess: “You must have been tired!”' },
+          { word: 'can’t have + past participle',  pic: '❌', sentence: 'impossible: “He can’t have finished already!”' },
+          { word: 'would have + past participle',  pic: '🌈', sentence: 'imagined past result: “I would have called you.”' }
+        ]
+      },
+      {
+        type: 'tip', title: 'The Third Conditional',
+        html: `<b>If + had + past participle</b>, <b>would have + past participle</b> — for an imagined past (it didn’t happen).<br>
+        <table class="grammar">
+          <tr><th>Real past</th><th>Imagined past</th></tr>
+          <tr><td>I didn’t know about the party, so I didn’t go.</td><td>If I <b>had known</b>, I <b>would have gone</b>.</td></tr>
+          <tr><td>We left late and missed the train.</td><td>If we <b>had left</b> earlier, we <b>wouldn’t have missed</b> it.</td></tr>
+        </table>
+        🗣️ In speech: <b>should’ve</b>, <b>could’ve</b>, <b>would’ve</b> (sounds like “should-uv”). Never write ✗ <s>should of</s>.<br>
+        🇺🇸 In casual American speech you may hear “If I would have known…”. It’s common, but in writing and exams use <b>If I had known</b>.`
+      },
+      {
+        type: 'dialogue', title: 'A Missed Interview',
+        lines: [
+          { who: 'Ben',  text: 'I missed my job interview this morning.' },
+          { who: 'Tara', text: 'Oh no! What happened? You must have been so stressed.' },
+          { who: 'Ben',  text: 'My alarm didn’t go off. I should have set two alarms.' },
+          { who: 'Tara', text: 'You could have called them right away.' },
+          { who: 'Ben',  text: 'I did. If I hadn’t called, they wouldn’t have given me a new time.' },
+          { who: 'Tara', text: 'Great! So it all worked out.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'I failed the test. I ___ studied harder.', options: ['should have', 'must have', 'can’t have'], answer: 'should have' },
+      { type: 'fill', sentence: 'The lights are off. They ___ gone to bed.', options: ['must have', 'should have', 'would have'], answer: 'must have' },
+      { type: 'fill', sentence: 'If I had known, I ___ helped you.', options: ['would have', 'will have', 'had'], answer: 'would have' },
+      { type: 'fill', sentence: 'If she ___ the bus, she would have been on time.', options: ['hadn’t missed', 'didn’t miss', 'wouldn’t miss'], answer: 'hadn’t missed' },
+      { type: 'choice', q: 'Which is correct in writing?', options: ['I should have called.', 'I should of called.', 'I should called.'], answer: 'I should have called.' },
+      { type: 'choice', q: '“He can’t have seen us.” means…', options: ['It’s impossible that he saw us.', 'He wasn’t allowed to see us.', 'He saw us.'], answer: 'It’s impossible that he saw us.' },
+      { type: 'type', q: 'Complete: If we had left earlier, we wouldn’t have ___ (miss) the train.', answer: 'missed' },
+      { type: 'write', prompt: 'Write about a mistake or a missed chance in your life. What should you have done? What would have happened?', minWords: 30, maxWords: 110,
+        mustUse: [['should have', 'should’ve', "should've"], ['would have', 'would’ve', "would've", 'could have', 'could’ve', "could've"]],
+        model: 'Last summer I had the chance to study in Chicago for a month, but I said no because I was nervous. I should have taken the opportunity. If I had gone, I would have improved my English a lot, and I could have made new friends. Next time, I will say yes.' }
+    ]
+  },
+  {
+    id: 'formal-informal', title: 'Formal or Informal? (Choosing the Right Style)', icon: '🎩', level: 'Advanced',
+    video: null,
+    intro: 'You don’t talk to your boss the way you text your best friend. Learn to switch between formal and informal American English.',
+    sections: [
+      {
+        type: 'vocab', title: 'Informal → Formal',
+        items: [
+          { word: 'Hey → Dear / Hello',              pic: '👋', sentence: 'greeting: “Hey Sam!” → “Dear Ms. Lopez,”' },
+          { word: 'gonna → going to',                pic: '➡️', sentence: '“I’m gonna be late.” → “I am going to be late.”' },
+          { word: 'wanna → would like to',           pic: '🙋', sentence: '“I wanna ask…” → “I would like to ask…”' },
+          { word: 'get → receive / obtain',          pic: '📬', sentence: '“I got your email.” → “I received your email.”' },
+          { word: 'need → require',                  pic: '📋', sentence: '“You need a passport.” → “A passport is required.”' },
+          { word: 'help → assist',                   pic: '🤝', sentence: '“Can you help me?” → “Could you assist me?”' },
+          { word: 'sorry → we apologize',            pic: '🙇', sentence: '“Sorry for the wait.” → “We apologize for the delay.”' },
+          { word: 'Thanks! → Thank you for…',        pic: '🙏', sentence: '“Thanks!” → “Thank you for your time.”' },
+          { word: 'ASAP → as soon as possible',      pic: '⏱️', sentence: 'avoid texting abbreviations in formal writing' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Five Signs of Formal Writing',
+        html: `<table class="grammar">
+          <tr><th>Informal (friends, texts)</th><th>Formal (work, school, official)</th></tr>
+          <tr><td>contractions: I’m, don’t, can’t</td><td>full forms: I am, do not, cannot</td></tr>
+          <tr><td>phrasal verbs: find out, put off</td><td>one-word verbs: discover, postpone</td></tr>
+          <tr><td>direct: Send me the file.</td><td>polite: Could you please send me the file?</td></tr>
+          <tr><td>slang: gonna, kinda, yeah, cool</td><td>standard words: going to, somewhat, yes, excellent</td></tr>
+          <tr><td>emoji, !!!, lol, btw</td><td>no emoji; one exclamation point at most</td></tr>
+        </table>
+        🇺🇸 American workplaces are often friendly and semi-formal: “Hi Jordan,” is fine in most work emails. Use “Dear…” for job applications, complaints and people you don’t know.`
+      },
+      {
+        type: 'dialogue', title: 'Two Messages, Same News',
+        lines: [
+          { who: 'To a friend', text: 'Hey! Can’t make it tonight, sorry. Gonna be stuck at work. Rain check?' },
+          { who: 'To a manager', text: 'Hello Ms. Carter, unfortunately I will not be able to attend this evening’s meeting. Could we reschedule for tomorrow? Thank you for understanding.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'Which is more formal?', options: ['I would like to request more information.', 'I wanna know more stuff.', 'Tell me more, OK?'], answer: 'I would like to request more information.' },
+      { type: 'choice', q: 'Which greeting fits a job application email?', options: ['Dear Hiring Manager,', 'Hey there!', 'Yo,'], answer: 'Dear Hiring Manager,' },
+      { type: 'fill', sentence: 'Formal: We ___ for the inconvenience.', options: ['apologize', 'are sorry, lol', 'feel bad'], answer: 'apologize' },
+      { type: 'fill', sentence: 'Formal: The meeting has been ___ until Friday.', options: ['postponed', 'put off', 'pushed back, haha'], answer: 'postponed' },
+      { type: 'match', title: 'Match informal to formal', pairs: [['get', 'receive'], ['find out', 'discover'], ['help', 'assist'], ['need', 'require']] },
+      { type: 'choice', q: 'Which closing is the most formal?', options: ['Sincerely,', 'Cheers,', 'Talk soon!'], answer: 'Sincerely,' },
+      { type: 'write', prompt: 'Rewrite this text message as a formal email to your manager: “Hey, I’m sick, gonna stay home today. Can u tell the team? Thx”', minWords: 30, maxWords: 100, formal: true, email: true,
+        model: 'Dear Mr. Rivera,\n\nI am writing to let you know that I am sick today, so I will not be able to come to the office. Could you please inform the team? I will check my email this afternoon and return to work as soon as I feel better.\n\nThank you for your understanding.\n\nSincerely,\nAna Silva' }
+    ]
+  },
+  {
+    id: 'emails', title: 'Writing Emails That Work', icon: '📧', level: 'Advanced',
+    video: null,
+    intro: 'A good email has a clear subject line, a polite greeting, a purpose in the first sentence, short paragraphs and a friendly closing. Learn the American email format step by step.',
+    sections: [
+      {
+        type: 'model', title: 'A Model Email',
+        parts: [
+          { label: 'Subject line', text: 'Subject: Question about my order #48213' },
+          { label: 'Greeting', text: 'Hi Customer Service Team,' },
+          { label: 'Purpose first', text: 'I am writing about my order #48213, which arrived yesterday.' },
+          { label: 'Details', text: 'Unfortunately, the jacket I received is a size large, but I ordered a medium. I have attached a photo of the label and my receipt.' },
+          { label: 'Request', text: 'Could you please send me a medium, or tell me how to return the large one? I would prefer an exchange.' },
+          { label: 'Polite ending', text: 'Thank you for your help. I look forward to hearing from you.' },
+          { label: 'Closing + name', text: 'Best regards,\nDaniel Kim\n(555) 214-7788' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'Useful Email Phrases',
+        items: [
+          { word: 'I am writing to…',               pic: '✍️', sentence: 'state your purpose: “I am writing to ask about…”' },
+          { word: 'I hope you are doing well.',      pic: '🙂', sentence: 'a friendly opening line (optional)' },
+          { word: 'Please find attached…',           pic: '📎', sentence: 'or: “I have attached my résumé.”' },
+          { word: 'Could you please…?',              pic: '🙏', sentence: 'a polite request' },
+          { word: 'Just following up on…',           pic: '🔁', sentence: '🇺🇸 a polite reminder: “Just following up on my email from Monday.”' },
+          { word: 'I look forward to hearing from you.', pic: '📬', sentence: 'a formal ending' },
+          { word: 'Let me know if you have any questions.', pic: '❓', sentence: 'a friendly ending' },
+          { word: 'Best regards, / Sincerely,',      pic: '🖊️', sentence: 'closings: “Best,” is friendly; “Sincerely,” is very formal' }
+        ]
+      },
+      {
+        type: 'tip', title: 'American Email Habits',
+        html: `• Put a <b>comma</b> after the greeting and the closing: <i>Hi Maria,</i> … <i>Best regards,</i><br>
+        • Use titles with last names: <b>Mr.</b>, <b>Ms.</b>, <b>Dr.</b> (with a period in American English). Use <b>Ms.</b> when you don’t know if a woman is married.<br>
+        • Keep it short: 3–5 short paragraphs, one idea each, with a blank line between them.<br>
+        • Dates: <b>March 5</b> or <b>3/5/2027</b> (month/day/year). Times: <b>2:30 p.m. ET</b>.<br>
+        • Write the subject line last — make it specific: ✓ “Interview on Tuesday, 3/9” ✗ “Hello”.`
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'Which subject line is best?', options: ['Request: Change my appointment to Friday', 'Hi', 'URGENT!!!!'], answer: 'Request: Change my appointment to Friday' },
+      { type: 'choice', q: 'Where should your purpose go?', options: ['In the first sentence or two', 'At the very end', 'In the subject line only'], answer: 'In the first sentence or two' },
+      { type: 'fill', sentence: 'Please find ___ my résumé.', options: ['attached', 'attach', 'attaching'], answer: 'attached' },
+      { type: 'fill', sentence: 'I look forward to ___ from you.', options: ['hearing', 'hear', 'heard'], answer: 'hearing' },
+      { type: 'choice', q: 'American punctuation after a greeting:', options: ['Dear Dr. Patel,', 'Dear Dr Patel', 'Dear Dr. Patel;'], answer: 'Dear Dr. Patel,' },
+      { type: 'order', words: ['I', 'am', 'writing', 'to', 'ask', 'about', 'the', 'job.'] },
+      { type: 'write', prompt: 'Write an email to your child’s teacher, Ms. Brooks. Your child will miss school on Friday for a doctor’s appointment. Ask about the homework.', minWords: 50, maxWords: 140, email: true, subject: true,
+        mustUse: [['Could you', 'Would you', 'Can you', 'please']],
+        model: 'Subject: Emma will be absent on Friday, 4/16\n\nDear Ms. Brooks,\n\nI am writing to let you know that my daughter, Emma, will miss school this Friday because she has a doctor’s appointment in the morning.\n\nCould you please tell me what homework she will need to do? We will make sure she finishes it over the weekend.\n\nThank you for your help.\n\nBest regards,\nLaura Chen' }
+    ]
+  },
+  {
+    id: 'paragraphs-essays', title: 'Paragraphs & Essays', icon: '📝', level: 'Advanced',
+    video: null,
+    intro: 'In American schools and workplaces, good writing follows a clear plan: a topic sentence, supporting details and a conclusion. Learn the paragraph and the classic five-paragraph essay.',
+    sections: [
+      {
+        type: 'model', title: 'A Model Paragraph',
+        parts: [
+          { label: 'Topic sentence', text: 'Public libraries are one of the most useful places in an American town.' },
+          { label: 'Support 1', text: 'First, they are free, so anyone can borrow books, movies and even laptops.' },
+          { label: 'Support 2', text: 'Second, many libraries offer English classes, job help and story time for kids.' },
+          { label: 'Example', text: 'For example, my local library helped me write my first résumé.' },
+          { label: 'Concluding sentence', text: 'For these reasons, everyone should get a library card.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'The Five-Paragraph Essay',
+        html: `<table class="grammar">
+          <tr><th>Paragraph</th><th>What it does</th></tr>
+          <tr><td>1. Introduction</td><td>a “hook” to get attention + your <b>thesis</b> (main idea) + three reasons</td></tr>
+          <tr><td>2. Body 1</td><td>reason 1, with a topic sentence, details and an example</td></tr>
+          <tr><td>3. Body 2</td><td>reason 2</td></tr>
+          <tr><td>4. Body 3</td><td>reason 3</td></tr>
+          <tr><td>5. Conclusion</td><td>restate the thesis in new words + a final thought</td></tr>
+        </table>
+        <b>Signal words:</b> First, … / Second, … / Another reason is… / For example, … / In conclusion, …<br>
+        <b>Format:</b> leave a blank line (or indent) between paragraphs. Don’t start a new paragraph for every sentence!`
+      },
+      {
+        type: 'vocab', title: 'Signal Words',
+        items: [
+          { word: 'First, / Second, / Finally,', pic: '🔢', sentence: 'put reasons in order' },
+          { word: 'For example,',      pic: '💡', sentence: 'give an example' },
+          { word: 'Another reason is', pic: '➕', sentence: 'add a new point' },
+          { word: 'On the other hand,', pic: '⚖️', sentence: 'show the other side' },
+          { word: 'In conclusion,',    pic: '🏁', sentence: 'start your final paragraph' },
+          { word: 'thesis',            pic: '🎯', sentence: 'the main idea of an essay, usually at the end of the introduction' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'What is a topic sentence?', options: ['The first sentence, which gives the main idea of a paragraph', 'The longest sentence', 'A question at the end'], answer: 'The first sentence, which gives the main idea of a paragraph' },
+      { type: 'choice', q: 'Where is the thesis in a five-paragraph essay?', options: ['In the introduction', 'In the second body paragraph', 'Only in the title'], answer: 'In the introduction' },
+      { type: 'fill', sentence: '___, cities should build more bike lanes because they are safe, cheap and healthy.', options: ['In conclusion', 'For example', 'Second'], answer: 'In conclusion' },
+      { type: 'order', words: ['For', 'example,', 'I', 'walk', 'to', 'work', 'every', 'day.'] },
+      { type: 'choice', q: 'Which sentence does NOT belong in a paragraph about healthy breakfasts?', options: ['My cousin has a red car.', 'Oatmeal gives you energy.', 'Fruit is full of vitamins.'], answer: 'My cousin has a red car.' },
+      { type: 'match', title: 'Match the part to its job', pairs: [['introduction', 'hook + thesis'], ['body paragraph', 'one reason + details'], ['conclusion', 'restate the main idea'], ['example', 'makes a point real']] },
+      { type: 'write', prompt: 'Write one paragraph: “What is the best way to learn English?” Start with a topic sentence, give two reasons with an example, and finish with a concluding sentence.', minWords: 60, maxWords: 160, formal: true,
+        mustUse: [['First', 'One reason', 'To begin'], ['For example', 'For instance'], ['In conclusion', 'For these reasons', 'In short', 'Overall']],
+        model: 'In my opinion, the best way to learn English is to use it every day. First, daily practice helps you remember new words, because you see them again and again. Second, using English in real life makes you more confident. For example, I order coffee in English and watch American TV shows with subtitles. For these reasons, I believe that a little English every day is better than a long class once a week.' }
+    ]
+  },
+  {
+    id: 'stress-rhythm', title: 'Sounding American: Stress & Rhythm', icon: '🗣️', level: 'Advanced',
+    video: null,
+    intro: 'Clear English is not only about sounds — it’s about stress and rhythm. Learn which syllables are strong, how Americans link words, and the famous “flap T” in water and better.',
+    sections: [
+      {
+        type: 'vocab', title: 'Word Stress (BIG = stressed)',
+        items: [
+          { word: 'banana',       pic: '🍌', sentence: 'ba-NA-na' },
+          { word: 'photograph',   pic: '📷', sentence: 'PHO-to-graph' },
+          { word: 'photographer', pic: '🧑‍🎨', sentence: 'pho-TOG-ra-pher — the stress moves!' },
+          { word: 'hotel',        pic: '🏨', sentence: 'ho-TEL' },
+          { word: 'record (noun)', pic: '💿', sentence: 'RE-cord: “a world record”' },
+          { word: 'record (verb)', pic: '🎙️', sentence: 're-CORD: “Let’s record a song.”' },
+          { word: 'Thanksgiving', pic: '🦃', sentence: 'thanks-GIV-ing' },
+          { word: 'water',        pic: '💧', sentence: '🇺🇸 WAH-der: the T between vowels sounds like a quick D (flap T)' },
+          { word: 'better',       pic: '👍', sentence: '🇺🇸 BED-er: “a little better” = “a liddle bedder”' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Rules That Help',
+        html: `<table class="grammar">
+          <tr><th>Pattern</th><th>Stress</th><th>Examples</th></tr>
+          <tr><td>Two-syllable nouns</td><td>usually 1st</td><td>TA-ble, PRES-ent, CON-tract</td></tr>
+          <tr><td>Two-syllable verbs</td><td>usually 2nd</td><td>pre-SENT, con-TRACT, de-CIDE</td></tr>
+          <tr><td>-tion, -sion, -ic</td><td>just before the ending</td><td>in-for-MA-tion, de-CI-sion, e-CO-nom-ic</td></tr>
+          <tr><td>Numbers</td><td>-teen vs. -ty</td><td>thir-TEEN vs. THIR-ty</td></tr>
+        </table>
+        <b>Sentence rhythm:</b> stress the important words (nouns, main verbs, adjectives, negatives) and say small words quickly:<br>
+        “I <b>WANT</b> to <b>GO</b> to the <b>BEACH</b> on <b>SAT</b>urday.”<br>
+        🇺🇸 <b>can vs. can’t:</b> “I can SWIM” (can is weak: “k’n”) — “I CAN’T swim” (can’t is strong, with a clear vowel).`
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'Where is the stress in “banana”?', options: ['ba-NA-na', 'BA-na-na', 'ba-na-NA'], answer: 'ba-NA-na' },
+      { type: 'choice', q: '“Please re-CORD the meeting.” Here “record” is a…', options: ['verb', 'noun'], answer: 'verb' },
+      { type: 'choice', q: 'Where is the stress in “information”?', options: ['in-for-MA-tion', 'IN-for-ma-tion', 'in-FOR-ma-tion'], answer: 'in-for-MA-tion' },
+      { type: 'listen', say: 'fifteen', answer: 'fifteen', options: ['fifteen', 'fifty'] },
+      { type: 'listen', say: 'forty', answer: 'forty', options: ['fourteen', 'forty'] },
+      { type: 'choice', q: 'In American English, the T in “water” often sounds like…', options: ['a quick D', 'a strong T', 'nothing at all'], answer: 'a quick D' },
+      { type: 'choice', q: 'Which words are stressed in “I NEED to CALL my MOM”?', options: ['need, call, mom', 'I, to, my', 'to, my'], answer: 'need, call, mom' },
+      { type: 'say', word: 'I want to go to the beach on Saturday.' }
+    ]
+  },
+  {
+    id: 'idioms', title: 'American Idioms & Expressions', icon: '🗽', level: 'Advanced',
+    video: null,
+    intro: 'Idioms are phrases whose meaning is different from their words. Americans use them every day at work, in movies and with friends. Learn the most common ones.',
+    sections: [
+      {
+        type: 'vocab', title: 'Everyday Idioms',
+        items: [
+          { word: 'a piece of cake',       pic: '🍰', sentence: 'very easy: “The test was a piece of cake.”' },
+          { word: 'break the ice',         pic: '🧊', sentence: 'start a conversation with new people' },
+          { word: 'hit the books',         pic: '📚', sentence: 'study hard: “I have to hit the books tonight.”' },
+          { word: 'under the weather',     pic: '🤒', sentence: 'a little sick: “I’m feeling under the weather.”' },
+          { word: 'call it a day',         pic: '🌆', sentence: 'stop working: “Let’s call it a day.”' },
+          { word: 'on the same page',      pic: '📄', sentence: 'agree / understand the same thing' },
+          { word: 'a ballpark figure',     pic: '⚾', sentence: '🇺🇸 a rough estimate (from baseball)' },
+          { word: 'touch base',            pic: '🏟️', sentence: '🇺🇸 contact briefly: “Let’s touch base next week.”' },
+          { word: 'cost an arm and a leg', pic: '💸', sentence: 'be very expensive' },
+          { word: 'once in a blue moon',   pic: '🌕', sentence: 'very rarely' },
+          { word: 'the ball is in your court', pic: '🎾', sentence: 'it’s your decision now' },
+          { word: 'hang in there',         pic: '💪', sentence: 'don’t give up' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Using Idioms Well',
+        html: `• Idioms are mostly <b>informal</b>: great with friends and coworkers, but don’t fill a formal letter with them.<br>
+        • Don’t change the words: ✓ <i>a piece of cake</i> ✗ <i>a slice of cake</i>.<br>
+        • 🇺🇸 Many American idioms come from <b>sports</b>: ballpark figure, touch base, step up to the plate, a slam dunk, drop the ball (make a mistake).`
+      },
+      {
+        type: 'dialogue', title: 'Monday at the Office',
+        lines: [
+          { who: 'Kim',   text: 'How was the presentation? Was it a piece of cake?' },
+          { who: 'Jamal', text: 'Not really. I was under the weather, but I hung in there.' },
+          { who: 'Kim',   text: 'Good for you! Did the client give you a ballpark figure?' },
+          { who: 'Jamal', text: 'Yes, around fifty thousand. Now the ball is in their court.' },
+          { who: 'Kim',   text: 'Great. Let’s touch base tomorrow and call it a day.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: '“The quiz was a piece of cake.” The quiz was…', options: ['very easy', 'about food', 'very long'], answer: 'very easy' },
+      { type: 'choice', q: '“I’m under the weather.” I feel…', options: ['a little sick', 'cold', 'happy'], answer: 'a little sick' },
+      { type: 'fill', sentence: 'It’s late. Let’s call it a ___.', options: ['day', 'night', 'week'], answer: 'day' },
+      { type: 'fill', sentence: 'That new phone costs an arm and a ___!', options: ['leg', 'foot', 'hand'], answer: 'leg' },
+      { type: 'match', title: 'Match the idiom to its meaning', pairs: [['hit the books', 'study hard'], ['once in a blue moon', 'very rarely'], ['break the ice', 'start talking'], ['on the same page', 'agree']] },
+      { type: 'choice', q: 'Which is NOT a good place for many idioms?', options: ['a formal complaint letter', 'a chat with coworkers', 'a text to a friend'], answer: 'a formal complaint letter' },
+      { type: 'write', prompt: 'Write a short, friendly text or story (to a friend) using at least three idioms from this lesson.', minWords: 30, maxWords: 100, informal: true,
+        mustUse: [['piece of cake', 'break the ice', 'hit the books', 'under the weather', 'call it a day', 'same page', 'ballpark', 'touch base', 'arm and a leg', 'blue moon', 'in your court', 'hang in there']], mustUseCount: 3,
+        model: 'Hey Mia! I can’t go out tonight. I’m a little under the weather, and I have to hit the books for my exam. My new laptop cost an arm and a leg, so I need to pass this class! Let’s touch base on Saturday. Hang in there with your project!' }
+    ]
   }
 ];

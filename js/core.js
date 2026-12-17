@@ -25,6 +25,10 @@ EO.speech = (function () {
   function say(text, opts) {
     if (!synth || !text) return;
     opts = opts || {};
+    // read "Hey → Dear" and "he / she / it" with short pauses; drop emoji
+    text = String(text).replace(/\s*→\s*/g, ', ').replace(/\s+\/\s+/g, ', ')
+      .replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').trim();
+    if (!text) return;
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
@@ -119,15 +123,44 @@ EO.sfx = (function () {
   };
 })();
 
-/* ---------- Progress (saved in this browser with localStorage) ---------- */
+/* ---------- Progress (saved in this browser with localStorage) ----------
+ * Each learner has a PROFILE with its own stars, drafts and settings, so a family can share
+ * one device. The first profile uses the original key, so older progress is kept.
+ *   eo-profiles-v1            { current: 'p1', list: [{ id, name, avatar }] }
+ *   eo-progress-v1            data of the first profile ('main')
+ *   eo-progress-v1:<id>       data of every other profile
+ * Backups: exportAll() / importAll(obj) make a JSON file; transferCode() / fromCode(code) make a
+ * text code you can copy to another device. onChange(fn) is a hook for a future cloud sync.
+ */
 EO.progress = (function () {
-  const KEY = 'eo-progress-v1';
-  let data = {};
-  try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { data = {}; }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
-  return {
+  const KEY = 'eo-progress-v1', PKEY = 'eo-profiles-v1', APP = 'english-online';
+  const keyOf = id => (id === 'main' ? KEY : KEY + ':' + id);
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const listeners = [];
+
+  let profiles = read(PKEY);
+  if (!profiles || !Array.isArray(profiles.list) || !profiles.list.length) {
+    const old = read(KEY) || {};
+    profiles = { current: 'main', list: [{ id: 'main', name: old.learnerName || 'Learner 1', avatar: 'rory' }] };
+    write(PKEY, profiles);
+  }
+  if (!profiles.list.some(p => p.id === profiles.current)) profiles.current = profiles.list[0].id;
+  let data = read(keyOf(profiles.current)) || {};
+
+  function save() { write(keyOf(profiles.current), data); listeners.forEach(fn => { try { fn(data, profile()); } catch (e) {} }); }
+  function saveProfiles() { write(PKEY, profiles); }
+  const profile = () => profiles.list.find(p => p.id === profiles.current);
+  const newId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const starsOf = d => Object.values((d && d.stars) || {}).reduce((a, b) => a + b, 0);
+
+  /* text code <-> object (UTF-8 safe base64) */
+  const toB64 = str => btoa(unescape(encodeURIComponent(str)));
+  const fromB64 = b64 => decodeURIComponent(escape(atob(b64)));
+
+  const api = {
     get(k) { return data[k]; },
-    set(k, v) { data[k] = v; save(); },
+    set(k, v) { data[k] = v; if (k === 'learnerName' && v) { profile().name = String(v).slice(0, 40); saveProfiles(); } save(); },
     /** Keep the best star count (0–3) for a lesson or quiz id. */
     setStars(id, stars) {
       data.stars = data.stars || {};
@@ -141,9 +174,85 @@ EO.progress = (function () {
       save();
     },
     best(id) { return (data.best && data.best[id]) || 0; },
-    totalStars() { return Object.values(data.stars || {}).reduce((a, b) => a + b, 0); },
-    reset() { data = {}; save(); }
+    totalStars() { return starsOf(data); },
+    reset() { data = {}; save(); },
+
+    /* ---- profiles ---- */
+    profile,
+    profiles() { return profiles.list.map(p => Object.assign({ stars: p.id === profiles.current ? starsOf(data) : starsOf(read(keyOf(p.id))) }, p)); },
+    addProfile(name, avatar) {
+      const p = { id: newId(), name: String(name || 'Learner').slice(0, 40), avatar: avatar || 'rory' };
+      profiles.list.push(p); saveProfiles();
+      write(keyOf(p.id), { learnerName: p.name });
+      return p;
+    },
+    switchProfile(id) {
+      if (!profiles.list.some(p => p.id === id)) return false;
+      profiles.current = id; saveProfiles();
+      data = read(keyOf(id)) || {};
+      return true;
+    },
+    updateProfile(id, changes) {
+      const p = profiles.list.find(x => x.id === id);
+      if (!p) return;
+      if (changes.name) p.name = String(changes.name).slice(0, 40);
+      if (changes.avatar) p.avatar = changes.avatar;
+      saveProfiles();
+      if (changes.name) {
+        if (id === profiles.current) { data.learnerName = p.name; save(); }
+        else { const d = read(keyOf(id)) || {}; d.learnerName = p.name; write(keyOf(id), d); }
+      }
+    },
+    removeProfile(id) {
+      if (profiles.list.length < 2) return false;
+      profiles.list = profiles.list.filter(p => p.id !== id);
+      try { localStorage.removeItem(keyOf(id)); } catch (e) {}
+      if (profiles.current === id) { profiles.current = profiles.list[0].id; data = read(keyOf(profiles.current)) || {}; }
+      saveProfiles();
+      return true;
+    },
+
+    /* ---- backup & transfer ---- */
+    exportAll(onlyCurrent) {
+      const list = onlyCurrent ? [profile()] : profiles.list;
+      return { app: APP, version: 1, exported: new Date().toISOString(),
+        profiles: list.map(p => ({ name: p.name, avatar: p.avatar, data: p.id === profiles.current ? data : (read(keyOf(p.id)) || {}) })) };
+    },
+    /** Add the learners from a backup. A learner with the same name is updated (best stars are kept). */
+    importAll(obj) {
+      if (!obj || obj.app !== APP || !Array.isArray(obj.profiles)) throw new Error('This is not an English Online backup.');
+      let added = 0, merged = 0;
+      obj.profiles.forEach(src => {
+        if (!src || typeof src.data !== 'object') return;
+        const name = String(src.name || 'Learner').slice(0, 40);
+        let p = profiles.list.find(x => x.name.toLowerCase() === name.toLowerCase());
+        if (!p) { p = { id: newId(), name, avatar: src.avatar || 'rory' }; profiles.list.push(p); added++; } else merged++;
+        const cur = p.id === profiles.current ? data : (read(keyOf(p.id)) || {});
+        const out = Object.assign({}, src.data, cur);
+        ['stars', 'best'].forEach(k => {
+          out[k] = Object.assign({}, src.data[k] || {});
+          Object.entries(cur[k] || {}).forEach(([id, v]) => { if (!(out[k][id] >= v)) out[k][id] = v; });
+        });
+        out.writingDrafts = Object.assign({}, src.data.writingDrafts || {}, cur.writingDrafts || {});
+        out.certDates = Object.assign({}, src.data.certDates || {}, cur.certDates || {});
+        out.learnerName = name;
+        if (p.id === profiles.current) { data = out; save(); } else write(keyOf(p.id), out);
+      });
+      saveProfiles();
+      return { added, merged };
+    },
+    transferCode(onlyCurrent) { return 'EO1:' + toB64(JSON.stringify(api.exportAll(onlyCurrent))); },
+    fromCode(code) {
+      const c = String(code || '').trim().replace(/\s+/g, '');
+      if (!/^EO1:/.test(c)) throw new Error('The code should start with “EO1:”.');
+      let obj;
+      try { obj = JSON.parse(fromB64(c.slice(4))); } catch (e) { throw new Error('This code is not complete. Copy the whole code and try again.'); }
+      return api.importAll(obj);
+    },
+    /** Hook for a future cloud sync: fn(data, profile) runs after every save. */
+    onChange(fn) { listeners.push(fn); }
   };
+  return api;
 })();
 
 /* ---------- Small utilities ---------- */

@@ -179,8 +179,18 @@ EO.worksheets = (function () {
       key.push(['Write the answer', ex.type.map((x, i) => `${i + 1}. ${[].concat(x.answer)[0]}`).join(' · ')]);
     }
 
-    html += sec('Your turn. Write three sentences about your life using words from this lesson.',
-      `<div class="ws-lines">${line('full')}${line('full')}${line('full')}</div>`);
+    const writes = (l.exercises || []).filter(x => x.type === 'write');
+    if (writes.length) {
+      writes.forEach(w => {
+        const nLines = Math.min(12, Math.max(5, Math.round((w.maxWords || w.minWords * 2) / 11)));
+        html += sec(`Writing (${w.minWords}${w.maxWords ? '–' + w.maxWords : '+'} words). ${U.esc(w.prompt)}`,
+          `<div class="ws-lines">${Array.from({ length: nLines }, () => line('full')).join('')}</div>`);
+        if (w.model) key.push(['Writing — a model answer', w.model.replace(/\n+/g, ' ')]);
+      });
+    } else {
+      html += sec('Your turn. Write three sentences about your life using words from this lesson.',
+        `<div class="ws-lines">${line('full')}${line('full')}${line('full')}</div>`);
+    }
     return { html, key };
   }
 

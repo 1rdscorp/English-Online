@@ -92,3 +92,11 @@ That's it. The video replaces the placeholder automatically.
 | `adults/ing-or-to` | A day of choices: enjoy doing, want to do, stop doing vs. stop to do; common verb lists |
 | `adults/articles` | Shopping list and news headlines; a/an/the/no article; the U.S., the Pacific; go to school vs. the school |
 | `adults/phrasal-verbs` | A morning routine told with phrasal verbs (wake up, figure out, run out of); separable vs. inseparable |
+| `adults/relative-clauses` | “Guess who?” game describing people and places with who / which / that / whose / where; commas for extra information |
+| `adults/linking-ideas` | Pros and cons of city life, connected with although / however / despite / therefore; punctuation with “However,” |
+| `adults/past-modals` | A day that went wrong: regrets (should have), guesses (must have, might have) and “If I had known…” |
+| `adults/formal-informal` | The same news told three ways: text to a friend, message to a coworker, email to a manager |
+| `adults/emails` | Writing a customer-service email step by step on screen: subject, greeting, purpose, details, request, closing |
+| `adults/paragraphs-essays` | Building a paragraph with colored blocks (topic sentence, support, example, conclusion); the five-paragraph essay map |
+| `adults/stress-rhythm` | Clap the stress: word stress pairs (REcord / reCORD), sentence rhythm, flap T (water, better), can vs. can’t |
+| `adults/idioms` | Short office and street scenes acting out idioms (piece of cake, under the weather, ballpark figure) |

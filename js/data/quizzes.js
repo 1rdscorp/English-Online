@@ -253,6 +253,24 @@ EO.quizzes = [
     ]
   },
   {
+    id: 'q-advanced', audience: 'adults', title: 'Advanced Check: Clauses, Linking, Style & Idioms', icon: '🧩',
+    random: 10,
+    questions: [
+      { type: 'fill', sentence: 'The woman ___ car was stolen called the police.', options: ['whose', 'who', 'which'], answer: 'whose' },
+      { type: 'choice', q: 'Correct punctuation:', options: ['Chicago, which is in Illinois, is windy.', 'Chicago which is in Illinois, is windy.', 'Chicago, that is in Illinois, is windy.'], answer: 'Chicago, which is in Illinois, is windy.' },
+      { type: 'fill', sentence: '___ being tired, she finished the report.', options: ['Despite', 'Although', 'However'], answer: 'Despite' },
+      { type: 'fill', sentence: 'The store was closed. ___, we went home.', options: ['Therefore', 'Although', 'Despite'], answer: 'Therefore' },
+      { type: 'fill', sentence: 'You missed the bus? You ___ left earlier!', options: ['should have', 'must have', 'would'], answer: 'should have' },
+      { type: 'fill', sentence: 'If I had seen the sign, I ___ stopped.', options: ['would have', 'will have', 'had'], answer: 'would have' },
+      { type: 'choice', q: 'Most formal:', options: ['We regret to inform you that the event has been canceled.', 'Sorry, the event’s off!', 'Heads up: no event.'], answer: 'We regret to inform you that the event has been canceled.' },
+      { type: 'choice', q: 'Best email closing for a job application:', options: ['Sincerely,', 'Later!', 'xoxo'], answer: 'Sincerely,' },
+      { type: 'choice', q: 'Where does the thesis go in an essay?', options: ['In the introduction', 'In the conclusion only', 'Nowhere'], answer: 'In the introduction' },
+      { type: 'choice', q: 'Where is the stress in “photographer”?', options: ['pho-TOG-ra-pher', 'PHO-to-gra-pher', 'pho-to-GRA-pher'], answer: 'pho-TOG-ra-pher' },
+      { type: 'choice', q: '“Can you give me a ballpark figure?” means…', options: ['a rough estimate', 'a baseball score', 'an exact price'], answer: 'a rough estimate' },
+      { type: 'match', title: 'Match the idiom', pairs: [['a piece of cake', 'very easy'], ['call it a day', 'stop working'], ['under the weather', 'a little sick'], ['touch base', 'contact briefly']] }
+    ]
+  },
+  {
     id: 'q-adults-mega', audience: 'adults', title: 'Final Review (All Adult Lessons)', icon: '🎓',
     random: 12, fromLessons: 'adults',
     questions: []

@@ -18,6 +18,8 @@
  *   #/certificate/<id>      one printable certificate
  *   #/verbs                 Verb Lab: verb list and conjugation tables (#/verbs/<verb> opens one)
  *   #/tests                 level review tests (#/test/<key> takes one)
+ *   #/writing               Writing Studio (#/writing/<id> opens one task)
+ *   #/me                    learners on this device, backups, install the app
  */
 (function () {
   const U = EO.util;
@@ -42,6 +44,12 @@
   function updateStarCount() {
     const el = document.getElementById('star-count');
     if (el) el.textContent = EO.progress.totalStars();
+    const me = document.getElementById('me-pill');
+    if (me) {
+      const p = EO.progress.profile();
+      if (me.dataset.av !== p.avatar) { me.innerHTML = EO.charSVG(p.avatar, 30); me.dataset.av = p.avatar; }
+      me.title = `${p.name} — switch learner, backup, install the app`;
+    }
   }
 
   /* ---------------- HOME ---------------- */
@@ -73,6 +81,13 @@
         <a class="big-tile adults" href="#/adults"><span class="ico">🧑‍💼</span><h2>Adults</h2><p>Grammar, everyday conversations, U.S. culture</p></a>
         <a class="big-tile quizzes" href="#/quizzes"><span class="ico">📝</span><h2>Quizzes</h2><p>Test what you know and earn stars</p></a>
         <a class="big-tile games" href="#/games"><span class="ico">🎮</span><h2>Games</h2><p>Play and learn with Rory the Dino</p></a>
+      </section>
+
+      <section class="mini-tiles">
+        <a class="mini-tile" href="#/writing"><span>✍️</span><b>Writing Studio</b><small>Write and get instant tips</small></a>
+        <a class="mini-tile" href="#/verbs"><span>🧪</span><b>Verb Lab</b><small>Every verb, every tense</small></a>
+        <a class="mini-tile" href="#/tests"><span>📋</span><b>Level Tests</b><small>Ready for the next level?</small></a>
+        <a class="mini-tile" href="#/me"><span>📲</span><b>Me & the App</b><small>Learners, backup, offline</small></a>
       </section>
 
       <section>
@@ -111,6 +126,7 @@
         .map(([lvl, ls]) => `<h2 class="section-title">${U.esc(lvl)} ${EO.levelTests.levelLink('kids', ls[0].level)}</h2>
         <div class="lesson-grid">${ls.map(l => lessonCard('kids', l)).join('')}</div>`).join('')}
       <div class="row center gap-top">
+        <a class="btn big" href="#/writing">✍️ Writing practice</a>
         <a class="btn big" href="#/quizzes">📝 Kids quizzes</a>
         <a class="btn big" href="#/games">🎮 Games</a>
         <a class="btn big" href="#/certificates">🏆 My certificates</a>
@@ -142,6 +158,10 @@
       ${Object.entries(levels).map(([lvl, ls]) => `
         <h2 class="section-title">${U.esc(lvl)} ${EO.levelTests.levelLink('adults', lvl)}</h2>
         <div class="lesson-grid">${ls.map(l => lessonCard('adults', l)).join('')}</div>`).join('')}
+      <a class="feature-card verb-feature writing-feature" href="#/writing">
+        <span class="abc">✍️</span>
+        <span><strong>Writing Studio</strong><br><small>${(EO.writingTasks || []).filter(t => t.level !== 'Kids').length} writing tasks, from a text to a friend to a job application and an essay. Instant checks for American spelling, common mistakes and formal style.</small></span>
+      </a>
       <a class="feature-card verb-feature" href="#/verbs">
         <span class="abc">🧪</span>
         <span><strong>Verb Lab</strong><br><small>Look up ${EO.verbs.list.length} verbs: past forms, -ing forms, and tables for every tense. Then practice irregular verbs in the Verb Lab game.</small></span>
@@ -179,6 +199,12 @@
             </div>`;
           }).join('')}</div>
           <button class="btn play-dialogue">▶ Play the whole conversation</button></section>`;
+      case 'model':
+        return `<section class="l-section model"><h2>📄 ${U.esc(s.title || 'Model')}</h2>
+          <div class="model-doc">${s.parts.map(pt => `
+            <div class="model-part"><span class="model-label">${U.esc(pt.label)}</span>
+              <button class="model-text" data-say="${U.esc(pt.text.replace(/\n/g, ' '))}">${U.esc(pt.text).replace(/\n/g, '<br>')}</button></div>`).join('')}
+          </div></section>`;
       case 'story':
         return `<section class="l-section story"><h2>📖 ${U.esc(s.title || 'Story')}</h2>
           <div class="story-pages">${s.pages.map((pg, i) => `
@@ -241,6 +267,7 @@
       EO.speech.say(aud === 'kids' && sent ? `${word}. ${sent.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '')}` : word);
     }));
     app.querySelectorAll('.d-bubble').forEach(b => b.addEventListener('click', () => EO.speech.say(b.dataset.say)));
+    app.querySelectorAll('.model-text').forEach(b => b.addEventListener('click', () => EO.speech.say(b.dataset.say)));
     app.querySelectorAll('.play-dialogue').forEach(btn => btn.addEventListener('click', () => {
       const bubbles = [...btn.parentElement.querySelectorAll('.d-bubble')];
       EO.speech.sayList(bubbles.map(b => b.dataset.say), i => {
@@ -472,7 +499,7 @@
     setTheme('quizzes');
     let pool = q.questions.slice();
     if (q.fromLessons) {
-      lessonsFor(q.fromLessons).forEach(l => { pool = pool.concat(l.exercises || []); });
+      lessonsFor(q.fromLessons).forEach(l => { pool = pool.concat((l.exercises || []).filter(x => x.type !== 'write' && x.type !== 'say')); });
       if (q.fromLessons === 'kids') {
         // add some picture questions from kids vocab
         const vocab = EO.kidsLessons.flatMap(l => l.sections.filter(s => s.type === 'vocab').flatMap(s => s.items));
@@ -496,6 +523,24 @@
     if (!t) return notFound();
     setTheme('quizzes');
     EO.levelTests.page(app, t, crumbs([['Home', '#/'], ['Quizzes', '#/quizzes'], [t.title, '']]), updateStarCount, () => testPage(key));
+  }
+
+  /* ---------------- WRITING STUDIO ---------------- */
+  function writingList() {
+    setTheme('writing');
+    EO.writing.listPage(app, crumbs([['Home', '#/'], ['Writing Studio', '']]));
+  }
+  function writingTask(id) {
+    const t = (EO.writingTasks || []).find(x => x.id === id);
+    if (!t) return notFound();
+    setTheme(t.level === 'Kids' ? 'kids' : 'writing');
+    EO.writing.taskPage(app, t, crumbs([['Home', '#/'], ['Writing Studio', '#/writing'], [t.title, '']]), updateStarCount);
+  }
+
+  /* ---------------- ME: learners, backup, install ---------------- */
+  function mePage() {
+    setTheme('home');
+    EO.mePage.page(app, crumbs([['Home', '#/'], ['Me & the App', '']]), updateStarCount);
   }
 
   /* ---------------- VERB LAB ---------------- */
@@ -609,6 +654,9 @@
     else if (a === 'certificates') certificatesPage();
     else if (a === 'certificate' && b) certificatePage(b);
     else if (a === 'verbs') verbsPage(b);
+    else if (a === 'writing' && !b) writingList();
+    else if (a === 'writing' && b) writingTask(b);
+    else if (a === 'me') mePage();
     else if (a === 'tests') { quizList(); setTimeout(() => { const h = app.querySelector('#level-tests'); if (h) h.scrollIntoView(); }, 0); }
     else if (a === 'test' && b) testPage(b);
     else notFound();
@@ -640,7 +688,24 @@
     }
   }
 
+  /* ---------------- offline (installable app) ---------------- */
+  function initOffline() {
+    // the service worker (sw.js) keeps a copy of the site so it works without the internet
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+    }
+    const note = document.createElement('div');
+    note.className = 'offline-note';
+    note.setAttribute('role', 'status');
+    note.textContent = '📴 You’re offline. Lessons, quizzes and games still work; videos need the internet.';
+    const paint = () => document.body.classList.toggle('is-offline', navigator.onLine === false);
+    document.body.appendChild(note);
+    window.addEventListener('online', paint); window.addEventListener('offline', paint);
+    paint();
+  }
+
   initHeader();
+  initOffline();
   window.addEventListener('hashchange', route);
   route();
 })();

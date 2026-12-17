@@ -5,8 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>English Online — American English for Kids and Adults</title>
   <meta name="claude:search" content="An American English learning website for kids and adults, with colorful lessons, tap-to-hear words, an interactive alphabet with tracing, practice exercises, quizzes and a dinosaur letter-catching game, a memory card game, and a spelling bee. Printable worksheets and certificates. Friendly cartoon mascots guide young learners; adult lessons cover grammar and everyday U.S. conversations. Similar to an ESL course or phonics app.">
-  <meta name="description" content="Learn American English with pictures, sounds, lessons, quizzes, level tests, a verb lab and games. Separate sections for kids and adults.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦖</text></svg>">
+  <meta name="description" content="Learn American English with pictures, sounds, lessons, writing practice, quizzes, level tests, a verb lab and games. Works offline. Separate sections for kids and adults.">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#FF6B6B">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="English Online">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -26,9 +32,11 @@
       <a href="#/adults" data-nav="adults">🧑‍💼 Adults</a>
       <a href="#/quizzes" data-nav="quizzes">📝 Quizzes</a>
       <a href="#/games" data-nav="games">🎮 Games</a>
+      <a href="#/writing" data-nav="writing">✍️ Writing</a>
     </nav>
     <div class="tools">
       <a class="star-pill" href="#/certificates" title="Your stars and certificates">⭐ <span id="star-count">0</span></a>
+      <a id="me-pill" class="me-pill" href="#/me" aria-label="Me: learners, backup and the app"></a>
       <button id="btn-slow" class="tool-btn" aria-label="Slow voice">🐢</button>
       <button id="btn-mute" class="tool-btn" aria-label="Sound effects">🔔</button>
     </div>
@@ -37,8 +45,8 @@
   <main id="app" tabindex="-1"></main>
 
   <footer class="site-footer">
-    <p>English Online · American English for kids and adults · <a href="#/certificates">🏆 Certificates</a> · <a href="#/videos">🎬 Video plan</a></p>
-    <p class="muted">All characters on this site are original designs. Your stars are saved in this browser only.</p>
+    <p>English Online · American English for kids and adults · <a href="#/certificates">🏆 Certificates</a> · <a href="#/me">📲 Backup & app</a> · <a href="#/videos">🎬 Video plan</a></p>
+    <p class="muted">All characters on this site are original designs. Your stars are saved in this browser — use <a href="#/me">Backup</a> to move them to another device.</p>
   </footer>
 
   <!-- core -->
@@ -51,12 +59,15 @@
   <script src="js/data/quizzes.js"></script>
   <script src="js/data/videos.js"></script>
   <script src="js/data/verbs.js"></script>
+  <script src="js/data/writing.js"></script>
   <!-- engine -->
   <script src="js/exercises.js"></script>
   <script src="js/worksheets.js"></script>
   <script src="js/certificates.js"></script>
   <script src="js/level-tests.js"></script>
   <script src="js/verb-lab.js"></script>
+  <script src="js/writing.js"></script>
+  <script src="js/profiles.js"></script>
   <!-- games (add new game scripts here) -->
   <script src="js/games/registry.js"></script>
   <script src="js/games/dino-catch.js"></script>
