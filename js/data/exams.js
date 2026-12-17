@@ -4,18 +4,20 @@
  *
  * HOW TO ADD AN EXAM: copy one object below.
  *   id, title, icon, level, minutes (suggested time — the clock does not stop the exam)
- *   sections: [{ title, kind: 'grammar' | 'reading' | 'listening' | 'writing', passage?, audio?, questions: [...] }]
+ *   sections: [{ title, kind: 'grammar' | 'reading' | 'listening' | 'writing' | 'speaking', passage?, audio?, questions: [...] }]
  *   Reading:   passage { title, text }      — use a blank line between paragraphs
  *   Listening: audio { title, lines: [[speaker, text], ...], plays: 2 } — read by the speech voice
- *   Questions use the normal exercise types (choice, fill, match, order, write…), see js/exercises.js.
+ *   Speaking: 'say' (read a sentence aloud) and 'speak' (answer a question out loud for 45–75 seconds).
+ *   Questions use the normal exercise types (choice, fill, match, order, write, say, speak…), see js/exercises.js.
+ *   advanced: true  → counts for the Advanced exam certificate instead of “Exam Ready”.
  * Stars are saved as 'exam-<id>'. Two stars or more = passed.
  */
 window.EO = window.EO || {};
 
 EO.exams = [
   {
-    id: 'b1', title: 'Practice Exam A — Intermediate', icon: '🎯', level: 'Intermediate (about B1)', minutes: 30,
-    intro: 'Everyday American English: grammar, a short article, a phone call, and a short email.',
+    id: 'b1', title: 'Practice Exam A — Intermediate', icon: '🎯', level: 'Intermediate (about B1)', minutes: 35,
+    intro: 'Everyday American English: grammar, a short article, a phone call, a short email, and a short speaking part.',
     sections: [
       {
         title: 'Grammar & Vocabulary', kind: 'grammar',
@@ -85,12 +87,26 @@ Her advice for people who move to a new city is simple: "Say yes to invitations,
             mustUse: [['apartment'], ['thank you', 'thanks']],
             model: 'Dear Kevin,\n\nThank you for showing me the one-bedroom apartment on Thursday. I really liked it, and I would like to rent it.\n\nCould you tell me the earliest move-in date? I would also like to know when I need to pay the deposit and the pet fee.\n\nThank you again for your help. I look forward to hearing from you.\n\nBest regards,\nMaria Lopez' }
         ]
+      },
+      {
+        title: 'Speaking', kind: 'speaking',
+        questions: [
+          { type: 'say', word: 'I’ve lived here for about two years, and I really like it.' },
+          { type: 'speak', prompt: 'Tell me about your neighborhood. What do you like about it, and what would you change?', seconds: 45, minWords: 25,
+            tips: ['Say where you live and for how long.', 'Give one thing you like, and say why.', 'Say one thing you would change.'],
+            keys: [['because', 'since'], ['for example', 'for instance'], ['I would', 'I’d', "I'd"]],
+            model: 'I live in a quiet neighborhood near the river. I’ve been there for about three years. What I like most is the park, because I can walk my dog there every morning. There’s also a great little coffee shop on the corner. If I could change one thing, I would add more bike lanes, because the streets are busy and riding a bike can be dangerous.' },
+          { type: 'speak', prompt: 'Describe a trip you took. Where did you go, who did you go with, and what was the best part?', seconds: 45, minWords: 25,
+            tips: ['Use the past simple: went, saw, stayed.', 'Say who you went with.', 'Say what the best part was and why.'],
+            keys: [['last year', 'last summer', 'ago'], ['because'], ['the best part']],
+            model: 'Last summer I went to San Diego with my sister. We stayed in a small hotel near the beach for five days. We visited the zoo, ate a lot of fish tacos, and watched the sunset every evening. The best part was a boat trip, because we saw dolphins swimming next to the boat. I would love to go back one day.' }
+        ]
       }
     ]
   },
 
   {
-    id: 'b2', title: 'Practice Exam B — Upper-Intermediate', icon: '🏅', level: 'Upper-Intermediate (about B2)', minutes: 40,
+    id: 'b2', title: 'Practice Exam B — Upper-Intermediate', icon: '🏅', level: 'Upper-Intermediate (about B2)', minutes: 45,
     intro: 'Harder grammar, a longer article with an opinion, a short podcast, and an opinion paragraph.',
     sections: [
       {
@@ -157,6 +173,105 @@ Whatever happens, the discussion has made many employers ask an important questi
             minWords: 100, maxWords: 220, formal: true,
             mustUse: [['in my opinion', 'i believe', 'i think', 'i would prefer', 'personally'], ['however', 'on the other hand', 'although', 'some people'], ['for example', 'for instance']],
             model: 'In my opinion, a four-day workweek with longer days would be the better choice for me. First, an extra day off every week would give me more time with my family. For example, I could take my children to the park on Fridays or visit my parents without rushing. Second, I would save time and money on my commute, because I would drive to work only four times a week. On the other hand, ten-hour days can be very tiring, and some people might find it hard to stay focused in the late afternoon. However, I believe that a short break and good planning would solve this problem. Overall, the benefits of a long weekend are greater than the cost of a longer day.' }
+        ]
+      },
+      {
+        title: 'Speaking', kind: 'speaking',
+        questions: [
+          { type: 'say', word: 'Although working from home saves time, it can make it harder to build relationships.' },
+          { type: 'speak', prompt: 'Some people say social media does more harm than good. Do you agree? Give reasons and examples.', seconds: 60, minWords: 35,
+            tips: ['Give your opinion in the first sentence.', 'Give two reasons with an example.', 'Mention the other side (However, …).'],
+            keys: [['in my opinion', 'I think', 'I believe', 'personally'], ['however', 'on the other hand', 'although'], ['for example', 'for instance']],
+            model: 'In my opinion, social media does more good than harm, but only if people use it carefully. On the positive side, it helps us stay in touch with friends and family who live far away. For example, I talk to my cousins in Mexico every week. It also helps small businesses find customers. However, it can be addictive, and some people compare their lives to the perfect photos they see online, which can make them unhappy. So I think the answer is to set limits, like turning off notifications at night.' },
+          { type: 'speak', prompt: 'Talk about a difficult decision you made. What were your options, and what did you learn from it?', seconds: 60, minWords: 35,
+            tips: ['Explain the situation briefly.', 'Describe the options: I could have… / I could either… or…', 'Finish with what you learned.'],
+            keys: [['either', 'option', 'could have'], ['decided', 'chose'], ['I learned', 'I realized']],
+            model: 'A few years ago I had to decide whether to accept a job in another city. I could either stay in my comfortable job near my family, or move to Chicago for a better position and a higher salary. It was a hard choice, because I didn’t know anyone there. In the end, I decided to move. The first months were lonely, but I made new friends and grew a lot at work. I learned that the decisions that scare us are often the ones that help us grow.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'c1', title: 'Practice Exam C — Advanced', icon: '🏆', level: 'Advanced (about C1)', minutes: 50, advanced: true,
+    intro: 'Advanced American English: complex grammar, a longer article, a short lecture, an essay, and a speaking part.',
+    sections: [
+      {
+        title: 'Grammar & Vocabulary', kind: 'grammar',
+        questions: [
+          { type: 'fill', sentence: 'Not only ___ late, but he also forgot the documents.', options: ['did he arrive', 'he arrived', 'he did arrive'], answer: 'did he arrive' },
+          { type: 'fill', sentence: 'If I had taken that job, I ___ in Seattle now.', options: ['would be living', 'would have lived', 'will live'], answer: 'would be living' },
+          { type: 'fill', sentence: 'It’s high time we ___ a decision.', options: ['made', 'make', 'will make'], answer: 'made' },
+          { type: 'fill', sentence: 'The committee recommended that he ___ the report by Friday.', options: ['submit', 'submits', 'will submit'], answer: 'submit' },
+          { type: 'fill', sentence: '___ I known about the traffic, I would have left earlier.', options: ['Had', 'If', 'Have'], answer: 'Had' },
+          { type: 'fill', sentence: 'What I need right now ___ a long vacation.', options: ['is', 'are', 'being'], answer: 'is' },
+          { type: 'choice', q: 'Which verb completes the phrase “to ___ a compromise”?', options: ['reach', 'do', 'take'], answer: 'reach' },
+          { type: 'fill', sentence: 'The new policy has been met ___ widespread criticism.', options: ['with', 'by', 'to'], answer: 'with' }
+        ]
+      },
+      {
+        title: 'Reading', kind: 'reading',
+        passage: {
+          title: 'The Quiet Comeback of the Public Library',
+          text: `Twenty years ago, many experts predicted that the public library would soon disappear. Why, they asked, would anyone borrow a book when almost any information could be found online in seconds? City budgets were tight, and libraries seemed like an easy place to cut costs.
+
+The predictions turned out to be wrong. In many American towns, the library has become busier, not quieter, although the reasons have little to do with books. Today's visitors come to use free internet access, to print job applications, to attend English classes, or simply to sit somewhere warm without having to buy anything. For families with limited budgets, the library is one of the few indoor public spaces that is open to everyone.
+
+This shift has forced librarians to rethink their jobs. A librarian in a mid-sized city may spend the morning helping a retiree set up an email account, the afternoon running a coding club for teenagers, and the evening hosting a meeting of a local business group. Some libraries now lend tools, musical instruments, and even fishing rods. Others have added recording studios and 3D printers.
+
+Not everyone welcomes these changes. Critics argue that libraries are trying to be everything to everyone, and that their main purpose — encouraging reading — is being lost. Supporters reply that a library has always been about access to knowledge, whatever form that knowledge takes. Their position has been bolstered by research suggesting that communities with active libraries tend to show higher levels of trust and civic participation.
+
+The debate is unlikely to be settled soon. What seems clear, however, is that the library has survived not by resisting change, but by adapting to the needs of the people it serves.`
+        },
+        questions: [
+          { type: 'choice', q: 'What is the main idea of the article?', options: ['Libraries have survived by changing what they offer.', 'Libraries are closing because people read online.', 'Librarians want to stop lending books.'], answer: 'Libraries have survived by changing what they offer.' },
+          { type: 'choice', q: 'According to the article, why are libraries busier today?', options: ['People use them for internet, classes and a free public space.', 'Books have become much more expensive.', 'Cities have given them much bigger budgets.'], answer: 'People use them for internet, classes and a free public space.' },
+          { type: 'choice', q: 'In paragraph 4, “bolstered” is closest in meaning to…', options: ['strengthened', 'questioned', 'hidden'], answer: 'strengthened' },
+          { type: 'choice', q: 'What does “This shift” at the start of paragraph 3 refer to?', options: ['the change in why people visit libraries', 'the move to digital books', 'the cuts to city budgets'], answer: 'the change in why people visit libraries' },
+          { type: 'choice', q: 'What do critics of the changes worry about?', options: ['that libraries are losing their focus on reading', 'that libraries are too quiet', 'that libraries charge too much'], answer: 'that libraries are losing their focus on reading' },
+          { type: 'choice', q: 'What is the author’s attitude toward libraries?', options: ['generally positive, while presenting both sides', 'strongly negative', 'completely uninterested'], answer: 'generally positive, while presenting both sides' }
+        ]
+      },
+      {
+        title: 'Listening', kind: 'listening',
+        audio: {
+          title: 'Lecture: How Habits Form', plays: 2,
+          lines: [
+            ['Professor', 'Good morning. Today I want to talk about habits — why some stick and others don’t. Researchers often describe a habit as a loop with three parts: a cue, a routine, and a reward.'],
+            ['Professor', 'The cue is the trigger. It might be a time of day, a place, or a feeling. The routine is the behavior itself. And the reward is what your brain gets out of it — a good feeling, energy, relief from boredom.'],
+            ['Student', 'So if I always check my phone when I feel bored, boredom is the cue?'],
+            ['Professor', 'Exactly. And the reward is the small burst of something new. Now, here’s the interesting part. People often believe a new habit takes about three weeks to form. But one well-known study found it took most people over two months, and it varied a lot from person to person.'],
+            ['Student', 'That’s discouraging.'],
+            ['Professor', 'It doesn’t have to be. The same study found that missing a single day didn’t really matter. What matters is consistency over time. My advice: keep the cue the same, make the routine small and easy, and give yourself a reward you actually enjoy.']
+          ]
+        },
+        questions: [
+          { type: 'choice', q: 'What are the three parts of the habit loop?', options: ['cue, routine, reward', 'goal, plan, result', 'time, place, feeling'], answer: 'cue, routine, reward' },
+          { type: 'choice', q: 'In the student’s example, what is the cue?', options: ['feeling bored', 'the phone', 'something new'], answer: 'feeling bored' },
+          { type: 'choice', q: 'What did the study find about how long it takes to form a habit?', options: ['usually more than two months, and it varies', 'exactly three weeks for everyone', 'about one week'], answer: 'usually more than two months, and it varies' },
+          { type: 'choice', q: 'What does the professor say about missing one day?', options: ['It doesn’t really matter.', 'You have to start again.', 'It doubles the time needed.'], answer: 'It doesn’t really matter.' }
+        ]
+      },
+      {
+        title: 'Writing', kind: 'writing',
+        questions: [
+          { type: 'write', prompt: 'Essay: Some cities are banning cars from their downtown areas. Discuss the advantages and disadvantages of this idea, and give your own opinion.',
+            minWords: 170, maxWords: 320, formal: true,
+            mustUse: [['in conclusion', 'to sum up', 'overall'], ['however', 'on the other hand', 'nevertheless', 'although'], ['for example', 'for instance', 'such as']],
+            model: 'In recent years, a number of cities have decided to close their downtown streets to cars. This essay will discuss the main advantages and disadvantages of this policy before giving my own opinion.\n\nThe most obvious advantage is cleaner air. Fewer cars mean less pollution, which is better for the health of residents and visitors. In addition, streets without traffic are safer and quieter, so people are more likely to walk, shop and spend time downtown. For example, several European cities that closed their centers to cars reported that local businesses attracted more customers, not fewer.\n\nOn the other hand, a ban can create serious problems. People who live outside the city may find it difficult to reach the center, especially if public transportation is slow or expensive. Delivery companies and people with disabilities may also face new challenges. Furthermore, traffic does not simply disappear; it may move to nearby neighborhoods.\n\nIn conclusion, I believe that banning cars downtown is a good idea, but only if the city first invests in reliable public transportation and makes exceptions for those who truly need to drive. Without this planning, the policy could do more harm than good.' }
+        ]
+      },
+      {
+        title: 'Speaking', kind: 'speaking',
+        questions: [
+          { type: 'say', word: 'Had I known how hard the course would be, I would have started preparing much earlier.' },
+          { type: 'speak', prompt: 'Some people believe college should be free for everyone. What is your view? Consider both the benefits and the costs.', seconds: 75, minWords: 45,
+            tips: ['State your view clearly.', 'Give the strongest argument on each side.', 'Finish with a short conclusion or a compromise.'],
+            keys: [['I believe', 'in my view', 'in my opinion', 'personally'], ['on the other hand', 'however', 'nevertheless'], ['overall', 'to sum up', 'in the end']],
+            model: 'In my view, college should be much more affordable, although I’m not sure it should be completely free. The main benefit of free college is fairness: talented students from poor families would have the same chances as everyone else, and the whole economy would gain from a better-educated workforce. On the other hand, someone has to pay, which means higher taxes, and some people argue that students value their education more when they invest in it. Overall, I think a good compromise would be free community college and much larger grants for low-income students at four-year universities.' },
+          { type: 'speak', prompt: 'Describe a change in technology that has changed the way people work. Has it been mainly positive or negative?', seconds: 75, minWords: 45,
+            tips: ['Name the change and describe it.', 'Give a positive and a negative effect, with examples.', 'Say which side is stronger and why.'],
+            keys: [['for example', 'for instance'], ['however', 'on the other hand', 'although'], ['overall', 'on balance', 'all in all']],
+            model: 'One change that has completely transformed work is video calling. Ten years ago, most meetings happened in person, but now teams can work together from different cities or even different countries. For example, my company hired a designer who lives three time zones away, and we meet online every morning. This saves time and money on travel. However, it has also made it harder to switch off, because people expect you to be available all the time, and some new employees feel isolated. On balance, I think the effect has been positive, as long as companies set clear limits on working hours.' }
         ]
       }
     ]

@@ -29,6 +29,7 @@ EO.videos = {
   'kids/digraphs':      null,
   'kids/vowel-teams':   null,
   'kids/bossy-r':       null,
+  'kids/syllables':     null,
   'kids/sight-words':   null,
   'kids/body':          null,
   'kids/clothes':       null,
@@ -44,6 +45,7 @@ EO.videos = {
   'kids/stories':       null,
   'kids/read-it':       null,
   'kids/read-it-2':     null,
+  'kids/read-it-3':     null,
 
   /* ---- Adults ---- */
   'adults/introductions':      null,

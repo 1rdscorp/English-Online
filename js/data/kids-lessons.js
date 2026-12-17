@@ -668,6 +668,56 @@ EO.kidsLessons = [
 
   /* ------------------------------------------------------------------ */
   {
+    id: 'syllables', title: 'Phonics: Clap the Syllables', icon: '👏', character: 'max', level: 'Phonics',
+    video: null,
+    intro: "Long words are easy when you chop them into parts! Each part is a syllable. Clap with Max: rab-bit (2 claps), di-no-saur (3 claps).",
+    sections: [
+      {
+        type: 'vocab', title: 'One and Two Claps',
+        items: [
+          { word: 'cat',     pic: '🐱', sentence: 'cat — 1 clap 👏' },
+          { word: 'sun',     pic: '☀️', sentence: 'sun — 1 clap 👏' },
+          { word: 'rabbit',  pic: '🐰', sentence: 'rab · bit — 2 claps 👏👏' },
+          { word: 'pencil',  pic: '✏️', sentence: 'pen · cil — 2 claps 👏👏' },
+          { word: 'picnic',  pic: '🧺', sentence: 'pic · nic — 2 claps 👏👏' },
+          { word: 'popcorn', pic: '🍿', sentence: 'pop · corn — 2 claps 👏👏' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'Three Claps!',
+        items: [
+          { word: 'dinosaur',  pic: '🦖', sentence: 'di · no · saur — 3 claps 👏👏👏' },
+          { word: 'banana',    pic: '🍌', sentence: 'ba · na · na — 3 claps 👏👏👏' },
+          { word: 'butterfly', pic: '🦋', sentence: 'but · ter · fly — 3 claps 👏👏👏' },
+          { word: 'elephant',  pic: '🐘', sentence: 'el · e · phant — 3 claps 👏👏👏' },
+          { word: 'tomato',    pic: '🍅', sentence: 'to · ma · to — 3 claps 👏👏👏' },
+          { word: 'computer',  pic: '💻', sentence: 'com · pu · ter — 3 claps 👏👏👏' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Max’s Clap Trick',
+        html: '👏 Say the word slowly and clap for each part.<br>' +
+              '🙂 Or put your hand under your chin: every time your chin drops, that’s one syllable!<br>' +
+              '🔤 Every syllable has a vowel sound: r<b>a</b>b · b<b>i</b>t.<br>' +
+              '✂️ Two consonants in the middle? Chop between them: ra<b>b · b</b>it, pi<b>c · n</b>ic, ba<b>s · k</b>et.'
+      },
+      {
+        type: 'song', title: 'The Clapping Song',
+        lines: ['Cat — clap! Sun — clap! One little clap for one!', 'Rab-bit, pen-cil — clap, clap! Two claps are so much fun!', 'Di-no-saur and ba-na-na — clap, clap, clap!', 'Chop the word and clap it out — then give yourself a clap!']
+      }
+    ],
+    exercises: [
+      { type: 'choice', pic: '🐱', q: 'How many claps in “cat”?', options: ['1', '2', '3'], answer: '1' },
+      { type: 'choice', pic: '🐰', q: 'How many claps in “rabbit”?', options: ['2', '1', '3'], answer: '2' },
+      { type: 'choice', pic: '🦖', q: 'How many claps in “dinosaur”?', options: ['3', '2', '1'], answer: '3' },
+      { type: 'choice', pic: '🧺', q: 'Which way do we chop “picnic”?', options: ['pic · nic', 'pi · cnic', 'picn · ic'], answer: 'pic · nic' },
+      { type: 'listen', say: 'butterfly', answer: 'butterfly', options: [{ word: 'butterfly', pic: '🦋' }, { word: 'banana', pic: '🍌' }, { word: 'bus', pic: '🚌' }] },
+      { type: 'choice', q: 'Which word has 2 claps?', options: ['pencil ✏️', 'sun ☀️', 'tomato 🍅'], answer: 'pencil ✏️' },
+      { type: 'match', title: 'Match the word and the claps', pairs: [['sun', '👏'], ['popcorn', '👏👏'], ['banana', '👏👏👏']] },
+      { type: 'spell', word: 'rabbit', pic: '🐰' }
+    ]
+  },
+  {
     id: 'sight-words', title: 'Sight Words', icon: '👀', character: 'max', level: 'Reading',
     video: null, autoMode: 'text',
     intro: "Sight words are words we see all the time. Let's learn to read them fast!",
@@ -1392,6 +1442,72 @@ EO.kidsLessons = [
       { type: 'choice', q: 'Storm at the Park: What does Max get on his shirt?', options: ['mud', 'cake', 'paint'], answer: 'mud' },
       { type: 'choice', q: 'What do they see after the storm?', options: ['a rainbow 🌈', 'a shark 🦈', 'snow ❄️'], answer: 'a rainbow 🌈' },
       { type: 'order', title: 'Read and build the sentence', words: ['Three', 'sheep', 'eat', 'green', 'grass.'] }
+    ]
+  },
+  {
+    id: 'read-it-3', title: 'Read It Yourself! 3', icon: '📗', character: 'zara', level: 'Reading',
+    video: null,
+    intro: "Three stories with longer words! Chop each big word into parts (pic · nic, gar · den), read the parts, then read the whole word.",
+    sections: [
+      {
+        type: 'vocab', title: 'Chop and Read',
+        items: [
+          { word: 'picnic',    pic: '🧺', sentence: 'pic · nic = picnic' },
+          { word: 'blanket',   pic: '🛏️', sentence: 'blan · ket = blanket' },
+          { word: 'rabbit',    pic: '🐰', sentence: 'rab · bit = rabbit' },
+          { word: 'carrot',    pic: '🥕', sentence: 'car · rot = carrot' },
+          { word: 'robot',     pic: '🤖', sentence: 'ro · bot = robot' },
+          { word: 'garden',    pic: '🌷', sentence: 'gar · den = garden' },
+          { word: 'butterfly', pic: '🦋', sentence: 'but · ter · fly = butterfly' },
+          { word: 'sandwich',  pic: '🥪', sentence: 'sand · wich = sandwich' }
+        ]
+      },
+      {
+        type: 'story', title: 'The Picnic',
+        pages: [
+          { pic: '🧺', text: 'Max and Zara pack a picnic basket.' },
+          { pic: '🥪', text: 'They have sandwiches, muffins, and a big red apple.' },
+          { pic: '🌳', text: 'They sit on a blanket under a tall tree.' },
+          { pic: '🐰', text: 'A little rabbit hops up to the blanket.' },
+          { pic: '🥕', text: 'Zara gives the rabbit a carrot. Now it is happy!' }
+        ]
+      },
+      {
+        type: 'story', title: 'Rory’s Robot',
+        pages: [
+          { pic: '🔨', text: 'Rory makes a robot in his garage.' },
+          { pic: '🤖', text: 'The robot can walk, and it can talk.' },
+          { pic: '💥', text: '“Can you dance?” asks Rory. The robot falls down!' },
+          { pic: '🔧', text: 'Rory fixes it with a wrench from his toolbox.' },
+          { pic: '🎉', text: 'Now the robot can dance. Rory and the robot dance together!' }
+        ]
+      },
+      {
+        type: 'story', title: 'The Butterfly Garden',
+        pages: [
+          { pic: '🌱', text: 'Jelly Jo plants seeds in her garden.' },
+          { pic: '💧', text: 'She gives them water every morning.' },
+          { pic: '🌸', text: 'Soon, pink and yellow flowers open up.' },
+          { pic: '🦋', text: 'Then a butterfly lands on a flower!' },
+          { pic: '😄', text: '“Thank you, little garden,” says Jelly Jo with a big smile.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Big Word? Chop It!',
+        html: '✂️ Big words are just small parts stuck together.<br>' +
+              '1️⃣ Find the vowels: r<b>a</b>bb<b>i</b>t. 2️⃣ Chop between the parts: <b>rab · bit</b>.<br>' +
+              '3️⃣ Read each part. 4️⃣ Put them together fast: <b>rabbit</b>!<br>' +
+              '🤔 Sounds funny? Chop in a different place: <b>ro · bot</b>, not rob · ot.'
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'The Picnic: Who hops up to the blanket?', options: ['a rabbit 🐰', 'a robot 🤖', 'a butterfly 🦋'], answer: 'a rabbit 🐰' },
+      { type: 'choice', q: 'What does Zara give the rabbit?', options: ['a carrot', 'a sandwich', 'a muffin'], answer: 'a carrot' },
+      { type: 'choice', q: 'Rory’s Robot: What can’t the robot do at first?', options: ['dance', 'walk', 'talk'], answer: 'dance' },
+      { type: 'fill', pic: '🔧', sentence: 'Rory fixes it with a ___ from his toolbox.', options: ['wrench', 'carrot', 'blanket'], answer: 'wrench' },
+      { type: 'choice', q: 'The Butterfly Garden: What does Jelly Jo plant?', options: ['seeds', 'carrots', 'trees'], answer: 'seeds' },
+      { type: 'choice', q: 'How do you chop “garden”?', options: ['gar · den', 'ga · rden', 'gard · en'], answer: 'gar · den' },
+      { type: 'order', title: 'Read and build the sentence', words: ['A', 'butterfly', 'lands', 'on', 'a', 'flower!'] }
     ]
   }
 ];

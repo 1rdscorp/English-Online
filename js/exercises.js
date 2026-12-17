@@ -15,6 +15,10 @@
  *                                       without a microphone it becomes "listen and repeat"
  *   write         { prompt, minWords, maxWords, mustUse?, formal?, email?, subject?, model }
  *                                       a short writing task checked by EO.writing (js/writing.js)
+ *   speak         { prompt, seconds: 45, minWords: 20, tips?: [...], keys?: [[alt, alt], ...], model }
+ *                                       answer out loud; with a microphone the browser writes down what
+ *                                       you say (right = minWords or more); without one, a timer and a
+ *                                       self-check list (right = 2 of 3 ticked). The model answer shows after.
  *
  * Any question can also have (used by the practice exams, js/data/exams.js):
  *   section   'Reading'                    shown next to the question number
@@ -64,7 +68,7 @@ EO.exercises = (function () {
    */
   function run(el, questions, opts) {
     opts = opts || {};
-    let idx = 0, correct = 0, stopAudio = null;
+    let idx = 0, correct = 0, stopAudio = null, stopRec = null;
     const plays = new Map();            // audio object → times played
 
     function mascot(msg, mood) {
@@ -121,6 +125,7 @@ EO.exercises = (function () {
       const pct = Math.round((idx / questions.length) * 100);
       const q = questions[idx] || {};
       if (stopAudio) stopAudio();
+      if (stopRec) stopRec();
       el.innerHTML = `
         <div class="exercise ${opts.kids ? 'kids' : ''} ${q.passage || q.audio ? 'with-context' : ''}">
           <div class="ex-top">
@@ -139,8 +144,10 @@ EO.exercises = (function () {
       return `<button class="btn-speak" data-say="${U.esc(speakable(text))}" aria-label="Listen">🔊</button>`;
     }
 
-    function wireSpeak() {
-      el.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', e => {
+    function wireSpeak() { wireIn(el); }
+
+    function wireIn(root) {
+      root.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', e => {
         e.stopPropagation();
         EO.speech.say(b.getAttribute('data-say'));
       }));
@@ -272,7 +279,7 @@ EO.exercises = (function () {
         case 'say': {
           const target = q.word;
           const canListen = EO.listen.supported;
-          shell(`<div class="ex-q"><p class="ex-label">${canListen ? 'Press the microphone and say the word' : 'Listen, then say it out loud'}</p>
+          shell(`<div class="ex-q"><p class="ex-label">${canListen ? `Press the microphone and say the ${/\s/.test(target) ? 'sentence' : 'word'}` : 'Listen, then say it out loud'}</p>
               ${q.pic || q.svg || q.img ? `<div class="ex-pic big">${U.picHTML(q)}</div>` : ''}
               <h3 class="say-word">${U.esc(target)} ${speakBtn(target)}</h3></div>
             <div class="say-zone"></div>`);
@@ -388,6 +395,10 @@ EO.exercises = (function () {
           });
           break;
         }
+        case 'speak': {
+          speakTask(q);
+          break;
+        }
         default:
           idx++; show();
           return;
@@ -395,8 +406,91 @@ EO.exercises = (function () {
       wireSpeak();
     }
 
+    /* Speaking task: record with the microphone (the browser writes down the answer) or use a timer + self-check. */
+    function speakTask(q) {
+      const secs = q.seconds || 45, minWords = q.minWords || 20;
+      shell(`<div class="ex-q"><p class="ex-label">🗣️ Speaking · about ${secs} seconds</p><h3>${U.esc(q.prompt)} ${speakBtn(q.prompt)}</h3>
+          ${q.tips && q.tips.length ? `<ul class="sp-tips">${q.tips.map(t => `<li>${U.esc(t)}</li>`).join('')}</ul>` : ''}</div>
+        <div class="sp-zone"></div><div class="sp-result"></div>`);
+      const zone = el.querySelector('.sp-zone'), result = el.querySelector('.sp-result');
+      const modelHTML = open => q.model ? `<details class="wr-model"${open ? ' open' : ''}><summary>👀 Model answer</summary><div class="wr-model-text">${U.esc(q.model)} ${speakBtn(q.model)}</div></details>` : '';
+      const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      let timer = 0;
+      stopRec = () => { clearInterval(timer); stopRec = null; };
+
+      function countdown(onTick, onEnd) {
+        let left = secs;
+        onTick(left);
+        clearInterval(timer);
+        timer = setInterval(() => { left--; onTick(left); if (left <= 0) { clearInterval(timer); onEnd(); } }, 1000);
+      }
+
+      function choose(msg) {
+        zone.innerHTML = `${msg ? `<p class="say-msg">${U.esc(msg)}</p>` : ''}
+          <div class="row center">${EO.listen.supported ? '<button class="btn primary big sp-mic">🎤 Start speaking</button>' : ''}
+          <button class="btn ${EO.listen.supported ? '' : 'primary big'} sp-self">🗣️ Speak ${EO.listen.supported ? 'without the microphone' : 'out loud'} (timer)</button></div>
+          ${EO.listen.supported ? '' : '<p class="muted small">🎤 Voice checking works in Chrome, Edge or Safari with a microphone.</p>'}`;
+        const mic = zone.querySelector('.sp-mic');
+        if (mic) mic.addEventListener('click', withMic);
+        zone.querySelector('.sp-self').addEventListener('click', selfCheck);
+      }
+
+      function withMic() {
+        zone.innerHTML = `<div class="sp-live"><span class="sp-rec">● REC</span> <b class="sp-left">${clock(secs)}</b>
+            <button class="btn sp-stop">■ I’m done</button></div>
+          <p class="sp-text muted">Start speaking… 👂</p>`;
+        const left = zone.querySelector('.sp-left'), txt = zone.querySelector('.sp-text');
+        countdown(s => { left.textContent = clock(Math.max(0, s)); }, () => {});
+        const rec = EO.listen.record(secs, t => { txt.textContent = t; txt.classList.remove('muted'); }, res => {
+          clearInterval(timer); stopRec = null;
+          if (res.error && !res.text) return choose(res.error + ' You can also use the timer.');
+          const n = EO.writing.countWords(res.text), low = ' ' + res.text.toLowerCase() + ' ';
+          const used = (q.keys || []).filter(alts => alts.some(a => low.includes(a.toLowerCase())));
+          const ok = n >= minWords;
+          zone.innerHTML = `<p class="sp-heard">“${U.esc(res.text)}”</p>`;
+          result.innerHTML = `<ul class="wr-checks">
+              <li class="${ok ? 'ok' : 'no'}">${ok ? '✅' : '❌'} You said <b>${n}</b> words (goal: ${minWords} or more).</li>
+              ${q.keys ? `<li class="${used.length ? 'ok' : ''}">${used.length ? '✅' : '💡'} Useful phrases you used: ${used.length ? used.map(a => `<b>${U.esc(a[0])}</b>`).join(', ') : 'none yet — try: ' + q.keys.map(a => U.esc(a[0])).join(', ')}</li>` : ''}
+            </ul>${modelHTML(!ok)}`;
+          wireIn(result);
+          answered(ok, '');
+        });
+        stopRec = () => { clearInterval(timer); rec.cancel(); stopRec = null; };
+        zone.querySelector('.sp-stop').addEventListener('click', () => rec.stop());
+      }
+
+      function selfCheck() {
+        zone.innerHTML = `<div class="sp-live"><span class="sp-rec">🗣️ Speak now</span> <b class="sp-left">${clock(secs)}</b>
+          <button class="btn sp-stop">■ I’m done</button></div>`;
+        const left = zone.querySelector('.sp-left');
+        const checklist = () => {
+          clearInterval(timer); stopRec = null;
+          zone.innerHTML = `<p class="ex-label">How did it go? Tick what is true:</p>
+            <div class="sp-checks">
+              <label><input type="checkbox"> I spoke for most of the time without long stops.</label>
+              <label><input type="checkbox"> I answered the question and gave a reason or an example.</label>
+              <label><input type="checkbox"> I used linking words (because, for example, however, so).</label>
+            </div>
+            <button class="btn primary sp-check">Check ✔</button>`;
+          zone.querySelector('.sp-check').addEventListener('click', function () {
+            const n = zone.querySelectorAll('.sp-checks input:checked').length;
+            zone.querySelectorAll('.sp-checks input').forEach(c => { c.disabled = true; });
+            this.remove();
+            result.innerHTML = modelHTML(true);
+            wireIn(result);
+            answered(n >= 2, '');
+          });
+        };
+        countdown(s => { left.textContent = clock(Math.max(0, s)); }, checklist);
+        zone.querySelector('.sp-stop').addEventListener('click', checklist);
+      }
+
+      choose('');
+    }
+
     function finish() {
       if (stopAudio) stopAudio();
+      if (stopRec) stopRec();
       const total = questions.length;
       const pct = total ? correct / total : 0;
       let stars = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0;

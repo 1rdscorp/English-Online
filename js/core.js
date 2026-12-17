@@ -25,8 +25,8 @@ EO.speech = (function () {
   function say(text, opts) {
     if (!synth || !text) return;
     opts = opts || {};
-    // read "Hey → Dear" and "he / she / it" with short pauses; drop emoji
-    text = String(text).replace(/\s*→\s*/g, ', ').replace(/\s+\/\s+/g, ', ')
+    // read "Hey → Dear", "he / she / it" and syllables "rab · bit" with short pauses; drop emoji
+    text = String(text).replace(/\s*→\s*/g, ', ').replace(/\s+\/\s+/g, ', ').replace(/\s*·\s*/g, ', ')
       .replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '')
       // phonics: "a_e" is read "a, consonant, e"; a blank "c _ t" / "__ip" is read "blank"
       .replace(/\b([aeiou])_e\b/g, '$1, consonant, e').replace(/_+/g, ' blank ').replace(/\s{2,}/g, ' ').trim();
@@ -97,7 +97,52 @@ EO.listen = (function () {
     // Safety net: some browsers never fire onend without a microphone.
     setTimeout(() => finish({ error: 'I didn’t hear anything. Try again, a little louder!' }), 8000);
   }
-  return { supported: !!SR, once, matches };
+  /**
+   * Record a longer answer (speaking tasks). Keeps listening for `seconds` (restarting after pauses),
+   * calls onText(textSoFar) while the learner speaks, then onDone({ text, error? }).
+   * Returns { stop() — finish now and call onDone, cancel() — stop without calling onDone }.
+   */
+  function record(seconds, onText, onDone) {
+    if (!SR) { onDone({ text: '', error: 'Speech checking is not available in this browser.' }); return { stop() {}, cancel() {} }; }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    const r = new SR();
+    r.lang = 'en-US'; r.continuous = true; r.interimResults = true;
+    let finalText = '', interim = '', done = false, stopped = false, fatal = '';
+    const until = Date.now() + seconds * 1000;
+    const text = () => (finalText + ' ' + interim).replace(/\s+/g, ' ').trim();
+    const end = () => {
+      if (done) return;
+      done = true; clearTimeout(t1); clearTimeout(t2);
+      onDone({ text: text(), error: fatal || (text() ? '' : 'I didn’t hear anything. Check your microphone and try again.') });
+    };
+    r.onresult = e => {
+      interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const t = e.results[i][0].transcript;
+        if (e.results[i].isFinal) finalText += ' ' + t; else interim += ' ' + t;
+      }
+      if (!done) onText(text());
+    };
+    r.onerror = e => {
+      if (e.error === 'no-speech' || e.error === 'aborted') return;   // keep going; onend restarts
+      fatal = e.error === 'not-allowed' || e.error === 'service-not-allowed'
+        ? 'Please allow the microphone to use voice checking.' : 'The microphone had a problem.';
+      stopped = true;
+    };
+    r.onend = () => {
+      if (!done && !stopped && Date.now() < until - 500) {         // browsers stop after a pause: listen again
+        finalText += interim ? ' ' + interim : ''; interim = '';
+        try { r.start(); return; } catch (err) { /* fall through */ }
+      }
+      end();
+    };
+    try { r.start(); } catch (err) { fatal = 'The microphone is busy. Try again.'; setTimeout(end, 0); }
+    const stop = () => { if (done) return; stopped = true; try { r.stop(); } catch (e) {} t2 = setTimeout(end, 1500); };
+    let t2 = 0;
+    const t1 = setTimeout(stop, seconds * 1000);
+    return { stop, cancel() { done = true; stopped = true; clearTimeout(t1); clearTimeout(t2); try { r.abort(); } catch (e) {} } };
+  }
+  return { supported: !!SR, once, matches, record };
 })();
 
 /* ---------- Little sound effects (Web Audio, no files needed) ---------- */

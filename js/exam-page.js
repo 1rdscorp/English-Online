@@ -7,12 +7,13 @@ window.EO = window.EO || {};
 
 EO.examPage = (function () {
   const U = EO.util;
-  const KIND_ICON = { grammar: '🧩', reading: '📖', listening: '🎧', writing: '✍️' };
+  const KIND_ICON = { grammar: '🧩', reading: '📖', listening: '🎧', writing: '✍️', speaking: '🗣️' };
   const PRACTICE = {
     grammar:   ['Review grammar in the adult lessons and the Verb Lab.', '#/verbs', '🧪 Verb Lab'],
     reading:   ['Read a little every day: news, short articles, or the lesson dialogues.', '#/adults', '📚 Adult lessons'],
     listening: ['Listen to the lesson dialogues and repeat; try the 🐢 slow voice first.', '#/adults', '🎧 Lesson dialogues'],
-    writing:   ['Practice with instant feedback in the Writing Studio.', '#/writing', '✍️ Writing Studio']
+    writing:   ['Practice with instant feedback in the Writing Studio.', '#/writing', '✍️ Writing Studio'],
+    speaking:  ['Use the 🎤 “Say it” practice in every lesson, and answer one question out loud for a minute each day.', '#/adults', '🎤 Adult lessons']
   };
   const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
@@ -28,7 +29,7 @@ EO.examPage = (function () {
 
   function sectionHTML() {
     return `<h2 class="section-title" id="exams">🎯 Exam practice</h2>
-      <p class="muted">Exam-style practice for adults: grammar, reading, listening and writing in one timed test, with a score for each part.</p>
+      <p class="muted">Exam-style practice for adults: grammar, reading, listening, writing and speaking in one timed test, with a score for each part.</p>
       <div class="lesson-grid">${cardsHTML()}</div>`;
   }
 
@@ -44,7 +45,7 @@ EO.examPage = (function () {
         <h1>${exam.icon} ${U.esc(exam.title)}</h1>
         <p>${U.esc(exam.intro)}</p>
         <ul class="exam-parts">${exam.sections.map(s => `<li><span>${KIND_ICON[s.kind] || '📝'}</span><b>${U.esc(s.title)}</b><small>${s.questions.length} question${s.questions.length === 1 ? '' : 's'}</small></li>`).join('')}</ul>
-        <p class="muted">⏱️ Suggested time: <b>${exam.minutes} minutes</b> (the clock won’t stop you). 🎧 You can play each recording <b>two times</b>, like in a real exam — turn your sound on.
+        <p class="muted">⏱️ Suggested time: <b>${exam.minutes} minutes</b> (the clock won’t stop you). 🎧 You can play each recording <b>two times</b>, like in a real exam — turn your sound on. 🗣️ The Speaking part uses your microphone (Chrome, Edge or Safari); without one, you speak out loud with a timer and check yourself.
           ${best ? `<br>🏅 Your best score: <b>${best}%</b>` : ''}</p>
         <button class="btn primary big exam-start">▶ Start the exam</button>
       </div>
@@ -109,7 +110,7 @@ EO.examPage = (function () {
 
   function listPage(app, crumbsHTML) {
     app.innerHTML = `${crumbsHTML}
-      ${EO.charSays('zara', '<b>Getting ready for an English test?</b> Each practice exam has grammar, reading, listening and writing — just like the real thing.', 100)}
+      ${EO.charSays('zara', '<b>Getting ready for an English test?</b> Each practice exam has grammar, reading, listening, writing and speaking — just like the real thing.', 100)}
       ${sectionHTML()}
       <div class="row center gap-top"><a class="btn big" href="#/tests">📋 Level tests</a><a class="btn big" href="#/writing">✍️ Writing Studio</a></div>`;
   }

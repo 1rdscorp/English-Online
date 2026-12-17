@@ -64,6 +64,8 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | K28 | Read It Yourself! three decodable stories that use K9–K27 sounds | ✅ Stage 6 |
 | K29 | Phonics 7: Bossy R — ar, or, er, ir, ur (car, corn, her, bird, turtle) | ✅ Stage 7 |
 | K30 | Read It Yourself! 2: three longer decodable stories (magic e, blends, digraphs, vowel teams, bossy r) | ✅ Stage 7 |
+| K31 | Phonics 8: Clap the Syllables (1, 2 and 3 claps; chop between two consonants: rab · bit) | ✅ Stage 8 |
+| K32 | Read It Yourself! 3: three stories with two- and three-syllable words (picnic, robot, butterfly) | ✅ Stage 8 |
 
 ## ADULTS track
 
@@ -140,7 +142,7 @@ the books, because they are copyrighted. Keep the books out of the repository.
 
 **Business English** also has a quiz, a level test, a certificate and two writing tasks (a meeting-request email and a professional profile).
 
-**Exam practice** (Stage 7): two full practice exams — *Practice Exam A* (Intermediate) and *Practice Exam B* (Upper-Intermediate). Each has Grammar & Vocabulary (8), Reading (a passage + 6 questions), Listening (a recording you can play two times + 4 questions) and Writing (1 task), a suggested time, and a report by part with links to lessons to practice. The passages and recordings are original.
+**Exam practice** (Stages 7–8): three full practice exams — *Practice Exam A* (Intermediate), *Practice Exam B* (Upper-Intermediate) and *Practice Exam C* (Advanced, added in Stage 8). Each has Grammar & Vocabulary (8), Reading (a passage + 6 questions), Listening (a recording you can play two times + 4 questions), Writing (1 task) and Speaking (read one sentence aloud + answer two questions out loud for 45–75 seconds; added in Stage 8), a suggested time, and a report by part with links to lessons to practice. The passages, recordings and speaking questions are original.
 
 **Writing Studio** (Stage 5): 16 writing tasks (5 kids, 11 adults, Beginner → Advanced) with an automatic checklist, American-spelling and common-mistake checks, formal-style checks and model answers. Each Advanced lesson also ends with a short writing task.
 
@@ -157,5 +159,6 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | **5** | Advanced A35–A42 + Advanced quiz, level test and certificate; Writing Studio (16 tasks) + “write” exercises in lessons; several learners per device; move progress with a transfer code or backup file; installable app that works offline | ✅ Done |
 | **6** | Kids K24–K28 (Magic E, blends, digraphs, vowel teams, decodable stories) + a new phonics quiz; games: Word Search (printable) and Sentence Builder; Teacher & Parent Corner: class progress for learners on the device and students who send their code, read their writing, homework links with progress tracking | ✅ Done |
 | **7** | Kids K29 Bossy R + K30 Read It Yourself! 2; Adults Business English A43–A47 + quiz, level test, certificate and 2 writing tasks; Exam practice: 2 practice exams with reading passages and listening recordings, a clock and a report by part, *Exam Ready* certificate; game: Bubble Pop | ✅ Done |
-| **8** (proposed) | Real cloud accounts (needs a sign-in service — see README “Accounts & sync”); kids: syllables & longer words, a third story set; adults: more exams and real recorded audio for the listening parts; a speaking section in exams; more games | Next |
+| **8** | Kids K31 Clap the Syllables + K32 Read It Yourself! 3 + a new kids quiz (Big Words); Practice Exam C (Advanced) and a Speaking part in every exam (microphone with word count, or timer + self-check); Advanced Exam certificate; game: Sort It! | ✅ Done |
+| **9** (proposed) | Real cloud accounts (needs a sign-in service — see README “Accounts & sync”); real recorded audio for the exam listening parts (your recordings); more games | When you decide |
 | ongoing | Your videos for each section (see `docs/VIDEO_PLAN.md`), more games | |

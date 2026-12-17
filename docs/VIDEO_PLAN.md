@@ -60,7 +60,9 @@ That's it. The video replaces the placeholder automatically.
 | `kids/stories` | Story time: the mascots act out the three picture stories; read along with the words on screen; point to each word; ask “What happens next?” |
 | `kids/read-it` | Read-along with the words on screen: sound out each new word slowly (g – oa – t), then read the page at normal speed; pause so kids read first |
 | `kids/bossy-r` | Rory the Bossy R: the letter r bosses the vowel — ar (car, star), or (corn, fork), er/ir/ur all say “er” (her, bird, turtle); sort the words into three boxes |
+| `kids/syllables` | Max’s clapping game: say a word slowly and clap each part (cat · rab-bit · di-no-saur); the hand-under-the-chin trick; sort words into 1, 2 and 3 claps |
 | `kids/read-it-2` | Read-along of the three new stories (farm, cake, storm): sound out tricky words (st – or – m), then read each page at normal speed; pause so kids read first |
+| `kids/read-it-3` | Read-along of “The Picnic”, “Rory’s Robot” and “The Butterfly Garden”: chop each long word on screen (pic · nic), read the parts, then the whole page; pause so kids read first |
 
 ### Adults
 | File / key | Outline |

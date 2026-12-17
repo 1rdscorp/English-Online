@@ -99,6 +99,23 @@ EO.quizzes = [
     ]
   },
   {
+    id: 'q-big-words', audience: 'kids', title: 'Big Words: Bossy R, Syllables & Stories', icon: '👏', character: 'max',
+    random: 8,
+    questions: [
+      { type: 'choice', pic: '⭐', q: 'st__ — Which sound?', options: ['ar', 'or', 'ir'], answer: 'ar' },
+      { type: 'choice', pic: '🐴', q: 'h__se — Which sound?', options: ['or', 'ar', 'ur'], answer: 'or' },
+      { type: 'choice', q: 'Which word has the same sound as “girl”?', options: ['nurse', 'farm', 'fork'], answer: 'nurse' },
+      { type: 'choice', pic: '🍿', q: 'How many claps in “popcorn”?', options: ['2', '1', '3'], answer: '2' },
+      { type: 'choice', pic: '🍌', q: 'How many claps in “banana”?', options: ['3', '2', '1'], answer: '3' },
+      { type: 'choice', pic: '☀️', q: 'How many claps in “sun”?', options: ['1', '2', '3'], answer: '1' },
+      { type: 'choice', q: 'Which way do we chop “rabbit”?', options: ['rab · bit', 'ra · bbit', 'rabb · it'], answer: 'rab · bit' },
+      { type: 'listen', say: 'elephant', answer: 'elephant', options: [{ word: 'elephant', pic: '🐘' }, { word: 'egg', pic: '🥚' }, { word: 'computer', pic: '💻' }] },
+      { type: 'choice', q: 'Rory’s Robot: What can the robot do at the end?', options: ['dance', 'fly', 'swim'], answer: 'dance' },
+      { type: 'choice', q: 'The Butterfly Garden: What lands on a flower?', options: ['a butterfly 🦋', 'a bird 🐦', 'a rabbit 🐰'], answer: 'a butterfly 🦋' },
+      { type: 'fill', pic: '🧺', sentence: 'Max and Zara pack a ___ basket.', options: ['picnic', 'pencil', 'popcorn'], answer: 'picnic' }
+    ]
+  },
+  {
     id: 'q-my-world', audience: 'kids', title: 'Body, Clothes, Weather & Feelings', icon: '🌦️', character: 'jelly',
     random: 8,
     questions: [

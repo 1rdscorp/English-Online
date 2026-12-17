@@ -56,8 +56,13 @@ EO.certs = (function () {
     });
     certs.push({
       id: 'exam-ready', aud: 'adults', icon: '🎯', title: 'Exam Ready — Practice Exams',
-      desc: 'passed every practice exam (70% or more)', min: 2,
-      needs: (EO.exams || []).map(e => ['exam-' + e.id, e.title, '#/exam/' + e.id])
+      desc: 'passed Practice Exams A and B (70% or more)', min: 2,
+      needs: (EO.exams || []).filter(e => !e.advanced).map(e => ['exam-' + e.id, e.title, '#/exam/' + e.id])
+    });
+    certs.push({
+      id: 'exam-advanced', aud: 'adults', icon: '🏆', title: 'Advanced Exam Practice',
+      desc: 'passed the Advanced practice exam (70% or more)', min: 2,
+      needs: (EO.exams || []).filter(e => e.advanced).map(e => ['exam-' + e.id, e.title, '#/exam/' + e.id])
     });
     certs.push({
       id: 'adults-final', aud: 'adults', icon: '🎓', title: 'American English — Final Review',

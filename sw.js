@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v7.0';
+const VERSION = 'eo-v8.0';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -26,7 +26,7 @@ const FILES = [
   'js/games/registry.js', 'js/games/dino-catch.js', 'js/games/memory-match.js', 'js/games/spelling-bee.js', 'js/games/verb-lab.js',
   'js/games/word-search.js',
   'js/games/sentence-builder.js',
-  'js/games/bubble-pop.js',
+  'js/games/bubble-pop.js', 'js/games/sort-it.js',
   'js/app.js'
 ];
 
