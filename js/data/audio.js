@@ -33,7 +33,8 @@ window.EO = window.EO || {};
     return clips[EO.audioKey(text)] || null;
   };
 
-  /* Adults · Greetings & Introductions — ElevenLabs voice "Roger" (American English) */
+  /* Adults · Greetings & Introductions — ElevenLabs voices (American English):
+     Emily's dialogue lines (*-emily) are "Bella"; everything else is "Roger". */
   add('audio/adults/introductions/', [
     // key phrases
     ['Hi, how are you?', 'hi-how-are-you'],
@@ -45,13 +46,13 @@ window.EO = window.EO || {};
     ['Have a good one!', 'have-a-good-one'],
     ['Take care!', 'take-care'],
     // dialogue "At a Party"
-    ['Hi! I don’t think we’ve met. I’m Emily.', 'dialogue-1'],
+    ['Hi! I don’t think we’ve met. I’m Emily.', 'dialogue-1-emily'],
     ['Hi, Emily. I’m Carlos. Nice to meet you.', 'dialogue-2'],
-    ['Nice to meet you, too. So, where are you from?', 'dialogue-3'],
+    ['Nice to meet you, too. So, where are you from?', 'dialogue-3-emily'],
     ['I’m from Colombia, but I live in Denver now.', 'dialogue-4'],
-    ['Oh, cool! What do you do?', 'dialogue-5'],
+    ['Oh, cool! What do you do?', 'dialogue-5-emily'],
     ['I’m a software engineer. How about you?', 'dialogue-6'],
-    ['I’m a teacher. I teach third grade.', 'dialogue-7'],
+    ['I’m a teacher. I teach third grade.', 'dialogue-7-emily'],
     // practice questions
     ['Someone says “How’s it going?” The best answer is…', 'q-best-answer'],
     ['“What do you do?” asks about your…', 'q-what-do-you-do'],
