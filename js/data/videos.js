@@ -30,6 +30,12 @@ EO.videos = {
   'kids/weather':       null,
   'kids/feelings':      null,
   'kids/school':        null,
+  'kids/numbers-100':   null,
+  'kids/toys':          null,
+  'kids/house':         null,
+  'kids/actions':       null,
+  'kids/where-is-it':   null,
+  'kids/calendar':      null,
 
   /* ---- Adults ---- */
   'adults/introductions':      null,
@@ -50,7 +56,12 @@ EO.videos = {
   'adults/phone':              null,
   'adults/transport':          null,
   'adults/past-simple':        null,
-  'adults/us-vs-uk':           null
+  'adults/us-vs-uk':           null,
+  'adults/travel':             null,
+  'adults/clothes-shopping':   null,
+  'adults/past-continuous':    null,
+  'adults/agreeing':           null,
+  'adults/advice':             null
 };
 
 /* Apply the table above to the lessons. */

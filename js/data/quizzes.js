@@ -93,6 +93,42 @@ EO.quizzes = [
     ]
   },
   {
+    id: 'q-explorer', audience: 'kids', title: 'Toys, Home & Actions Quiz', icon: '🏠', character: 'zara',
+    random: 8,
+    questions: [
+      { type: 'choice', q: 'Where do you sleep? 😴', options: ['in the bedroom', 'in the kitchen', 'in the garage'], answer: 'in the bedroom' },
+      { type: 'choice', q: 'Where do you cook? 🍳', options: ['in the kitchen', 'in the yard', 'in the bathroom'], answer: 'in the kitchen' },
+      { type: 'choice', q: 'In America, the grass behind a house is the…', options: ['backyard', 'back garden'], answer: 'backyard' },
+      { type: 'choice', q: 'Do you like robots? 🤖👍', options: ['Yes, I do!', 'Yes, I like.', 'Yes, I can.'], answer: 'Yes, I do!' },
+      { type: 'fill', pic: '🕷️👎', sentence: 'I ___ like spiders.', options: ['don’t', 'doesn’t', 'not'], answer: 'don’t' },
+      { type: 'choice', q: 'Can a bird fly? 🐦', options: ['Yes, it can.', 'No, it can’t.'], answer: 'Yes, it can.' },
+      { type: 'choice', q: 'Can a fish run? 🐟', options: ['No, it can’t.', 'Yes, it can.'], answer: 'No, it can’t.' },
+      { type: 'fill', pic: '🏊', sentence: 'I can ___ in the pool.', options: ['swim', 'fly', 'read'], answer: 'swim' },
+      { type: 'choice', pic: EO.svgPic(EO.whereSVG.on), q: 'Where is the ball?', options: ['on the box', 'under the box', 'in the box'], answer: 'on the box' },
+      { type: 'choice', pic: EO.svgPic(EO.whereSVG.under), q: 'Where is the ball?', options: ['under the table', 'on the table', 'next to the table'], answer: 'under the table' },
+      { type: 'choice', pic: EO.svgPic(EO.whereSVG.behind), q: 'Where is the ball?', options: ['behind the box', 'in front of the box', 'in the box'], answer: 'behind the box' },
+      { type: 'match', title: 'Match the toys', pairs: [['🧩', 'puzzle'], ['🪁', 'kite'], ['🧸', 'teddy bear'], ['🧱', 'blocks']] }
+    ]
+  },
+  {
+    id: 'q-calendar', audience: 'kids', title: 'Numbers & Calendar Quiz', icon: '📅', character: 'max',
+    random: 8,
+    questions: [
+      { type: 'listen', say: 'fifteen', answer: '15', options: ['15', '50', '5'] },
+      { type: 'listen', say: 'sixty', answer: '60', options: ['16', '60', '6'] },
+      { type: 'choice', q: '10 + 10 = ?', options: ['twenty', 'twelve', 'two'], answer: 'twenty' },
+      { type: 'choice', q: 'How many states are in the U.S.A.? 🇺🇸', options: ['fifty', 'fifteen', 'one hundred'], answer: 'fifty' },
+      { type: 'choice', q: 'Which is spelled right?', options: ['forty', 'fourty'], answer: 'forty' },
+      { type: 'choice', q: 'What day comes before Saturday?', options: ['Friday', 'Sunday', 'Monday'], answer: 'Friday' },
+      { type: 'choice', q: 'How many days are in a week?', options: ['seven', 'five', 'twelve'], answer: 'seven' },
+      { type: 'choice', q: 'Which month comes after June?', options: ['July', 'May', 'August'], answer: 'July' },
+      { type: 'choice', q: 'When do Americans see fireworks for the Fourth of July? 🎆', options: ['July', 'December', 'March'], answer: 'July' },
+      { type: 'choice', q: 'Turkey and pumpkin pie with family 🦃🥧 — what holiday?', options: ['Thanksgiving', 'Halloween', 'Valentine’s Day'], answer: 'Thanksgiving' },
+      { type: 'choice', q: 'Days of the week start with…', options: ['a big (capital) letter', 'a small letter'], answer: 'a big (capital) letter' },
+      { type: 'spell', word: 'May', pic: '🌷', extra: 2 }
+    ]
+  },
+  {
     id: 'q-kids-mega', audience: 'kids', title: 'Super Kids Challenge', icon: '🏆', character: 'zara',
     random: 10, fromLessons: 'kids',
     questions: []
@@ -180,6 +216,40 @@ EO.quizzes = [
       { type: 'choice', q: 'An American “round-trip ticket” is a British…', options: ['return ticket', 'single ticket'], answer: 'return ticket' },
       { type: 'choice', q: 'What does a YIELD sign mean?', options: ['Let other traffic go first', 'No parking', 'One way'], answer: 'Let other traffic go first' },
       { type: 'type', q: 'American English for “taxi” (3 letters):', answer: 'cab' }
+    ]
+  },
+  {
+    id: 'q-travel-shop', audience: 'adults', title: 'Travel & Shopping in the U.S.', icon: '🧳',
+    random: 10,
+    questions: [
+      { type: 'choice', q: 'At the airport, “Can I see your ID?” means…', options: ['Show me your passport or driver’s license.', 'Show me your boarding pass only.', 'Where is your bag?'], answer: 'Show me your passport or driver’s license.' },
+      { type: 'choice', q: 'A stop between two flights is a…', options: ['layover', 'gate', 'customs'], answer: 'layover' },
+      { type: 'fill', sentence: 'Our flight was ___, so we stayed at a hotel and flew the next day.', options: ['canceled', 'boarded', 'checked'], answer: 'canceled' },
+      { type: 'choice', q: 'Americans wait in a…', options: ['line', 'queue'], answer: 'line' },
+      { type: 'choice', q: 'Where do you pick up your suitcase after you land?', options: ['baggage claim', 'security', 'the gate'], answer: 'baggage claim' },
+      { type: 'choice', q: 'Polite way to ask in a clothing store:', options: ['Can I try this on?', 'I wear this now.', 'Give me medium.'], answer: 'Can I try this on?' },
+      { type: 'fill', sentence: 'This shirt is too big. Can I ___ it for a small?', options: ['exchange', 'refund', 'receipt'], answer: 'exchange' },
+      { type: 'choice', q: 'How do you say “receipt”?', options: ['re-SEET (the p is silent)', 're-SEPT', 'RE-ki-pet'], answer: 're-SEET (the p is silent)' },
+      { type: 'choice', q: 'A British “jumper” is an American…', options: ['sweater', 'jacket', 'dress'], answer: 'sweater' },
+      { type: 'choice', q: 'Why is the price at the register higher than the price tag?', options: ['Sales tax is added.', 'The store made a mistake.', 'It’s a final sale.'], answer: 'Sales tax is added.' },
+      { type: 'type', q: 'American English: the money you get back when you return something is a ___.', answer: 'refund' }
+    ]
+  },
+  {
+    id: 'q-pre-int', audience: 'adults', title: 'Grammar Check: Past Continuous, Agreeing, Advice', icon: '🧠',
+    random: 10,
+    questions: [
+      { type: 'fill', sentence: 'I ___ a shower when the doorbell rang.', options: ['was taking', 'took', 'were taking'], answer: 'was taking' },
+      { type: 'fill', sentence: 'What ___ you doing at midnight?', options: ['were', 'was', 'did'], answer: 'were' },
+      { type: 'fill', sentence: 'While we were walking, it ___ to rain.', options: ['started', 'was starting', 'starts'], answer: 'started' },
+      { type: 'choice', q: 'Correct sentence:', options: ['I wanted a coffee.', 'I was wanting a coffee yesterday.'], answer: 'I wanted a coffee.' },
+      { type: 'fill', sentence: '“I love hiking.” — “So ___ I!”', options: ['do', 'am', 'have'], answer: 'do' },
+      { type: 'fill', sentence: '“I’m not ready.” — “Neither ___ I.”', options: ['am', 'do', 'can'], answer: 'am' },
+      { type: 'choice', q: '“I didn’t sleep well.” Most natural casual reply:', options: ['Me neither.', 'Me too not.', 'So didn’t I.'], answer: 'Me neither.' },
+      { type: 'fill', sentence: 'You ___ drink more water. It’s healthy.', options: ['should', 'should to', 'had better to'], answer: 'should' },
+      { type: 'fill', sentence: 'You’d better ___ late again, or you’ll lose your job.', options: ['not be', 'don’t be', 'not to be'], answer: 'not be' },
+      { type: 'choice', q: 'The softest suggestion:', options: ['Maybe you could call him.', 'You’d better call him.', 'You must call him.'], answer: 'Maybe you could call him.' },
+      { type: 'type', q: 'Complete: “If I ___ you, I’d take the job.”', answer: 'were' }
     ]
   },
   {

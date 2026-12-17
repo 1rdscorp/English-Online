@@ -897,5 +897,277 @@ EO.adultLessons = [
       { type: 'choice', q: 'Most natural in American English:', options: ['I work Monday through Friday.', 'I work Monday to Friday at the weekend.'], answer: 'I work Monday through Friday.' },
       { type: 'type', q: 'American English: The British “rubbish” is ___.', answer: 'trash' }
     ]
+  },
+
+  /* ================== STAGE 3 ================== */
+  {
+    id: 'travel', title: 'Travel & Airports', icon: '✈️', level: 'Elementary',
+    video: null,
+    intro: 'Check in, get through security, and find your gate — the English you need at an American airport.',
+    sections: [
+      {
+        type: 'vocab', title: 'At the Airport',
+        items: [
+          { word: 'Can I see your ID, please?', pic: '🪪', sentence: 'ID = identification: a passport or a driver’s license.' },
+          { word: 'boarding pass',  pic: '🎫', sentence: 'Your ticket to get on the plane. Show it at the gate.' },
+          { word: 'carry-on',       pic: '🎒', sentence: 'A small bag you take on the plane with you.' },
+          { word: 'checked bag',    pic: '🧳', sentence: 'A big bag that travels under the plane. It often costs extra.' },
+          { word: 'security',       pic: '🔍', sentence: 'The TSA line. Take your laptop and liquids out of your bag.' },
+          { word: 'gate',           pic: '🚪', sentence: '“We board at gate B12.”' },
+          { word: 'layover',        pic: '⏳', sentence: 'A stop between two flights. (British: stopover)' },
+          { word: 'delayed',        pic: '🕒', sentence: 'Late. “Our flight is delayed two hours.” Canceled = it won’t fly.' },
+          { word: 'baggage claim',  pic: '🛄', sentence: 'Where you pick up your checked bags after the flight.' },
+          { word: 'customs',        pic: '🛃', sentence: 'Officers check what you bring into the country.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Good to Know in the U.S.',
+        html: `<table class="grammar">
+          <tr><th>Rule / habit</th><th>What it means</th></tr>
+          <tr><td>The 3-1-1 liquids rule</td><td>In a carry-on: bottles of <b>3.4 oz (100 ml)</b> or less, in <b>1</b> quart-size bag, <b>1</b> bag per person.</td></tr>
+          <tr><td>Wait in <b>line</b></td><td>Americans say <b>line</b>, not queue: “Is this the line for security?”</td></tr>
+          <tr><td><b>Round-trip</b> / <b>one-way</b></td><td>A ticket there and back / a ticket one way only.</td></tr>
+          <tr><td><b>Restroom</b></td><td>The polite word for toilets in public places.</td></tr>
+        </table>`
+      },
+      {
+        type: 'dialogue', title: 'At the Check-in Counter',
+        lines: [
+          { who: 'Agent',     text: 'Hi there! Where are you flying today?' },
+          { who: 'Passenger', text: 'To Chicago.' },
+          { who: 'Agent',     text: 'Can I see your ID, please?' },
+          { who: 'Passenger', text: 'Sure. Here’s my passport.' },
+          { who: 'Agent',     text: 'Are you checking any bags today?' },
+          { who: 'Passenger', text: 'Just one. This small one is my carry-on.' },
+          { who: 'Agent',     text: 'Great. Here’s your boarding pass. You’re at gate C7, and boarding starts at 2:15.' },
+          { who: 'Passenger', text: 'Thanks! Is the flight on time?' },
+          { who: 'Agent',     text: 'Yes, it is. Have a nice flight!' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'A small bag you take on the plane with you is a…', options: ['carry-on', 'checked bag', 'baggage claim'], answer: 'carry-on' },
+      { type: 'choice', q: 'Where do you pick up your bags after the flight?', options: ['baggage claim', 'the gate', 'security'], answer: 'baggage claim' },
+      { type: 'fill', sentence: 'Our flight is ___. It will leave two hours late.', options: ['delayed', 'canceled', 'boarding'], answer: 'delayed' },
+      { type: 'choice', q: 'Liquids in your carry-on must be…', options: ['3.4 oz (100 ml) or less', 'any size', 'one gallon or less'], answer: '3.4 oz (100 ml) or less' },
+      { type: 'match', title: 'Match British → American', pairs: [['stopover', 'layover'], ['queue', 'line'], ['return ticket', 'round-trip ticket'], ['hand luggage', 'carry-on']] },
+      { type: 'order', title: 'Put the words in order', words: ['Is', 'the', 'flight', 'on', 'time?'] }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'clothes-shopping', title: 'Clothes Shopping & Returns', icon: '🛍️', level: 'Elementary',
+    video: null,
+    intro: 'Ask for sizes, try things on, and return or exchange something — with your receipt!',
+    sections: [
+      {
+        type: 'vocab', title: 'In the Store',
+        items: [
+          { word: 'Can I try this on?',            pic: '👕', sentence: 'Ask before you put clothes on in the store.' },
+          { word: 'fitting room',                  pic: '🪞', sentence: 'Where you try on clothes. Also: dressing room.' },
+          { word: 'What size are you?',            pic: '📏', sentence: 'U.S. sizes: S, M, L, XL — or numbers like 8, 10, 32.' },
+          { word: 'It’s too tight.',               pic: '😣', sentence: 'Too small. The opposite: It’s too loose / too big.' },
+          { word: 'Do you have this in a medium?', pic: '🔁', sentence: 'Ask for a different size or color.' },
+          { word: 'It’s on sale.',                 pic: '🏷️', sentence: 'Cheaper than usual: “30% off!”' },
+          { word: 'receipt',                       pic: '🧾', sentence: 'The paper that shows what you paid. The “p” is silent: re-SEET.' },
+          { word: 'return',                        pic: '↩️', sentence: 'Give it back to the store and get your money back.' },
+          { word: 'exchange',                      pic: '🔄', sentence: 'Trade it for a different size or color.' },
+          { word: 'refund',                        pic: '💵', sentence: 'The money you get back.' },
+          { word: 'store credit',                  pic: '💳', sentence: 'Money you can spend only at that store.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Shopping in the U.S.',
+        html: `<b>Sales tax</b> is added at the register, so the price tag is not the final price: a $20 shirt can cost $21.60.<br>
+        Most stores have a <b>return policy</b>: <i>“You can return it within 30 days with the receipt.”</i> <b>Final sale</b> = no returns.
+        <table class="grammar">
+          <tr><th>British 🇬🇧</th><th>American 🇺🇸</th></tr>
+          <tr><td>jumper</td><td>sweater</td></tr>
+          <tr><td>trousers</td><td>pants</td></tr>
+          <tr><td>changing room</td><td>fitting room / dressing room</td></tr>
+          <tr><td>till</td><td>register / checkout</td></tr>
+        </table>`
+      },
+      {
+        type: 'dialogue', title: 'At Customer Service',
+        lines: [
+          { who: 'Clerk',    text: 'Hi, how can I help you?' },
+          { who: 'Customer', text: 'I’d like to return this sweater. It’s too small.' },
+          { who: 'Clerk',    text: 'Sure. Do you have the receipt?' },
+          { who: 'Customer', text: 'Yes, here it is.' },
+          { who: 'Clerk',    text: 'Would you like a refund or an exchange?' },
+          { who: 'Customer', text: 'Can I exchange it for a large?' },
+          { who: 'Clerk',    text: 'Of course. Let me check if we have it in stock… Here you go!' },
+          { who: 'Customer', text: 'Thanks so much!' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'You want to wear a shirt in the store before you buy it. You ask…', options: ['Can I try this on?', 'Can I take this on?', 'Can I put this up?'], answer: 'Can I try this on?' },
+      { type: 'fill', sentence: 'These jeans are too ___. I need a bigger size.', options: ['tight', 'loose', 'cheap'], answer: 'tight' },
+      { type: 'choice', q: 'The paper that shows what you paid is the…', options: ['receipt', 'refund', 'register'], answer: 'receipt' },
+      { type: 'choice', q: 'The price tag says $20, but you pay $21.60. Why?', options: ['Sales tax is added at the register.', 'It’s on sale.', 'It’s store credit.'], answer: 'Sales tax is added at the register.' },
+      { type: 'choice', q: '“Final sale” means…', options: ['You can’t return it.', 'It’s the last day of the sale.', 'It’s free.'], answer: 'You can’t return it.' },
+      { type: 'match', title: 'Match British → American', pairs: [['jumper', 'sweater'], ['trousers', 'pants'], ['changing room', 'fitting room'], ['till', 'register']] },
+      { type: 'order', title: 'Put the words in order', words: ['Do', 'you', 'have', 'this', 'in', 'a', 'medium?'] }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'past-continuous', title: 'What Were You Doing? (Past Continuous)', icon: '⏳', level: 'Pre-Intermediate',
+    video: null,
+    intro: 'Describe what was happening at a moment in the past — and what interrupted it.',
+    sections: [
+      {
+        type: 'vocab', title: 'Example Sentences',
+        items: [
+          { word: 'I was having breakfast when you called.',   pic: '☕', sentence: 'Long action (was having) + short action (called).' },
+          { word: 'It was raining all morning.',               pic: '🌧️', sentence: 'Background for a story.' },
+          { word: 'We were watching TV at 9 p.m.',             pic: '📺', sentence: 'In progress at a time in the past.' },
+          { word: 'What were you doing last night?',           pic: '❓', sentence: 'Question: was / were + subject + -ing' },
+          { word: 'She wasn’t listening.',                     pic: '🙉', sentence: 'Negative: wasn’t / weren’t + -ing' },
+          { word: 'While I was driving, I saw an accident.',   pic: '🚗', sentence: 'while + past continuous' },
+          { word: 'The power went out while we were cooking.', pic: '💡', sentence: 'Short action interrupts a longer one.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Grammar: Past Continuous',
+        html: `<table class="grammar">
+          <tr><th></th><th>I / he / she / it</th><th>you / we / they</th></tr>
+          <tr><td>➕</td><td>She <b>was working</b>.</td><td>They <b>were working</b>.</td></tr>
+          <tr><td>➖</td><td>She <b>wasn’t working</b>.</td><td>They <b>weren’t working</b>.</td></tr>
+          <tr><td>❓</td><td><b>Was</b> she <b>working</b>? — Yes, she was.</td><td><b>Were</b> they <b>working</b>? — No, they weren’t.</td></tr>
+        </table>
+        <b>when</b> + past simple (the short action): <i>I was sleeping <b>when</b> the phone rang.</i><br>
+        <b>while</b> + past continuous (the long action): <i><b>While</b> I was sleeping, the phone rang.</i><br>
+        ⚠️ Not with “state” verbs like <i>know, want, like</i>: ✗ I was knowing → ✓ I <b>knew</b>.`
+      },
+      {
+        type: 'dialogue', title: 'Where Were You?',
+        lines: [
+          { who: 'Ashley', text: 'Hey, I called you at eight last night. What were you doing?' },
+          { who: 'Mike',   text: 'Sorry! I was helping my son with his homework.' },
+          { who: 'Ashley', text: 'No worries. Were you watching the game after that?' },
+          { who: 'Mike',   text: 'Yeah, I was. But I fell asleep while I was watching it!' },
+          { who: 'Ashley', text: 'Ha! You missed a great ending.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'I ___ dinner when you called.', options: ['was making', 'were making', 'make'], answer: 'was making' },
+      { type: 'fill', sentence: 'They ___ TV at 10 p.m. last night.', options: ['were watching', 'was watching', 'watching'], answer: 'were watching' },
+      { type: 'fill', sentence: 'While I was jogging, I ___ my neighbor.', options: ['saw', 'was seeing', 'see'], answer: 'saw' },
+      { type: 'fill', sentence: '___ you sleeping when I called?', options: ['Were', 'Was', 'Did'], answer: 'Were' },
+      { type: 'choice', q: 'Which sentence is correct?', options: ['I knew the answer.', 'I was knowing the answer.'], answer: 'I knew the answer.' },
+      { type: 'order', title: 'Put the words in order', words: ['What', 'were', 'you', 'doing', 'at', '8', 'p.m.?'] },
+      { type: 'type', q: 'Make it negative: “She was listening.” → She ___ listening.', answer: ['wasn’t', 'wasn\'t', 'was not'] }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'agreeing', title: 'Me Too! (So do I / Neither can I)', icon: '🙌', level: 'Pre-Intermediate',
+    video: null,
+    intro: 'Agree and disagree naturally: “Me too,” “Me neither,” “So do I,” and “Neither can I.”',
+    sections: [
+      {
+        type: 'vocab', title: 'Agreeing Phrases',
+        items: [
+          { word: 'Me too.',        pic: '👍', sentence: '“I love pizza.” — “Me too!”' },
+          { word: 'Me neither.',    pic: '🙅', sentence: '“I don’t like coffee.” — “Me neither.” Very common in American English.' },
+          { word: 'So do I.',       pic: '🙋', sentence: '“I work from home.” — “So do I.”' },
+          { word: 'Neither do I.',  pic: '🤷', sentence: '“I don’t eat meat.” — “Neither do I.”' },
+          { word: 'So am I.',       pic: '😴', sentence: '“I’m tired.” — “So am I.”' },
+          { word: 'Neither can I.', pic: '🏊', sentence: '“I can’t swim.” — “Neither can I.”' },
+          { word: 'So did I.',      pic: '🏟️', sentence: '“I went to the game.” — “So did I.”' },
+          { word: 'Really? I don’t.', pic: '🙃', sentence: 'Disagree politely: “I like horror movies.” — “Really? I don’t.”' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Use the Same Helper Verb',
+        html: `<table class="grammar">
+          <tr><th>They say…</th><th>You agree</th><th>Helper</th></tr>
+          <tr><td>I’m hungry.</td><td><b>So am I.</b></td><td>am</td></tr>
+          <tr><td>I can drive.</td><td><b>So can I.</b></td><td>can</td></tr>
+          <tr><td>I like jazz. / I have a dog.</td><td><b>So do I.</b></td><td>do</td></tr>
+          <tr><td>I went home early.</td><td><b>So did I.</b></td><td>did</td></tr>
+          <tr><td>I don’t like jazz.</td><td><b>Neither do I.</b></td><td>do</td></tr>
+          <tr><td>I can’t cook.</td><td><b>Neither can I.</b></td><td>can</td></tr>
+          <tr><td>I haven’t been there.</td><td><b>Neither have I.</b></td><td>have</td></tr>
+        </table>
+        🇺🇸 In casual American English, <b>“Me too”</b> and <b>“Me neither”</b> are the most common. “Neither” can be said <i>NEE-ther</i> or <i>NYE-ther</i>.<br>
+        🇺🇸 “I have a dog.” — Americans say <b>“So do I.”</b> (British English also allows “So have I.”)`
+      },
+      {
+        type: 'dialogue', title: 'Lunch with a New Coworker',
+        lines: [
+          { who: 'Rachel', text: 'I’m so hungry.' },
+          { who: 'Tom',    text: 'So am I! I didn’t have breakfast.' },
+          { who: 'Rachel', text: 'Neither did I. I was running late.' },
+          { who: 'Tom',    text: 'I love the tacos here.' },
+          { who: 'Rachel', text: 'Me too! But I don’t like the spicy salsa.' },
+          { who: 'Tom',    text: 'Really? I love it!' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: '“I’m tired.” — “So ___ I.”', options: ['am', 'do', 'did'], answer: 'am' },
+      { type: 'fill', sentence: '“I can’t swim.” — “Neither ___ I.”', options: ['can', 'do', 'am'], answer: 'can' },
+      { type: 'fill', sentence: '“I went to the concert.” — “So ___ I.”', options: ['did', 'do', 'was'], answer: 'did' },
+      { type: 'choice', q: '“I don’t like mushrooms.” You agree:', options: ['Me neither.', 'Me too.', 'So do I.'], answer: 'Me neither.' },
+      { type: 'choice', q: '“I love coffee.” You disagree politely:', options: ['Really? I don’t.', 'Me too.', 'Neither do I.'], answer: 'Really? I don’t.' },
+      { type: 'match', title: 'Match the sentence to the reply', pairs: [['I’m hungry.', 'So am I.'], ['I can drive.', 'So can I.'], ['I don’t smoke.', 'Neither do I.'], ['I saw it.', 'So did I.']] },
+      { type: 'type', q: 'Agree: “I have a dog.” — “So ___ I.”', answer: 'do' }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'advice', title: 'Giving Advice (should, had better)', icon: '💡', level: 'Pre-Intermediate',
+    video: null,
+    intro: 'Ask for and give advice — from a soft suggestion to a strong warning.',
+    sections: [
+      {
+        type: 'vocab', title: 'Advice Phrases',
+        items: [
+          { word: 'You should see a doctor.',              pic: '🩺', sentence: 'should + base verb = a good idea' },
+          { word: 'You shouldn’t stay up so late.',        pic: '🌙', sentence: 'shouldn’t = not a good idea' },
+          { word: 'Should I take the job?',                pic: '🤔', sentence: 'Asking for advice' },
+          { word: 'Why don’t you take a break?',           pic: '☕', sentence: 'A friendly suggestion' },
+          { word: 'If I were you, I’d call her.',          pic: '📞', sentence: 'Strong personal advice' },
+          { word: 'You’d better hurry, or you’ll miss the bus.', pic: '🏃', sentence: 'had better = a warning: something bad will happen' },
+          { word: 'You ought to save some money.',         pic: '🐷', sentence: 'ought to = should (a little formal)' },
+          { word: 'Maybe you could ask your manager.',     pic: '💼', sentence: 'Soft, polite suggestion' }
+        ]
+      },
+      {
+        type: 'tip', title: 'From Soft to Strong',
+        html: `<table class="grammar">
+          <tr><th>Strength</th><th>Example</th></tr>
+          <tr><td>🙂 Soft</td><td><b>Maybe you could</b> try yoga. / <b>Why don’t you</b> try yoga?</td></tr>
+          <tr><td>👍 Normal</td><td>You <b>should</b> try yoga. / You <b>ought to</b> try yoga.</td></tr>
+          <tr><td>⚠️ Warning</td><td>You<b>’d better</b> leave now, or you’ll miss your flight.</td></tr>
+          <tr><td>❗ Necessary</td><td>You <b>have to</b> / <b>must</b> show your ID.</td></tr>
+        </table>
+        No “to” after should: ✓ You should <b>go</b>. ✗ You should to go.<br>
+        Negative: You<b>’d better not</b> be late. &nbsp; 🇺🇸 In casual speech, Americans often drop the ’d: <i>“You better hurry!”</i>`
+      },
+      {
+        type: 'dialogue', title: 'A Friend Needs Advice',
+        lines: [
+          { who: 'Nina', text: 'I’ve had a headache for three days.' },
+          { who: 'Sam',  text: 'Oh no. You should see a doctor.' },
+          { who: 'Nina', text: 'I don’t have time. I’m so busy at work.' },
+          { who: 'Sam',  text: 'If I were you, I’d make an appointment today. And maybe you shouldn’t look at your screen so much.' },
+          { who: 'Nina', text: 'You’re right. I’d better call the clinic now.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'You look tired. You ___ go to bed early.', options: ['should', 'should to', 'shoulds'], answer: 'should' },
+      { type: 'fill', sentence: 'You ___ eat so much sugar. It’s bad for your teeth.', options: ['shouldn’t', 'should', 'had'], answer: 'shouldn’t' },
+      { type: 'fill', sentence: 'You’d better ___, or you’ll be late.', options: ['hurry', 'to hurry', 'hurrying'], answer: 'hurry' },
+      { type: 'choice', q: 'Which is the strongest warning?', options: ['You’d better leave now.', 'Maybe you could leave now.', 'Why don’t you leave now?'], answer: 'You’d better leave now.' },
+      { type: 'choice', q: 'A friend asks: “Should I buy this car?” Good advice:', options: ['If I were you, I’d wait.', 'You must to wait.', 'You better to wait.'], answer: 'If I were you, I’d wait.' },
+      { type: 'order', title: 'Put the words in order', words: ['Why', 'don’t', 'you', 'take', 'a', 'break?'] }
+    ]
   }
 ];

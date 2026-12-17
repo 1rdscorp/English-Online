@@ -50,12 +50,12 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | K14 | Weather & Seasons (fall!) | ✅ Stage 2 |
 | K15 | Feelings | ✅ Stage 2 |
 | K16 | At School (classroom objects) | ✅ Stage 2 |
-| K17 | Numbers 11–100 | Stage 3 |
-| K18 | Toys & Play (I like / I don't like) | Stage 3 |
-| K19 | My House (rooms: bedroom, bathroom, yard) | Stage 3 |
-| K20 | Action verbs (run, jump, swim — "I can…") | Stage 3 |
-| K21 | Prepositions (in, on, under) | Stage 3 |
-| K22 | Days, months & holidays (Thanksgiving, July 4th) | Stage 3 |
+| K17 | Numbers 11–100 | ✅ Stage 3 |
+| K18 | Toys & Play (I like / I don't like) | ✅ Stage 3 |
+| K19 | My House (rooms: bedroom, bathroom, yard) | ✅ Stage 3 |
+| K20 | Action verbs (run, jump, swim — "I can…") | ✅ Stage 3 |
+| K21 | Prepositions (in, on, under) | ✅ Stage 3 |
+| K22 | Days, months & holidays (Thanksgiving, July 4th) | ✅ Stage 3 |
 | K23 | Simple sentences & reading (short picture stories) | Stage 4 |
 
 ## ADULTS track
@@ -86,11 +86,15 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | A17 | Where I Live (addresses, prepositions of place) | EME1 U12; Swick U18 | ✅ Stage 2 |
 | A18 | On the Phone & Making Appointments | EME1 U17–18 | ✅ Stage 2 |
 | A19 | Public Transportation & Rules (can't / not allowed) | EME1 U19 | ✅ Stage 2 |
-| A20 | Travel & Airports | EME1 U8; EME2 U2 | Stage 3 |
-| A21 | Clothes Shopping & Returns (receipt, try on) | EME2 U14, U16 | Stage 3 |
-| A22 | Past Continuous (I was having breakfast when…) | EME2 U13; GIU 6 | Stage 3 |
-| A23 | Agreeing (So do I / Neither can I) | EME2 U17; GIU 51 | Stage 3 |
-| A24 | Advice (should, had better) | EME2 U12; GIU 33–35 | Stage 3 |
+| A20 | Travel & Airports | EME1 U8; EME2 U2 | ✅ Stage 3 |
+| A21 | Clothes Shopping & Returns (receipt, try on) | EME2 U14, U16 | ✅ Stage 3 |
+
+### Pre-Intermediate (*English Made Easy* Vol. 2 + *Grammar in Use*)
+| # | Lesson | Book source | Status |
+|---|---|---|---|
+| A22 | Past Continuous (I was having breakfast when…) | EME2 U13; GIU 6 | ✅ Stage 3 |
+| A23 | Agreeing (So do I / Neither can I) | EME2 U17; GIU 51 | ✅ Stage 3 |
+| A24 | Advice (should, had better) | EME2 U12; GIU 33–35 | ✅ Stage 3 |
 
 ### Intermediate (*English Grammar in Use* order)
 | # | Lesson | GIU units | Status |
@@ -117,7 +121,7 @@ Stage 5: complex sentences, relative clauses, formal vs. informal style, writing
 |---|---|---|
 | **1** | Website framework, 4 original characters, interactive alphabet, 8 kids lessons, 11 adult lessons, interactive exercise at the end of every lesson, 8 quizzes, games section + Rory's Egg Catch dino game, video slots in every lesson | ✅ Done |
 | **2** | Kids K9–K16 (phonics, sight words, body, clothes, weather, feelings, school); Adults A6–A9, A16–A19; microphone "say it" pronunciation practice on every lesson; new exercise type "spell the word"; 4 new review quizzes; game #2: Memory Match | ✅ Done |
-| **3** | Kids K17–K22; Adults A20–A24; game #3: Spelling Bee; printable worksheets; certificates | Next |
-| **4** | Adults intermediate A25–A34; Verb Lab (Collins-style verb tables, irregular verbs game); review tests by level | |
+| **3** | Kids K17–K22 (Explorer level); Adults A20–A24 (A22–A24 as a new Pre-Intermediate level); 4 new quizzes; game #3: Spelling Bee; printable worksheets for every lesson + the alphabet (with answer keys); printable certificates for each level | ✅ Done |
+| **4** | Adults intermediate A25–A34; Verb Lab (Collins-style verb tables, irregular verbs game); review tests by level | Next |
 | **5** | Advanced track; writing practice; optional accounts so progress syncs across devices; works offline (installable app) | |
 | ongoing | Your videos for each section (see `docs/VIDEO_PLAN.md`), more games | |

@@ -13,15 +13,17 @@ It is a plain static website: no build step and nothing to install.
 
 Audio uses the browser's built-in text-to-speech with an American (`en-US`) voice. It works best in Chrome, Edge or Safari.
 
-## What's inside (Stages 1–2)
+## What's inside (Stages 1–3)
 
 | Section | Contents |
 |---|---|
-| 🧒 **Kids** | Interactive alphabet (tap and listen, uppercase/lowercase, "say all the letters", tracing, ABC games) + 16 lessons. **First Words:** Colors, Numbers, Animals, Hello & Goodbye, Family, Food, Shapes, Dino Opposites, My Body, Clothes, Weather & Seasons, Feelings, At School. **Phonics:** Short Vowels, Rhyming Words. **Reading:** Sight Words |
-| 🧑‍💼 **Adults** | 19 lessons. **Beginner:** Introductions, my/your/whose, To Be, Time & Dates, Money & Shopping, Invitations, Food & Offers, Jobs, Comparing. **Elementary:** Restaurant, Present Simple, Present Continuous, Directions, Health/Doctor, Home & Address, Phone & Appointments, Transportation & Rules, Past Simple, American vs. British English |
+| 🧒 **Kids** | Interactive alphabet (tap and listen, uppercase/lowercase, "say all the letters", tracing, ABC games) + 22 lessons. **First Words:** Colors, Numbers, Animals, Hello & Goodbye, Family, Food, Shapes, Dino Opposites, My Body, Clothes, Weather & Seasons, Feelings, At School. **Phonics:** Short Vowels, Rhyming Words. **Reading:** Sight Words. **Explorer:** Numbers 11–100, Toys & Play, My House, Action Words (can/can't), Where Is It? (in, on, under), Days, Months & Holidays |
+| 🧑‍💼 **Adults** | 24 lessons. **Beginner:** Introductions, my/your/whose, To Be, Time & Dates, Money & Shopping, Invitations, Food & Offers, Jobs, Comparing. **Elementary:** Restaurant, Present Simple, Present Continuous, Directions, Health/Doctor, Home & Address, Phone & Appointments, Transportation & Rules, Past Simple, American vs. British English, Travel & Airports, Clothes Shopping & Returns. **Pre-Intermediate:** Past Continuous, Agreeing (So do I / Neither can I), Giving Advice (should, had better) |
 | 🎤 **Speaking** | Every lesson has a "Say it" practice. In Chrome, Edge or Safari the microphone checks the learner's pronunciation (en-US); in other browsers it becomes "listen and repeat" |
-| 📝 **Quizzes** | 6 kids quizzes + 6 adult quizzes; questions are picked at random each time |
-| 🎮 **Games** | *Rory's Egg Catch*, an original dinosaur letter game (First Letter, Spell It, Big & Small) · *Memory Match* (pictures ↔ words for kids; American ↔ British words, past verbs and jobs for adults) |
+| 📝 **Quizzes** | 8 kids quizzes + 8 adult quizzes; questions are picked at random each time |
+| 🎮 **Games** | *Rory's Egg Catch*, an original dinosaur letter game (First Letter, Spell It, Big & Small) · *Memory Match* (pictures ↔ words for kids; American ↔ British words, past verbs and jobs for adults) · *Spelling Bee* (hear a word and spell it: three kids levels with pictures, American spellings and commonly misspelled words for adults) |
+| 🖨️ **Worksheets** | Every lesson (and the alphabet) has a printable worksheet, made automatically from the lesson: tracing, matching, circling, unscrambling and drawing for kids; vocabulary, fill-in, multiple choice, matching and writing for adults. Optional answer key on its own page; "New version" mixes the questions again |
+| 🏆 **Certificates** | Earned by finishing each level (and the final quizzes and Spelling Bee). Type a name, then print a landscape certificate with the date. Click the ⭐ star counter at the top to see them |
 | 🎬 **Videos** | Every lesson has a video slot, ready for your videos |
 
 Each lesson has: a picture for every word (tap to hear it) → tips, dialogues or songs → **Practice** (an interactive exercise with listening, pictures, fill in the blank, build the sentence, spell the word, matching, typing) → up to 3 ⭐ stars, saved in the browser → **Speaking practice**.
@@ -39,6 +41,7 @@ The mascots are **original SVG drawings**. They are inspired by popular *art sty
 | add a **quiz** | `js/data/quizzes.js` |
 | add a **video** | `js/data/videos.js` (see `docs/VIDEO_PLAN.md`) |
 | add a **game** | create `js/games/<name>.js`, then add a `<script>` line to `index.html` (see `js/games/registry.js`) |
+| add a **certificate** | `js/certificates.js` (new lesson levels get one automatically) |
 | use **your own pictures** instead of emoji | put the image in `images/` and set `img: 'images/kids/apple.png'` on the vocab item |
 
 ## Plan
@@ -54,9 +57,11 @@ css/styles.css        all styles (kids and adult themes)
 js/characters.js      original mascot SVGs
 js/core.js            speech (en-US), sound effects, progress, video embeds
 js/exercises.js       exercise and quiz engine
+js/worksheets.js      printable worksheets (built from the lessons)
+js/certificates.js    certificates (which levels earn them, and the printable design)
 js/app.js             pages and router
 js/data/*.js          alphabet, lessons, quizzes, videos  ← content lives here
-js/games/*.js         games registry + Rory's Egg Catch
+js/games/*.js         games registry + Rory's Egg Catch, Memory Match, Spelling Bee
 docs/                 curriculum and video plan
 videos/  images/      your media files
 ```

@@ -47,6 +47,12 @@ That's it. The video replaces the placeholder automatically.
 | `kids/weather` | Rory's weather report for each season; "What's the weather like?"; °F |
 | `kids/feelings` | Faces game: Zara shows a feeling, kids copy it and say the word |
 | `kids/school` | Max empties his backpack; classroom phrases; eraser, recess, first grade |
+| `kids/numbers-100` | Max counts by tens with blocks; thirTEEN vs. THIRty listening game; "fifty states" map |
+| `kids/toys` | Zara opens her toy box; I like / I don't like; Do you want to play? |
+| `kids/house` | Jelly Jo's house tour room by room; yard and backyard; "Where's the bathroom, please?" |
+| `kids/actions` | Rory's action workout (run, jump, swim, dance); can / can't challenge with the mascots |
+| `kids/where-is-it` | Max hides his red ball (in, on, under, next to, behind, in front of); kids guess where it is |
+| `kids/calendar` | Days song; a year of American holidays month by month; 7/4 = July 4th |
 
 ### Adults
 | File / key | Outline |
@@ -70,3 +76,8 @@ That's it. The video replaces the placeholder automatically.
 | `adults/transport` | Riding a city bus and subway; tickets and fares; U.S. road signs (STOP, YIELD); can't / have to / don't have to |
 | `adults/past-simple` | Monday morning conversation; -ed pronunciation (/t/ /d/ /ɪd/); irregular verbs; did/didn't |
 | `adults/us-vs-uk` | Side-by-side words and spellings; American grammar habits (gotten, on the weekend, through) |
+| `adults/travel` | Airport walk-through: check-in, TSA security (3-1-1 liquids), gate, delays, baggage claim, customs |
+| `adults/clothes-shopping` | Trying on clothes, U.S. sizes, sales tax at the register, returning with a receipt (refund, exchange, store credit) |
+| `adults/past-continuous` | "Where were you when…?" story; was/were + -ing; when vs. while; state verbs |
+| `adults/agreeing` | Lunch conversation; me too / me neither; So do I / Neither can I with the right helper verb |
+| `adults/advice` | A friend with a problem; should, ought to, had better, If I were you…; soft to strong advice |

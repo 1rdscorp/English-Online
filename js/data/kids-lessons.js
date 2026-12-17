@@ -30,6 +30,22 @@ EO.shapeSVG = {
 
 EO.ERASER_SVG = S('<g transform="rotate(-20 50 50)"><rect x="14" y="34" width="72" height="32" rx="6" fill="#FD79A8"/><rect x="58" y="34" width="28" height="32" rx="6" fill="#74B9FF"/><rect x="58" y="34" width="6" height="32" fill="#0984E3"/></g>');
 
+/* Stage 3 pictures: number badges, calendar pages, and "where is the ball?" scenes. */
+EO.numSVG = (n, color) => S(`<circle cx="50" cy="50" r="44" fill="${color || '#74B9FF'}"/><circle cx="50" cy="50" r="36" fill="#fff" opacity=".25"/><text x="50" y="${String(n).length > 2 ? 62 : 66}" text-anchor="middle" font-family="Fredoka, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="${String(n).length > 2 ? 34 : 46}" fill="#fff">${n}</text>`);
+EO.calSVG = (label, color) => S(`<rect x="12" y="16" width="76" height="72" rx="10" fill="#fff" stroke="#DFE6EE" stroke-width="3"/><rect x="12" y="16" width="76" height="24" rx="10" fill="${color}"/><rect x="12" y="30" width="76" height="10" fill="${color}"/><rect x="30" y="8" width="6" height="16" rx="3" fill="#636E72"/><rect x="64" y="8" width="6" height="16" rx="3" fill="#636E72"/><text x="50" y="74" text-anchor="middle" font-family="Fredoka, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="26" fill="${color}">${label}</text>`);
+const BALL = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FF6B6B"/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .3}" fill="#fff" opacity=".6"/>`;
+const BOX = (x, y, w, h) => `<polygon points="${x},${y} ${x + 10},${y - 9} ${x + w + 10},${y - 9} ${x + w},${y}" fill="#E0A458"/><polygon points="${x + w},${y} ${x + w + 10},${y - 9} ${x + w + 10},${y + h - 9} ${x + w},${y + h}" fill="#B9783A"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#D18F4B"/>`;
+const TABLE = `<rect x="8" y="34" width="84" height="9" rx="3" fill="#8D6E63"/><rect x="14" y="43" width="7" height="48" fill="#6D4C41"/><rect x="79" y="43" width="7" height="48" fill="#6D4C41"/>`;
+EO.whereSVG = {
+  in:         S(`<polygon points="22,50 32,40 82,40 72,50" fill="#8C5A2B"/>${BALL(52, 46, 13)}<rect x="22" y="50" width="50" height="40" fill="#D18F4B"/><polygon points="72,50 82,40 82,80 72,90" fill="#B9783A"/><polygon points="22,50 10,36 32,40" fill="#E0A458"/><polygon points="72,50 92,44 82,40" fill="#E0A458"/>`),
+  on:         S(`${BOX(20, 52, 52, 38)}${BALL(48, 30, 13)}`),
+  under:      S(`${TABLE}${BALL(50, 78, 13)}`),
+  'next to':  S(`${BOX(10, 50, 44, 40)}${BALL(78, 76, 14)}`),
+  behind:     S(`${BALL(70, 50, 16)}${BOX(16, 42, 52, 48)}`),
+  'in front of': S(`${BOX(22, 30, 52, 46)}${BALL(46, 76, 16)}`)
+};
+EO.svgPic = svg => `<span class="pic svgpic">${svg}</span>`;
+
 EO.kidsLessons = [
   /* ------------------------------------------------------------------ */
   {
@@ -624,6 +640,305 @@ EO.kidsLessons = [
       { type: 'fill', pic: '✏️', sentence: 'Can I ___ a pencil, please?', options: ['borrow', 'eat', 'wear'], answer: 'borrow' },
       { type: 'spell', word: 'book', pic: '📕', extra: 1 },
       { type: 'order', title: 'Build the sentence', words: ['Open', 'your', 'book,', 'please'] }
+    ]
+  },
+
+  /* ================== STAGE 3 · Explorer ================== */
+  {
+    id: 'numbers-100', title: 'Numbers 11–100', icon: '💯', character: 'max', level: 'Explorer',
+    video: null,
+    intro: "You can count to ten. Now let's count all the way to one hundred!",
+    sections: [
+      {
+        type: 'vocab', title: 'Eleven to Twenty',
+        items: [
+          { word: 'eleven',    svg: EO.numSVG(11, '#FF6B6B'), sentence: 'Eleven players on a soccer team. ⚽' },
+          { word: 'twelve',    svg: EO.numSVG(12, '#E17055'), sentence: 'Twelve eggs in a carton. 🥚' },
+          { word: 'thirteen',  svg: EO.numSVG(13, '#FDCB6E'), sentence: 'thir-TEEN' },
+          { word: 'fourteen',  svg: EO.numSVG(14, '#00B894'), sentence: 'four-TEEN' },
+          { word: 'fifteen',   svg: EO.numSVG(15, '#00CEC9'), sentence: 'fif-TEEN' },
+          { word: 'sixteen',   svg: EO.numSVG(16, '#0984E3'), sentence: 'six-TEEN' },
+          { word: 'seventeen', svg: EO.numSVG(17, '#6C5CE7'), sentence: 'seven-TEEN' },
+          { word: 'eighteen',  svg: EO.numSVG(18, '#A29BFE'), sentence: 'eigh-TEEN' },
+          { word: 'nineteen',  svg: EO.numSVG(19, '#FD79A8'), sentence: 'nine-TEEN' },
+          { word: 'twenty',    svg: EO.numSVG(20, '#E84393'), sentence: 'Twenty fingers and toes! 🖐️🖐️🦶🦶' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'Count by Tens',
+        items: [
+          { word: 'thirty',      svg: EO.numSVG(30, '#FF6B6B'), sentence: 'THIR-ty' },
+          { word: 'forty',       svg: EO.numSVG(40, '#E17055'), sentence: 'No “u”! four → forty' },
+          { word: 'fifty',       svg: EO.numSVG(50, '#00B894'), sentence: 'There are fifty states in the U.S.A. 🇺🇸' },
+          { word: 'sixty',       svg: EO.numSVG(60, '#00CEC9'), sentence: 'Sixty minutes in an hour. ⏰' },
+          { word: 'seventy',     svg: EO.numSVG(70, '#0984E3'), sentence: 'SEV-en-ty' },
+          { word: 'eighty',      svg: EO.numSVG(80, '#6C5CE7'), sentence: 'EIGH-ty' },
+          { word: 'ninety',      svg: EO.numSVG(90, '#A29BFE'), sentence: 'NINE-ty' },
+          { word: 'one hundred', svg: EO.numSVG(100, '#FD79A8'), sentence: 'One hundred! 💯' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Max’s Number Tips',
+        html: '<b>13</b> thir<b>TEEN</b> 🆚 <b>30</b> <b>THIR</b>ty — listen for the strong part!<br>' +
+              'Put the numbers together: <b>21</b> = twenty-one, <b>35</b> = thirty-five, <b>99</b> = ninety-nine.<br>' +
+              '🇺🇸 Americans say <b>“one hundred”</b> or <b>“a hundred.”</b>'
+      },
+      {
+        type: 'song', title: 'Count by Tens',
+        lines: ['Ten, twenty, thirty, forty,', 'Count with me — it’s easy, shorty!', 'Fifty, sixty, seventy, eighty,', 'Ninety, one hundred — oh, we’re mighty!']
+      }
+    ],
+    exercises: [
+      { type: 'listen', say: 'thirteen', answer: '13', options: ['13', '30', '3'] },
+      { type: 'listen', say: 'forty', answer: '40', options: ['14', '40', '4'] },
+      { type: 'choice', q: '10 + 5 = ?', options: ['fifteen', 'fifty', 'five'], answer: 'fifteen' },
+      { type: 'choice', q: 'ten, twenty, thirty, ___', options: ['forty', 'fourteen', 'fifty'], answer: 'forty' },
+      { type: 'match', title: 'Match the number to the word', pairs: [['20', 'twenty'], ['50', 'fifty'], ['70', 'seventy'], ['100', 'one hundred']] },
+      { type: 'spell', word: 'forty', svg: EO.numSVG(40, '#E17055'), extra: 1 }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'toys', title: 'Toys & Play', icon: '🧸', character: 'zara', level: 'Explorer',
+    video: null,
+    intro: "I love to build things! What do YOU like to play with? Let's learn toy words.",
+    sections: [
+      {
+        type: 'vocab', title: 'My Toys',
+        items: [
+          { word: 'ball',       pic: '⚽', sentence: 'Kick the ball!' },
+          { word: 'teddy bear', pic: '🧸', sentence: 'I hug my teddy bear.' },
+          { word: 'kite',       pic: '🪁', sentence: 'My kite flies high.' },
+          { word: 'blocks',     pic: '🧱', sentence: 'I build a tower with blocks.' },
+          { word: 'robot',      pic: '🤖', sentence: 'My robot can walk.' },
+          { word: 'yo-yo',      pic: '🪀', sentence: 'Up and down goes the yo-yo.' },
+          { word: 'puzzle',     pic: '🧩', sentence: 'This puzzle is hard!' },
+          { word: 'toy car',    pic: '🚗', sentence: 'Vroom! My toy car is fast.' },
+          { word: 'bike',       pic: '🚲', sentence: 'I ride my bike to the park.' },
+          { word: 'video game', pic: '🎮', sentence: 'Let’s play a video game!' }
+        ]
+      },
+      {
+        type: 'tip', title: 'I Like… / I Don’t Like…',
+        html: '👍 <i>“I <b>like</b> puzzles.”</i> &nbsp; 👎 <i>“I <b>don’t like</b> spiders.”</i><br>' +
+              '❓ <i>“<b>Do you like</b> robots?”</i> — <i>“Yes, I do!”</i> / <i>“No, I don’t.”</i><br>' +
+              'Ask a friend: <i>“Do you want to play?”</i> 🤝'
+      },
+      {
+        type: 'dialogue', title: 'Let’s Play!',
+        lines: [
+          { who: 'zara', text: 'Hi, Max! Do you want to play?' },
+          { who: 'max',  text: 'Sure! Do you like puzzles?' },
+          { who: 'zara', text: 'No, I don’t. I like blocks! I can build a castle.' },
+          { who: 'max',  text: 'Cool! I like blocks too. Let’s build together!' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'Do you like kites? 👍', options: ['Yes, I do!', 'Yes, I like.', 'Yes, I am.'], answer: 'Yes, I do!' },
+      { type: 'fill', pic: '🕷️👎', sentence: 'I ___ like spiders.', options: ['don’t', 'doesn’t', 'not'], answer: 'don’t' },
+      { type: 'fill', pic: '🧩👍', sentence: 'I ___ puzzles.', options: ['like', 'likes', 'liking'], answer: 'like' },
+      { type: 'match', title: 'Match the toys', pairs: [['🪁', 'kite'], ['🤖', 'robot'], ['🧸', 'teddy bear'], ['🚲', 'bike']] },
+      { type: 'spell', word: 'ball', pic: '⚽', extra: 2 },
+      { type: 'order', title: 'Build the question', words: ['Do', 'you', 'want', 'to', 'play?'] }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'house', title: 'My House', icon: '🏠', character: 'jelly', level: 'Explorer',
+    video: null,
+    intro: "Welcome to my house! Let's walk through the rooms together.",
+    sections: [
+      {
+        type: 'vocab', title: 'Rooms and Places',
+        items: [
+          { word: 'bedroom',     pic: '🛏️', sentence: 'I sleep in my bedroom.' },
+          { word: 'bathroom',    pic: '🛁', sentence: 'I take a bath in the bathroom.' },
+          { word: 'kitchen',     pic: '🍳', sentence: 'Dad cooks in the kitchen.' },
+          { word: 'living room', pic: '🛋️', sentence: 'We watch TV in the living room.' },
+          { word: 'dining room', pic: '🍽️', sentence: 'We eat dinner in the dining room.' },
+          { word: 'yard',        pic: '🌳', sentence: 'I play in the backyard.' },
+          { word: 'garage',      pic: '🚙', sentence: 'The car is in the garage.' },
+          { word: 'door',        pic: '🚪', sentence: 'Please close the door.' },
+          { word: 'window',      pic: '🪟', sentence: 'Look out the window!' }
+        ]
+      },
+      {
+        type: 'tip', title: 'American English Tip',
+        html: 'In America, the grass around a house is the <b>yard</b> 🌳 — the <b>front yard</b> and the <b>backyard</b>.<br>' +
+              'Need the toilet? Ask politely: <i>“Where’s the <b>bathroom</b>, please?”</i> 🚻<br>' +
+              'Many families live in a <b>house</b> 🏠 or an <b>apartment</b> 🏢.'
+      },
+      {
+        type: 'song', title: 'Room Rhyme',
+        lines: ['In the kitchen, we cook and eat,', 'In the bedroom, I rest my feet,', 'In the bathroom, splash, splash, splash,', 'In the yard, I run and dash!']
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'Where do you sleep? 😴', options: ['in the bedroom', 'in the garage', 'in the kitchen'], answer: 'in the bedroom' },
+      { type: 'choice', q: 'Where is the car? 🚙', options: ['in the garage', 'in the bathroom', 'in the bedroom'], answer: 'in the garage' },
+      { type: 'fill', pic: '🍳', sentence: 'We cook in the ___.', options: ['kitchen', 'yard', 'bedroom'], answer: 'kitchen' },
+      { type: 'match', title: 'Match the room', pairs: [['🛁', 'bathroom'], ['🛋️', 'living room'], ['🌳', 'yard'], ['🍽️', 'dining room']] },
+      { type: 'order', title: 'Ask politely', words: ['Where’s', 'the', 'bathroom,', 'please?'] }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'actions', title: 'I Can Move! (Action Words)', icon: '🏃', character: 'rory', level: 'Explorer',
+    video: null,
+    intro: "ROAR! I can run and I can jump! What can you do? Let's learn action words.",
+    sections: [
+      {
+        type: 'vocab', title: 'Action Words',
+        items: [
+          { word: 'run',         pic: '🏃', sentence: 'I can run fast!' },
+          { word: 'jump',        pic: '🦘', sentence: 'A kangaroo can jump high.' },
+          { word: 'swim',        pic: '🏊', sentence: 'I can swim in the pool.' },
+          { word: 'dance',       pic: '💃', sentence: 'Let’s dance to the music!' },
+          { word: 'sing',        pic: '🎤', sentence: 'I can sing a song.' },
+          { word: 'climb',       pic: '🧗', sentence: 'She can climb the wall.' },
+          { word: 'ride a bike', pic: '🚴', sentence: 'I can ride a bike.' },
+          { word: 'read',        pic: '📖', sentence: 'I can read a book.' },
+          { word: 'draw',        pic: '🖍️', sentence: 'I can draw a dinosaur!' },
+          { word: 'fly',         pic: '🦅', sentence: 'Birds can fly. I can’t fly!' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Can and Can’t',
+        html: '👍 <i>“I <b>can</b> swim.”</i> &nbsp; 👎 <i>“I <b>can’t</b> fly.”</i> (can’t = can not)<br>' +
+              '❓ <i>“<b>Can you</b> jump?”</i> — <i>“Yes, I can!”</i> / <i>“No, I can’t.”</i><br>' +
+              'Rory says: <i>“I can run, but I can’t swim!”</i> 🦖'
+      },
+      {
+        type: 'dialogue', title: 'What Can You Do?',
+        lines: [
+          { who: 'rory',  text: 'Jelly, can you swim?' },
+          { who: 'jelly', text: 'Yes, I can! I live in the ocean!' },
+          { who: 'rory',  text: 'Can you run?' },
+          { who: 'jelly', text: 'No, I can’t. I don’t have legs! Can you swim, Rory?' },
+          { who: 'rory',  text: 'No, I can’t. But I can jump! Look!' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'Can a fish swim? 🐟', options: ['Yes, it can.', 'No, it can’t.'], answer: 'Yes, it can.' },
+      { type: 'choice', q: 'Can a dog fly? 🐶', options: ['No, it can’t.', 'Yes, it can.'], answer: 'No, it can’t.' },
+      { type: 'fill', pic: '🚴👍', sentence: 'I ___ ride a bike.', options: ['can', 'can’t', 'am'], answer: 'can' },
+      { type: 'match', title: 'Match the action', pairs: [['🏊', 'swim'], ['💃', 'dance'], ['🧗', 'climb'], ['🎤', 'sing']] },
+      { type: 'spell', word: 'jump', pic: '🦘', extra: 2 },
+      { type: 'order', title: 'Build the sentence', words: ['I', 'can', 'jump', 'high!'] }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'where-is-it', title: 'Where Is It? (in, on, under)', icon: '📦', character: 'max', level: 'Explorer',
+    video: null,
+    intro: "Where is my red ball? Help me find it! Let's learn in, on, under and more.",
+    sections: [
+      {
+        type: 'vocab', title: 'Where Is the Ball?',
+        items: [
+          { word: 'in',          svg: EO.whereSVG.in,             sentence: 'The ball is in the box.' },
+          { word: 'on',          svg: EO.whereSVG.on,             sentence: 'The ball is on the box.' },
+          { word: 'under',       svg: EO.whereSVG.under,          sentence: 'The ball is under the table.' },
+          { word: 'next to',     svg: EO.whereSVG['next to'],     sentence: 'The ball is next to the box.' },
+          { word: 'behind',      svg: EO.whereSVG.behind,         sentence: 'The ball is behind the box.' },
+          { word: 'in front of', svg: EO.whereSVG['in front of'], sentence: 'The ball is in front of the box.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Ask and Answer',
+        html: '❓ <i>“<b>Where is</b> the cat?”</i> — <i>“<b>It’s under</b> the bed.”</i> 🐱🛏️<br>' +
+              '❓ <i>“<b>Where are</b> my shoes?”</i> — <i>“<b>They’re next to</b> the door.”</i> 👟🚪'
+      },
+      {
+        type: 'dialogue', title: 'Lost and Found',
+        lines: [
+          { who: 'max',  text: 'Zara, where is my backpack?' },
+          { who: 'zara', text: 'Is it under your bed?' },
+          { who: 'max',  text: 'No, it isn’t.' },
+          { who: 'zara', text: 'Look! It’s behind the door!' },
+          { who: 'max',  text: 'Yay! Thank you, Zara!' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', pic: EO.svgPic(EO.whereSVG.under), q: 'Where is the ball?', options: ['under the table', 'on the table', 'in the table'], answer: 'under the table' },
+      { type: 'choice', pic: EO.svgPic(EO.whereSVG.in), q: 'Where is the ball?', options: ['in the box', 'next to the box', 'under the box'], answer: 'in the box' },
+      { type: 'choice', pic: EO.svgPic(EO.whereSVG['next to']), q: 'Where is the ball?', options: ['next to the box', 'on the box', 'in the box'], answer: 'next to the box' },
+      { type: 'fill', pic: '🐱🛏️', sentence: 'The cat is ___ the bed. (It’s hiding below it!)', options: ['under', 'on', 'in'], answer: 'under' },
+      { type: 'order', title: 'Build the answer', words: ['It’s', 'on', 'the', 'box.'] }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'calendar', title: 'Days, Months & Holidays', icon: '📅', character: 'jelly', level: 'Explorer',
+    video: null, autoMode: 'text',
+    intro: "What day is it today? Let's learn the days, the months, and fun American holidays!",
+    sections: [
+      {
+        type: 'vocab', title: 'Days of the Week',
+        items: [
+          { word: 'Sunday',    svg: EO.calSVG('SUN', '#FF6B6B'), sentence: 'On Sunday, I rest with my family.' },
+          { word: 'Monday',    svg: EO.calSVG('MON', '#E17055'), sentence: 'On Monday, I go to school.' },
+          { word: 'Tuesday',   svg: EO.calSVG('TUE', '#E1A800'), sentence: 'On Tuesday, I have art class.' },
+          { word: 'Wednesday', svg: EO.calSVG('WED', '#00B894'), sentence: 'Wednesday — say “WENZ-day.”' },
+          { word: 'Thursday',  svg: EO.calSVG('THU', '#0984E3'), sentence: 'On Thursday, I go swimming.' },
+          { word: 'Friday',    svg: EO.calSVG('FRI', '#6C5CE7'), sentence: 'Friday is pizza night! 🍕' },
+          { word: 'Saturday',  svg: EO.calSVG('SAT', '#E84393'), sentence: 'On Saturday, I play in the park.' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'Months of the Year',
+        items: [
+          { word: 'January',   pic: '⛄', sentence: 'A new year begins!' },
+          { word: 'February',  pic: '💝', sentence: 'The shortest month.' },
+          { word: 'March',     pic: '🍀', sentence: 'Spring starts in March.' },
+          { word: 'April',     pic: '🌧️', sentence: 'April showers bring May flowers.' },
+          { word: 'May',       pic: '🌷', sentence: 'Flowers grow in May.' },
+          { word: 'June',      pic: '☀️', sentence: 'School is out! Summer vacation!' },
+          { word: 'July',      pic: '🎆', sentence: 'Fireworks on July 4th!' },
+          { word: 'August',    pic: '🏖️', sentence: 'A hot month for the beach.' },
+          { word: 'September', pic: '🎒', sentence: 'Back to school!' },
+          { word: 'October',   pic: '🎃', sentence: 'Pumpkins and Halloween!' },
+          { word: 'November',  pic: '🦃', sentence: 'Thanksgiving dinner!' },
+          { word: 'December',  pic: '🎄', sentence: 'Winter holidays!' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'American Holidays',
+        items: [
+          { word: 'New Year’s Day',    pic: '🎉', sentence: 'January 1st — Happy New Year!' },
+          { word: 'Valentine’s Day',   pic: '💌', sentence: 'February 14th — give a card to a friend.' },
+          { word: 'Fourth of July',    pic: '🎆', sentence: 'July 4th — America’s birthday! Fireworks!' },
+          { word: 'Halloween',         pic: '🎃', sentence: 'October 31st — trick or treat!' },
+          { word: 'Thanksgiving',      pic: '🦃', sentence: 'In November — turkey and pumpkin pie with family.' },
+          { word: 'Christmas',         pic: '🎄', sentence: 'December 25th — presents under the tree.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Calendar Tips',
+        html: 'Days and months always start with a <b>BIG letter</b>: <b>M</b>onday, <b>J</b>uly.<br>' +
+              '🇺🇸 Americans write the <b>month first</b>: <b>7/4</b> = July 4th. We say <i>“July fourth.”</i><br>' +
+              '❓ <i>“What day is it today?”</i> — <i>“It’s Friday!”</i> &nbsp; ❓ <i>“When is your birthday?”</i> — <i>“It’s in May.”</i> 🎂'
+      },
+      {
+        type: 'song', title: 'The Days Song',
+        lines: ['Sunday, Monday, Tuesday too,', 'Wednesday, Thursday — just for you!', 'Friday, Saturday, that’s the end,', 'Seven days — let’s sing again!']
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'What day comes after Monday?', options: ['Tuesday', 'Sunday', 'Friday'], answer: 'Tuesday' },
+      { type: 'choice', q: 'When is Halloween? 🎃', options: ['October 31st', 'July 4th', 'December 25th'], answer: 'October 31st' },
+      { type: 'fill', sentence: 'Today is ___. Tomorrow is Saturday.', options: ['Friday', 'Sunday', 'Monday'], answer: 'Friday' },
+      { type: 'choice', q: 'In America, the date 7/4 means…', options: ['July 4th', 'April 7th'], answer: 'July 4th' },
+      { type: 'match', title: 'Match the holiday', pairs: [['🦃', 'Thanksgiving'], ['🎃', 'Halloween'], ['🎄', 'Christmas'], ['🎆', 'Fourth of July']] },
+      { type: 'order', title: 'Build the question', words: ['What', 'day', 'is', 'it', 'today?'] }
     ]
   }
 ];

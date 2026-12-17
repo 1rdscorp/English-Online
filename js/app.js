@@ -13,6 +13,9 @@
  *   #/games                 games
  *   #/games/<id>            one game
  *   #/videos                video plan / video library
+ *   #/print/<kids|adults>/<id>   printable worksheet (also #/print/kids/alphabet)
+ *   #/certificates          certificates and progress
+ *   #/certificate/<id>      one printable certificate
  */
 (function () {
   const U = EO.util;
@@ -102,12 +105,13 @@
         <span><strong>The Alphabet</strong><br><small>Tap the letters, hear the sounds, trace them, and play ABC games!</small></span>
         ${U.starsHTML(EO.progress.stars('kids-alphabet'))}
       </a>
-      ${groupByLevel(EO.kidsLessons, { Starter: '🌟 First Words', Phonics: '🔤 Phonics', Reading: '📖 Reading' })
+      ${groupByLevel(EO.kidsLessons, { Starter: '🌟 First Words', Phonics: '🔤 Phonics', Reading: '📖 Reading', Explorer: '🚀 Explorer' })
         .map(([lvl, ls]) => `<h2 class="section-title">${U.esc(lvl)}</h2>
         <div class="lesson-grid">${ls.map(l => lessonCard('kids', l)).join('')}</div>`).join('')}
       <div class="row center gap-top">
         <a class="btn big" href="#/quizzes">📝 Kids quizzes</a>
         <a class="btn big" href="#/games">🎮 Games</a>
+        <a class="btn big" href="#/certificates">🏆 My certificates</a>
       </div>`;
   }
 
@@ -136,7 +140,7 @@
       ${Object.entries(levels).map(([lvl, ls]) => `
         <h2 class="section-title">${U.esc(lvl)}</h2>
         <div class="lesson-grid">${ls.map(l => lessonCard('adults', l)).join('')}</div>`).join('')}
-      <div class="row center gap-top"><a class="btn big" href="#/quizzes">📝 Adult quizzes</a></div>`;
+      <div class="row center gap-top"><a class="btn big" href="#/quizzes">📝 Adult quizzes</a><a class="btn big" href="#/certificates">🎓 My certificates</a></div>`;
   }
 
   /* ---------------- ONE LESSON ---------------- */
@@ -200,6 +204,11 @@
         <div><h2>Speaking practice</h2><p>Say the ${aud === 'kids' ? 'words' : 'phrases'} out loud${EO.listen.supported ? ' — the microphone checks your pronunciation!' : ' — listen and repeat.'}</p></div>
         <a class="btn big" href="#/${aud}/lesson/${l.id}/speak">Speak ➜</a>
       </section>
+      <section class="practice-cta print-cta">
+        <span class="l-ico big">🖨️</span>
+        <div><h2>Printable worksheet</h2><p>${aud === 'kids' ? 'Trace, match, and draw on paper — great for home or class.' : 'Practice on paper, with an answer key for teachers.'}</p></div>
+        <a class="btn big" href="#/print/${aud}/${l.id}">Worksheet ➜</a>
+      </section>
       <div class="row between gap-top">
         <a class="btn" href="#/${aud}">← All lessons</a>
         ${next ? `<a class="btn" href="#/${aud}/lesson/${next.id}">Next: ${U.esc(next.title)} →</a>` : ''}
@@ -237,7 +246,7 @@
       character: l.character, kids: aud === 'kids',
       backHref: `#/${aud}`, backLabel: 'More lessons',
       onRestart: () => lessonPractice(aud, id),
-      onFinish: (c, t, stars) => { EO.progress.setStars(`${aud}-${l.id}`, stars); updateStarCount(); }
+      onFinish: (c, t, stars) => { EO.progress.setStars(`${aud}-${l.id}`, stars); updateStarCount(); EO.certs.announce(app.querySelector('.ex-host .results')); }
     });
   }
 
@@ -291,7 +300,7 @@
         <div><h2>ABC Games!</h2><p>Listen and find letters, and match big and small letters.</p></div>
         <a class="btn primary big" href="#/kids/alphabet/practice">Play ➜</a>
       </section>
-      <div class="row center gap-top"><a class="btn big" href="#/games/dino-catch">🦖 Play Rory’s Egg Catch</a></div>`;
+      <div class="row center gap-top"><a class="btn big" href="#/games/dino-catch">🦖 Play Rory’s Egg Catch</a><a class="btn big" href="#/print/kids/alphabet">🖨️ ABC worksheet</a></div>`;
 
     const panel = app.querySelector('.abc-panel');
     const tiles = [...app.querySelectorAll('.abc-tile')];
@@ -408,7 +417,7 @@
     EO.exercises.run(app.querySelector('.ex-host'), qs, {
       character: 'rory', kids: true, backHref: '#/kids/alphabet', backLabel: 'Back to the alphabet',
       onRestart: alphabetPractice,
-      onFinish: (c, t, stars) => { EO.progress.setStars('kids-alphabet', stars); updateStarCount(); }
+      onFinish: (c, t, stars) => { EO.progress.setStars('kids-alphabet', stars); updateStarCount(); EO.certs.announce(app.querySelector('.ex-host .results')); }
     });
   }
 
@@ -449,7 +458,7 @@
       character: q.character, kids,
       backHref: '#/quizzes', backLabel: 'All quizzes',
       onRestart: () => quizPage(id),
-      onFinish: (c, t, stars) => { EO.progress.setStars(q.id, stars); updateStarCount(); }
+      onFinish: (c, t, stars) => { EO.progress.setStars(q.id, stars); updateStarCount(); EO.certs.announce(app.querySelector('.ex-host .results')); }
     });
   }
 
@@ -507,6 +516,29 @@
       </table>`;
   }
 
+  /* ---------------- WORKSHEETS & CERTIFICATES ---------------- */
+  function worksheetPage(aud, id) {
+    setTheme(aud);
+    document.body.classList.add('printing-page');
+    if (aud === 'kids' && id === 'alphabet') {
+      return EO.worksheets.alphabet(app, crumbs([['Home', '#/'], ['Kids', '#/kids'], ['The Alphabet', '#/kids/alphabet'], ['Worksheet', '']]));
+    }
+    const l = lessonsFor(aud).find(x => x.id === id);
+    if (!l) return notFound();
+    EO.worksheets.lesson(app, aud, l, crumbs([['Home', '#/'], [aud === 'kids' ? 'Kids' : 'Adults', `#/${aud}`], [l.title, `#/${aud}/lesson/${l.id}`], ['Worksheet', '']]));
+  }
+
+  function certificatesPage() {
+    setTheme('quizzes');
+    EO.certs.page(app, crumbs([['Home', '#/'], ['Certificates', '']]));
+  }
+
+  function certificatePage(id) {
+    setTheme('quizzes');
+    document.body.classList.add('printing-page');
+    if (!EO.certs.certificate(app, id, crumbs([['Home', '#/'], ['Certificates', '#/certificates'], ['Certificate', '']]))) notFound();
+  }
+
   function notFound() {
     app.innerHTML = `<div class="center">${EO.charSays('rory', 'Oops! I can’t find that page.', 100)}<a class="btn primary big" href="#/">Go home</a></div>`;
   }
@@ -515,6 +547,7 @@
   function route() {
     if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
     if (window.speechSynthesis) speechSynthesis.cancel();
+    document.body.classList.remove('printing-page');
     const parts = (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean);
     const [a, b, c, d] = parts;
     if (!a) home();
@@ -530,6 +563,9 @@
     else if (a === 'games' && !b) gameList();
     else if (a === 'games' && b) gamePage(b);
     else if (a === 'videos') videosPage();
+    else if (a === 'print' && (b === 'kids' || b === 'adults') && c) worksheetPage(b, c);
+    else if (a === 'certificates') certificatesPage();
+    else if (a === 'certificate' && b) certificatePage(b);
     else notFound();
     updateStarCount();
     window.scrollTo(0, 0);
