@@ -10,6 +10,9 @@
  *   order         { words: [...in the correct order] }                   tap words to build a sentence
  *   match         { pairs: [[left, right], ...] }                        tap a left item, then its partner
  *   type          { q, answer: string | string[] }                      type the answer
+ *   spell         { word: 'cat', pic: '🐱' }                             tap letters to spell the word
+ *   say           { word, pic? }        say the word into the microphone (speech recognition);
+ *                                       without a microphone it becomes "listen and repeat"
  */
 window.EO = window.EO || {};
 
@@ -161,17 +164,27 @@ EO.exercises = (function () {
           setTimeout(() => EO.speech.say(info ? info.say : q.letter), 350);
           break;
         }
+        case 'spell':
         case 'order': {
-          const target = q.words.join(' ');
+          const spelling = q.type === 'spell';
+          const words = spelling ? q.word.split('') : q.words;
+          const joiner = spelling ? '' : ' ';
+          const target = words.join(joiner);
+          const extra = spelling
+            ? U.sample('abcdefghijklmnopqrstuvwxyz'.split('').filter(c => !words.includes(c)), q.extra != null ? q.extra : 2)
+            : (q.extra || []);
           let picked = [];
-          const pool = U.shuffle(q.words.map((w, i) => ({ w, i })));
-          shell(`<div class="ex-q"><p class="ex-label">${U.esc(q.title || 'Put the words in order')}</p></div>
-            <div class="order-line" aria-label="Your sentence"></div>
+          const pool = U.shuffle(words.concat(extra).map((w, i) => ({ w, i })));
+          const head = spelling
+            ? `<div class="ex-q"><p class="ex-label">${U.esc(q.title || 'Spell the word')}</p>${q.pic ? `<div class="ex-pic big">${U.picHTML(q)}</div>` : ''}<button class="btn-speak" data-say="${U.esc(q.word)}" aria-label="Listen">🔊</button></div>`
+            : `<div class="ex-q"><p class="ex-label">${U.esc(q.title || 'Put the words in order')}</p></div>`;
+          shell(`${head}
+            <div class="order-line ${spelling ? 'letters' : ''}" aria-label="Your answer"></div>
             <div class="order-pool"></div>`);
           const line = el.querySelector('.order-line'), poolEl = el.querySelector('.order-pool');
           const actions = el.querySelector('.ex-actions');
           function draw() {
-            line.innerHTML = picked.length ? picked.map(p => `<button class="word placed" data-i="${p.i}">${U.esc(p.w)}</button>`).join('') : '<span class="hint">Tap the words below…</span>';
+            line.innerHTML = picked.length ? picked.map(p => `<button class="word placed" data-i="${p.i}">${U.esc(p.w)}</button>`).join('') : `<span class="hint">Tap the ${spelling ? 'letters' : 'words'} below…</span>`;
             poolEl.innerHTML = pool.filter(p => !picked.includes(p)).map(p => `<button class="word" data-i="${p.i}">${U.esc(p.w)}</button>`).join('');
             line.querySelectorAll('.word').forEach(b => b.addEventListener('click', () => {
               picked = picked.filter(p => p.i !== +b.dataset.i); EO.sfx.pop(); draw();
@@ -179,10 +192,10 @@ EO.exercises = (function () {
             poolEl.querySelectorAll('.word').forEach(b => b.addEventListener('click', () => {
               picked.push(pool.find(p => p.i === +b.dataset.i)); EO.sfx.pop(); draw();
             }));
-            actions.innerHTML = picked.length === q.words.length ? '<button class="btn primary big check">Check ✔</button>' : '';
+            actions.innerHTML = picked.length === words.length ? '<button class="btn primary big check">Check ✔</button>' : '';
             const c = actions.querySelector('.check');
             if (c) c.addEventListener('click', () => {
-              const made = picked.map(p => p.w).join(' ');
+              const made = picked.map(p => p.w).join(joiner);
               const ok = made === target;
               line.classList.add(ok ? 'right' : 'wrong');
               line.querySelectorAll('.word').forEach(b => b.disabled = true);
@@ -191,6 +204,53 @@ EO.exercises = (function () {
             });
           }
           draw();
+          if (spelling) setTimeout(() => EO.speech.say(q.word), 350);
+          break;
+        }
+        case 'say': {
+          const target = q.word;
+          const canListen = EO.listen.supported;
+          shell(`<div class="ex-q"><p class="ex-label">${canListen ? 'Press the microphone and say the word' : 'Listen, then say it out loud'}</p>
+              ${q.pic || q.svg || q.img ? `<div class="ex-pic big">${U.picHTML(q)}</div>` : ''}
+              <h3 class="say-word">${U.esc(target)} ${speakBtn(target)}</h3></div>
+            <div class="say-zone"></div>`);
+          const zone = el.querySelector('.say-zone');
+          let tries = 0;
+          if (!canListen) {
+            zone.innerHTML = `<p class="muted">🔁 Say it 3 times. Then tap the button.</p>
+              <button class="btn primary big said">✔ I said it!</button>
+              <p class="muted small">🎤 Voice checking works in Chrome, Edge or Safari with a microphone.</p>`;
+            zone.querySelector('.said').addEventListener('click', e => { e.target.disabled = true; answered(true); });
+          } else {
+            const drawMic = (msg) => {
+              zone.innerHTML = `<button class="btn-mic" aria-label="Start speaking">🎤</button>
+                <p class="say-msg">${msg || 'Tap the microphone and speak.'}</p>
+                ${tries ? '<button class="btn say-skip">Skip ➜</button>' : ''}`;
+              zone.querySelector('.btn-mic').addEventListener('click', listen);
+              const sk = zone.querySelector('.say-skip');
+              if (sk) sk.addEventListener('click', () => { zone.innerHTML = ''; answered(false, target); });
+            };
+            const listen = () => {
+              const mic = zone.querySelector('.btn-mic');
+              mic.classList.add('on'); mic.disabled = true;
+              zone.querySelector('.say-msg').textContent = 'Listening… 👂';
+              EO.listen.once(target, res => {
+                tries++;
+                if (res.error) return drawMic(res.error);
+                if (res.ok) {
+                  zone.innerHTML = `<p class="say-msg good">I heard: “${U.esc(res.heard)}” ✔</p>`;
+                  answered(true);
+                } else if (tries >= 3) {
+                  zone.innerHTML = `<p class="say-msg">I heard: “${U.esc(res.heard || '…')}”</p>`;
+                  answered(false, target);
+                } else {
+                  drawMic(`I heard: “${U.esc(res.heard || '…')}”. Listen 🔊 and try again!`);
+                }
+              });
+            };
+            drawMic();
+          }
+          setTimeout(() => EO.speech.say(target), 300);
           break;
         }
         case 'match': {

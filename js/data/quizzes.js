@@ -58,6 +58,41 @@ EO.quizzes = [
     ]
   },
   {
+    id: 'q-phonics', audience: 'kids', title: 'Phonics & Sight Words Quiz', icon: '🔤', character: 'rory',
+    random: 8,
+    questions: [
+      { type: 'choice', pic: '🐶', q: 'd _ g — Which vowel is missing?', options: ['o', 'a', 'i'], answer: 'o' },
+      { type: 'choice', pic: '🛏️', q: 'b _ d — Which vowel is missing?', options: ['e', 'u', 'o'], answer: 'e' },
+      { type: 'choice', pic: '🚌', q: 'b _ s — Which vowel is missing?', options: ['u', 'a', 'e'], answer: 'u' },
+      { type: 'choice', q: 'Which word rhymes with hat?', options: ['cat', 'hot', 'hen'], answer: 'cat' },
+      { type: 'choice', q: 'Which word rhymes with log?', options: ['frog', 'leg', 'sun'], answer: 'frog' },
+      { type: 'choice', q: 'Which word rhymes with fun?', options: ['bun', 'fan', 'fin'], answer: 'bun' },
+      { type: 'spell', word: 'cat', pic: '🐱' },
+      { type: 'spell', word: 'sun', pic: '☀️' },
+      { type: 'spell', word: 'pig', pic: '🐷' },
+      { type: 'listen', say: 'like', answer: 'like', options: ['like', 'look', 'lake'] },
+      { type: 'listen', say: 'the', answer: 'the', options: ['the', 'they', 'then'] },
+      { type: 'listen', say: 'see', answer: 'see', options: ['see', 'she', 'sit'] },
+      { type: 'order', title: 'Read and build the sentence', words: ['I', 'can', 'see', 'you'] }
+    ]
+  },
+  {
+    id: 'q-my-world', audience: 'kids', title: 'Body, Clothes, Weather & Feelings', icon: '🌦️', character: 'jelly',
+    random: 8,
+    questions: [
+      { type: 'choice', q: 'I smell with my…', options: ['👃 nose', '👂 ears', '✋ hand'], answer: '👃 nose' },
+      { type: 'choice', q: 'One tooth, many…', options: ['teeth', 'tooths', 'teeths'], answer: 'teeth' },
+      { type: 'choice', q: 'Americans call 👟 …', options: ['sneakers', 'trainers'], answer: 'sneakers' },
+      { type: 'choice', q: 'It’s cold. ❄️ Put on your…', options: ['🧤 gloves', '🩳 shorts', '👗 dress'], answer: '🧤 gloves' },
+      { type: 'choice', q: '☀️ What’s the weather like?', options: ['It’s sunny.', 'It’s snowy.', 'It’s rainy.'], answer: 'It’s sunny.' },
+      { type: 'choice', q: '🍂 What season is it?', options: ['fall', 'spring', 'summer'], answer: 'fall' },
+      { type: 'choice', q: '😢 How does he feel?', options: ['sad', 'happy', 'silly'], answer: 'sad' },
+      { type: 'choice', q: 'Oops, a mistake! Americans use an…', options: ['eraser', 'rubber'], answer: 'eraser' },
+      { type: 'match', title: 'Match the feelings', pairs: [['😴', 'tired'], ['😠', 'angry'], ['🤩', 'excited'], ['🤒', 'sick']] },
+      { type: 'match', title: 'Match the school things', pairs: [['✏️', 'pencil'], ['🎒', 'backpack'], ['✂️', 'scissors'], ['📏', 'ruler']] }
+    ]
+  },
+  {
     id: 'q-kids-mega', audience: 'kids', title: 'Super Kids Challenge', icon: '🏆', character: 'zara',
     random: 10, fromLessons: 'kids',
     questions: []
@@ -108,9 +143,43 @@ EO.quizzes = [
       { type: 'choice', q: 'You live on the 10th floor. You take the…', options: ['elevator', 'lift'], answer: 'elevator' },
       { type: 'choice', q: 'Americans put ___ in their cars.', options: ['gas', 'petrol'], answer: 'gas' },
       { type: 'choice', q: 'In the U.S., the season after summer is…', options: ['fall', 'spring'], answer: 'fall' },
-      { type: 'choice', q: 'People walk on the…', options: ['sidewalk', 'pavement (US)'], answer: 'sidewalk' },
+      { type: 'choice', q: 'In American English, people walk next to the street on the…', options: ['sidewalk', 'pavement'], answer: 'sidewalk' },
       { type: 'match', title: 'Match American → British', pairs: [['vacation', 'holiday'], ['truck', 'lorry'], ['cookie', 'biscuit'], ['trash', 'rubbish']] },
       { type: 'type', q: 'American English for the British word “flat” (a home):', answer: 'apartment' }
+    ]
+  },
+  {
+    id: 'q-social', audience: 'adults', title: 'Social English: Invitations, Jobs, Food', icon: '🥂',
+    random: 10,
+    questions: [
+      { type: 'choice', q: 'Most polite invitation:', options: ['Would you like to join us for dinner?', 'You come to dinner.', 'Dinner, you want?'], answer: 'Would you like to join us for dinner?' },
+      { type: 'choice', q: 'A friend invites you, but you’re busy. You say…', options: ['I’d love to, but I have plans. Maybe another time?', 'No, I don’t like you.', 'Yes, I can’t.'], answer: 'I’d love to, but I have plans. Maybe another time?' },
+      { type: 'fill', sentence: 'Let’s ___ lunch tomorrow!', options: ['grab', 'to grab', 'grabbing'], answer: 'grab' },
+      { type: 'fill', sentence: 'How ___ money do you have?', options: ['much', 'many'], answer: 'much' },
+      { type: 'fill', sentence: 'Are there ___ apples left?', options: ['any', 'much', 'a'], answer: 'any' },
+      { type: 'choice', q: 'A gallon of milk is about…', options: ['3.8 liters', '1 liter', '10 liters'], answer: '3.8 liters' },
+      { type: 'fill', sentence: 'He’s ___ accountant.', options: ['an', 'a', '—'], answer: 'an' },
+      { type: 'fill', sentence: 'She works ___ a big tech company.', options: ['for', 'at the', 'on'], answer: 'for' },
+      { type: 'fill', sentence: 'This is ___ movie I’ve ever seen!', options: ['the best', 'the better', 'best'], answer: 'the best' },
+      { type: 'fill', sentence: 'Chicago is colder ___ Miami.', options: ['than', 'that', 'then'], answer: 'than' },
+      { type: 'type', q: 'Write the superlative of “happy”: the ___', answer: ['happiest', 'the happiest'] }
+    ]
+  },
+  {
+    id: 'q-life-us', audience: 'adults', title: 'Life in the U.S.: Health, Home, Phone, Transportation', icon: '🗽',
+    random: 10,
+    questions: [
+      { type: 'choice', q: 'For a medical emergency in the U.S., call…', options: ['911', '999', '411'], answer: '911' },
+      { type: 'choice', q: 'You have a small problem, and your doctor’s office is closed. You can go to…', options: ['urgent care', 'the post office', 'a bank'], answer: 'urgent care' },
+      { type: 'fill', sentence: 'You look tired. You ___ get some rest.', options: ['should', 'shouldn’t', 'should to'], answer: 'should' },
+      { type: 'fill', sentence: 'I live ___ Chicago, ___ Maple Avenue.', options: ['in … on', 'on … in', 'at … in'], answer: 'in … on' },
+      { type: 'choice', q: 'In a U.S. address, “TX 78701” shows the state and the…', options: ['ZIP code', 'area code', 'apartment'], answer: 'ZIP code' },
+      { type: 'choice', q: 'On the phone, “Hold on a second” means…', options: ['Please wait', 'Hang up', 'Call back tomorrow'], answer: 'Please wait' },
+      { type: 'choice', q: 'Can’t make it Monday? You need to…', options: ['reschedule', 'remind', 'repeat'], answer: 'reschedule' },
+      { type: 'fill', sentence: 'You ___ smoke on the train. It’s not allowed.', options: ['can’t', 'don’t have to', 'can'], answer: 'can’t' },
+      { type: 'choice', q: 'An American “round-trip ticket” is a British…', options: ['return ticket', 'single ticket'], answer: 'return ticket' },
+      { type: 'choice', q: 'What does a YIELD sign mean?', options: ['Let other traffic go first', 'No parking', 'One way'], answer: 'Let other traffic go first' },
+      { type: 'type', q: 'American English for “taxi” (3 letters):', answer: 'cab' }
     ]
   },
   {

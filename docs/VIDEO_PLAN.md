@@ -39,6 +39,14 @@ That's it. The video replaces the placeholder automatically.
 | `kids/food` | Max's lunchbox; I like / I don't like; American food words (cookie, French fries, candy) |
 | `kids/shapes` | Zara builds things with shapes; find shapes around the house |
 | `kids/opposites` | Rory shows big/small, fast/slow, hot/cold with dinosaurs and animals |
+| `kids/short-vowels` | Rory says each short vowel slowly (c-a-t), mouth close-ups, the vowel chant |
+| `kids/word-families` | Jelly Jo builds rhyming words (c+at, h+at, b+at); rhyme-time song |
+| `kids/sight-words` | Max flashes sight words fast, then reads short sentences with them |
+| `kids/body` | Zara leads "Head, Shoulders, Knees and Toes" with actions; foot/feet, tooth/teeth |
+| `kids/clothes` | Jelly Jo gets dressed for each season; pants and sneakers (American words) |
+| `kids/weather` | Rory's weather report for each season; "What's the weather like?"; °F |
+| `kids/feelings` | Faces game: Zara shows a feeling, kids copy it and say the word |
+| `kids/school` | Max empties his backpack; classroom phrases; eraser, recess, first grade |
 
 ### Adults
 | File / key | Outline |
@@ -48,9 +56,17 @@ That's it. The video replaces the placeholder automatically.
 | `adults/to-be` | am/is/are; contractions; negatives; yes/no questions with short answers |
 | `adults/time-dates` | Clock times; a.m./p.m.; quarter after/to; month/day/year format; on/in/at |
 | `adults/shopping` | Coins (penny, nickel, dime, quarter); saying prices; store phrases; sales tax |
+| `adults/invitations` | Weekend barbecue invitation; would you like / let's; saying no politely; rain check, potluck |
+| `adults/food-offers` | Grocery store walk-through (dozen, gallon, pound); countable vs. uncountable; some/any; much/many |
+| `adults/jobs` | Interviews with people at work; a/an with jobs; work at / for / in; gender-neutral job names |
+| `adults/comparing` | Comparing U.S. cities and products; -er/-est, more/most, better/worse; giving opinions |
 | `adults/restaurant` | Coffee-shop order; "Can I get…?"; for here or to go; the check; tipping 15–20% |
 | `adults/daily-routine` | A day in the life; present simple with -s; do/does; frequency words |
 | `adults/present-continuous` | Phone call scene; now vs. usually; -ing spelling rules; verbs not used in -ing |
 | `adults/directions` | Map walk-through; blocks, intersections, take a left; asking politely |
+| `adults/health` | Doctor's office role-play; symptoms; should/shouldn't; pharmacy, insurance card, urgent care, 911 |
+| `adults/home` | Apartment tour; prepositions of place; writing an American address (ZIP code); first floor = ground floor |
+| `adults/phone` | Calling a dentist's office; phone phrases; saying phone numbers ("oh"); rescheduling |
+| `adults/transport` | Riding a city bus and subway; tickets and fares; U.S. road signs (STOP, YIELD); can't / have to / don't have to |
 | `adults/past-simple` | Monday morning conversation; -ed pronunciation (/t/ /d/ /ɪd/); irregular verbs; did/didn't |
 | `adults/us-vs-uk` | Side-by-side words and spellings; American grammar habits (gotten, on the weekend, through) |

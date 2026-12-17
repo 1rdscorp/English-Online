@@ -102,18 +102,30 @@
         <span><strong>The Alphabet</strong><br><small>Tap the letters, hear the sounds, trace them, and play ABC games!</small></span>
         ${U.starsHTML(EO.progress.stars('kids-alphabet'))}
       </a>
-      <h2 class="section-title">Lessons</h2>
-      <div class="lesson-grid">${EO.kidsLessons.map(l => lessonCard('kids', l)).join('')}</div>
+      ${groupByLevel(EO.kidsLessons, { Starter: '🌟 First Words', Phonics: '🔤 Phonics', Reading: '📖 Reading' })
+        .map(([lvl, ls]) => `<h2 class="section-title">${U.esc(lvl)}</h2>
+        <div class="lesson-grid">${ls.map(l => lessonCard('kids', l)).join('')}</div>`).join('')}
       <div class="row center gap-top">
         <a class="btn big" href="#/quizzes">📝 Kids quizzes</a>
         <a class="btn big" href="#/games">🎮 Games</a>
       </div>`;
   }
 
+  /** [[levelName, lessons], ...] in first-seen order; `names` can rename levels. */
+  function groupByLevel(list, names) {
+    const out = [];
+    list.forEach(l => {
+      const name = (names && names[l.level]) || l.level || 'Lessons';
+      let g = out.find(x => x[0] === name);
+      if (!g) out.push(g = [name, []]);
+      g[1].push(l);
+    });
+    return out;
+  }
+
   function adultsList() {
     setTheme('adults');
-    const levels = {};
-    EO.adultLessons.forEach(l => { (levels[l.level] = levels[l.level] || []).push(l); });
+    const levels = Object.fromEntries(groupByLevel(EO.adultLessons));
     app.innerHTML = `
       ${crumbs([['Home', '#/'], ['Adults', '']])}
       <div class="intro-card">
@@ -183,6 +195,11 @@
         <div><h2>Practice time!</h2><p>Finish the activity to earn up to 3 stars.</p></div>
         <a class="btn primary big" href="#/${aud}/lesson/${l.id}/practice">Start ➜</a>
       </section>
+      <section class="practice-cta speak-cta">
+        <span class="l-ico big">🎤</span>
+        <div><h2>Speaking practice</h2><p>Say the ${aud === 'kids' ? 'words' : 'phrases'} out loud${EO.listen.supported ? ' — the microphone checks your pronunciation!' : ' — listen and repeat.'}</p></div>
+        <a class="btn big" href="#/${aud}/lesson/${l.id}/speak">Speak ➜</a>
+      </section>
       <div class="row between gap-top">
         <a class="btn" href="#/${aud}">← All lessons</a>
         ${next ? `<a class="btn" href="#/${aud}/lesson/${next.id}">Next: ${U.esc(next.title)} →</a>` : ''}
@@ -213,7 +230,7 @@
     setTheme(aud);
     const vocab = l.sections.filter(s => s.type === 'vocab').flatMap(s => s.items);
     const nAuto = l.autoExercises != null ? l.autoExercises : (aud === 'kids' ? 4 : 2);
-    const qs = EO.exercises.autoFromVocab(vocab, nAuto, aud === 'adults').concat(l.exercises || []);
+    const qs = EO.exercises.autoFromVocab(vocab, nAuto, aud === 'adults' || l.autoMode === 'text').concat(l.exercises || []);
     app.innerHTML = `${crumbs([['Home', '#/'], [aud === 'kids' ? 'Kids' : 'Adults', `#/${aud}`], [l.title, `#/${aud}/lesson/${l.id}`], ['Practice', '']])}
       <h1 class="center">${l.icon} ${U.esc(l.title)} — Practice</h1><div class="ex-host"></div>`;
     EO.exercises.run(app.querySelector('.ex-host'), qs, {
@@ -221,6 +238,25 @@
       backHref: `#/${aud}`, backLabel: 'More lessons',
       onRestart: () => lessonPractice(aud, id),
       onFinish: (c, t, stars) => { EO.progress.setStars(`${aud}-${l.id}`, stars); updateStarCount(); }
+    });
+  }
+
+  /* ---------------- SPEAKING PRACTICE ---------------- */
+  function lessonSpeak(aud, id) {
+    const l = lessonsFor(aud).find(x => x.id === id);
+    if (!l) return notFound();
+    setTheme(aud);
+    const vocab = l.sections.filter(s => s.type === 'vocab').flatMap(s => s.items)
+      .filter(it => it.word && it.word.length <= 40);
+    const qs = U.sample(vocab, Math.min(6, vocab.length)).map(it => Object.assign({ type: 'say' }, it));
+    app.innerHTML = `${crumbs([['Home', '#/'], [aud === 'kids' ? 'Kids' : 'Adults', `#/${aud}`], [l.title, `#/${aud}/lesson/${l.id}`], ['Speaking', '']])}
+      <h1 class="center">🎤 ${U.esc(l.title)} — Say It!</h1>
+      ${EO.listen.supported ? '' : '<p class="center muted">Tip: open this page in Chrome, Edge or Safari and allow the microphone to get automatic checking.</p>'}
+      <div class="ex-host"></div>`;
+    EO.exercises.run(app.querySelector('.ex-host'), qs, {
+      character: l.character, kids: aud === 'kids',
+      backHref: `#/${aud}/lesson/${l.id}`, backLabel: 'Back to the lesson',
+      onRestart: () => lessonSpeak(aud, id)
     });
   }
 
@@ -486,6 +522,7 @@
     else if (a === 'kids' && b === 'alphabet' && !c) alphabet();
     else if (a === 'kids' && b === 'alphabet' && c === 'practice') alphabetPractice();
     else if ((a === 'kids' || a === 'adults') && b === 'lesson' && c && d === 'practice') lessonPractice(a, c);
+    else if ((a === 'kids' || a === 'adults') && b === 'lesson' && c && d === 'speak') lessonSpeak(a, c);
     else if ((a === 'kids' || a === 'adults') && b === 'lesson' && c) lessonPage(a, c);
     else if (a === 'adults' && !b) adultsList();
     else if (a === 'quizzes') quizList();

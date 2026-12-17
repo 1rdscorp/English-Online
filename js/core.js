@@ -51,6 +51,49 @@ EO.speech = (function () {
   return { say, sayList, supported: !!synth };
 })();
 
+/* ---------- Listening (speech recognition, en-US) for "say it" practice ---------- */
+EO.listen = (function () {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function clean(s) { return String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function dist(a, b) {
+    const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[m][n];
+  }
+  /** Is what we heard close enough to the target? Forgiving for young learners. */
+  function matches(heard, target) {
+    const h = clean(heard), t = clean(target);
+    if (!h || !t) return false;
+    if (h === t || h.includes(t) || (t.length > 6 && t.includes(h) && h.length >= t.length * 0.7)) return true;
+    return dist(h, t) <= (t.length <= 4 ? 0 : Math.floor(t.length * 0.25));
+  }
+  /** Listen once. cb({ ok, heard }) or cb({ error }). */
+  function once(target, cb) {
+    if (!SR) return cb({ error: 'Speech checking is not available in this browser.' });
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    const r = new SR();
+    r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 5;
+    let done = false;
+    const finish = res => { if (!done) { done = true; cb(res); } };
+    r.onresult = e => {
+      const alts = [...e.results[0]].map(a => a.transcript);
+      const hit = alts.find(a => matches(a, target));
+      finish({ ok: !!hit, heard: hit || alts[0] || '' });
+    };
+    r.onerror = e => finish({ error: e.error === 'not-allowed' || e.error === 'service-not-allowed'
+      ? 'Please allow the microphone to use voice checking.'
+      : e.error === 'no-speech' ? 'I didn’t hear anything. Try again, a little louder!' : 'Oops, the microphone had a problem. Try again.' });
+    r.onend = () => finish({ ok: false, heard: '' });
+    try { r.start(); } catch (err) { finish({ error: 'The microphone is busy. Try again.' }); }
+    setTimeout(() => { try { r.stop(); } catch (e) {} }, 6000);
+    // Safety net: some browsers never fire onend without a microphone.
+    setTimeout(() => finish({ error: 'I didn’t hear anything. Try again, a little louder!' }), 8000);
+  }
+  return { supported: !!SR, once, matches };
+})();
+
 /* ---------- Little sound effects (Web Audio, no files needed) ---------- */
 EO.sfx = (function () {
   let ctx = null;

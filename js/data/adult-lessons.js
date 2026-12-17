@@ -230,6 +230,205 @@ EO.adultLessons = [
   },
   /* ------------------------------------------------------------------ */
   {
+    id: 'invitations', title: 'Invitations: “Would you like to…?”', icon: '🎉', level: 'Beginner',
+    video: null,
+    intro: 'Invite people, accept politely, and say no without being rude — the American way.',
+    sections: [
+      {
+        type: 'vocab', title: 'Inviting',
+        items: [
+          { word: 'Would you like to come to dinner?', pic: '🍽️', sentence: 'Polite. Would you like + to + verb' },
+          { word: 'Do you want to grab coffee?',       pic: '☕', sentence: 'Casual. “Grab coffee” = have a quick coffee' },
+          { word: 'Are you free on Saturday?',         pic: '📅', sentence: 'Asking before you invite' },
+          { word: 'Let’s go to the movies!',           pic: '🎬', sentence: 'Let’s + verb = a suggestion' },
+          { word: 'How about Friday night?',           pic: '🌃', sentence: 'Suggesting a time' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'Saying Yes and No',
+        items: [
+          { word: 'That’d be great!',                  pic: '👍', sentence: 'That’d = That would' },
+          { word: 'I’d love to!',                      pic: '😍', sentence: 'Very enthusiastic yes' },
+          { word: 'Sounds good!',                      pic: '👌', sentence: 'Casual yes' },
+          { word: 'Sorry, I can’t. I have plans.',     pic: '🙏', sentence: 'Polite no — give a short reason' },
+          { word: 'Maybe another time?',               pic: '🔁', sentence: 'Keeps the door open' },
+          { word: 'Can I take a rain check?',          pic: '🌧️', sentence: 'American idiom: “not now, but later”' }
+        ]
+      },
+      {
+        type: 'dialogue', title: 'Weekend Plans',
+        lines: [
+          { who: 'Lauren', text: 'Hey, are you free on Saturday?' },
+          { who: 'Omar',   text: 'I think so. Why?' },
+          { who: 'Lauren', text: 'We’re having a barbecue. Would you like to come?' },
+          { who: 'Omar',   text: 'I’d love to! Should I bring anything?' },
+          { who: 'Lauren', text: 'Maybe some drinks? It starts at 4.' },
+          { who: 'Omar',   text: 'Sounds good. See you then!' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Grammar & Culture',
+        html: '<b>Would you like…?</b> is more polite than <b>Do you want…?</b><br>' +
+              '<i>Would you like <b>to come</b>?</i> (+ to + verb) &nbsp;·&nbsp; <i>Let’s <b>go</b>!</i> (no “to”)<br>' +
+              'Americans often ask <b>“Should I bring anything?”</b> At a <b>potluck</b>, every guest brings a dish to share.'
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'Would you like ___ to the party?', options: ['to come', 'come', 'coming'], answer: 'to come' },
+      { type: 'fill', sentence: 'Let’s ___ a movie tonight!', options: ['watch', 'to watch', 'watching'], answer: 'watch' },
+      { type: 'choice', q: 'Which is the most polite way to say no?', options: ['Sorry, I can’t. I have plans. Maybe another time?', 'No.', 'I don’t want to.'], answer: 'Sorry, I can’t. I have plans. Maybe another time?' },
+      { type: 'choice', q: '“Can I take a rain check?” means…', options: ['Not now, but maybe later', 'Is it going to rain?', 'Can I pay the bill?'], answer: 'Not now, but maybe later' },
+      { type: 'order', title: 'Put the words in order', words: ['Are', 'you', 'free', 'on', 'Saturday?'] },
+      { type: 'type', q: 'Short form: “That would be great!” → “___ be great!”', answer: ['That’d', "That'd"] }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'food-offers', title: 'Food & Offers (some, any, much, many)', icon: '🛒', level: 'Beginner',
+    video: null,
+    intro: 'Offer food and drinks, shop for groceries, and learn countable and uncountable nouns.',
+    sections: [
+      {
+        type: 'vocab', title: 'At the Grocery Store',
+        items: [
+          { word: 'a dozen eggs',      pic: '🥚', sentence: 'a dozen = 12' },
+          { word: 'a gallon of milk',  pic: '🥛', sentence: 'Americans buy milk by the gallon (about 3.8 liters).' },
+          { word: 'a loaf of bread',   pic: '🍞', sentence: 'bread = uncountable → a loaf of bread' },
+          { word: 'a pound of cheese', pic: '🧀', sentence: '1 pound (lb) = about 450 grams' },
+          { word: 'a bunch of bananas', pic: '🍌', sentence: 'a bunch of grapes / bananas' },
+          { word: 'a bottle of water', pic: '💧', sentence: 'water = uncountable → a bottle of water' },
+          { word: 'a can of soup',     pic: '🥫', sentence: 'Americans say “can” (British: tin)' },
+          { word: 'a bag of chips',    pic: '🥔', sentence: 'chips = potato snacks in the U.S.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Countable or Uncountable?',
+        html: `<table class="grammar">
+          <tr><th></th><th>Countable (you can count them)</th><th>Uncountable</th></tr>
+          <tr><td>Examples</td><td>an apple, two eggs, three cookies</td><td>water, milk, bread, rice, money</td></tr>
+          <tr><td>➕</td><td>There are <b>some</b> apples.</td><td>There is <b>some</b> milk.</td></tr>
+          <tr><td>➖ ❓</td><td>Are there <b>any</b> eggs? / There aren’t <b>any</b> eggs.</td><td>Is there <b>any</b> rice? / There isn’t <b>any</b> rice.</td></tr>
+          <tr><td>How…?</td><td>How <b>many</b> eggs?</td><td>How <b>much</b> water?</td></tr>
+        </table>
+        Use <b>some</b> in offers, too: <i>“Would you like <b>some</b> coffee?”</i>`
+      },
+      {
+        type: 'dialogue', title: 'Visiting a Friend',
+        lines: [
+          { who: 'Host',  text: 'Come on in! Would you like something to drink?' },
+          { who: 'Guest', text: 'Yes, please. Do you have any iced tea?' },
+          { who: 'Host',  text: 'Sure. Would you like some cookies, too?' },
+          { who: 'Guest', text: 'No, thanks. I’m fine. Just the tea, please.' },
+          { who: 'Host',  text: 'How much sugar do you want?' },
+          { who: 'Guest', text: 'No sugar, thanks.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'How ___ eggs do we need?', options: ['many', 'much'], answer: 'many' },
+      { type: 'fill', sentence: 'How ___ milk is in the fridge?', options: ['much', 'many'], answer: 'much' },
+      { type: 'fill', sentence: 'Is there ___ bread?', options: ['any', 'a', 'many'], answer: 'any' },
+      { type: 'fill', sentence: 'Would you like ___ coffee?', options: ['some', 'any', 'a'], answer: 'some' },
+      { type: 'choice', q: 'A dozen eggs is…', options: ['12 eggs', '10 eggs', '20 eggs'], answer: '12 eggs' },
+      { type: 'choice', q: 'Which noun is uncountable?', options: ['rice', 'banana', 'cookie'], answer: 'rice' }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'jobs', title: 'Jobs & Work', icon: '👩‍🔧', level: 'Beginner',
+    video: null,
+    intro: 'Talk about jobs and workplaces: “What do you do?” — “I’m a nurse. I work at a hospital.”',
+    sections: [
+      {
+        type: 'vocab', title: 'Jobs',
+        items: [
+          { word: 'a nurse',           pic: '🧑‍⚕️', sentence: 'A nurse works at a hospital.' },
+          { word: 'a teacher',         pic: '🧑‍🏫', sentence: 'A teacher works at a school.' },
+          { word: 'a cashier',         pic: '🧾', sentence: 'A cashier works at a store.' },
+          { word: 'a server',          pic: '🍽️', sentence: 'A server works at a restaurant. (Also: waiter/waitress)' },
+          { word: 'a cook',            pic: '🧑‍🍳', sentence: 'A cook makes food in a kitchen.' },
+          { word: 'a mechanic',        pic: '🧑‍🔧', sentence: 'A mechanic fixes cars at a garage.' },
+          { word: 'an engineer',       pic: '👷', sentence: 'An engineer designs things.' },
+          { word: 'an accountant',     pic: '🧮', sentence: 'An accountant works with money and taxes.' },
+          { word: 'a police officer',  pic: '👮', sentence: 'A police officer keeps people safe.' },
+          { word: 'a firefighter',     pic: '🧑‍🚒', sentence: 'A firefighter puts out fires.' },
+          { word: 'a mail carrier',    pic: '📬', sentence: 'A mail carrier delivers mail. (British: postman)' },
+          { word: 'a software developer', pic: '💻', sentence: 'A developer writes computer programs.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Grammar Tips',
+        html: 'Use <b>a / an</b> with jobs: <i>I’m <b>a</b> nurse. She’s <b>an</b> engineer.</i> (not “I’m nurse”)<br>' +
+              '<b>work at</b> + place: <i>I work at a bank.</i> &nbsp; <b>work for</b> + company: <i>I work for a big bank.</i> &nbsp; <b>work in</b> + field: <i>I work in sales.</i><br>' +
+              'Americans often use gender-neutral job names: <b>server</b>, <b>firefighter</b>, <b>police officer</b>, <b>mail carrier</b>.'
+      },
+      {
+        type: 'dialogue', title: 'Small Talk',
+        lines: [
+          { who: 'Nick',  text: 'So, what do you do?' },
+          { who: 'Priya', text: 'I’m a nurse. I work at Mercy Hospital.' },
+          { who: 'Nick',  text: 'Wow, that’s a hard job. Do you like it?' },
+          { who: 'Priya', text: 'I love it, but the hours are long. What about you?' },
+          { who: 'Nick',  text: 'I work in sales for a tech company.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'She’s ___ engineer.', options: ['an', 'a', '—'], answer: 'an' },
+      { type: 'fill', sentence: 'I work ___ a hospital.', options: ['at', 'for', 'on'], answer: 'at' },
+      { type: 'choice', q: 'Who fixes cars?', options: ['a mechanic', 'a cashier', 'an accountant'], answer: 'a mechanic' },
+      { type: 'choice', q: 'The American, gender-neutral word for “postman” is…', options: ['mail carrier', 'post officer', 'letter man'], answer: 'mail carrier' },
+      { type: 'match', title: 'Match the job and the place', pairs: [['teacher', 'school'], ['nurse', 'hospital'], ['server', 'restaurant'], ['cashier', 'store']] },
+      { type: 'order', title: 'Put the words in order', words: ['What', 'do', 'you', 'do?'] }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'comparing', title: 'Comparing Things (bigger, the biggest)', icon: '📊', level: 'Beginner',
+    video: null,
+    intro: 'Compare people, places and things with comparatives and superlatives — and give your opinion.',
+    sections: [
+      {
+        type: 'vocab', title: 'Examples',
+        items: [
+          { word: 'Texas is bigger than California.', pic: '🤠', sentence: 'big → bigger (short adjective + -er)' },
+          { word: 'Alaska is the biggest state.',      pic: '🏔️', sentence: 'big → the biggest (+ -est)' },
+          { word: 'The train is cheaper than a plane.', pic: '🚆', sentence: 'cheap → cheaper' },
+          { word: 'This phone is more expensive.',    pic: '📱', sentence: 'long adjective → more + adjective' },
+          { word: 'It’s the most beautiful park.',    pic: '🌳', sentence: 'long adjective → the most + adjective' },
+          { word: 'This pizza is better.',            pic: '🍕', sentence: 'good → better → the best' },
+          { word: 'The traffic is worse today.',      pic: '🚗', sentence: 'bad → worse → the worst' },
+          { word: 'My car is as fast as yours.',      pic: '🏎️', sentence: 'as + adjective + as = the same' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Rules',
+        html: `<table class="grammar">
+          <tr><th>Adjective</th><th>Comparative</th><th>Superlative</th></tr>
+          <tr><td>small, cheap (1 syllable)</td><td>small<b>er</b>, cheap<b>er</b></td><td>the small<b>est</b>, the cheap<b>est</b></td></tr>
+          <tr><td>big, hot (short vowel + consonant)</td><td>big<b>ger</b>, hot<b>ter</b></td><td>the big<b>gest</b>, the hot<b>test</b></td></tr>
+          <tr><td>easy, happy (-y)</td><td>eas<b>ier</b>, happ<b>ier</b></td><td>the eas<b>iest</b>, the happ<b>iest</b></td></tr>
+          <tr><td>expensive (long)</td><td><b>more</b> expensive</td><td><b>the most</b> expensive</td></tr>
+          <tr><td>good / bad / far</td><td>better / worse / farther</td><td>the best / the worst / the farthest</td></tr>
+        </table>
+        Use <b>than</b> after a comparative: <i>bigger <b>than</b></i> (not “bigger that”).`
+      },
+      {
+        type: 'tip', title: 'Giving Opinions',
+        html: '<i>“I think the blue one is better.”</i> — <i>“I agree.”</i> / <i>“Really? I don’t think so. I like the red one.”</i>'
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'New York is ___ than Boston.', options: ['bigger', 'more big', 'biggest'], answer: 'bigger' },
+      { type: 'fill', sentence: 'This is ___ restaurant in town.', options: ['the best', 'the better', 'the goodest'], answer: 'the best' },
+      { type: 'fill', sentence: 'Flying is ___ than driving.', options: ['more expensive', 'expensiver', 'most expensive'], answer: 'more expensive' },
+      { type: 'fill', sentence: 'My test was easy, but your test was ___.', options: ['easier', 'more easy', 'easyer'], answer: 'easier' },
+      { type: 'choice', q: 'Choose the correct sentence.', options: ['She is taller than me.', 'She is taller that me.', 'She is more tall than me.'], answer: 'She is taller than me.' },
+      { type: 'type', q: 'Write the comparative of “bad”.', answer: 'worse' }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
     id: 'restaurant', title: 'At a Restaurant & Coffee Shop', icon: '☕', level: 'Elementary',
     video: null,
     intro: 'Order food and coffee like an American: “Can I get…?”, “for here or to go?”, the check, and tipping.',
@@ -395,6 +594,201 @@ EO.adultLessons = [
       { type: 'fill', sentence: 'The café is across ___ the park.', options: ['from', 'of', 'to'], answer: 'from' },
       { type: 'order', title: 'Put the words in order', words: ['How', 'do', 'I', 'get', 'to', 'the', 'museum?'] },
       { type: 'match', title: 'Match the sign to the meaning', pairs: [['⬆️', 'go straight'], ['⬅️', 'turn left'], ['➡️', 'turn right'], ['🚦', 'intersection']] }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'health', title: 'Health: At the Doctor', icon: '🩺', level: 'Elementary',
+    video: null,
+    intro: '“What’s the matter?” Describe how you feel, make a doctor’s appointment, and get medicine at the pharmacy.',
+    sections: [
+      {
+        type: 'vocab', title: 'What’s the Matter?',
+        items: [
+          { word: 'I have a headache.',      pic: '🤕', sentence: 'My head hurts.' },
+          { word: 'I have a sore throat.',   pic: '🗣️', sentence: 'It hurts when I swallow.' },
+          { word: 'I have a fever.',         pic: '🤒', sentence: 'My temperature is 101°F.' },
+          { word: 'I have a cold.',          pic: '🤧', sentence: 'I’m sneezing and my nose is runny.' },
+          { word: 'I have a cough.',         pic: '😷', sentence: 'I’m coughing a lot.' },
+          { word: 'I have a stomachache.',   pic: '🤢', sentence: 'My stomach hurts.' },
+          { word: 'My back hurts.',          pic: '🦴', sentence: '[body part] + hurts' },
+          { word: 'I feel dizzy.',           pic: '😵‍💫', sentence: 'Everything is spinning.' }
+        ]
+      },
+      {
+        type: 'dialogue', title: 'At the Doctor’s Office',
+        lines: [
+          { who: 'Doctor',  text: 'Hi, I’m Dr. Lee. What seems to be the problem?' },
+          { who: 'Patient', text: 'I have a sore throat and a fever.' },
+          { who: 'Doctor',  text: 'How long have you felt this way?' },
+          { who: 'Patient', text: 'Since Monday.' },
+          { who: 'Doctor',  text: 'OK, it looks like strep throat. I’ll write you a prescription. You should rest and drink lots of fluids.' },
+          { who: 'Patient', text: 'Thank you. Do I need to come back?' },
+          { who: 'Doctor',  text: 'Only if you don’t feel better in a few days.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Advice: should / shouldn’t',
+        html: '<i>You <b>should</b> see a doctor.</i> &nbsp; <i>You <b>shouldn’t</b> go to work.</i> &nbsp; <i>You <b>need to</b> take this medicine twice a day.</i><br>' +
+              '🇺🇸 <b>Good to know:</b> In the U.S., medicine is sold at a <b>pharmacy</b> or <b>drugstore</b>. You often show your <b>insurance card</b> at the doctor’s office. ' +
+              'For small problems, go to <b>urgent care</b>. In an emergency, call <b>911</b>.'
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'The doctor asks “What’s the matter?” — The best answer is…', options: ['I have a headache.', 'I’m a matter.', 'It’s Tuesday.'], answer: 'I have a headache.' },
+      { type: 'fill', sentence: 'You have a fever. You ___ stay home.', options: ['should', 'shouldn’t', 'should to'], answer: 'should' },
+      { type: 'fill', sentence: 'My back ___.', options: ['hurts', 'hurt', 'is hurt me'], answer: 'hurts' },
+      { type: 'choice', q: 'In the U.S., the emergency phone number is…', options: ['911', '999', '112'], answer: '911' },
+      { type: 'choice', q: 'Where do you pick up a prescription?', options: ['at a pharmacy', 'at a bakery', 'at the post office'], answer: 'at a pharmacy' },
+      { type: 'type', q: '“I have a sore ___.” (It hurts when I swallow.)', answer: 'throat' }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'home', title: 'Where I Live (Home & Address)', icon: '🏡', level: 'Elementary',
+    video: null,
+    intro: 'Talk about your home, give your address the American way, and say where things are.',
+    sections: [
+      {
+        type: 'vocab', title: 'Rooms and Places',
+        items: [
+          { word: 'the living room', pic: '🛋️', sentence: 'We watch TV in the living room.' },
+          { word: 'the kitchen',     pic: '🍳', sentence: 'I cook in the kitchen.' },
+          { word: 'the bedroom',     pic: '🛏️', sentence: 'My apartment has two bedrooms.' },
+          { word: 'the bathroom',    pic: '🛁', sentence: 'Americans say “bathroom” for the toilet, too.' },
+          { word: 'the yard',        pic: '🌳', sentence: 'The kids play in the backyard. (British: garden)' },
+          { word: 'the garage',      pic: '🚗', sentence: 'The car is in the garage.' },
+          { word: 'the first floor', pic: '🏢', sentence: 'In the U.S., the first floor = the ground floor.' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'Where Is It?',
+        items: [
+          { word: 'in',            pic: '📦', sentence: 'The keys are in the drawer.' },
+          { word: 'on',            pic: '🍎', sentence: 'The apple is on the table.' },
+          { word: 'under',         pic: '🐈', sentence: 'The cat is under the bed.' },
+          { word: 'next to',       pic: '🛋️', sentence: 'The lamp is next to the couch.' },
+          { word: 'between',       pic: '📚', sentence: 'The bank is between the café and the park.' },
+          { word: 'behind',        pic: '🌲', sentence: 'The garage is behind the house.' },
+          { word: 'in front of',   pic: '🚌', sentence: 'The bus stop is in front of the school.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'American Addresses',
+        html: 'An American address looks like this:<br><code>Maria Lopez<br>125 Oak Street, Apt. 4B<br>Springfield, IL 62704</code><br>' +
+              'Number + street, then apartment, then <b>city, state (2 letters), ZIP code</b>.<br>' +
+              'Prepositions: I live <b>in</b> Springfield. I live <b>on</b> Oak Street. I live <b>at</b> 125 Oak Street.'
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'I live ___ Oak Street.', options: ['on', 'in', 'at'], answer: 'on' },
+      { type: 'fill', sentence: 'I live ___ 125 Oak Street.', options: ['at', 'on', 'in'], answer: 'at' },
+      { type: 'fill', sentence: 'The cat is ___ the bed. (You can’t see it!)', options: ['under', 'on', 'between'], answer: 'under' },
+      { type: 'choice', q: 'In an American address, “62704” is the…', options: ['ZIP code', 'phone number', 'apartment number'], answer: 'ZIP code' },
+      { type: 'choice', q: 'In the U.S., the “first floor” is…', options: ['the ground floor', 'one floor above the ground'], answer: 'the ground floor' },
+      { type: 'order', title: 'Put the words in order', words: ['The', 'keys', 'are', 'on', 'the', 'table'] }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'phone', title: 'On the Phone & Appointments', icon: '📱', level: 'Elementary',
+    video: null,
+    intro: 'Make phone calls, leave messages, say phone numbers, and book or change appointments.',
+    sections: [
+      {
+        type: 'vocab', title: 'Phone Phrases',
+        items: [
+          { word: 'Hi, this is Anna.',              pic: '👋', sentence: 'On the phone, say “This is…” (not “I am…”)' },
+          { word: 'Can I speak to Mr. Brown?',      pic: '📞', sentence: 'Polite: “May I speak to…?”' },
+          { word: 'Hold on a second, please.',      pic: '⏳', sentence: '= wait' },
+          { word: 'Can I leave a message?',         pic: '📝', sentence: 'When the person isn’t there' },
+          { word: 'Could you spell that, please?',  pic: '🔤', sentence: 'For names and emails' },
+          { word: 'Sorry, you’re breaking up.',     pic: '📶', sentence: 'The connection is bad.' },
+          { word: 'I’ll call you back.',            pic: '🔁', sentence: 'I will call you later.' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'Appointments',
+        items: [
+          { word: 'I’d like to make an appointment.', pic: '📅', sentence: 'With a doctor, dentist, hairdresser…' },
+          { word: 'Does Tuesday at 3 work for you?',  pic: '🕒', sentence: '“work for you” = is it OK for you' },
+          { word: 'I need to reschedule.',            pic: '🔄', sentence: 'Change the time of an appointment' },
+          { word: 'I need to cancel my appointment.', pic: '❌', sentence: 'Americans spell it: canceled' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Saying Phone Numbers',
+        html: 'U.S. numbers have 10 digits: <b>(312) 555-0147</b>. Say each digit: <i>“three-one-two, five-five-five, oh-one-four-seven.”</i> ' +
+              'Americans often say <b>“oh”</b> for 0. The first three digits are the <b>area code</b>.'
+      },
+      {
+        type: 'dialogue', title: 'Calling the Dentist',
+        lines: [
+          { who: 'Receptionist', text: 'Bright Smile Dental, this is Kim. How can I help you?' },
+          { who: 'Caller',       text: 'Hi, I’d like to make an appointment for a cleaning.' },
+          { who: 'Receptionist', text: 'Sure. Does Thursday at 10 a.m. work for you?' },
+          { who: 'Caller',       text: 'Hmm, I work in the morning. Do you have anything in the afternoon?' },
+          { who: 'Receptionist', text: 'How about 4:30?' },
+          { who: 'Caller',       text: 'That’s perfect. My name is Tom Novak — N-O-V-A-K.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'On the phone, you say…', options: ['Hi, this is Anna.', 'Hi, I am Anna here.', 'Hi, here Anna.'], answer: 'Hi, this is Anna.' },
+      { type: 'choice', q: 'You can’t go to your appointment on Monday, but you can go on Wednesday. You say…', options: ['I need to reschedule.', 'I need to schedule again never.', 'I need to hold on.'], answer: 'I need to reschedule.' },
+      { type: 'choice', q: 'How do Americans usually say 0 in a phone number?', options: ['“oh”', '“nil”', '“nothing”'], answer: '“oh”' },
+      { type: 'fill', sentence: 'Mr. Brown isn’t here. Can I ___ a message?', options: ['take', 'make', 'do'], answer: 'take' },
+      { type: 'order', title: 'Put the words in order', words: ['Could', 'you', 'spell', 'that,', 'please?'] },
+      { type: 'type', q: '“Does 3 p.m. ___ for you?” (= Is 3 p.m. OK for you?)', answer: 'work' }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'transport', title: 'Getting Around: Transportation & Rules', icon: '🚇', level: 'Elementary',
+    video: null,
+    intro: 'Take the bus and subway, buy tickets, understand American road signs, and talk about rules.',
+    sections: [
+      {
+        type: 'vocab', title: 'Getting Around',
+        items: [
+          { word: 'Which bus goes downtown?',       pic: '🚌', sentence: 'Asking about a route' },
+          { word: 'How much is the fare?',          pic: '💵', sentence: 'fare = the price of a ride' },
+          { word: 'Where’s the subway station?',    pic: '🚇', sentence: 'Americans say subway (British: underground)' },
+          { word: 'a round-trip ticket',            pic: '🎟️', sentence: 'There and back (British: return ticket)' },
+          { word: 'a one-way ticket',               pic: '➡️', sentence: 'Only there (British: single)' },
+          { word: 'Is this my stop?',               pic: '🚏', sentence: 'Asking where to get off' },
+          { word: 'get on / get off the bus',       pic: '🚶', sentence: 'Get on at Main Street, get off at 5th Avenue.' },
+          { word: 'a ride-share / a cab',           pic: '🚕', sentence: '“cab” = taxi in American English' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'American Road Signs',
+        items: [
+          { word: 'STOP',        pic: '🛑', sentence: 'Stop completely.' },
+          { word: 'YIELD',       pic: '🔻', sentence: 'Let other cars go first. (British: Give way)' },
+          { word: 'NO PARKING',  pic: '🚫', sentence: 'You can’t park here.' },
+          { word: 'ONE WAY',     pic: '⬆️', sentence: 'Cars go in only one direction.' },
+          { word: 'DON’T WALK',  pic: '✋', sentence: 'Pedestrians must wait.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Talking About Rules',
+        html: `<table class="grammar">
+          <tr><th>Meaning</th><th>Say it</th></tr>
+          <tr><td>✅ It’s OK</td><td>You <b>can</b> park here after 6 p.m.</td></tr>
+          <tr><td>⛔ It’s not OK</td><td>You <b>can’t</b> park here. / You’re <b>not allowed to</b> smoke here.</td></tr>
+          <tr><td>❗ It’s necessary</td><td>You <b>have to</b> buy a ticket before you get on.</td></tr>
+          <tr><td>🆗 Not necessary</td><td>You <b>don’t have to</b> pay for kids under 5.</td></tr>
+        </table>`
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'You ___ park here. There’s a NO PARKING sign.', options: ['can’t', 'can', 'have to'], answer: 'can’t' },
+      { type: 'fill', sentence: 'You ___ buy a ticket before you get on the train.', options: ['have to', 'don’t have to', 'can’t'], answer: 'have to' },
+      { type: 'fill', sentence: 'Kids under 5 ride free. You ___ pay for them.', options: ['don’t have to', 'have to', 'must'], answer: 'don’t have to' },
+      { type: 'choice', q: 'A YIELD sign means…', options: ['Let other cars go first', 'Stop forever', 'Drive faster'], answer: 'Let other cars go first' },
+      { type: 'choice', q: 'You want to go to Boston and come back. You buy…', options: ['a round-trip ticket', 'a one-way ticket'], answer: 'a round-trip ticket' },
+      { type: 'match', title: 'Match British → American', pairs: [['underground', 'subway'], ['return ticket', 'round-trip ticket'], ['taxi', 'cab'], ['give way', 'yield']] }
     ]
   },
   /* ------------------------------------------------------------------ */

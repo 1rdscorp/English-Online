@@ -5,7 +5,8 @@
  *   id         unique, used in the URL (#/kids/lesson/<id>) and video file name
  *   character  rory | jelly | max | zara
  *   video      null for now → later 'videos/kids/<id>.mp4' or a YouTube link
- *   sections   vocab | tip | sentences | dialogue | song
+ *   sections   vocab | tip | dialogue | song
+ *   autoMode   'text' → auto questions show words instead of pictures (good for sight words)
  *   exercises  the interactive exercise at the end (see js/exercises.js for types)
  *   autoExercises  how many "listen & tap" / "picture → word" questions to
  *                  generate automatically from the vocab (default 4)
@@ -26,6 +27,8 @@ EO.shapeSVG = {
   heart:     S('<path d="M50 88 C10 60 4 34 22 20 C36 10 48 18 50 30 C52 18 64 10 78 20 C96 34 90 60 50 88 Z" fill="#FD79A8"/>'),
   diamond:   S('<polygon points="50,4 92,50 50,96 8,50" fill="#00CEC9"/>')
 };
+
+EO.ERASER_SVG = S('<g transform="rotate(-20 50 50)"><rect x="14" y="34" width="72" height="32" rx="6" fill="#FD79A8"/><rect x="58" y="34" width="28" height="32" rx="6" fill="#74B9FF"/><rect x="58" y="34" width="6" height="32" fill="#0984E3"/></g>');
 
 EO.kidsLessons = [
   /* ------------------------------------------------------------------ */
@@ -309,6 +312,318 @@ EO.kidsLessons = [
       { type: 'choice', q: 'The opposite of tall is…', options: ['short', 'big', 'hot'], answer: 'short' },
       { type: 'fill', pic: '🐢', sentence: 'The turtle is ___.', options: ['fast', 'slow'], answer: 'slow' },
       { type: 'order', title: 'Build the sentence', words: ['The', 'dinosaur', 'is', 'big'] }
+    ]
+  },
+  /* ================= STAGE 2 ================= */
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'short-vowels', title: 'Phonics: Short Vowels', icon: '🔤', character: 'rory', level: 'Phonics',
+    video: null,
+    intro: "The vowels are A, E, I, O and U. Let's listen to their short sounds!",
+    sections: [
+      {
+        type: 'vocab', title: 'Short Vowel Sounds',
+        items: [
+          { word: 'cat', pic: '🐱', sentence: 'short a — a as in cat' },
+          { word: 'hat', pic: '🎩', sentence: 'short a — a as in hat' },
+          { word: 'bed', pic: '🛏️', sentence: 'short e — e as in bed' },
+          { word: 'hen', pic: '🐔', sentence: 'short e — e as in hen' },
+          { word: 'pig', pic: '🐷', sentence: 'short i — i as in pig' },
+          { word: 'fish', pic: '🐟', sentence: 'short i — i as in fish' },
+          { word: 'dog', pic: '🐶', sentence: 'short o — o as in dog' },
+          { word: 'box', pic: '📦', sentence: 'short o — o as in box' },
+          { word: 'sun', pic: '☀️', sentence: 'short u — u as in sun' },
+          { word: 'bus', pic: '🚌', sentence: 'short u — u as in bus' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Rory’s Tip',
+        html: 'Every word needs a vowel: <b>a, e, i, o, u</b>.<br>Say the word slowly: <b>c – a – t</b>. The middle sound is the vowel!'
+      },
+      {
+        type: 'song', title: 'Vowel Chant',
+        lines: ['A is for cat, a, a, a!', 'E is for bed, e, e, e!', 'I is for pig, i, i, i!', 'O is for dog, o, o, o!', 'U is for sun, u, u, u!']
+      }
+    ],
+    exercises: [
+      { type: 'choice', pic: '🐱', q: 'c _ t — Which vowel is missing?', options: ['a', 'o', 'u'], answer: 'a' },
+      { type: 'choice', pic: '🐷', q: 'p _ g — Which vowel is missing?', options: ['i', 'e', 'a'], answer: 'i' },
+      { type: 'choice', pic: '☀️', q: 's _ n — Which vowel is missing?', options: ['u', 'i', 'o'], answer: 'u' },
+      { type: 'spell', word: 'dog', pic: '🐶' },
+      { type: 'spell', word: 'bed', pic: '🛏️' }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'word-families', title: 'Phonics: Rhyming Words', icon: '🎶', character: 'jelly', level: 'Phonics',
+    video: null,
+    intro: "Cat, hat, bat — they rhyme! Words that end the same way are a word family.",
+    sections: [
+      {
+        type: 'vocab', title: 'The -at Family',
+        items: [
+          { word: 'cat', pic: '🐱', sentence: 'c + at = cat' },
+          { word: 'hat', pic: '🎩', sentence: 'h + at = hat' },
+          { word: 'bat', pic: '🦇', sentence: 'b + at = bat' },
+          { word: 'rat', pic: '🐀', sentence: 'r + at = rat' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'The -og and -un Families',
+        items: [
+          { word: 'dog',  pic: '🐶', sentence: 'd + og = dog' },
+          { word: 'frog', pic: '🐸', sentence: 'fr + og = frog' },
+          { word: 'log',  pic: '🪵', sentence: 'l + og = log' },
+          { word: 'sun',  pic: '☀️', sentence: 's + un = sun' },
+          { word: 'bun',  pic: '🍔', sentence: 'b + un = bun' },
+          { word: 'run',  pic: '🏃', sentence: 'r + un = run' }
+        ]
+      },
+      {
+        type: 'song', title: 'Rhyme Time',
+        lines: ['The cat in the hat sat on a mat.', 'The frog on the log saw a dog in the fog.', 'Run in the sun, it is so much fun!']
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'Which word rhymes with cat?', options: ['hat', 'dog', 'sun'], answer: 'hat' },
+      { type: 'choice', q: 'Which word rhymes with dog?', options: ['frog', 'bun', 'bat'], answer: 'frog' },
+      { type: 'choice', q: 'Which word rhymes with sun?', options: ['run', 'rat', 'log'], answer: 'run' },
+      { type: 'match', title: 'Match the rhymes', pairs: [['cat', 'bat'], ['dog', 'log'], ['sun', 'fun'], ['pig', 'wig']] },
+      { type: 'spell', word: 'bat', pic: '🦇' }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'sight-words', title: 'Sight Words', icon: '👀', character: 'max', level: 'Reading',
+    video: null, autoMode: 'text',
+    intro: "Sight words are words we see all the time. Let's learn to read them fast!",
+    sections: [
+      {
+        type: 'vocab', title: 'My First Sight Words',
+        items: [
+          { word: 'I',    pic: '🙋', sentence: 'I am happy.' },
+          { word: 'see',  pic: '👀', sentence: 'I see a dog.' },
+          { word: 'can',  pic: '💪', sentence: 'I can run.' },
+          { word: 'like', pic: '❤️', sentence: 'I like cake.' },
+          { word: 'the',  pic: '☀️', sentence: 'The sun is hot.' },
+          { word: 'is',   pic: '🐘', sentence: 'It is big.' },
+          { word: 'and',  pic: '🐱🐶', sentence: 'a cat and a dog' },
+          { word: 'my',   pic: '🎒', sentence: 'This is my bag.' },
+          { word: 'go',   pic: '🚦', sentence: 'Let’s go!' },
+          { word: 'you',  pic: '🫵', sentence: 'I love you.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Max’s Tip',
+        html: 'Sight words are hard to sound out, so we learn them by <b>looking</b>. Read them every day, and soon you will know them in a snap! 👀⚡'
+      }
+    ],
+    exercises: [
+      { type: 'fill', pic: '👀🐶', sentence: 'I ___ a dog.', options: ['see', 'go', 'my'], answer: 'see' },
+      { type: 'fill', pic: '🏃', sentence: 'I ___ run.', options: ['can', 'the', 'and'], answer: 'can' },
+      { type: 'fill', pic: '🎂', sentence: 'I ___ cake.', options: ['like', 'is', 'you'], answer: 'like' },
+      { type: 'order', title: 'Read and build the sentence', words: ['I', 'like', 'my', 'dog'] },
+      { type: 'order', title: 'Read and build the sentence', words: ['The', 'cat', 'is', 'big'] }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'body', title: 'My Body', icon: '🧍', character: 'zara', level: 'Starter',
+    video: null,
+    intro: "Let's learn the parts of the body. Touch your nose! Wiggle your toes!",
+    sections: [
+      {
+        type: 'vocab', title: 'Body Parts',
+        items: [
+          { word: 'eyes',  pic: '👀', sentence: 'I see with my eyes.' },
+          { word: 'ears',  pic: '👂', sentence: 'I hear with my ears.' },
+          { word: 'nose',  pic: '👃', sentence: 'I smell with my nose.' },
+          { word: 'mouth', pic: '👄', sentence: 'I eat with my mouth.' },
+          { word: 'teeth', pic: '🦷', sentence: 'I brush my teeth.' },
+          { word: 'hair',  pic: '💇', sentence: 'I comb my hair.' },
+          { word: 'hand',  pic: '✋', sentence: 'I have two hands.' },
+          { word: 'arm',   pic: '💪', sentence: 'My arm is strong!' },
+          { word: 'leg',   pic: '🦵', sentence: 'I jump with my legs.' },
+          { word: 'foot',  pic: '🦶', sentence: 'One foot, two feet.' }
+        ]
+      },
+      {
+        type: 'song', title: 'Sing and Move',
+        lines: ['Head, shoulders, knees and toes, knees and toes!', 'Head, shoulders, knees and toes, knees and toes!', 'And eyes and ears and mouth and nose,', 'Head, shoulders, knees and toes, knees and toes!']
+      },
+      {
+        type: 'tip', title: 'Zara’s Tip',
+        html: 'Some words change when there are two: one <b>foot</b> → two <b>feet</b>, one <b>tooth</b> → many <b>teeth</b>.'
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'I hear with my…', options: ['👂 ears', '👃 nose', '🦶 feet'], answer: '👂 ears' },
+      { type: 'choice', q: 'I see with my…', options: ['👀 eyes', '✋ hands', '🦷 teeth'], answer: '👀 eyes' },
+      { type: 'choice', q: 'One foot, two…', options: ['feet', 'foots', 'feets'], answer: 'feet' },
+      { type: 'spell', word: 'arm', pic: '💪' },
+      { type: 'order', title: 'Build the sentence', words: ['I', 'brush', 'my', 'teeth'] }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'clothes', title: 'Clothes', icon: '👕', character: 'jelly', level: 'Starter',
+    video: null,
+    intro: "What are you wearing today? Let's learn clothes words!",
+    sections: [
+      {
+        type: 'vocab', title: 'What I Wear',
+        items: [
+          { word: 'shirt',    pic: '👕', sentence: 'I’m wearing a blue shirt.' },
+          { word: 'pants',    pic: '👖', sentence: 'My pants are black.' },
+          { word: 'dress',    pic: '👗', sentence: 'She has a pretty dress.' },
+          { word: 'shorts',   pic: '🩳', sentence: 'I wear shorts in summer.' },
+          { word: 'sneakers', pic: '👟', sentence: 'I run in my sneakers.' },
+          { word: 'socks',    pic: '🧦', sentence: 'My socks are warm.' },
+          { word: 'hat',      pic: '🧢', sentence: 'He has a red hat.' },
+          { word: 'coat',     pic: '🧥', sentence: 'Put on your coat. It’s cold!' },
+          { word: 'scarf',    pic: '🧣', sentence: 'My scarf is long.' },
+          { word: 'gloves',   pic: '🧤', sentence: 'I wear gloves in winter.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'American English Words',
+        html: 'In America we say <b>pants</b> 👖 (not trousers) and <b>sneakers</b> 👟 (not trainers).<br>' +
+              'Ask: <i>“What are you wearing?”</i> — <i>“I’m wearing a green shirt.”</i>'
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'In American English, 👖 are…', options: ['pants', 'trousers'], answer: 'pants' },
+      { type: 'choice', q: 'It’s cold and snowy. ❄️ What do you put on?', options: ['🧥 a coat', '🩳 shorts'], answer: '🧥 a coat' },
+      { type: 'fill', pic: '👕', sentence: 'I’m ___ a blue shirt.', options: ['wearing', 'eating', 'seeing'], answer: 'wearing' },
+      { type: 'spell', word: 'socks', pic: '🧦', extra: 1 },
+      { type: 'match', title: 'Match the clothes', pairs: [['🧤', 'gloves'], ['🧣', 'scarf'], ['👗', 'dress'], ['👟', 'sneakers']] }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'weather', title: 'Weather & Seasons', icon: '🌦️', character: 'rory', level: 'Starter',
+    video: null,
+    intro: "Is it sunny or rainy today? Let's talk about the weather and the four seasons!",
+    sections: [
+      {
+        type: 'vocab', title: 'The Weather',
+        items: [
+          { word: 'sunny',  pic: '☀️', sentence: 'It’s sunny today!' },
+          { word: 'rainy',  pic: '🌧️', sentence: 'It’s rainy. Take an umbrella.' },
+          { word: 'cloudy', pic: '☁️', sentence: 'It’s cloudy and gray.' },
+          { word: 'snowy',  pic: '🌨️', sentence: 'It’s snowy. Let’s make a snowman!' },
+          { word: 'windy',  pic: '🌬️', sentence: 'It’s windy. Hold your hat!' },
+          { word: 'stormy', pic: '⛈️', sentence: 'It’s stormy. Stay inside!' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'The Four Seasons',
+        items: [
+          { word: 'spring', pic: '🌷', sentence: 'Flowers grow in spring.' },
+          { word: 'summer', pic: '🏖️', sentence: 'It’s hot in summer.' },
+          { word: 'fall',   pic: '🍂', sentence: 'Leaves fall in the fall.' },
+          { word: 'winter', pic: '⛄', sentence: 'It’s cold in winter.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'American English Tip',
+        html: 'Americans usually call autumn <b>fall</b> 🍂 — because the leaves fall!<br>' +
+              'Ask: <i>“What’s the weather like today?”</i> — <i>“It’s sunny and hot!”</i><br>' +
+              'In the U.S., temperature is in <b>°F</b> (Fahrenheit): 32°F is freezing, 90°F is hot!'
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: '🌧️ What’s the weather like?', options: ['It’s rainy.', 'It’s sunny.', 'It’s snowy.'], answer: 'It’s rainy.' },
+      { type: 'choice', q: 'In America, the season after summer is…', options: ['fall', 'spring'], answer: 'fall' },
+      { type: 'choice', q: 'When do we make a snowman? ⛄', options: ['winter', 'summer', 'spring'], answer: 'winter' },
+      { type: 'match', title: 'Match the season', pairs: [['🌷', 'spring'], ['🏖️', 'summer'], ['🍂', 'fall'], ['⛄', 'winter']] },
+      { type: 'order', title: 'Build the question', words: ['What’s', 'the', 'weather', 'like?'] }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'feelings', title: 'Feelings', icon: '😊', character: 'zara', level: 'Starter',
+    video: null,
+    intro: "How do you feel today? Happy? Sleepy? Let's learn feelings words!",
+    sections: [
+      {
+        type: 'vocab', title: 'How Do You Feel?',
+        items: [
+          { word: 'happy',     pic: '😀', sentence: 'I feel happy!' },
+          { word: 'sad',       pic: '😢', sentence: 'He feels sad.' },
+          { word: 'angry',     pic: '😠', sentence: 'She is angry.' },
+          { word: 'scared',    pic: '😨', sentence: 'I’m scared of the dark.' },
+          { word: 'tired',     pic: '😴', sentence: 'I’m tired. Good night!' },
+          { word: 'hungry',    pic: '😋', sentence: 'I’m hungry. Let’s eat!' },
+          { word: 'surprised', pic: '😲', sentence: 'Wow! I’m surprised!' },
+          { word: 'excited',   pic: '🤩', sentence: 'I’m excited for my birthday!' },
+          { word: 'sick',      pic: '🤒', sentence: 'I’m sick. I have a cold.' },
+          { word: 'silly',     pic: '🤪', sentence: 'Rory is so silly!' }
+        ]
+      },
+      {
+        type: 'dialogue', title: 'How Are You Feeling?',
+        lines: [
+          { who: 'zara',  text: 'Hi, Rory! How are you feeling today?' },
+          { who: 'rory',  text: 'I feel sad. I lost my ball.' },
+          { who: 'zara',  text: 'Oh no! Let’s look for it together.' },
+          { who: 'rory',  text: 'Look! There it is! Now I feel happy!' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'You get a big present! 🎁 You feel…', options: ['excited 🤩', 'sad 😢', 'tired 😴'], answer: 'excited 🤩' },
+      { type: 'choice', q: 'It’s time for bed. You feel…', options: ['tired 😴', 'hungry 😋', 'angry 😠'], answer: 'tired 😴' },
+      { type: 'fill', pic: '😋🍕', sentence: 'I’m ___. Let’s eat!', options: ['hungry', 'scared', 'sick'], answer: 'hungry' },
+      { type: 'match', title: 'Match the face', pairs: [['😀', 'happy'], ['😢', 'sad'], ['😨', 'scared'], ['😲', 'surprised']] },
+      { type: 'order', title: 'Build the question', words: ['How', 'do', 'you', 'feel?'] }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'school', title: 'At School', icon: '🏫', character: 'max', level: 'Starter',
+    video: null,
+    intro: "Time for school! Let's learn the things in our classroom.",
+    sections: [
+      {
+        type: 'vocab', title: 'In My Backpack',
+        items: [
+          { word: 'backpack', pic: '🎒', sentence: 'My backpack is heavy.' },
+          { word: 'book',     pic: '📕', sentence: 'Open your book, please.' },
+          { word: 'pencil',   pic: '✏️', sentence: 'I write with a pencil.' },
+          { word: 'eraser',   svg: EO.ERASER_SVG, sentence: 'Oops! I need an eraser.' },
+          { word: 'crayons',  pic: '🖍️', sentence: 'I color with crayons.' },
+          { word: 'scissors', pic: '✂️', sentence: 'Cut the paper with scissors.' },
+          { word: 'ruler',    pic: '📏', sentence: 'Draw a line with a ruler.' },
+          { word: 'notebook', pic: '📓', sentence: 'Write in your notebook.' },
+          { word: 'teacher',  pic: '🧑‍🏫', sentence: 'My teacher is nice.' },
+          { word: 'desk',     pic: '🪑', sentence: 'Sit at your desk.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'American School Words',
+        html: 'In America we say <b>eraser</b> (not rubber) and <b>backpack</b>.<br>' +
+              'Kids go to <b>kindergarten</b>, then <b>first grade</b>, <b>second grade</b>… Play time outside is <b>recess</b>!'
+      },
+      {
+        type: 'tip', title: 'Classroom Phrases',
+        html: '<i>“Can I go to the bathroom, please?”</i> 🚻 &nbsp; <i>“Can I borrow a pencil?”</i> ✏️ &nbsp; <i>“I don’t understand.”</i> 🤔 &nbsp; <i>“Can you help me, please?”</i> 🙋'
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'Oops! A mistake! What do you need?', options: ['an eraser', 'a backpack', 'scissors'], answer: 'an eraser' },
+      { type: 'choice', q: 'What do you cut paper with?', options: ['✂️ scissors', '📏 a ruler', '🖍️ crayons'], answer: '✂️ scissors' },
+      { type: 'fill', pic: '✏️', sentence: 'Can I ___ a pencil, please?', options: ['borrow', 'eat', 'wear'], answer: 'borrow' },
+      { type: 'spell', word: 'book', pic: '📕', extra: 1 },
+      { type: 'order', title: 'Build the sentence', words: ['Open', 'your', 'book,', 'please'] }
     ]
   }
 ];

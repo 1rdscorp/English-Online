@@ -42,14 +42,14 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | K6 | Yummy Food (US food words) | ✅ Stage 1 |
 | K7 | Shapes | ✅ Stage 1 |
 | K8 | Dino Opposites | ✅ Stage 1 |
-| K9 | Phonics 1: letter sounds (short vowels) | Stage 2 |
-| K10 | Phonics 2: CVC words (cat, dog, sun) | Stage 2 |
-| K11 | Sight words 1 (the, a, I, see, can, is) | Stage 2 |
-| K12 | My Body | Stage 2 |
-| K13 | Clothes | Stage 2 |
-| K14 | Weather & Seasons (fall!) | Stage 2 |
-| K15 | Feelings | Stage 2 |
-| K16 | At School (classroom objects) | Stage 2 |
+| K9 | Phonics 1: short vowel sounds | ✅ Stage 2 |
+| K10 | Phonics 2: rhyming word families (-at, -og, -un) | ✅ Stage 2 |
+| K11 | Sight words 1 (I, see, can, like, the, is, and, my, go, you) | ✅ Stage 2 |
+| K12 | My Body | ✅ Stage 2 |
+| K13 | Clothes | ✅ Stage 2 |
+| K14 | Weather & Seasons (fall!) | ✅ Stage 2 |
+| K15 | Feelings | ✅ Stage 2 |
+| K16 | At School (classroom objects) | ✅ Stage 2 |
 | K17 | Numbers 11–100 | Stage 3 |
 | K18 | Toys & Play (I like / I don't like) | Stage 3 |
 | K19 | My House (rooms: bedroom, bathroom, yard) | Stage 3 |
@@ -68,10 +68,10 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | A3 | The Verb "To Be" | Swick U5–6; GIU basics | ✅ Stage 1 |
 | A4 | Numbers, Time & Dates | EME1 U18; Swick U24 | ✅ Stage 1 |
 | A5 | Money & Shopping | EME1 U8, U13 | ✅ Stage 1 |
-| A6 | Invitations (Would you like…? / That'd be great!) | EME1 U2 | Stage 2 |
-| A7 | Food & Offers (count/uncount, some/any) | EME1 U6, U13; GIU 69–71 | Stage 2 |
-| A8 | Jobs & Occupations | EME1 U7 | Stage 2 |
-| A9 | Comparing Things (better, the best) | EME1 U9; Swick U20 | Stage 2 |
+| A6 | Invitations (Would you like…? / That'd be great!) | EME1 U2 | ✅ Stage 2 |
+| A7 | Food & Offers (count/uncount, some/any) | EME1 U6, U13; GIU 69–71 | ✅ Stage 2 |
+| A8 | Jobs & Occupations | EME1 U7 | ✅ Stage 2 |
+| A9 | Comparing Things (better, the best) | EME1 U9; Swick U20 | ✅ Stage 2 |
 
 ### Elementary (*English Made Easy* Vol. 1–2)
 | # | Lesson | Book source | Status |
@@ -82,10 +82,10 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | A13 | Asking for Directions | EME1 U14 | ✅ Stage 1 |
 | A14 | Past Simple | GIU 5; EME1 U16 | ✅ Stage 1 |
 | A15 | American vs. British English | GIU Appendix (American English) | ✅ Stage 1 |
-| A16 | Health: What's the matter? / At the Doctor | EME1 U11; EME2 U7, U12 | Stage 2 |
-| A17 | Where I Live (addresses, prepositions of place) | EME1 U12; Swick U18 | Stage 2 |
-| A18 | On the Phone & Making Appointments | EME1 U17–18 | Stage 2 |
-| A19 | Public Transportation & Rules (can't / not allowed) | EME1 U19 | Stage 2 |
+| A16 | Health: What's the matter? / At the Doctor | EME1 U11; EME2 U7, U12 | ✅ Stage 2 |
+| A17 | Where I Live (addresses, prepositions of place) | EME1 U12; Swick U18 | ✅ Stage 2 |
+| A18 | On the Phone & Making Appointments | EME1 U17–18 | ✅ Stage 2 |
+| A19 | Public Transportation & Rules (can't / not allowed) | EME1 U19 | ✅ Stage 2 |
 | A20 | Travel & Airports | EME1 U8; EME2 U2 | Stage 3 |
 | A21 | Clothes Shopping & Returns (receipt, try on) | EME2 U14, U16 | Stage 3 |
 | A22 | Past Continuous (I was having breakfast when…) | EME2 U13; GIU 6 | Stage 3 |
@@ -116,8 +116,8 @@ Stage 5: complex sentences, relative clauses, formal vs. informal style, writing
 | Stage | What gets built | Status |
 |---|---|---|
 | **1** | Website framework, 4 original characters, interactive alphabet, 8 kids lessons, 11 adult lessons, interactive exercise at the end of every lesson, 8 quizzes, games section + Rory's Egg Catch dino game, video slots in every lesson | ✅ Done |
-| **2** | Kids K9–K16 (phonics, sight words, body, clothes, weather, feelings, school); Adults A6–A9, A16–A19; microphone "say it" pronunciation practice; game #2: Memory Match | Next |
-| **3** | Kids K17–K22; Adults A20–A24; game #3: Spelling Bee; printable worksheets; certificates | |
+| **2** | Kids K9–K16 (phonics, sight words, body, clothes, weather, feelings, school); Adults A6–A9, A16–A19; microphone "say it" pronunciation practice on every lesson; new exercise type "spell the word"; 4 new review quizzes; game #2: Memory Match | ✅ Done |
+| **3** | Kids K17–K22; Adults A20–A24; game #3: Spelling Bee; printable worksheets; certificates | Next |
 | **4** | Adults intermediate A25–A34; Verb Lab (Collins-style verb tables, irregular verbs game); review tests by level | |
 | **5** | Advanced track; writing practice; optional accounts so progress syncs across devices; works offline (installable app) | |
 | ongoing | Your videos for each section (see `docs/VIDEO_PLAN.md`), more games | |

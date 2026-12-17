@@ -443,3 +443,41 @@ a.game-tile:hover { transform: translateY(-4px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Stage 2: speaking, spelling, memory game ---------- */
+.speak-cta { background: linear-gradient(135deg, #FFF1E6, #FCE4FF); margin-top: 14px; }
+.say-word { font-size: 2.2rem !important; }
+.say-zone { text-align: center; margin-top: 10px; }
+.say-msg { font-size: 1.15rem; min-height: 1.6em; }
+.say-msg.good { color: var(--good); font-weight: 700; }
+.small { font-size: .85rem; }
+.btn-mic {
+  width: 96px; height: 96px; border-radius: 50%; border: 0; cursor: pointer; font-size: 2.6rem;
+  background: var(--brand); color: #fff; box-shadow: 0 6px 0 rgba(0, 0, 0, .18);
+}
+.btn-mic.on { background: var(--bad); animation: pulse 1s infinite; }
+.btn-mic:disabled { cursor: default; }
+.order-line.letters .word, .order-pool .word { min-width: 48px; }
+.order-line.letters .word { font-size: 1.6rem; }
+
+.mm-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin-bottom: 14px; }
+.mm-bar select { font: inherit; font-size: 1rem; padding: 8px 12px; border-radius: 12px; border: 2px solid #DDE6EF; background: #fff; }
+.mm-stats { display: flex; gap: 14px; justify-content: center; font-weight: 700; margin-bottom: 10px; }
+.mm-grid { display: grid; gap: 10px; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); max-width: 600px; margin: 0 auto; }
+.mm-card { display: block; width: 100%; aspect-ratio: 1; perspective: 800px; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; }
+.mm-inner {
+  display: block; position: relative; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d;
+}
+.mm-card.open .mm-inner, .mm-card.done .mm-inner { transform: rotateY(180deg); }
+.mm-face {
+  position: absolute; inset: 0; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+  backface-visibility: hidden; box-shadow: 0 4px 0 rgba(0, 0, 0, .12); padding: 6px; text-align: center;
+}
+.mm-back { background: linear-gradient(135deg, #2ECC71, #00B894); color: #fff; font-size: 2rem; }
+.mm-back::after { content: "?"; font-weight: 700; }
+.mm-front { background: #fff; transform: rotateY(180deg); border: 3px solid #E1E9F1; flex-direction: column; }
+.mm-front .pic { font-size: clamp(2rem, 7vw, 3.4rem); }
+.mm-front .svgpic { width: 60%; height: auto; }
+.mm-front b { font-size: clamp(.85rem, 2.6vw, 1.25rem); overflow-wrap: anywhere; }
+.mm-card.done .mm-front { border-color: var(--good); background: #E3FCEF; }
+.mm-card.bad .mm-front { border-color: var(--bad); }

@@ -22,6 +22,14 @@ EO.videos = {
   'kids/food':      null,
   'kids/shapes':    null,
   'kids/opposites': null,
+  'kids/short-vowels':  null,
+  'kids/word-families': null,
+  'kids/sight-words':   null,
+  'kids/body':          null,
+  'kids/clothes':       null,
+  'kids/weather':       null,
+  'kids/feelings':      null,
+  'kids/school':        null,
 
   /* ---- Adults ---- */
   'adults/introductions':      null,
@@ -29,10 +37,18 @@ EO.videos = {
   'adults/to-be':              null,
   'adults/time-dates':         null,
   'adults/shopping':           null,
+  'adults/invitations':        null,
+  'adults/food-offers':        null,
+  'adults/jobs':               null,
+  'adults/comparing':          null,
   'adults/restaurant':         null,
   'adults/daily-routine':      null,
   'adults/present-continuous': null,
   'adults/directions':         null,
+  'adults/health':             null,
+  'adults/home':               null,
+  'adults/phone':              null,
+  'adults/transport':          null,
   'adults/past-simple':        null,
   'adults/us-vs-uk':           null
 };
