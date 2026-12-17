@@ -15,6 +15,13 @@
  *                                       without a microphone it becomes "listen and repeat"
  *   write         { prompt, minWords, maxWords, mustUse?, formal?, email?, subject?, model }
  *                                       a short writing task checked by EO.writing (js/writing.js)
+ *
+ * Any question can also have (used by the practice exams, js/data/exams.js):
+ *   section   'Reading'                    shown next to the question number
+ *   passage   { title, text }              a reading text shown above the question (blank line = new paragraph)
+ *   audio     { title, lines: [[who, text], ...], plays: 2 }
+ *             a recording read by the speech voice (a different voice pitch for each speaker);
+ *             it can be played `plays` times, and the transcript opens after the answer
  */
 window.EO = window.EO || {};
 
@@ -57,25 +64,75 @@ EO.exercises = (function () {
    */
   function run(el, questions, opts) {
     opts = opts || {};
-    let idx = 0, correct = 0;
+    let idx = 0, correct = 0, stopAudio = null;
+    const plays = new Map();            // audio object → times played
 
     function mascot(msg, mood) {
       if (!opts.character) return msg ? `<div class="feedback-line ${mood || ''}">${msg}</div>` : '';
       return `<div class="ex-mascot ${mood || ''}">${EO.charSVG(opts.character, 64, mood === 'good' ? 'jump' : 'bob')}<div class="bubble small">${msg || 'You can do it!'}</div></div>`;
     }
 
+    /** Reading passage or listening recording shown above a question. */
+    function contextHTML(q) {
+      let h = '';
+      if (q.passage) {
+        h += `<div class="ex-passage"><h4>📖 ${U.esc(q.passage.title || 'Read the text')}</h4>
+          ${String(q.passage.text).split(/\n\s*\n/).map(p => `<p>${U.esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
+      }
+      if (q.audio) {
+        const max = q.audio.plays || 2, used = plays.get(q.audio) || 0;
+        h += `<div class="ex-audio"><h4>🎧 ${U.esc(q.audio.title || 'Listen')}</h4>
+          <button class="btn primary ex-play" ${used >= max ? 'disabled' : ''}>▶ Play the recording</button>
+          <small class="ex-plays">${used >= max ? 'No more plays' : `You can play it ${max - used} more time${max - used === 1 ? '' : 's'}.`}</small>
+          <details class="ex-transcript" hidden><summary>📄 Transcript</summary>${q.audio.lines.map(([who, t]) => `<p><b>${U.esc(who)}:</b> ${U.esc(t)}</p>`).join('')}</details></div>`;
+      }
+      return h;
+    }
+
+    function playAudio(a) {
+      if (stopAudio) stopAudio();
+      const who = [...new Set(a.lines.map(l => l[0]))];
+      const pitches = [1.0, 1.3, 0.8, 1.15];
+      let i = 0, stopped = false;
+      const btn = el.querySelector('.ex-play');
+      const next = () => {
+        if (stopped || i >= a.lines.length) { if (btn && !stopped) btn.textContent = '▶ Play the recording'; stopAudio = null; return; }
+        const [w, t] = a.lines[i++];
+        EO.speech.say(t, { pitch: pitches[who.indexOf(w) % pitches.length], onend: () => setTimeout(next, 450) });
+      };
+      stopAudio = () => { stopped = true; if (window.speechSynthesis) speechSynthesis.cancel(); stopAudio = null; };
+      if (btn) btn.textContent = '🔊 Playing…';
+      next();
+    }
+
+    function wireContext(q) {
+      const b = el.querySelector('.ex-play');
+      if (!b) return;
+      b.addEventListener('click', () => {
+        const max = q.audio.plays || 2, used = (plays.get(q.audio) || 0) + 1;
+        plays.set(q.audio, used);
+        el.querySelector('.ex-plays').textContent = used >= max ? 'Last play.' : `You can play it ${max - used} more time${max - used === 1 ? '' : 's'}.`;
+        if (used >= max) b.disabled = true;
+        playAudio(q.audio);
+      });
+    }
+
     function shell(inner) {
       const pct = Math.round((idx / questions.length) * 100);
+      const q = questions[idx] || {};
+      if (stopAudio) stopAudio();
       el.innerHTML = `
-        <div class="exercise ${opts.kids ? 'kids' : ''}">
+        <div class="exercise ${opts.kids ? 'kids' : ''} ${q.passage || q.audio ? 'with-context' : ''}">
           <div class="ex-top">
-            <div class="ex-count">Question ${idx + 1} of ${questions.length}</div>
+            <div class="ex-count">${q.section ? `<b>${U.esc(q.section)}</b> · ` : ''}Question ${idx + 1} of ${questions.length}</div>
             <div class="progress"><div class="bar" style="width:${pct}%"></div></div>
           </div>
+          ${contextHTML(q)}
           <div class="ex-mascot-slot">${mascot(idx === 0 ? 'Let’s go!' : 'Next one!')}</div>
           <div class="ex-body">${inner}</div>
           <div class="ex-actions"></div>
         </div>`;
+      wireContext(q);
     }
 
     function speakBtn(text) {
@@ -96,6 +153,8 @@ EO.exercises = (function () {
       const msg = ok ? U.sample(PRAISE, 1)[0] : `${U.sample(OOPS, 1)[0]}${correctText ? `<br><small>Answer: <b>${U.esc(correctText)}</b></small>` : ''}`;
       el.querySelector('.ex-mascot-slot').innerHTML = mascot(msg, ok ? 'good' : 'bad');
       if (ok && opts.kids) EO.speech.say(U.sample(PRAISE, 1)[0]);
+      const tr = el.querySelector('.ex-transcript');
+      if (tr) tr.hidden = false;
       const actions = el.querySelector('.ex-actions');
       actions.innerHTML = `<button class="btn primary big next">${idx + 1 < questions.length ? 'Next ➜' : 'See my stars ⭐'}</button>`;
       actions.querySelector('.next').addEventListener('click', () => { idx++; show(); });
@@ -337,6 +396,7 @@ EO.exercises = (function () {
     }
 
     function finish() {
+      if (stopAudio) stopAudio();
       const total = questions.length;
       const pct = total ? correct / total : 0;
       let stars = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0;

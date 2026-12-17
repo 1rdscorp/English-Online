@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v6.0';
+const VERSION = 'eo-v7.0';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -19,13 +19,14 @@ const FILES = [
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
   'js/characters.js', 'js/core.js',
   'js/data/alphabet.js', 'js/data/kids-lessons.js', 'js/data/adult-lessons.js', 'js/data/quizzes.js',
-  'js/data/videos.js', 'js/data/verbs.js', 'js/data/writing.js',
-  'js/exercises.js', 'js/worksheets.js', 'js/certificates.js', 'js/level-tests.js', 'js/verb-lab.js',
+  'js/data/videos.js', 'js/data/verbs.js', 'js/data/writing.js', 'js/data/exams.js',
+  'js/exercises.js', 'js/worksheets.js', 'js/certificates.js', 'js/level-tests.js', 'js/exam-page.js', 'js/verb-lab.js',
   'js/writing.js', 'js/profiles.js',
   'js/teacher.js',
   'js/games/registry.js', 'js/games/dino-catch.js', 'js/games/memory-match.js', 'js/games/spelling-bee.js', 'js/games/verb-lab.js',
   'js/games/word-search.js',
   'js/games/sentence-builder.js',
+  'js/games/bubble-pop.js',
   'js/app.js'
 ];
 

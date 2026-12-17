@@ -13,7 +13,7 @@ EO.certs = (function () {
   const U = EO.util;
   const KID_LEVEL_NAMES = { Starter: 'First Words', Phonics: 'Phonics', Reading: 'Reading', Explorer: 'Explorer' };
   const KID_LEVEL_ICONS = { Starter: '🌟', Phonics: '🔤', Reading: '📖', Explorer: '🚀' };
-  const ADULT_LEVEL_ICONS = { Beginner: '📘', Elementary: '📗', 'Pre-Intermediate': '📙', Intermediate: '📕', Advanced: '🎓' };
+  const ADULT_LEVEL_ICONS = { Beginner: '📘', Elementary: '📗', 'Pre-Intermediate': '📙', Intermediate: '📕', Advanced: '🎓', 'Business English': '💼' };
 
   function levels(list) {
     const out = [];
@@ -53,6 +53,11 @@ EO.certs = (function () {
         title: `American English — ${lv}`, desc: `completed all ${ls.length} ${lv} lessons`, min: 1,
         needs: ls.map(l => [`adults-${l.id}`, l.title, `#/adults/lesson/${l.id}`])
       });
+    });
+    certs.push({
+      id: 'exam-ready', aud: 'adults', icon: '🎯', title: 'Exam Ready — Practice Exams',
+      desc: 'passed every practice exam (70% or more)', min: 2,
+      needs: (EO.exams || []).map(e => ['exam-' + e.id, e.title, '#/exam/' + e.id])
     });
     certs.push({
       id: 'adults-final', aud: 'adults', icon: '🎓', title: 'American English — Final Review',

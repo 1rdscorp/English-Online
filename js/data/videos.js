@@ -28,6 +28,7 @@ EO.videos = {
   'kids/blends':        null,
   'kids/digraphs':      null,
   'kids/vowel-teams':   null,
+  'kids/bossy-r':       null,
   'kids/sight-words':   null,
   'kids/body':          null,
   'kids/clothes':       null,
@@ -42,6 +43,7 @@ EO.videos = {
   'kids/calendar':      null,
   'kids/stories':       null,
   'kids/read-it':       null,
+  'kids/read-it-2':     null,
 
   /* ---- Adults ---- */
   'adults/introductions':      null,
@@ -87,7 +89,12 @@ EO.videos = {
   'adults/emails':              null,
   'adults/paragraphs-essays':   null,
   'adults/stress-rhythm':       null,
-  'adults/idioms':              null
+  'adults/idioms':              null,
+  'adults/job-interviews': null,
+  'adults/small-talk-meetings': null,
+  'adults/work-calls': null,
+  'adults/presentations': null,
+  'adults/polite-negotiating': null,
 };
 
 /* Apply the table above to the lessons. */

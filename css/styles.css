@@ -1054,3 +1054,71 @@ p.good { color: var(--good); font-weight: 600; }
   .t-row.on { background: none; }
 }
 .me-head > div { flex: 1 1 0; min-width: min(100%, 320px); }
+
+/* =========================================================
+   Stage 7 — exam practice, reading & listening questions, Bubble Pop
+   ========================================================= */
+/* reading passage / listening recording above a question */
+.exercise.with-context { max-width: 860px; }
+.ex-passage {
+  background: #FFFDF6; border: 2px solid #F3E6C4; border-radius: 14px; padding: 12px 18px; margin: 10px 0 6px;
+  max-height: 46vh; overflow-y: auto; text-align: left; line-height: 1.6;
+}
+.ex-passage h4, .ex-audio h4 { margin: 0 0 6px; }
+.ex-passage p { margin: 0 0 10px; }
+.ex-audio { background: #F2F7FF; border: 2px solid #D9E7FB; border-radius: 14px; padding: 12px 18px; margin: 10px 0 6px; text-align: left; }
+.ex-audio .ex-play { margin-right: 10px; }
+.ex-audio .ex-play:disabled { opacity: .5; cursor: default; }
+.ex-plays { color: var(--muted); }
+.ex-transcript { margin-top: 10px; }
+.ex-transcript summary { cursor: pointer; font-weight: 600; }
+.ex-transcript p { margin: 4px 0; }
+.ex-count b { color: var(--brand); }
+
+/* exam pages */
+.exam-parts { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.exam-parts li { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; background: #F6F8FC; border-radius: 12px; padding: 10px 12px; }
+.exam-parts span { grid-row: span 2; font-size: 1.7rem; }
+.exam-parts small { color: var(--muted); }
+.exam-clock {
+  position: sticky; top: 84px; z-index: 5; display: flex; align-items: center; gap: 10px; justify-content: center;
+  max-width: 420px; margin: 0 auto 8px; background: var(--card); border-radius: 999px; padding: 6px 16px; box-shadow: var(--shadow); font-weight: 700;
+}
+.exam-bar { flex: 1; height: 8px; background: #EEF2F7; border-radius: 6px; overflow: hidden; }
+.exam-bar span { display: block; height: 100%; width: 0; background: var(--brand); transition: width 1s linear; }
+.exam-clock.over .exam-time { color: var(--bad); }
+.exam-table td:last-child { white-space: nowrap; }
+.exam-meter { display: inline-block; width: 120px; height: 10px; background: #EEF2F7; border-radius: 6px; overflow: hidden; vertical-align: middle; margin-right: 6px; }
+.exam-meter span { display: block; height: 100%; }
+.exam-meter.good span { background: var(--good); }
+.exam-meter.mid span { background: var(--accent); }
+.exam-meter.low span { background: var(--bad); }
+@media (max-width: 600px) {
+  .exam-clock { top: 64px; max-width: 260px; padding: 3px 12px; font-size: .85rem; gap: 6px; }
+  .ex-passage { max-height: 40vh; padding: 10px 12px; }
+  .exam-meter { width: 70px; }
+}
+
+/* ---------- Bubble Pop ---------- */
+.bp-game { max-width: 860px; margin: 0 auto; }
+.bp-game > .row { margin-top: 14px; }
+.bp-top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: center; font-weight: 600; margin-bottom: 8px; }
+.bp-rule { flex-basis: 100%; text-align: center; font-size: 1.35rem; font-weight: 700; color: var(--brand); }
+.bp-sea {
+  position: relative; height: min(62vh, 520px); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow);
+  background: linear-gradient(180deg, #7FD8F5 0%, #3FA7D6 55%, #1F6FA8 100%); touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.bp-sea::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40px; background: linear-gradient(180deg, transparent, rgba(240, 220, 160, .85)); pointer-events: none; }
+.bp-jelly { position: absolute; right: 14px; bottom: 18px; opacity: .9; pointer-events: none; z-index: 0; }
+.bp-bubble {
+  position: absolute; left: 0; top: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 50%; border: 2px solid rgba(255, 255, 255, .9); cursor: pointer; padding: 6px; will-change: transform;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .95) 0 10%, rgba(255, 255, 255, .35) 11% 40%, rgba(255, 255, 255, .15) 70%);
+  color: #12324A; font: inherit; font-weight: 700; font-size: 1.05rem; line-height: 1.1; text-align: center; box-shadow: inset 0 -6px 14px rgba(0, 60, 120, .25);
+}
+.bp-bubble .bp-pic { font-size: 1.9rem; line-height: 1; }
+.bp-bubble:focus-visible { outline: 3px solid #fff; }
+.bp-bubble.popped { pointer-events: none; transition: opacity .35s, scale .35s; opacity: 0; scale: 1.5; }
+.bp-bubble.right { background: radial-gradient(circle, rgba(85, 239, 196, .9), rgba(0, 184, 148, .6)); }
+.bp-bubble.wrong { background: radial-gradient(circle, rgba(255, 118, 117, .9), rgba(225, 112, 85, .6)); }
+@media (max-width: 600px) { .bp-rule { font-size: 1.1rem; } .bp-bubble { font-size: .95rem; } }

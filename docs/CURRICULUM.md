@@ -62,6 +62,8 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | K26 | Phonics 5: digraphs sh, ch, th, wh (+ ck) | ✅ Stage 6 |
 | K27 | Phonics 6: vowel teams ee, ea, oa, ai | ✅ Stage 6 |
 | K28 | Read It Yourself! three decodable stories that use K9–K27 sounds | ✅ Stage 6 |
+| K29 | Phonics 7: Bossy R — ar, or, er, ir, ur (car, corn, her, bird, turtle) | ✅ Stage 7 |
+| K30 | Read It Yourself! 2: three longer decodable stories (magic e, blends, digraphs, vowel teams, bossy r) | ✅ Stage 7 |
 
 ## ADULTS track
 
@@ -127,6 +129,19 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | A41 | Stress & rhythm (word stress, flap T, can/can’t) | Cody — pronunciation, modernized for American English | ✅ Stage 5 |
 | A42 | American idioms & expressions | everyday U.S. usage | ✅ Stage 5 |
 
+### Business English (workplace American English; tone and formulas from the books' letter-writing and formality chapters, applied to today's workplace)
+| # | Lesson | Based on | Stage |
+|---|---|---|---|
+| A43 | Job interviews (Tell me about yourself, the STAR answer, questions to ask) | Cody — formal style; U.S. interview customs | ✅ Stage 7 |
+| A44 | Small talk & meetings (opening, agenda, follow-up email) | EME2 conversation units; U.S. office customs | ✅ Stage 7 |
+| A45 | Phone & video calls (voicemail formula, "You're on mute") | EME1 U17–18, updated for video calls | ✅ Stage 7 |
+| A46 | Presentations (signposting, describing charts: rise, drop, level off) | Oxford Adv. — discourse markers | ✅ Stage 7 |
+| A47 | Polite negotiating (softeners: Would it be possible…?, I'm afraid…) | Oxford Adv. — formality; GIU modals | ✅ Stage 7 |
+
+**Business English** also has a quiz, a level test, a certificate and two writing tasks (a meeting-request email and a professional profile).
+
+**Exam practice** (Stage 7): two full practice exams — *Practice Exam A* (Intermediate) and *Practice Exam B* (Upper-Intermediate). Each has Grammar & Vocabulary (8), Reading (a passage + 6 questions), Listening (a recording you can play two times + 4 questions) and Writing (1 task), a suggested time, and a report by part with links to lessons to practice. The passages and recordings are original.
+
 **Writing Studio** (Stage 5): 16 writing tasks (5 kids, 11 adults, Beginner → Advanced) with an automatic checklist, American-spelling and common-mistake checks, formal-style checks and model answers. Each Advanced lesson also ends with a short writing task.
 
 ---
@@ -141,5 +156,6 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | **4** | Adults intermediate A25–A34; Kids K23 picture stories; Verb Lab (138-verb reference with American forms and tables for 9 tenses, plus an irregular-verbs game with Forms and Speed modes); 7 level review tests with a per-lesson report; 2 new Memory Match sets; Intermediate certificate | ✅ Done |
 | **5** | Advanced A35–A42 + Advanced quiz, level test and certificate; Writing Studio (16 tasks) + “write” exercises in lessons; several learners per device; move progress with a transfer code or backup file; installable app that works offline | ✅ Done |
 | **6** | Kids K24–K28 (Magic E, blends, digraphs, vowel teams, decodable stories) + a new phonics quiz; games: Word Search (printable) and Sentence Builder; Teacher & Parent Corner: class progress for learners on the device and students who send their code, read their writing, homework links with progress tracking | ✅ Done |
-| **7** (proposed) | Real cloud accounts (needs a sign-in service — see README “Accounts & sync”); kids: r-controlled vowels (ar, or, er) and more decodable stories; adults: business English and test prep; more games | Next |
+| **7** | Kids K29 Bossy R + K30 Read It Yourself! 2; Adults Business English A43–A47 + quiz, level test, certificate and 2 writing tasks; Exam practice: 2 practice exams with reading passages and listening recordings, a clock and a report by part, *Exam Ready* certificate; game: Bubble Pop | ✅ Done |
+| **8** (proposed) | Real cloud accounts (needs a sign-in service — see README “Accounts & sync”); kids: syllables & longer words, a third story set; adults: more exams and real recorded audio for the listening parts; a speaking section in exams; more games | Next |
 | ongoing | Your videos for each section (see `docs/VIDEO_PLAN.md`), more games | |

@@ -2122,5 +2122,290 @@ EO.adultLessons = [
         mustUse: [['piece of cake', 'break the ice', 'hit the books', 'under the weather', 'call it a day', 'same page', 'ballpark', 'touch base', 'arm and a leg', 'blue moon', 'in your court', 'hang in there']], mustUseCount: 3,
         model: 'Hey Mia! I can’t go out tonight. I’m a little under the weather, and I have to hit the books for my exam. My new laptop cost an arm and a leg, so I need to pass this class! Let’s touch base on Saturday. Hang in there with your project!' }
     ]
+  },
+
+  /* ================================================================== */
+  /* Stage 7: BUSINESS ENGLISH — American workplace                      */
+  /* ================================================================== */
+  {
+    id: 'job-interviews', title: 'Job Interviews', icon: '💼', level: 'Business English',
+    video: null,
+    intro: 'American interviews often start with “Tell me about yourself” and ask about real examples from your past. Learn the key questions, strong answers, and how to follow up.',
+    sections: [
+      {
+        type: 'vocab', title: 'Interview Words',
+        items: [
+          { word: 'résumé',          pic: '📄', sentence: '🇺🇸 a 1–2 page list of your jobs and skills (British: CV)' },
+          { word: 'cover letter',    pic: '✉️', sentence: 'a short letter that says why you want the job' },
+          { word: 'job opening',     pic: '🚪', sentence: 'a job that is available: “We have an opening in sales.”' },
+          { word: 'apply for',       pic: '📝', sentence: 'I’m applying for the manager position.' },
+          { word: 'strengths',       pic: '💪', sentence: 'the things you do well' },
+          { word: 'weakness',        pic: '🧩', sentence: 'something you are working to improve' },
+          { word: 'teamwork',        pic: '🤝', sentence: 'working well with other people' },
+          { word: 'deadline',        pic: '⏰', sentence: 'the time when work must be finished' },
+          { word: 'salary range',    pic: '💵', sentence: 'the lowest and highest pay for a job' },
+          { word: 'benefits',        pic: '🏥', sentence: '🇺🇸 health insurance, paid time off (PTO), retirement plan' },
+          { word: 'hire',            pic: '✅', sentence: 'give someone a job: “They hired me last week.”' },
+          { word: 'follow up',       pic: '📧', sentence: 'contact someone again: “I’m following up on my interview.”' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Answer with STAR',
+        html: `For “Tell me about a time when…” questions, Americans expect a short story:<br>
+        <b>S</b>ituation — where and when? · <b>T</b>ask — what was your job? · <b>A</b>ction — what did <u>you</u> do? · <b>R</b>esult — what happened? Use numbers!<br>
+        <table class="grammar"><tr><th>Question</th><th>Strong start</th></tr>
+        <tr><td>Tell me about yourself.</td><td>I’m a … with … years of experience in …</td></tr>
+        <tr><td>Why do you want this job?</td><td>I’m excited about … because …</td></tr>
+        <tr><td>What is your greatest strength?</td><td>I’m very … For example, …</td></tr>
+        <tr><td>What is your weakness?</td><td>I used to …, so now I … (show you are improving)</td></tr>
+        <tr><td>Do you have any questions for us?</td><td>Yes! What does a typical day look like?</td></tr></table>
+        🇺🇸 Culture: a firm handshake (or a smile on video), eye contact, and a thank-you email within 24 hours. Don’t put your photo, age or marital status on an American résumé.`
+      },
+      {
+        type: 'dialogue', title: 'The Interview',
+        lines: [
+          { who: 'Ms. Reed', text: 'Thanks for coming in. So, tell me about yourself.' },
+          { who: 'Omar',     text: 'Sure. I’m a customer service specialist with five years of experience in retail and online support.' },
+          { who: 'Ms. Reed', text: 'Can you tell me about a time you solved a difficult problem?' },
+          { who: 'Omar',     text: 'Last year our online orders were arriving late. I created a simple tracking sheet, and complaints went down by thirty percent.' },
+          { who: 'Ms. Reed', text: 'Impressive. Do you have any questions for me?' },
+          { who: 'Omar',     text: 'Yes. What would success look like in the first ninety days?' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'In the U.S., the document with your work history is usually called a…', options: ['résumé', 'CV', 'passport'], answer: 'résumé' },
+      { type: 'choice', q: 'The “R” in STAR means…', options: ['Result', 'Reason', 'Reply'], answer: 'Result' },
+      { type: 'fill', sentence: 'I’m writing to apply ___ the marketing position.', options: ['for', 'to', 'at'], answer: 'for' },
+      { type: 'choice', q: '“What is your weakness?” Which answer is best?', options: ['I used to get nervous speaking in meetings, so I joined a public speaking class.', 'I don’t have any weaknesses.', 'I am always late.'], answer: 'I used to get nervous speaking in meetings, so I joined a public speaking class.' },
+      { type: 'choice', q: 'When should you send a thank-you email after an interview?', options: ['within 24 hours', 'after two weeks', 'never'], answer: 'within 24 hours' },
+      { type: 'match', title: 'Match the word and its meaning', pairs: [['hire', 'give someone a job'], ['deadline', 'time to finish'], ['benefits', 'insurance and PTO'], ['follow up', 'contact again']] },
+      { type: 'order', title: 'Build the interview answer', words: ['I', 'have', 'five', 'years', 'of', 'experience', 'in', 'sales.'] },
+      { type: 'write', prompt: 'Answer the interview question “Tell me about a time you solved a problem at work or school.” Use the STAR method (situation, task, action, result).',
+        minWords: 50, maxWords: 140, mustUse: [['I', 'my']],
+        model: 'Last spring, I was working at a busy coffee shop. My task was to train two new employees, but we had no training plan. I wrote a simple checklist with every step, and I practiced with each new person for an hour before their shifts. As a result, they learned the job in one week instead of three, and our manager now uses my checklist for everyone.' }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'small-talk-meetings', title: 'Small Talk & Meetings', icon: '☕', level: 'Business English',
+    video: null,
+    intro: 'Americans start most meetings with a little small talk, then move quickly to the agenda. Learn safe small-talk topics and the phrases people use to run a meeting.',
+    sections: [
+      {
+        type: 'vocab', title: 'Meeting Language',
+        items: [
+          { word: 'agenda',            pic: '📋', sentence: 'the list of topics for a meeting' },
+          { word: 'Let’s get started.', pic: '▶️', sentence: 'begin the meeting' },
+          { word: 'action item',       pic: '✅', sentence: 'a task someone must do after the meeting' },
+          { word: 'Can I jump in?',    pic: '🙋', sentence: 'a polite way to interrupt' },
+          { word: 'Let’s circle back to that.', pic: '🔁', sentence: '🇺🇸 talk about it later' },
+          { word: 'to sum up',         pic: '🧾', sentence: 'to say the main points again' },
+          { word: 'touch base',        pic: '📍', sentence: '🇺🇸 talk briefly: “Let’s touch base on Friday.”' },
+          { word: 'follow-up email',   pic: '📧', sentence: 'an email after the meeting with the next steps' },
+          { word: 'How was your weekend?', pic: '🌤️', sentence: 'safe small talk on Monday' },
+          { word: 'Any plans for the holiday?', pic: '🎉', sentence: 'safe small talk before a holiday' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Small Talk: Safe and Not So Safe',
+        html: `<table class="grammar"><tr><th>✅ Safe topics</th><th>⚠️ Avoid at work</th></tr>
+        <tr><td>the weekend, the weather, sports, food, travel, movies and shows</td><td>salary, age, religion, politics, weight, “Are you married?”</td></tr></table>
+        🇺🇸 Keep answers short and positive, then ask a question back: “It was great, thanks! I went hiking. How about you?”<br>
+        Running a meeting: <i>Let’s get started. → The first item on the agenda is… → Let’s move on to… → So, to sum up… → Who will take this action item?</i>`
+      },
+      {
+        type: 'dialogue', title: 'Monday Team Meeting',
+        lines: [
+          { who: 'Lisa',  text: 'Morning, everyone! How was your weekend?' },
+          { who: 'Dev',   text: 'Pretty good, thanks. I finally watched the game. How about you?' },
+          { who: 'Lisa',  text: 'Nice and quiet. Okay, let’s get started. The first item on the agenda is the new website.' },
+          { who: 'Carla', text: 'Can I jump in? The designer needs our feedback by Wednesday.' },
+          { who: 'Lisa',  text: 'Good point. Dev, can you take that action item?' },
+          { who: 'Dev',   text: 'Sure, I’ll send everyone a follow-up email this afternoon.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'Which is a safe small-talk question at work?', options: ['How was your weekend?', 'How much do you make?', 'Who did you vote for?'], answer: 'How was your weekend?' },
+      { type: 'choice', q: '“Let’s circle back to that” means…', options: ['let’s talk about it later', 'let’s walk in a circle', 'let’s stop the meeting'], answer: 'let’s talk about it later' },
+      { type: 'fill', sentence: 'The first item on the ___ is the budget.', options: ['agenda', 'action', 'deadline'], answer: 'agenda' },
+      { type: 'choice', q: 'How can you politely interrupt in a meeting?', options: ['Can I jump in?', 'Stop talking.', 'Wait! Me!'], answer: 'Can I jump in?' },
+      { type: 'match', title: 'Match the phrase and when to use it', pairs: [['Let’s get started.', 'beginning'], ['Let’s move on to…', 'next topic'], ['To sum up…', 'end'], ['action item', 'task after']] },
+      { type: 'order', title: 'Build the sentence', words: ['I’ll', 'send', 'a', 'follow-up', 'email', 'this', 'afternoon.'] },
+      { type: 'write', prompt: 'Write a short follow-up email after a team meeting. Say thank you, list two action items (who will do what), and give the next meeting date.',
+        minWords: 40, maxWords: 120, email: true, formal: false,
+        mustUse: [['meeting'], ['will']],
+        model: 'Hi team,\n\nThank you for a great meeting this morning. Here are our action items:\n- Dev will send the website feedback to the designer by Wednesday.\n- Carla will update the budget sheet by Friday.\n\nOur next meeting will be on Monday, May 12, at 10 a.m.\n\nThanks,\nLisa' }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'work-calls', title: 'Phone & Video Calls at Work', icon: '📞', level: 'Business English',
+    video: null,
+    intro: 'Calls are hard because you can’t see faces (or the internet is slow!). Learn how to answer, leave a message, ask people to repeat, and handle video-call problems.',
+    sections: [
+      {
+        type: 'vocab', title: 'Call Phrases',
+        items: [
+          { word: 'This is Ana from Brightline.', pic: '📞', sentence: 'say who you are (not “I am Ana”)' },
+          { word: 'May I speak with…?', pic: '🗣️', sentence: 'ask for a person politely' },
+          { word: 'Could you hold, please?', pic: '⏸️', sentence: 'ask the caller to wait' },
+          { word: 'leave a message',   pic: '📝', sentence: 'Can I leave a message for Mr. Cho?' },
+          { word: 'call back',          pic: '🔁', sentence: 'I’ll call you back in ten minutes.' },
+          { word: 'You’re on mute.',    pic: '🔇', sentence: 'video call: we can’t hear you' },
+          { word: 'You’re breaking up.', pic: '📶', sentence: 'the connection is bad' },
+          { word: 'Can you see my screen?', pic: '🖥️', sentence: 'when you share your screen' },
+          { word: 'Could you repeat that?', pic: '🔄', sentence: 'ask someone to say it again' },
+          { word: 'Let me spell that.', pic: '🔤', sentence: 'O as in Oscar, M as in Mike…' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Voicemail Formula',
+        html: `Leave a clear voicemail in four steps:<br>
+        1️⃣ <b>Who</b>: “Hi, this is Ana Silva from Brightline.”<br>
+        2️⃣ <b>Why</b>: “I’m calling about the order from Tuesday.”<br>
+        3️⃣ <b>What next</b>: “Could you call me back today?”<br>
+        4️⃣ <b>Number — twice, slowly</b>: “My number is 555-0142. Again, 555-0142. Thanks!”<br>
+        🇺🇸 Say phone numbers in groups: <b>five-five-five</b>, <b>oh-one-four-two</b>. Americans often say “oh” for 0.`
+      },
+      {
+        type: 'dialogue', title: 'A Video Call',
+        lines: [
+          { who: 'Sam',  text: 'Hi, Ana! Can you hear me okay?' },
+          { who: 'Ana',  text: 'Hi, Sam. Sorry, you’re breaking up a little. Could you repeat that?' },
+          { who: 'Sam',  text: 'Sure. I said, can you hear me now?' },
+          { who: 'Ana',  text: 'Yes, much better. I’m going to share my screen. Can you see it?' },
+          { who: 'Sam',  text: 'Yes, I can see the report. Oh, wait — you’re on mute!' },
+          { who: 'Ana',  text: 'Oops! Thanks. Okay, let’s look at page two.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'How do you say who you are on the phone?', options: ['This is Ana.', 'I am Ana speaking you.', 'Here Ana.'], answer: 'This is Ana.' },
+      { type: 'choice', q: 'On a video call, nobody can hear you. Someone says…', options: ['You’re on mute.', 'You’re on hold.', 'You’re breaking.'], answer: 'You’re on mute.' },
+      { type: 'fill', sentence: 'Could you ___ that, please? I didn’t catch it.', options: ['repeat', 'return', 'remind'], answer: 'repeat' },
+      { type: 'choice', q: 'What should a voicemail end with?', options: ['your phone number, said twice', 'a joke', 'nothing'], answer: 'your phone number, said twice' },
+      { type: 'listen', say: 'You’re breaking up.', answer: 'You’re breaking up.', options: ['You’re breaking up.', 'You’re on mute.', 'Could you hold?'] },
+      { type: 'match', title: 'Match the phrase and its meaning', pairs: [['Could you hold?', 'please wait'], ['call back', 'call again later'], ['breaking up', 'bad connection'], ['May I speak with…?', 'ask for someone']] },
+      { type: 'order', title: 'Build the sentence', words: ['I’ll', 'call', 'you', 'back', 'in', 'ten', 'minutes.'] },
+      { type: 'write', prompt: 'Write the voicemail you would leave for a client named Mr. Cho. Use the four steps: who you are, why you are calling, what you want, and your number (twice).',
+        minWords: 30, maxWords: 90, mustUse: [['this is'], ['call me back', 'call back', 'call you back', 'reach me']],
+        model: 'Hi, Mr. Cho. This is Ana Silva from Brightline. I’m calling about the delivery for your Tuesday order. Could you call me back today or tomorrow morning? My number is 555-0142. Again, that’s 555-0142. Thank you, and have a great day!' }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'presentations', title: 'Giving a Presentation', icon: '📊', level: 'Business English',
+    video: null,
+    intro: 'A good American presentation is clear and friendly: tell them what you will say, say it, then tell them what you said. Learn the signpost phrases that guide your audience.',
+    sections: [
+      {
+        type: 'vocab', title: 'Signpost Phrases',
+        items: [
+          { word: 'Today I’m going to talk about…', pic: '🎤', sentence: 'start: say your topic' },
+          { word: 'I’ve divided my talk into three parts.', pic: '🗂️', sentence: 'give the plan' },
+          { word: 'First,… Next,… Finally,…', pic: '1️⃣', sentence: 'move through your points' },
+          { word: 'Let’s move on to…', pic: '➡️', sentence: 'change to a new point' },
+          { word: 'As you can see on this slide,…', pic: '🖼️', sentence: 'point to a slide' },
+          { word: 'The chart shows a sharp increase.', pic: '📈', sentence: 'describe a chart going up' },
+          { word: 'Sales dropped slightly.', pic: '📉', sentence: 'describe a chart going down' },
+          { word: 'In conclusion,…', pic: '🏁', sentence: 'start your ending' },
+          { word: 'Are there any questions?', pic: '❓', sentence: 'invite questions' },
+          { word: 'That’s a great question.', pic: '👍', sentence: 'a friendly way to answer' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Describing Numbers and Charts',
+        html: `<table class="grammar"><tr><th>Up 📈</th><th>Down 📉</th><th>No change ➡️</th></tr>
+        <tr><td>increase, rise, go up, grow</td><td>decrease, fall, drop, go down</td><td>stay the same, level off</td></tr></table>
+        Add how much: <b>slightly</b> (a little) · <b>steadily</b> · <b>sharply</b> / <b>dramatically</b> (a lot).<br>
+        Example: “Sales <b>rose sharply</b> in March, then <b>leveled off</b>.”<br>
+        🇺🇸 Say big numbers the American way: 1,500 = “fifteen hundred” or “one thousand five hundred”; $2.5M = “two and a half million dollars”; 30% = “thirty percent”.<br>
+        Don’t know an answer? “That’s a great question. Let me check and get back to you.”`
+      },
+      {
+        type: 'dialogue', title: 'Quarterly Update',
+        lines: [
+          { who: 'Priya', text: 'Good morning! Today I’m going to talk about our sales this quarter.' },
+          { who: 'Priya', text: 'As you can see on this slide, sales rose sharply in March, by about fifteen percent.' },
+          { who: 'Priya', text: 'Let’s move on to costs. Costs stayed the same, so our profit grew.' },
+          { who: 'Priya', text: 'In conclusion, it was a strong quarter. Are there any questions?' },
+          { who: 'Mark',  text: 'Yes. Why did sales go up in March?' },
+          { who: 'Priya', text: 'That’s a great question. Mostly because of our spring promotion.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'Which phrase starts a presentation?', options: ['Today I’m going to talk about…', 'In conclusion,…', 'Are there any questions?'], answer: 'Today I’m going to talk about…' },
+      { type: 'choice', q: '“Sales rose sharply” means sales…', options: ['went up a lot', 'went down a little', 'stayed the same'], answer: 'went up a lot' },
+      { type: 'fill', sentence: 'Costs ___ slightly in April, from $10,000 to $9,800.', options: ['dropped', 'rose', 'grew'], answer: 'dropped' },
+      { type: 'choice', q: 'You don’t know the answer to a question. Say…', options: ['Let me check and get back to you.', 'That’s a stupid question.', 'I don’t care.'], answer: 'Let me check and get back to you.' },
+      { type: 'match', title: 'Match the word and the direction', pairs: [['increase', 'up'], ['decrease', 'down'], ['level off', 'no change'], ['sharply', 'a lot']] },
+      { type: 'order', title: 'Build the sentence', words: ['Let’s', 'move', 'on', 'to', 'the', 'next', 'slide.'] },
+      { type: 'write', prompt: 'Write the opening and the ending of a short presentation about a topic you know (your job, your city, a hobby). Use at least three signpost phrases.',
+        minWords: 40, maxWords: 130,
+        mustUse: [['today I’m going to', 'today i am going to', 'first', 'next', 'finally', 'move on', 'in conclusion', 'any questions']], mustUseCount: 3,
+        model: 'Good afternoon, everyone. Today I’m going to talk about my city, San Antonio. I’ve divided my talk into three parts: the history, the food, and things to do. First, let’s look at the history of the Alamo. … In conclusion, San Antonio is a friendly city with great food and a lot of history. Thank you for listening. Are there any questions?' }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'polite-negotiating', title: 'Polite Requests, Disagreeing & Negotiating', icon: '🤝', level: 'Business English',
+    video: null,
+    intro: 'Americans are often direct, but at work they soften requests and disagreements. Learn softeners, polite “no”, and phrases for reaching a deal.',
+    sections: [
+      {
+        type: 'vocab', title: 'Softeners and Deal Phrases',
+        items: [
+          { word: 'Would you mind…?',  pic: '🙏', sentence: 'Would you mind sending me the file? (+ -ing)' },
+          { word: 'I was wondering if…', pic: '🤔', sentence: 'I was wondering if we could move the meeting.' },
+          { word: 'I see your point, but…', pic: '⚖️', sentence: 'agree a little, then disagree' },
+          { word: 'I’m not sure I agree.', pic: '🤨', sentence: 'a soft way to disagree' },
+          { word: 'That might be difficult.', pic: '🧱', sentence: 'a polite “no”' },
+          { word: 'What if we…?',      pic: '💡', sentence: 'suggest a solution' },
+          { word: 'compromise',        pic: '🤝', sentence: 'each side gives a little' },
+          { word: 'meet halfway',      pic: '↔️', sentence: 'agree on the middle: “Let’s meet halfway at $45.”' },
+          { word: 'a win-win',         pic: '🏆', sentence: 'good for both sides' },
+          { word: 'It’s a deal.',      pic: '✍️', sentence: 'we agree' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Make It Softer',
+        html: `<table class="grammar"><tr><th>Too direct 😬</th><th>Polite ✅</th></tr>
+        <tr><td>Send me the report.</td><td>Could you send me the report? / Would you mind sending me the report?</td></tr>
+        <tr><td>You’re wrong.</td><td>I see your point, but I’m not sure that will work.</td></tr>
+        <tr><td>No.</td><td>That might be difficult. What if we…?</td></tr>
+        <tr><td>I want a lower price.</td><td>I was wondering if there’s any flexibility on the price.</td></tr></table>
+        <b>Would you mind</b> + <b>-ing</b>: Would you mind <b>waiting</b>? → “No, not at all” means <b>yes, I’ll do it</b>! 🇺🇸`
+      },
+      {
+        type: 'dialogue', title: 'Talking About Price',
+        lines: [
+          { who: 'Buyer',  text: 'We like your product, but I was wondering if there’s any flexibility on the price.' },
+          { who: 'Seller', text: 'I see your point. Our price is fifty dollars per unit.' },
+          { who: 'Buyer',  text: 'That might be difficult for our budget. What if we order five hundred units?' },
+          { who: 'Seller', text: 'For five hundred, we could meet halfway at forty-five dollars.' },
+          { who: 'Buyer',  text: 'That sounds like a win-win. Would you mind putting that in writing?' },
+          { who: 'Seller', text: 'Not at all. It’s a deal!' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'Which request is the most polite?', options: ['Would you mind sending me the file?', 'Send me the file.', 'Give file now.'], answer: 'Would you mind sending me the file?' },
+      { type: 'fill', sentence: 'Would you mind ___ the door?', options: ['closing', 'to close', 'close'], answer: 'closing' },
+      { type: 'choice', q: '“Would you mind helping me?” — “Not at all.” This means…', options: ['Yes, I’ll help.', 'No, I won’t help.', 'I don’t understand.'], answer: 'Yes, I’ll help.' },
+      { type: 'choice', q: 'Choose the softest way to disagree.', options: ['I see your point, but I’m not sure that will work.', 'That’s wrong.', 'No way.'], answer: 'I see your point, but I’m not sure that will work.' },
+      { type: 'match', title: 'Match the phrase and its meaning', pairs: [['meet halfway', 'agree on the middle'], ['a win-win', 'good for both'], ['It’s a deal.', 'we agree'], ['That might be difficult.', 'a polite no']] },
+      { type: 'order', title: 'Build the polite request', words: ['I', 'was', 'wondering', 'if', 'we', 'could', 'meet', 'tomorrow.'] },
+      { type: 'write', prompt: 'Your manager asks you to work this Saturday, but you can’t. Write a polite message: say no softly, give a reason, and suggest another solution.',
+        minWords: 35, maxWords: 110,
+        mustUse: [['could', 'would', 'what if', 'i was wondering', 'might']], formal: true,
+        model: 'Hi Karen,\n\nThank you for thinking of me for Saturday. Unfortunately, that might be difficult, because I have a family event that day. What if I stay two hours later on Thursday and Friday instead? I could also finish the report from home on Sunday evening if that would help.\n\nBest regards,\nOmar' }
+    ]
   }
 ];

@@ -613,6 +613,60 @@ EO.kidsLessons = [
   },
 
   /* ------------------------------------------------------------------ */
+  /* Stage 7: Bossy R                                                    */
+  {
+    id: 'bossy-r', title: 'Phonics: Bossy R (ar, or, er, ir, ur)', icon: '🦖', character: 'rory', level: 'Phonics',
+    video: null,
+    intro: "When R comes after a vowel, it's the boss! It changes the vowel sound: c-ar, c-or-n, h-er.",
+    sections: [
+      {
+        type: 'vocab', title: 'ar and or',
+        items: [
+          { word: 'car',   pic: '🚗', sentence: 'ar — I ride in a car.' },
+          { word: 'star',  pic: '⭐', sentence: 'ar — A star is in the sky.' },
+          { word: 'shark', pic: '🦈', sentence: 'ar — A shark has big teeth.' },
+          { word: 'corn',  pic: '🌽', sentence: 'or — I like corn.' },
+          { word: 'fork',  pic: '🍴', sentence: 'or — Eat with a fork.' },
+          { word: 'horse', pic: '🐴', sentence: 'or — The horse can run.' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'er, ir and ur — they all say “er”!',
+        items: [
+          { word: 'her',    pic: '👧', sentence: 'er — This is her hat.' },
+          { word: 'tiger',  pic: '🐯', sentence: 'er — The tiger is orange.' },
+          { word: 'bird',   pic: '🐦', sentence: 'ir — The bird can fly.' },
+          { word: 'girl',   pic: '👧', sentence: 'ir — The girl has a kite.' },
+          { word: 'turtle', pic: '🐢', sentence: 'ur — The turtle is slow.' },
+          { word: 'purple', pic: '🟣', sentence: 'ur — Purple is my color.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Rory’s Rule',
+        html: 'R is a bossy letter! 🦖 After a vowel, it makes a new sound:<br>' +
+              '<b>ar</b> says “ar” like a pirate: c<b>ar</b>, st<b>ar</b>! 🏴‍☠️<br>' +
+              '<b>or</b> says “or”: c<b>or</b>n, f<b>or</b>k.<br>' +
+              '<b>er, ir, ur</b> all say the same sound: h<b>er</b>, b<b>ir</b>d, t<b>ur</b>tle.<br>' +
+              '🇺🇸 Americans say the R clearly at the end: ca<b>r</b>, sta<b>r</b>.'
+      },
+      {
+        type: 'song', title: 'Bossy R Song',
+        lines: ['Ar, ar, a car, driving to a star!', 'Or, or, a fork, eating corn on the porch!', 'Er, ir, ur — a bird, a girl, a turtle!', 'Bossy R, bossy R, you are a super star!']
+      }
+    ],
+    exercises: [
+      { type: 'choice', pic: '🚗', q: 'c__ — Which sound?', options: ['ar', 'or', 'ur'], answer: 'ar' },
+      { type: 'choice', pic: '🌽', q: 'c__n — Which sound?', options: ['or', 'ar', 'ir'], answer: 'or' },
+      { type: 'choice', pic: '🐦', q: 'b__d — Which sound?', options: ['ir', 'ar', 'or'], answer: 'ir' },
+      { type: 'choice', q: 'Which word has the same sound as “bird”?', options: ['turtle', 'car', 'fork'], answer: 'turtle' },
+      { type: 'listen', say: 'shark', answer: 'shark', options: ['shark', 'short', 'shirt'] },
+      { type: 'match', title: 'Match the sound and the word', pairs: [['ar', 'star'], ['or', 'horse'], ['ir', 'girl'], ['ur', 'turtle']] },
+      { type: 'spell', word: 'car', pic: '🚗' },
+      { type: 'spell', word: 'fork', pic: '🍴' }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
   {
     id: 'sight-words', title: 'Sight Words', icon: '👀', character: 'max', level: 'Reading',
     video: null, autoMode: 'text',
@@ -1272,6 +1326,72 @@ EO.kidsLessons = [
       { type: 'choice', q: 'Where is the kite stuck?', options: ['in a tree', 'on a ship', 'in the sea'], answer: 'in a tree' },
       { type: 'choice', q: 'Who helps Rory?', options: ['Zara', 'Max', 'the goat'], answer: 'Zara' },
       { type: 'order', title: 'Read and build the sentence', words: ['Max', 'has', 'a', 'big', 'net.'] }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* Stage 7: more decodable stories (Magic E, blends, sh/ch/th, Bossy R) */
+  {
+    id: 'read-it-2', title: 'Read It Yourself! 2', icon: '📘', character: 'jelly', level: 'Reading',
+    video: null,
+    intro: "Three new stories with Magic E, blends, and Bossy R words. Try to read every page before you tap it!",
+    sections: [
+      {
+        type: 'vocab', title: 'Words You Can Sound Out',
+        items: [
+          { word: 'farm',   pic: '🚜', sentence: 'f + ar + m = farm' },
+          { word: 'horse',  pic: '🐴', sentence: 'h + or + se = horse' },
+          { word: 'shirt',  pic: '👕', sentence: 'sh + ir + t = shirt' },
+          { word: 'cake',   pic: '🎂', sentence: 'c + a_e + k = cake' },
+          { word: 'plate',  pic: '🍽️', sentence: 'pl + a_e + t = plate' },
+          { word: 'storm',  pic: '⛈️', sentence: 'st + or + m = storm' },
+          { word: 'nurse',  pic: '🧑‍⚕️', sentence: 'n + ur + se = nurse' },
+          { word: 'smile',  pic: '😄', sentence: 'sm + i_e + l = smile' }
+        ]
+      },
+      {
+        type: 'story', title: 'A Day at the Farm',
+        pages: [
+          { pic: '🚜', text: 'Max and Zara go to a big farm.' },
+          { pic: '🐴', text: 'They see a brown horse in the barn.' },
+          { pic: '🐑', text: 'Three sheep eat green grass.' },
+          { pic: '🌽', text: 'Max picks corn for lunch.' },
+          { pic: '😄', text: 'What a fun day on the farm!' }
+        ]
+      },
+      {
+        type: 'story', title: 'The Cake Mistake',
+        pages: [
+          { pic: '🎂', text: 'Jelly Jo makes a cake for Rory.' },
+          { pic: '🍽️', text: 'She sets it on a big plate.' },
+          { pic: '🐶', text: 'Oh no! A pup jumps up on the table.' },
+          { pic: '😮', text: 'The pup eats a bite of the cake.' },
+          { pic: '🦖', text: 'Rory just smiles. “I like cake with a bite in it!”' }
+        ]
+      },
+      {
+        type: 'story', title: 'Storm at the Park',
+        pages: [
+          { pic: '⛈️', text: 'Dark clouds fill the sky. A storm is here!' },
+          { pic: '🏃', text: 'Rory and Max run to the slide to hide.' },
+          { pic: '👕', text: 'Max gets mud on his shirt.' },
+          { pic: '🌈', text: 'Then the sun comes back. Look, a rainbow!' },
+          { pic: '⭐', text: 'At night, the first star shines in the sky.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Be a Reading Detective',
+        html: '🔎 Look for word clues: <b>Magic E</b> (cake, smile), <b>blends</b> (storm, plate), <b>sh, ch, th</b> (shirt, sheep) and <b>Bossy R</b> (farm, horse, nurse).<br>Read the page by yourself first. Then tap it to check!'
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'A Day at the Farm: What animal is in the barn?', options: ['a horse 🐴', 'a cow 🐮', 'a pig 🐷'], answer: 'a horse 🐴' },
+      { type: 'choice', q: 'What does Max pick for lunch?', options: ['corn', 'cake', 'grapes'], answer: 'corn' },
+      { type: 'choice', q: 'The Cake Mistake: Who eats a bite of the cake?', options: ['a pup', 'Rory', 'Max'], answer: 'a pup' },
+      { type: 'fill', pic: '🎂🍽️', sentence: 'She sets it on a big ___.', options: ['plate', 'plane', 'place'], answer: 'plate' },
+      { type: 'choice', q: 'Storm at the Park: What does Max get on his shirt?', options: ['mud', 'cake', 'paint'], answer: 'mud' },
+      { type: 'choice', q: 'What do they see after the storm?', options: ['a rainbow 🌈', 'a shark 🦈', 'snow ❄️'], answer: 'a rainbow 🌈' },
+      { type: 'order', title: 'Read and build the sentence', words: ['Three', 'sheep', 'eat', 'green', 'grass.'] }
     ]
   }
 ];

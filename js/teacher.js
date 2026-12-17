@@ -58,6 +58,7 @@ EO.teacher = (function () {
       name: `Quizzes — ${aud === 'kids' ? 'Kids' : 'Adults'}`, aud, kind: 'quiz',
       items: EO.quizzes.filter(q => q.audience === aud).map(q => ({ id: q.id, title: q.title, icon: q.icon, href: `#/quiz/${q.id}` }))
     }));
+    groups.push({ name: 'Practice exams', kind: 'exam', items: (EO.exams || []).map(e => ({ id: 'exam-' + e.id, title: e.title, icon: e.icon, href: `#/exam/${e.id}`, min: 2 })) });
     groups.push({ name: 'Level tests', kind: 'test', items: EO.levelTests.list.map(t => ({ id: 'test-' + t.key, title: t.title, icon: t.icon, href: `#/test/${t.key}`, min: 2 })) });
     groups.push({ name: 'Writing Studio', kind: 'write', items: EO.writingTasks.map(t => ({ id: 'write-' + t.id, title: `${t.title} (${t.level})`, icon: t.icon, href: `#/writing/${t.id}` })) });
     groups.push({ name: 'Games', kind: 'game', items: EO.gameList.map(g => ({ id: 'game-' + g.id, title: g.title, icon: g.icon, href: `#/games/${g.id}` })) });

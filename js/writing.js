@@ -199,7 +199,7 @@ EO.writing = (function () {
   }
 
   /* ---------------- Writing Studio pages ---------------- */
-  const LEVEL_ORDER = ['Kids', 'Beginner', 'Elementary', 'Intermediate', 'Advanced'];
+  const LEVEL_ORDER = ['Kids', 'Beginner', 'Elementary', 'Intermediate', 'Advanced', 'Business English'];
 
   function listPage(app, crumbsHTML) {
     const tasks = EO.writingTasks || [];

@@ -157,5 +157,23 @@ EO.writingTasks = [
     tips: ['🇺🇸 In the U.S., sending a thank-you email within 24 hours is expected and makes a good impression.', 'Be specific: mention a project or topic you discussed.', 'Keep it short: 3 short paragraphs.'],
     mustUse: [['Thank you', 'thank you'], ['interview']],
     model: 'Subject: Thank you – Marketing Assistant interview\n\nDear Mr. Ortiz,\n\nThank you for taking the time to interview me yesterday for the Marketing Assistant position. I enjoyed learning about your team and the new social media campaign for your spring products.\n\nOur conversation made me even more excited about the role. I am confident that my experience with video editing and online advertising would help your team reach new customers.\n\nPlease let me know if you need any additional information. I look forward to hearing from you.\n\nBest regards,\nAisha Mohammed'
+  },
+
+  /* ---------------- Business English (Stage 7) ---------------- */
+  {
+    id: 'meeting-request', title: 'Ask for a Meeting', icon: '📅', level: 'Business English', type: 'Email', email: true, subject: true, formal: true,
+    prompt: 'You want to meet your manager, Ms. Patel, to talk about a new idea for your team (choose the idea). Write an email asking for a 30-minute meeting next week. Say why, suggest two times, and thank her.',
+    minWords: 60, maxWords: 160,
+    tips: ['Subject line: short and clear, e.g. “Meeting request: new onboarding idea”.', 'Say why in one sentence, then give two or three days and times.', 'Use softeners: “I was wondering if…”, “Would you be available…?”', 'End with “Thank you for your time.” and a closing like “Best regards,”.'],
+    mustUse: [['meeting', 'meet'], ['would you be available', 'i was wondering', 'could we', 'would it be possible']],
+    model: 'Subject: Meeting request: new onboarding idea\n\nDear Ms. Patel,\n\nI was wondering if we could meet for 30 minutes next week. I have an idea for a simple online checklist that could help new employees learn our systems faster.\n\nWould you be available on Tuesday at 10 a.m. or Thursday at 2 p.m.? I am also happy to meet at another time that works better for you.\n\nThank you for your time.\n\nBest regards,\nOmar Haddad'
+  },
+  {
+    id: 'profile-summary', title: 'Professional Profile Summary', icon: '🪪', level: 'Business English', type: 'Profile', formal: true,
+    prompt: 'Write a short professional summary for your résumé or a job website profile. Say who you are, your experience, your top skills (with an example or a number), and what kind of job you want next. Write in the first person (“I”).',
+    minWords: 50, maxWords: 130,
+    tips: ['Start strong: “I am a … with … years of experience in …”.', 'Name two or three skills and prove one with a number (“reduced costs by 10%”).', 'End with your goal: “I am looking for a role in …”.', 'No slang, no emoji, and keep it positive.'],
+    mustUse: [['experience'], ['skills', 'skilled', 'strengths']],
+    model: 'I am a customer service specialist with five years of experience in retail and online support. My strongest skills are solving problems calmly, training new team members, and using order-tracking software. In my last position, I created a tracking system that reduced late deliveries by 30 percent. I am bilingual in English and Arabic. I am now looking for a team leader role in a growing company where I can help customers and coach others.'
   }
 ];

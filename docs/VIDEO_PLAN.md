@@ -59,6 +59,8 @@ That's it. The video replaces the placeholder automatically.
 | `kids/calendar` | Days song; a year of American holidays month by month; 7/4 = July 4th |
 | `kids/stories` | Story time: the mascots act out the three picture stories; read along with the words on screen; point to each word; ask “What happens next?” |
 | `kids/read-it` | Read-along with the words on screen: sound out each new word slowly (g – oa – t), then read the page at normal speed; pause so kids read first |
+| `kids/bossy-r` | Rory the Bossy R: the letter r bosses the vowel — ar (car, star), or (corn, fork), er/ir/ur all say “er” (her, bird, turtle); sort the words into three boxes |
+| `kids/read-it-2` | Read-along of the three new stories (farm, cake, storm): sound out tricky words (st – or – m), then read each page at normal speed; pause so kids read first |
 
 ### Adults
 | File / key | Outline |
@@ -105,3 +107,8 @@ That's it. The video replaces the placeholder automatically.
 | `adults/paragraphs-essays` | Building a paragraph with colored blocks (topic sentence, support, example, conclusion); the five-paragraph essay map |
 | `adults/stress-rhythm` | Clap the stress: word stress pairs (REcord / reCORD), sentence rhythm, flap T (water, better), can vs. can’t |
 | `adults/idioms` | Short office and street scenes acting out idioms (piece of cake, under the weather, ballpark figure) |
+| `adults/job-interviews` | A mock interview, played twice: a weak answer, then a STAR answer (Situation, Task, Action, Result); good questions to ask at the end |
+| `adults/small-talk-meetings` | Before the meeting: safe small-talk topics; running a short meeting (agenda, “Let’s move on”, action items); the follow-up email on screen |
+| `adults/work-calls` | A phone call and a video call: answering, “Could you hold for a moment?”, “You’re on mute”; leaving a clear voicemail with the 4-part formula |
+| `adults/presentations` | A 2-minute sample presentation with signposts on screen (First…, Moving on…, To sum up…); describing a chart (rise, drop, level off, peak) |
+| `adults/polite-negotiating` | The same request said directly and politely (I want… → Would it be possible…?); saying no softly; reaching a compromise |

@@ -20,7 +20,8 @@ EO.levelTests = (function () {
     { key: 'adults-elementary', aud: 'adults', title: 'Elementary Level Test', icon: '📗', levels: ['Elementary'], n: 15, character: 'zara' },
     { key: 'adults-pre-intermediate', aud: 'adults', title: 'Pre-Intermediate Level Test', icon: '📙', levels: ['Pre-Intermediate'], n: 15, character: 'zara' },
     { key: 'adults-intermediate', aud: 'adults', title: 'Intermediate Level Test', icon: '📕', levels: ['Intermediate'], n: 15, character: 'zara' },
-    { key: 'adults-advanced', aud: 'adults', title: 'Advanced Level Test', icon: '🎓', levels: ['Advanced'], n: 15, character: 'zara' }
+    { key: 'adults-advanced', aud: 'adults', title: 'Advanced Level Test', icon: '🎓', levels: ['Advanced'], n: 15, character: 'zara' },
+    { key: 'adults-business', aud: 'adults', title: 'Business English Test', icon: '💼', levels: ['Business English'], n: 12, character: 'zara' }
   ];
 
   const lessonsOf = t => (t.aud === 'kids' ? EO.kidsLessons : EO.adultLessons).filter(l => t.levels.includes(l.level));

@@ -21,6 +21,7 @@
  *   #/writing               Writing Studio (#/writing/<id> opens one task)
  *   #/me                    learners on this device, backups, install the app
  *   #/teacher               teacher & parent corner: class progress, homework links
+ *   #/exams                 practice exams (#/exam/<id> takes one)
  *   #/hw/<code>             a homework page made on the teacher page
  */
 (function () {
@@ -163,6 +164,10 @@
       ${Object.entries(levels).map(([lvl, ls]) => `
         <h2 class="section-title">${U.esc(lvl)} ${EO.levelTests.levelLink('adults', lvl)}</h2>
         <div class="lesson-grid">${ls.map(l => lessonCard('adults', l)).join('')}</div>`).join('')}
+      <a class="feature-card verb-feature exam-feature" href="#/exams">
+        <span class="abc">🎯</span>
+        <span><strong>Exam practice</strong><br><small>${EO.exams.length} timed practice exams with grammar, reading, listening and writing — and a score for each part.</small></span>
+      </a>
       <a class="feature-card verb-feature writing-feature" href="#/writing">
         <span class="abc">✍️</span>
         <span><strong>Writing Studio</strong><br><small>${(EO.writingTasks || []).filter(t => t.level !== 'Kids').length} writing tasks, from a text to a friend to a job application and an essay. Instant checks for American spelling, common mistakes and formal style.</small></span>
@@ -495,6 +500,7 @@
       <div class="lesson-grid">${EO.quizzes.filter(q => q.audience === 'kids').map(card).join('')}</div>
       <h2 class="section-title">🧑‍💼 Adult Quizzes</h2>
       <div class="lesson-grid">${EO.quizzes.filter(q => q.audience === 'adults').map(card).join('')}</div>
+      ${EO.examPage.sectionHTML()}
       ${EO.levelTests.sectionHTML()}`;
   }
 
@@ -521,6 +527,13 @@
       onRestart: () => quizPage(id),
       onFinish: (c, t, stars) => { EO.progress.setStars(q.id, stars); updateStarCount(); EO.certs.announce(app.querySelector('.ex-host .results')); }
     });
+  }
+
+  function examPage(id) {
+    const e = EO.exams.find(x => x.id === id);
+    if (!e) return notFound();
+    setTheme('quizzes');
+    cleanup = EO.examPage.page(app, e, crumbs([['Home', '#/'], ['Exam practice', '#/exams'], [e.title, '']]), updateStarCount);
   }
 
   function testPage(key) {
@@ -662,6 +675,8 @@
     else if (a === 'writing' && !b) writingList();
     else if (a === 'writing' && b) writingTask(b);
     else if (a === 'me') mePage();
+    else if (a === 'exams') { setTheme('quizzes'); EO.examPage.listPage(app, crumbs([['Home', '#/'], ['Exam practice', '']])); }
+    else if (a === 'exam' && b) examPage(b);
     else if (a === 'teacher') { setTheme('home'); EO.teacher.page(app, crumbs([['Home', '#/'], ['Teachers & Parents', '']])); }
     else if (a === 'hw' && b) { setTheme('home'); EO.teacher.homeworkPage(app, b, crumbs([['Home', '#/'], ['Homework', '']])); }
     else if (a === 'tests') { quizList(); setTimeout(() => { const h = app.querySelector('#level-tests'); if (h) h.scrollIntoView(); }, 0); }

@@ -275,6 +275,25 @@ EO.quizzes = [
     ]
   },
   {
+    id: 'q-business', audience: 'adults', title: 'Business English: Interviews, Meetings & Calls', icon: '💼',
+    random: 10,
+    questions: [
+      { type: 'choice', q: '“Tell me about yourself.” Best first sentence:', options: ['I’m an accountant with six years of experience in small businesses.', 'I was born in a hospital.', 'I like pizza and movies.'], answer: 'I’m an accountant with six years of experience in small businesses.' },
+      { type: 'choice', q: 'Which is NOT usually on an American résumé?', options: ['your photo and age', 'your work experience', 'your skills'], answer: 'your photo and age' },
+      { type: 'choice', q: 'A task someone must do after a meeting is an…', options: ['action item', 'agenda', 'outcome'], answer: 'action item' },
+      { type: 'fill', sentence: 'Let’s ___ back to that question later.', options: ['circle', 'round', 'turn'], answer: 'circle' },
+      { type: 'choice', q: 'Which small-talk topic is safest at work?', options: ['weekend plans', 'salary', 'politics'], answer: 'weekend plans' },
+      { type: 'choice', q: 'On the phone, you say:', options: ['Hi, this is Ana from Brightline.', 'Hi, I am Ana from Brightline speaking.', 'Hello, here Ana.'], answer: 'Hi, this is Ana from Brightline.' },
+      { type: 'choice', q: 'The video is freezing and the sound cuts out. You say:', options: ['Sorry, you’re breaking up.', 'Sorry, you’re on mute.', 'Sorry, you’re on hold.'], answer: 'Sorry, you’re breaking up.' },
+      { type: 'fill', sentence: 'Sales rose ___ in May — by 40 percent!', options: ['sharply', 'slightly', 'slowly'], answer: 'sharply' },
+      { type: 'choice', q: 'Which phrase ends a presentation?', options: ['In conclusion, …', 'Let’s get started.', 'First, …'], answer: 'In conclusion, …' },
+      { type: 'fill', sentence: 'Would you mind ___ me the report?', options: ['sending', 'to send', 'send'], answer: 'sending' },
+      { type: 'choice', q: '“Let’s meet halfway at $45.” This is a…', options: ['compromise', 'complaint', 'deadline'], answer: 'compromise' },
+      { type: 'choice', q: 'Most polite way to say no:', options: ['That might be difficult. What if we…?', 'No.', 'Forget it.'], answer: 'That might be difficult. What if we…?' },
+      { type: 'match', title: 'Match the phrase and its use', pairs: [['Could you hold?', 'phone'], ['You’re on mute.', 'video call'], ['As you can see on this slide,', 'presentation'], ['It’s a deal.', 'negotiation']] }
+    ]
+  },
+  {
     id: 'q-advanced', audience: 'adults', title: 'Advanced Check: Clauses, Linking, Style & Idioms', icon: '🧩',
     random: 10,
     questions: [
