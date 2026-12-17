@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Online — American English for Kids and Adults</title>
+  <meta name="description" content="Learn American English with pictures, sounds, lessons, quizzes and games. Separate sections for kids and adults.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-theme="home">
+  <a class="skip" href="#app">Skip to content</a>
+  <header class="site-header">
+    <a class="logo" href="#/" aria-label="English Online home">
+      <span class="logo-dino">🦖</span>
+      <span class="logo-text">English<b>Online</b><small>🇺🇸 American English</small></span>
+    </a>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Menu">☰</button>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="home">🏠 Home</a>
+      <a href="#/kids" data-nav="kids">🧒 Kids</a>
+      <a href="#/adults" data-nav="adults">🧑‍💼 Adults</a>
+      <a href="#/quizzes" data-nav="quizzes">📝 Quizzes</a>
+      <a href="#/games" data-nav="games">🎮 Games</a>
+    </nav>
+    <div class="tools">
+      <span class="star-pill" title="Stars you earned">⭐ <span id="star-count">0</span></span>
+      <button id="btn-slow" class="tool-btn" aria-label="Slow voice">🐢</button>
+      <button id="btn-mute" class="tool-btn" aria-label="Sound effects">🔔</button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <p>English Online · American English for kids and adults · <a href="#/videos">🎬 Video plan</a></p>
+    <p class="muted">All characters on this site are original designs. Your stars are saved in this browser only.</p>
+  </footer>
+
+  <!-- core -->
+  <script src="js/characters.js"></script>
+  <script src="js/core.js"></script>
+  <!-- content (edit these files to add lessons) -->
+  <script src="js/data/alphabet.js"></script>
+  <script src="js/data/kids-lessons.js"></script>
+  <script src="js/data/adult-lessons.js"></script>
+  <script src="js/data/quizzes.js"></script>
+  <script src="js/data/videos.js"></script>
+  <!-- engine -->
+  <script src="js/exercises.js"></script>
+  <!-- games (add new game scripts here) -->
+  <script src="js/games/registry.js"></script>
+  <script src="js/games/dino-catch.js"></script>
+  <!-- app -->
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+# Curriculum Plan — English Online (American English)
+
+This plan was built by reading the reference books you provided. The books
+guide **what** we teach and **in what order**. All lesson text, examples,
+pictures and characters on the website are **original**: nothing is copied from
+the books, because they are copyrighted. Keep the books out of the repository.
+
+## Reference books and how each one is used
+
+| Book | Level | Used for |
+|---|---|---|
+| *English Made Easy*, Vol. 1 & 2 (Crichton & Koster, American edition) | Beginner | **Main model for beginner lessons.** Learn from pictures and real-life situations, few grammar labels. 20 functional units per volume, with a review unit after every 4 lessons. |
+| *English Grammar in Use*, 5th ed. (Murphy) | Intermediate | Grammar order for the intermediate adult track (145 units: tenses → modals → conditionals → passive → reported speech → -ing/to → articles → prepositions). Includes an American English appendix. |
+| *Practice Makes Perfect: English Grammar for ESL Learners* (Swick, McGraw-Hill) | Beginner–Elementary | "Grammar Foundations" track: nouns, articles, adjectives, pronouns, verbs, plurals, punctuation, capitalization, comparatives, questions, negation, numbers. |
+| *Easy Learning English Verbs* (Collins) | All | Verb forms: tense charts, irregular verbs list, modal and phrasal verbs → future "Verb Lab" reference and irregular-verb games. |
+| *Oxford English Grammar Course — Advanced* (Swan & Walter) | Advanced | Stage 5 advanced track: sentence types, determiners, clauses, discourse, formal vs. informal style. |
+| *English Grammar Instruction That Works!* (Rothstein et al.) | Teaching method | Teaching ideas: word play, building words from parts (prefixes, suffixes, word roots), sentence building → kids' word games and the "build the sentence" exercise. |
+| *The Art of Writing & Speaking the English Language* (Cody, public domain) | Upper levels | Later writing, spelling and pronunciation lessons for adults. The book is from 1903, so its usage must be checked and modernized. |
+| *English Grammar Guide — Rules You Must Learn* (epub) | — | Only scanned images, so the text could not be extracted. If needed, provide a text version or a PDF. |
+
+## Teaching principles (from the books)
+
+1. **Picture first, rule second** (*English Made Easy*): every new word or sentence has a picture, and grammar comes after the examples.
+2. **Learn through real situations** (*English Made Easy*): introductions, shopping, the restaurant, directions, the doctor, the phone.
+3. **Review often:** after every 4–5 lessons there is a review quiz (Quizzes section).
+4. **Explain, then practice** (*Grammar in Use*): a short explanation and examples, then exercises right away.
+5. **Make grammar playful for kids** (*Grammar Instruction That Works!*): games, sentence building, word play.
+6. **American English everywhere:** US spelling (color, center), US vocabulary (apartment, cookie, check), US dates (MM/DD/YYYY), 12-hour clock, US grammar habits (Do you have…?, gotten, on the weekend), and the `en-US` voice for all audio.
+
+---
+
+## KIDS track
+
+| # | Lesson | Status |
+|---|---|---|
+| K0 | Interactive Alphabet (tap, listen, trace, ABC games) | ✅ Stage 1 |
+| K1 | Colors | ✅ Stage 1 |
+| K2 | Numbers 1–10 | ✅ Stage 1 |
+| K3 | Animals (+ a/an) | ✅ Stage 1 |
+| K4 | Hello & Goodbye | ✅ Stage 1 |
+| K5 | My Family (he/she) | ✅ Stage 1 |
+| K6 | Yummy Food (US food words) | ✅ Stage 1 |
+| K7 | Shapes | ✅ Stage 1 |
+| K8 | Dino Opposites | ✅ Stage 1 |
+| K9 | Phonics 1: letter sounds (short vowels) | Stage 2 |
+| K10 | Phonics 2: CVC words (cat, dog, sun) | Stage 2 |
+| K11 | Sight words 1 (the, a, I, see, can, is) | Stage 2 |
+| K12 | My Body | Stage 2 |
+| K13 | Clothes | Stage 2 |
+| K14 | Weather & Seasons (fall!) | Stage 2 |
+| K15 | Feelings | Stage 2 |
+| K16 | At School (classroom objects) | Stage 2 |
+| K17 | Numbers 11–100 | Stage 3 |
+| K18 | Toys & Play (I like / I don't like) | Stage 3 |
+| K19 | My House (rooms: bedroom, bathroom, yard) | Stage 3 |
+| K20 | Action verbs (run, jump, swim — "I can…") | Stage 3 |
+| K21 | Prepositions (in, on, under) | Stage 3 |
+| K22 | Days, months & holidays (Thanksgiving, July 4th) | Stage 3 |
+| K23 | Simple sentences & reading (short picture stories) | Stage 4 |
+
+## ADULTS track
+
+### Beginner (*English Made Easy* Vol. 1 order + Swick foundations)
+| # | Lesson | Book source | Status |
+|---|---|---|---|
+| A1 | Greetings & Introductions | EME1 U1, U3, U4 | ✅ Stage 1 |
+| A2 | What's Your Name? (my/your/whose) | EME1 U1 | ✅ Stage 1 |
+| A3 | The Verb "To Be" | Swick U5–6; GIU basics | ✅ Stage 1 |
+| A4 | Numbers, Time & Dates | EME1 U18; Swick U24 | ✅ Stage 1 |
+| A5 | Money & Shopping | EME1 U8, U13 | ✅ Stage 1 |
+| A6 | Invitations (Would you like…? / That'd be great!) | EME1 U2 | Stage 2 |
+| A7 | Food & Offers (count/uncount, some/any) | EME1 U6, U13; GIU 69–71 | Stage 2 |
+| A8 | Jobs & Occupations | EME1 U7 | Stage 2 |
+| A9 | Comparing Things (better, the best) | EME1 U9; Swick U20 | Stage 2 |
+
+### Elementary (*English Made Easy* Vol. 1–2)
+| # | Lesson | Book source | Status |
+|---|---|---|---|
+| A10 | At a Restaurant & Coffee Shop | EME1 U6 | ✅ Stage 1 |
+| A11 | Daily Routines (Present Simple) | GIU 2; EME2 U6 | ✅ Stage 1 |
+| A12 | What Are You Doing Now? (Present Continuous) | GIU 1, 3–4; EME1 U17 | ✅ Stage 1 |
+| A13 | Asking for Directions | EME1 U14 | ✅ Stage 1 |
+| A14 | Past Simple | GIU 5; EME1 U16 | ✅ Stage 1 |
+| A15 | American vs. British English | GIU Appendix (American English) | ✅ Stage 1 |
+| A16 | Health: What's the matter? / At the Doctor | EME1 U11; EME2 U7, U12 | Stage 2 |
+| A17 | Where I Live (addresses, prepositions of place) | EME1 U12; Swick U18 | Stage 2 |
+| A18 | On the Phone & Making Appointments | EME1 U17–18 | Stage 2 |
+| A19 | Public Transportation & Rules (can't / not allowed) | EME1 U19 | Stage 2 |
+| A20 | Travel & Airports | EME1 U8; EME2 U2 | Stage 3 |
+| A21 | Clothes Shopping & Returns (receipt, try on) | EME2 U14, U16 | Stage 3 |
+| A22 | Past Continuous (I was having breakfast when…) | EME2 U13; GIU 6 | Stage 3 |
+| A23 | Agreeing (So do I / Neither can I) | EME2 U17; GIU 51 | Stage 3 |
+| A24 | Advice (should, had better) | EME2 U12; GIU 33–35 | Stage 3 |
+
+### Intermediate (*English Grammar in Use* order)
+| # | Lesson | GIU units | Status |
+|---|---|---|---|
+| A25 | Present Perfect (+ American "Did you eat yet?") | 7–14 | Stage 4 |
+| A26 | Future: will / going to / present for future | 19–25 | Stage 4 |
+| A27 | Modals: can, could, must, have to, may, might | 26–37 | Stage 4 |
+| A28 | Conditionals & wishes (If I won…, I wish…) | 38–41; EME2 U18–19 | Stage 4 |
+| A29 | Passive voice | 42–46 | Stage 4 |
+| A30 | Reported speech | 47–48 | Stage 4 |
+| A31 | Questions & question tags | 49–52; EME1 U4 | Stage 4 |
+| A32 | -ing or to? (enjoy doing / want to do) | 53–68 | Stage 4 |
+| A33 | Articles: a/an/the | 69–78; Swick U2 | Stage 4 |
+| A34 | Phrasal verbs (American everyday) | 137–145; Collins | Stage 4 |
+
+### Advanced (Oxford Advanced + Cody)
+Stage 5: complex sentences, relative clauses, formal vs. informal style, writing emails and essays, pronunciation and stress.
+
+---
+
+## Stages
+
+| Stage | What gets built | Status |
+|---|---|---|
+| **1** | Website framework, 4 original characters, interactive alphabet, 8 kids lessons, 11 adult lessons, interactive exercise at the end of every lesson, 8 quizzes, games section + Rory's Egg Catch dino game, video slots in every lesson | ✅ Done |
+| **2** | Kids K9–K16 (phonics, sight words, body, clothes, weather, feelings, school); Adults A6–A9, A16–A19; microphone "say it" pronunciation practice; game #2: Memory Match | Next |
+| **3** | Kids K17–K22; Adults A20–A24; game #3: Spelling Bee; printable worksheets; certificates | |
+| **4** | Adults intermediate A25–A34; Verb Lab (Collins-style verb tables, irregular verbs game); review tests by level | |
+| **5** | Advanced track; writing practice; optional accounts so progress syncs across devices; works offline (installable app) | |
+| ongoing | Your videos for each section (see `docs/VIDEO_PLAN.md`), more games | |

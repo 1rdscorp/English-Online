@@ -1,0 +1,5 @@
+# Reference books are copyrighted: keep them out of the repo
+*.pdf
+*.epub
+*.zip
+.DS_Store
