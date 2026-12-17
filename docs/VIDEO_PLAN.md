@@ -41,6 +41,10 @@ That's it. The video replaces the placeholder automatically.
 | `kids/opposites` | Rory shows big/small, fast/slow, hot/cold with dinosaurs and animals |
 | `kids/short-vowels` | Rory says each short vowel slowly (c-a-t), mouth close-ups, the vowel chant |
 | `kids/word-families` | Jelly Jo builds rhyming words (c+at, h+at, b+at); rhyme-time song |
+| `kids/magic-e` | Zara’s magic trick: write cap, add a quiet E, and it turns into cape (kit → kite, hop → hope, cub → cube); the Magic E chant |
+| `kids/blends` | Max stacks two letter blocks (f + r) and pushes them together: fr-og; R blends, L blends, S blends; the Blend Beat |
+| `kids/digraphs` | Jelly Jo’s sound secrets with actions: “Shh!” finger on lips, “choo-choo” train, tongue out for th; American wh = w |
+| `kids/vowel-teams` | Two vowels walk together and the first one talks: bee, leaf, boat, rain; the vowel team song |
 | `kids/sight-words` | Max flashes sight words fast, then reads short sentences with them |
 | `kids/body` | Zara leads "Head, Shoulders, Knees and Toes" with actions; foot/feet, tooth/teeth |
 | `kids/clothes` | Jelly Jo gets dressed for each season; pants and sneakers (American words) |
@@ -54,6 +58,7 @@ That's it. The video replaces the placeholder automatically.
 | `kids/where-is-it` | Max hides his red ball (in, on, under, next to, behind, in front of); kids guess where it is |
 | `kids/calendar` | Days song; a year of American holidays month by month; 7/4 = July 4th |
 | `kids/stories` | Story time: the mascots act out the three picture stories; read along with the words on screen; point to each word; ask “What happens next?” |
+| `kids/read-it` | Read-along with the words on screen: sound out each new word slowly (g – oa – t), then read the page at normal speed; pause so kids read first |
 
 ### Adults
 | File / key | Outline |

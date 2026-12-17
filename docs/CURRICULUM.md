@@ -57,6 +57,11 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | K21 | Prepositions (in, on, under) | ✅ Stage 3 |
 | K22 | Days, months & holidays (Thanksgiving, July 4th) | ✅ Stage 3 |
 | K23 | Simple sentences & reading (short picture stories) | ✅ Stage 4 |
+| K24 | Phonics 3: Magic E — long vowels (cap → cape, kit → kite) | ✅ Stage 6 |
+| K25 | Phonics 4: consonant blends (fr, cr, st, sw, cl, pl…) | ✅ Stage 6 |
+| K26 | Phonics 5: digraphs sh, ch, th, wh (+ ck) | ✅ Stage 6 |
+| K27 | Phonics 6: vowel teams ee, ea, oa, ai | ✅ Stage 6 |
+| K28 | Read It Yourself! three decodable stories that use K9–K27 sounds | ✅ Stage 6 |
 
 ## ADULTS track
 
@@ -135,5 +140,6 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | **3** | Kids K17–K22 (Explorer level); Adults A20–A24 (A22–A24 as a new Pre-Intermediate level); 4 new quizzes; game #3: Spelling Bee; printable worksheets for every lesson + the alphabet (with answer keys); printable certificates for each level | ✅ Done |
 | **4** | Adults intermediate A25–A34; Kids K23 picture stories; Verb Lab (138-verb reference with American forms and tables for 9 tenses, plus an irregular-verbs game with Forms and Speed modes); 7 level review tests with a per-lesson report; 2 new Memory Match sets; Intermediate certificate | ✅ Done |
 | **5** | Advanced A35–A42 + Advanced quiz, level test and certificate; Writing Studio (16 tasks) + “write” exercises in lessons; several learners per device; move progress with a transfer code or backup file; installable app that works offline | ✅ Done |
-| **6** (proposed) | Real cloud accounts (needs a sign-in service — see README “Accounts & sync”); games: Word Search, Sentence Builder; more kids reading (phonics: long vowels, blends, digraphs); teacher view | Next |
+| **6** | Kids K24–K28 (Magic E, blends, digraphs, vowel teams, decodable stories) + a new phonics quiz; games: Word Search (printable) and Sentence Builder; Teacher & Parent Corner: class progress for learners on the device and students who send their code, read their writing, homework links with progress tracking | ✅ Done |
+| **7** (proposed) | Real cloud accounts (needs a sign-in service — see README “Accounts & sync”); kids: r-controlled vowels (ar, or, er) and more decodable stories; adults: business English and test prep; more games | Next |
 | ongoing | Your videos for each section (see `docs/VIDEO_PLAN.md`), more games | |

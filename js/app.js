@@ -20,6 +20,8 @@
  *   #/tests                 level review tests (#/test/<key> takes one)
  *   #/writing               Writing Studio (#/writing/<id> opens one task)
  *   #/me                    learners on this device, backups, install the app
+ *   #/teacher               teacher & parent corner: class progress, homework links
+ *   #/hw/<code>             a homework page made on the teacher page
  */
 (function () {
   const U = EO.util;
@@ -88,7 +90,10 @@
         <a class="mini-tile" href="#/verbs"><span>🧪</span><b>Verb Lab</b><small>Every verb, every tense</small></a>
         <a class="mini-tile" href="#/tests"><span>📋</span><b>Level Tests</b><small>Ready for the next level?</small></a>
         <a class="mini-tile" href="#/me"><span>📲</span><b>Me & the App</b><small>Learners, backup, offline</small></a>
+        <a class="mini-tile" href="#/teacher"><span>👩‍🏫</span><b>Teachers & Parents</b><small>Class progress, homework</small></a>
       </section>
+
+      ${EO.teacher.homeTiles()}
 
       <section>
         <h2 class="section-title">Meet your friends!</h2>
@@ -657,6 +662,8 @@
     else if (a === 'writing' && !b) writingList();
     else if (a === 'writing' && b) writingTask(b);
     else if (a === 'me') mePage();
+    else if (a === 'teacher') { setTheme('home'); EO.teacher.page(app, crumbs([['Home', '#/'], ['Teachers & Parents', '']])); }
+    else if (a === 'hw' && b) { setTheme('home'); EO.teacher.homeworkPage(app, b, crumbs([['Home', '#/'], ['Homework', '']])); }
     else if (a === 'tests') { quizList(); setTimeout(() => { const h = app.querySelector('#level-tests'); if (h) h.scrollIntoView(); }, 0); }
     else if (a === 'test' && b) testPage(b);
     else notFound();

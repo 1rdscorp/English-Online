@@ -24,6 +24,10 @@ EO.videos = {
   'kids/opposites': null,
   'kids/short-vowels':  null,
   'kids/word-families': null,
+  'kids/magic-e':       null,
+  'kids/blends':        null,
+  'kids/digraphs':      null,
+  'kids/vowel-teams':   null,
   'kids/sight-words':   null,
   'kids/body':          null,
   'kids/clothes':       null,
@@ -37,6 +41,7 @@ EO.videos = {
   'kids/where-is-it':   null,
   'kids/calendar':      null,
   'kids/stories':       null,
+  'kids/read-it':       null,
 
   /* ---- Adults ---- */
   'adults/introductions':      null,

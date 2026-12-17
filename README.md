@@ -13,20 +13,21 @@ It is a plain static website: no build step and nothing to install.
 
 Audio uses the browser's built-in text-to-speech with an American (`en-US`) voice. It works best in Chrome, Edge or Safari.
 
-## What's inside (Stages 1–5)
+## What's inside (Stages 1–6)
 
 | Section | Contents |
 |---|---|
-| 🧒 **Kids** | Interactive alphabet (tap and listen, uppercase/lowercase, "say all the letters", tracing, ABC games) + 23 lessons. **First Words:** Colors, Numbers, Animals, Hello & Goodbye, Family, Food, Shapes, Dino Opposites, My Body, Clothes, Weather & Seasons, Feelings, At School. **Phonics:** Short Vowels, Rhyming Words. **Reading:** Sight Words, Story Time (three picture stories, read aloud page by page). **Explorer:** Numbers 11–100, Toys & Play, My House, Action Words (can/can't), Where Is It? (in, on, under), Days, Months & Holidays |
+| 🧒 **Kids** | Interactive alphabet (tap and listen, uppercase/lowercase, "say all the letters", tracing, ABC games) + 28 lessons. **First Words:** Colors, Numbers, Animals, Hello & Goodbye, Family, Food, Shapes, Dino Opposites, My Body, Clothes, Weather & Seasons, Feelings, At School. **Phonics:** Short Vowels, Rhyming Words, Magic E (long vowels), Blends, sh/ch/th/wh, Vowel Teams. **Reading:** Sight Words, Story Time (three picture stories, read aloud page by page), Read It Yourself! (three stories kids can sound out). **Explorer:** Numbers 11–100, Toys & Play, My House, Action Words (can/can't), Where Is It? (in, on, under), Days, Months & Holidays |
 | 🧑‍💼 **Adults** | 42 lessons. **Beginner:** Introductions, my/your/whose, To Be, Time & Dates, Money & Shopping, Invitations, Food & Offers, Jobs, Comparing. **Elementary:** Restaurant, Present Simple, Present Continuous, Directions, Health/Doctor, Home & Address, Phone & Appointments, Transportation & Rules, Past Simple, American vs. British English, Travel & Airports, Clothes Shopping & Returns. **Pre-Intermediate:** Past Continuous, Agreeing (So do I / Neither can I), Giving Advice (should, had better). **Intermediate:** Present Perfect, Future (will / going to), Modal Verbs, Conditionals & Wishes, Passive Voice, Reported Speech, Questions & Question Tags, -ing or to?, Articles, Phrasal Verbs. **Advanced:** Relative Clauses, Linking Ideas, Past Modals & Third Conditional, Formal vs. Informal, Writing Emails, Paragraphs & Essays, Stress & Rhythm, American Idioms |
 | ✍️ **Writing Studio** | 16 writing tasks (kids sentences and letters with word banks; adult texts, reviews, stories, emails, a job application and an essay). Press *Check my writing* for a checklist (length, capitals, punctuation, required words, email greeting and closing), suggestions for American spelling, common mistakes and formal style, and a model answer. Drafts save automatically. Advanced lessons end with a short writing task |
 | 🧪 **Verb Lab** | A reference of 138 common verbs (97 irregular) with American forms (gotten, dove, learned): past, past participle, -ing, and tables for 9 tenses in positive, negative and question form. Search, filter, tap to hear, print the list |
 | 🎤 **Speaking** | Every lesson has a "Say it" practice. In Chrome, Edge or Safari the microphone checks the learner's pronunciation (en-US); in other browsers it becomes "listen and repeat" |
-| 📝 **Quizzes & level tests** | 8 kids quizzes + 9 adult quizzes; questions are picked at random each time. 8 **level tests** (3 kids, 5 adults) cover every lesson in a level, need 70% to pass, and show which lessons to review |
-| 🎮 **Games** | *Rory's Egg Catch*, an original dinosaur letter game (First Letter, Spell It, Big & Small) · *Memory Match* (pictures ↔ words for kids; American ↔ British words, past verbs, past participles, phrasal verbs and jobs for adults) · *Spelling Bee* (hear a word and spell it: three kids levels with pictures, American spellings and commonly misspelled words for adults) · *Verb Lab* (irregular verbs: type the past forms, or a 60-second Speed round) |
+| 📝 **Quizzes & level tests** | 9 kids quizzes + 9 adult quizzes; questions are picked at random each time. 8 **level tests** (3 kids, 5 adults) cover every lesson in a level, need 70% to pass, and show which lessons to review |
+| 🎮 **Games** | *Rory's Egg Catch*, an original dinosaur letter game (First Letter, Spell It, Big & Small) · *Memory Match* (pictures ↔ words for kids; American ↔ British words, past verbs, past participles, phrasal verbs and jobs for adults) · *Spelling Bee* (hear a word and spell it: three kids levels with pictures, American spellings and commonly misspelled words for adults) · *Verb Lab* (irregular verbs: type the past forms, or a 60-second Speed round) · *Word Search* (drag or tap to find hidden words; kids topics with pictures, adult topics; three sizes; print it with an answer key) · *Sentence Builder* (put word blocks in order; kids sentences from the stories plus four adult levels; Relaxed or Beat-the-Clock) |
 | 🖨️ **Worksheets** | Every lesson (and the alphabet) has a printable worksheet, made automatically from the lesson: tracing, matching, circling, unscrambling and drawing for kids; vocabulary, fill-in, multiple choice, matching and writing for adults. Optional answer key on its own page; "New version" mixes the questions again |
 | 🏆 **Certificates** | Earned by finishing each level (and the final quizzes and Spelling Bee). Type a name, then print a landscape certificate with the date. Click the ⭐ star counter at the top to see them |
 | 👨‍👩‍👧 **Learners & backup** | Several learners on one device, each with their own stars, certificates and drafts (tap the character next to the ⭐ stars). Move progress to another device with a **transfer code** or a **backup file** |
+| 👩‍🏫 **Teachers & parents** | `#/teacher`: a progress table for every learner on the device and for students who send in their transfer code or backup file; tap a learner to see each lesson, test, certificate and their writing (with the automatic check). Make a **homework link**: pick activities, send the link, and the table shows who finished. Students see a checklist, can pin it to their home page, and send their code back when done. Print a class report |
 | 📴 **Offline app** | Install it from the browser (Chrome/Edge: *Install app*; iPhone/iPad: *Share → Add to Home Screen*). Lessons, quizzes, games and writing work without the internet |
 | 🎬 **Videos** | Every lesson has a video slot, ready for your videos |
 
@@ -49,6 +50,7 @@ The mascots are **original SVG drawings**. They are inspired by popular *art sty
 | add a **writing task** | `js/data/writing.js` (prompt, word goal, required words, model answer) |
 | add a **level test** | `js/level-tests.js` (one line per test) |
 | add a **certificate** | `js/certificates.js` (new lesson levels get one automatically) |
+| add **Word Search / Sentence Builder** words | `js/games/word-search.js` (`ADULT_SETS`) and `js/games/sentence-builder.js` (`ADULT`); kids words and sentences come from the kids lessons automatically |
 | add a **new file** (script, image) | also add it to `FILES` in `sw.js` and change `VERSION`, so the offline app includes it |
 | use **your own pictures** instead of emoji | put the image in `images/` and set `img: 'images/kids/apple.png'` on the vocab item |
 
@@ -59,6 +61,7 @@ To use another device, open **Me & the App** (`#/me`) and copy a transfer code o
 
 Real accounts that sync automatically need a sign-in service and a database — for example Firebase, Supabase, or your own server.
 That is a decision for you (cost, privacy, and rules for children's data such as COPPA in the U.S.).
+Until then, the Teacher & Parent Corner works without accounts: students send their transfer code, and homework travels inside the link.
 The code is ready for it: `EO.progress.onChange(fn)` runs after every save, and `EO.progress.exportAll()` / `importAll()` read and write all progress as JSON.
 
 ## Plan
@@ -80,9 +83,10 @@ js/level-tests.js     level review tests
 js/verb-lab.js        Verb Lab reference page
 js/writing.js         writing checker + Writing Studio pages
 js/profiles.js        learners, backup / transfer code, install the app
+js/teacher.js         Teacher & Parent Corner: class progress, homework links
 js/app.js             pages and router
 js/data/*.js          alphabet, lessons, quizzes, videos, verbs, writing tasks  ← content lives here
-js/games/*.js         games registry + Rory's Egg Catch, Memory Match, Spelling Bee, Verb Lab
+js/games/*.js         games registry + Rory's Egg Catch, Memory Match, Spelling Bee, Verb Lab, Word Search, Sentence Builder
 docs/                 curriculum and video plan
 sw.js, manifest.webmanifest, icons/   offline app (service worker, app name and icons)
 videos/  images/      your media files

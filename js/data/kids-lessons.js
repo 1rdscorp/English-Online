@@ -412,6 +412,207 @@ EO.kidsLessons = [
   },
 
   /* ------------------------------------------------------------------ */
+  /* Stage 6: more phonics — Magic E, blends, digraphs, vowel teams       */
+  {
+    id: 'magic-e', title: 'Phonics: Magic E (Long Vowels)', icon: '🪄', character: 'zara', level: 'Phonics',
+    video: null,
+    intro: "Add a quiet E to the end of a word, and the vowel says its name! cap → cape, kit → kite.",
+    sections: [
+      {
+        type: 'vocab', title: 'Long Vowels with Magic E',
+        items: [
+          { word: 'cake',  pic: '🎂', sentence: 'a_e — The a says its name: cake.' },
+          { word: 'snake', pic: '🐍', sentence: 'a_e — I see a long snake.' },
+          { word: 'kite',  pic: '🪁', sentence: 'i_e — My kite is up high.' },
+          { word: 'bike',  pic: '🚲', sentence: 'i_e — I ride my bike.' },
+          { word: 'nose',  pic: '👃', sentence: 'o_e — Touch your nose.' },
+          { word: 'bone',  pic: '🦴', sentence: 'o_e — The dog has a bone.' },
+          { word: 'cube',  pic: '🧊', sentence: 'u_e — An ice cube is cold.' },
+          { word: 'huge',  pic: '🐘', sentence: 'u_e — The elephant is huge.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Zara’s Magic Trick',
+        html: 'The <b>E</b> at the end is quiet. We don’t say it! It jumps over a letter and makes the vowel say its <b>name</b>.<br>' +
+              '<table class="grammar"><tr><th>Short</th><th></th><th>Long (Magic E)</th></tr>' +
+              '<tr><td>cap 🧢</td><td>+ e →</td><td><b>cape</b> 🦸</td></tr>' +
+              '<tr><td>kit 🧰</td><td>+ e →</td><td><b>kite</b> 🪁</td></tr>' +
+              '<tr><td>hop 🐇</td><td>+ e →</td><td><b>hope</b> 🙏</td></tr>' +
+              '<tr><td>cub 🐻</td><td>+ e →</td><td><b>cube</b> 🧊</td></tr></table>'
+      },
+      {
+        type: 'song', title: 'Magic E Chant',
+        lines: ['Magic E, Magic E, quiet as can be!', 'Cap becomes a cape, and kit becomes a kite!', 'Hop becomes a hope, and cub becomes a cube!', 'Magic E, Magic E, thank you, Magic E!']
+      }
+    ],
+    exercises: [
+      { type: 'choice', pic: '🦸', q: 'cap + e = ?', options: ['cape', 'cap', 'cup'], answer: 'cape' },
+      { type: 'choice', pic: '🪁', q: 'kit + e = ?', options: ['kite', 'kit', 'cat'], answer: 'kite' },
+      { type: 'listen', say: 'kite', answer: 'kite', options: ['kit', 'kite'] },
+      { type: 'listen', say: 'cap', answer: 'cap', options: ['cap', 'cape'] },
+      { type: 'match', title: 'Add Magic E: match the words', pairs: [['cap', 'cape'], ['kit', 'kite'], ['hop', 'hope'], ['cub', 'cube']] },
+      { type: 'spell', word: 'bike', pic: '🚲' },
+      { type: 'spell', word: 'bone', pic: '🦴' }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'blends', title: 'Phonics: Blends (fr, st, cl…)', icon: '🧱', character: 'max', level: 'Phonics',
+    video: null,
+    intro: "Two letters side by side, and you hear both sounds: f-r → fr, s-t → st. Let's blend!",
+    sections: [
+      {
+        type: 'vocab', title: 'R and L Blends',
+        items: [
+          { word: 'frog',   pic: '🐸', sentence: 'fr — The frog can jump.' },
+          { word: 'crab',   pic: '🦀', sentence: 'cr — A crab is on the sand.' },
+          { word: 'tree',   pic: '🌳', sentence: 'tr — The tree is tall.' },
+          { word: 'drum',   pic: '🥁', sentence: 'dr — Bang the drum!' },
+          { word: 'grapes', pic: '🍇', sentence: 'gr — I like green grapes.' },
+          { word: 'flag',   pic: '🚩', sentence: 'fl — The flag is red.' },
+          { word: 'clock',  pic: '🕰️', sentence: 'cl — The clock says tick, tock.' },
+          { word: 'plane',  pic: '✈️', sentence: 'pl — The plane is in the sky.' },
+          { word: 'block',  pic: '🧱', sentence: 'bl — Max has a red block.' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'S Blends',
+        items: [
+          { word: 'star',  pic: '⭐', sentence: 'st — I see a star.' },
+          { word: 'spoon', pic: '🥄', sentence: 'sp — Eat with a spoon.' },
+          { word: 'swim',  pic: '🏊', sentence: 'sw — I can swim.' },
+          { word: 'sled',  pic: '🛷', sentence: 'sl — We ride the sled in the snow.' },
+          { word: 'smile', pic: '😄', sentence: 'sm — Look at my big smile!' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Max’s Tip',
+        html: 'Build a blend like blocks! 🧱 Say each sound, then push them together fast:<br>' +
+              '<b>f … r … og</b> → <b>fr-og</b> → <b>frog</b>!<br>Blends can be at the end, too: ha<b>nd</b>, be<b>st</b>, ju<b>mp</b>.'
+      },
+      {
+        type: 'song', title: 'Blend Beat',
+        lines: ['Fr, fr, frog — hop on a log!', 'Cr, cr, crab — walk on the sand!', 'St, st, star — shining so far!', 'Sw, sw, swim — jump right in!']
+      }
+    ],
+    exercises: [
+      { type: 'choice', pic: '🐸', q: '__og — Which blend?', options: ['fr', 'cl', 'st'], answer: 'fr' },
+      { type: 'choice', pic: '⭐', q: '__ar — Which blend?', options: ['st', 'dr', 'fl'], answer: 'st' },
+      { type: 'choice', pic: '🚩', q: '__ag — Which blend?', options: ['fl', 'sw', 'cr'], answer: 'fl' },
+      { type: 'choice', pic: '🥁', q: '__um — Which blend?', options: ['dr', 'sp', 'bl'], answer: 'dr' },
+      { type: 'listen', say: 'clock', answer: 'clock', options: ['clock', 'lock', 'sock'] },
+      { type: 'match', title: 'Match the blend and the word', pairs: [['fr', 'frog'], ['st', 'star'], ['cl', 'clock'], ['sw', 'swim']] },
+      { type: 'spell', word: 'crab', pic: '🦀' },
+      { type: 'spell', word: 'swim', pic: '🏊' }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'digraphs', title: 'Phonics: sh, ch, th, wh', icon: '🤫', character: 'jelly', level: 'Phonics',
+    video: null,
+    intro: "Two letters, ONE new sound! S and H make “sh” — like “Shh! Be quiet!”",
+    sections: [
+      {
+        type: 'vocab', title: 'sh and ch',
+        items: [
+          { word: 'ship',   pic: '🚢', sentence: 'sh — A big ship is on the sea.' },
+          { word: 'shell',  pic: '🐚', sentence: 'sh — I found a shell.' },
+          { word: 'fish',   pic: '🐟', sentence: 'sh at the end — The fish can swim.' },
+          { word: 'chick',  pic: '🐤', sentence: 'ch — The chick says peep.' },
+          { word: 'cheese', pic: '🧀', sentence: 'ch — I like cheese.' },
+          { word: 'chair',  pic: '🪑', sentence: 'ch — Sit on the chair.' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'th, wh and ck',
+        items: [
+          { word: 'thumb', pic: '👍', sentence: 'th — Thumbs up!' },
+          { word: 'three', pic: '3️⃣', sentence: 'th — One, two, three!' },
+          { word: 'bath',  pic: '🛁', sentence: 'th at the end — I take a bath.' },
+          { word: 'whale', pic: '🐋', sentence: 'wh — The whale is huge.' },
+          { word: 'white', pic: '⚪', sentence: 'wh — Snow is white.' },
+          { word: 'duck',  pic: '🦆', sentence: 'ck at the end — The duck says quack.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Jelly Jo’s Sound Secrets',
+        html: '<b>sh</b> — put a finger on your lips: “Shh!” 🤫<br>' +
+              '<b>ch</b> — like a train: “Choo-choo!” 🚂<br>' +
+              '<b>th</b> — put your tongue between your teeth and blow: <b>th</b>ree, <b>th</b>umb. 👅<br>' +
+              '<b>wh</b> — in American English, it sounds like <b>w</b>: <b>wh</b>ale, <b>wh</b>at, <b>wh</b>ere.<br>' +
+              '<b>ck</b> — sounds like <b>k</b> at the end of a short word: du<b>ck</b>, ro<b>ck</b>, so<b>ck</b>.'
+      },
+      {
+        type: 'song', title: 'Sound Train',
+        lines: ['Shh, shh, shh — the baby is asleep!', 'Ch, ch, choo — the train says hello!', 'Th, th, three — tongue out, look at me!', 'Wh, wh, whale — swimming with its tail!']
+      }
+    ],
+    exercises: [
+      { type: 'choice', pic: '🚢', q: '__ip — Which sound?', options: ['sh', 'ch', 'th'], answer: 'sh' },
+      { type: 'choice', pic: '🧀', q: '__eese — Which sound?', options: ['ch', 'sh', 'wh'], answer: 'ch' },
+      { type: 'choice', pic: '👍', q: '__umb — Which sound?', options: ['th', 'sh', 'ch'], answer: 'th' },
+      { type: 'choice', pic: '🐋', q: '__ale — Which sound?', options: ['wh', 'th', 'ch'], answer: 'wh' },
+      { type: 'listen', say: 'chip', answer: 'chip', options: ['chip', 'ship', 'sip'] },
+      { type: 'listen', say: 'three', answer: 'three', options: ['three', 'tree', 'free'] },
+      { type: 'spell', word: 'fish', pic: '🐟' },
+      { type: 'spell', word: 'duck', pic: '🦆' }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'vowel-teams', title: 'Phonics: Vowel Teams (ee, ea, oa, ai)', icon: '🤝', character: 'rory', level: 'Phonics',
+    video: null,
+    intro: "Two vowels work as a team and make one long sound: b-ee → bee, g-oa-t → goat!",
+    sections: [
+      {
+        type: 'vocab', title: 'ee and ea',
+        items: [
+          { word: 'bee',   pic: '🐝', sentence: 'ee — The bee says buzz.' },
+          { word: 'sheep', pic: '🐑', sentence: 'ee — The sheep is white.' },
+          { word: 'feet',  pic: '🦶', sentence: 'ee — I have two feet.' },
+          { word: 'leaf',  pic: '🍃', sentence: 'ea — A green leaf.' },
+          { word: 'sea',   pic: '🌊', sentence: 'ea — Fish live in the sea.' },
+          { word: 'peach', pic: '🍑', sentence: 'ea — I eat a peach.' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'oa and ai',
+        items: [
+          { word: 'boat',  pic: '⛵', sentence: 'oa — A boat on the water.' },
+          { word: 'goat',  pic: '🐐', sentence: 'oa — The goat eats grass.' },
+          { word: 'coat',  pic: '🧥', sentence: 'oa — Put on your coat.' },
+          { word: 'rain',  pic: '🌧️', sentence: 'ai — I see rain.' },
+          { word: 'snail', pic: '🐌', sentence: 'ai — The snail is slow.' },
+          { word: 'train', pic: '🚆', sentence: 'ai — The train is fast.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Rory’s Rule',
+        html: '“When two vowels go walking, the first one does the talking.” 🚶🚶<br>' +
+              'The first vowel says its name, and the second one is quiet: b<b>e</b>e, b<b>o</b>at, r<b>a</b>in.<br>' +
+              '<small>This rule works most of the time — not always! (bread, great)</small>'
+      },
+      {
+        type: 'song', title: 'Vowel Team Song',
+        lines: ['A bee in a tree, buzz, buzz, buzz!', 'A goat in a boat, float, float, float!', 'A snail on a train, in the rain, rain, rain!', 'Vowel teams, vowel teams, we read as a team!']
+      }
+    ],
+    exercises: [
+      { type: 'choice', pic: '🐐', q: 'g__t — Which team?', options: ['oa', 'ee', 'ai'], answer: 'oa' },
+      { type: 'choice', pic: '🐝', q: 'b__ — Which team?', options: ['ee', 'oa', 'ai'], answer: 'ee' },
+      { type: 'choice', pic: '🌧️', q: 'r__n — Which team?', options: ['ai', 'ea', 'oa'], answer: 'ai' },
+      { type: 'choice', pic: '🍃', q: 'l__f — Which team?', options: ['ea', 'ai', 'oa'], answer: 'ea' },
+      { type: 'match', title: 'Match the team and the word', pairs: [['ee', 'bee'], ['ea', 'leaf'], ['oa', 'boat'], ['ai', 'rain']] },
+      { type: 'spell', word: 'goat', pic: '🐐' },
+      { type: 'spell', word: 'rain', pic: '🌧️' },
+      { type: 'order', title: 'Read and build the sentence', words: ['The', 'goat', 'is', 'on', 'a', 'boat.'] }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
   {
     id: 'sight-words', title: 'Sight Words', icon: '👀', character: 'max', level: 'Reading',
     video: null, autoMode: 'text',
@@ -1005,6 +1206,72 @@ EO.kidsLessons = [
       { type: 'choice', q: 'What happens to the sandcastle? 🌊', options: ['It is gone.', 'It gets bigger.', 'It flies away.'], answer: 'It is gone.' },
       { type: 'choice', q: 'Who comes to see the little house?', options: ['a puppy', 'a cat', 'a bird'], answer: 'a puppy' },
       { type: 'order', title: 'Build the sentence', words: ['Max', 'has', 'red', 'blocks.'] }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* Stage 6: decodable stories — kids read them with their new phonics */
+  {
+    id: 'read-it', title: 'Read It Yourself! Phonics Stories', icon: '📗', character: 'zara', level: 'Reading',
+    video: null,
+    intro: "You know your sounds — now read a story all by yourself! Tap a page if you need help.",
+    sections: [
+      {
+        type: 'vocab', title: 'Words You Can Sound Out',
+        items: [
+          { word: 'ship',  pic: '🚢', sentence: 'sh + i + p = ship' },
+          { word: 'net',   pic: '🥅', sentence: 'n + e + t = net' },
+          { word: 'fish',  pic: '🐟', sentence: 'f + i + sh = fish' },
+          { word: 'train', pic: '🚆', sentence: 'tr + ai + n = train' },
+          { word: 'goat',  pic: '🐐', sentence: 'g + oa + t = goat' },
+          { word: 'coat',  pic: '🧥', sentence: 'c + oa + t = coat' },
+          { word: 'kite',  pic: '🪁', sentence: 'k + i_e + t = kite' },
+          { word: 'tree',  pic: '🌳', sentence: 'tr + ee = tree' }
+        ]
+      },
+      {
+        type: 'story', title: 'Max and the Fish',
+        pages: [
+          { pic: '🚢', text: 'Max is on a ship.' },
+          { pic: '🥅', text: 'He has a big net.' },
+          { pic: '🐟', text: 'Splash! He gets a fish.' },
+          { pic: '🔴', text: 'The fish is red and fat.' },
+          { pic: '🌊', text: 'Max lets the fish swim back.' }
+        ]
+      },
+      {
+        type: 'story', title: 'A Goat on the Train',
+        pages: [
+          { pic: '🚆', text: 'Jelly Jo is on a train.' },
+          { pic: '🌧️', text: 'Drip, drip. It is a rainy day.' },
+          { pic: '🐐', text: 'She sees a goat in a coat!' },
+          { pic: '👋', text: 'The goat waves at Jelly Jo.' },
+          { pic: '😄', text: 'Jelly Jo waves back and smiles.' }
+        ]
+      },
+      {
+        type: 'story', title: 'Rory’s Kite',
+        pages: [
+          { pic: '🪁', text: 'Rory has a red kite.' },
+          { pic: '💨', text: 'The wind is strong. Up, up it goes!' },
+          { pic: '🌳', text: 'Oh no! The kite is stuck in a tree.' },
+          { pic: '🚀', text: 'Zara flies up with her jetpack. She helps.' },
+          { pic: '🎉', text: 'Now Rory and Zara fly the kite.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'How to Read a New Word',
+        html: '1. Look for the teams: <b>sh, ch, th, ee, oa, ai</b>.<br>2. Say each sound: <b>g – oa – t</b>.<br>3. Push the sounds together fast: <b>goat</b>! 🐐<br>Still stuck? Tap the page to hear it.'
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'Max and the Fish: Where is Max?', options: ['on a ship 🚢', 'on a train 🚆', 'in a tree 🌳'], answer: 'on a ship 🚢' },
+      { type: 'choice', q: 'What color is the fish?', options: ['red', 'blue', 'green'], answer: 'red' },
+      { type: 'fill', pic: '🐐🧥', sentence: 'She sees a goat in a ___!', options: ['coat', 'boat', 'cake'], answer: 'coat' },
+      { type: 'choice', q: 'What is the weather on the train day?', options: ['rainy 🌧️', 'sunny ☀️', 'snowy ❄️'], answer: 'rainy 🌧️' },
+      { type: 'choice', q: 'Where is the kite stuck?', options: ['in a tree', 'on a ship', 'in the sea'], answer: 'in a tree' },
+      { type: 'choice', q: 'Who helps Rory?', options: ['Zara', 'Max', 'the goat'], answer: 'Zara' },
+      { type: 'order', title: 'Read and build the sentence', words: ['Max', 'has', 'a', 'big', 'net.'] }
     ]
   }
 ];

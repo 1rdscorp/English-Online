@@ -27,7 +27,9 @@ EO.speech = (function () {
     opts = opts || {};
     // read "Hey → Dear" and "he / she / it" with short pauses; drop emoji
     text = String(text).replace(/\s*→\s*/g, ', ').replace(/\s+\/\s+/g, ', ')
-      .replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').trim();
+      .replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '')
+      // phonics: "a_e" is read "a, consonant, e"; a blank "c _ t" / "__ip" is read "blank"
+      .replace(/\b([aeiou])_e\b/g, '$1, consonant, e').replace(/_+/g, ' blank ').replace(/\s{2,}/g, ' ').trim();
     if (!text) return;
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -175,6 +177,8 @@ EO.progress = (function () {
     },
     best(id) { return (data.best && data.best[id]) || 0; },
     totalStars() { return starsOf(data); },
+    /** Saved progress of any learner on this device (read-only copy), e.g. for the teacher page. */
+    dataOf(id) { return JSON.parse(JSON.stringify(id === profiles.current ? data : (read(keyOf(id)) || {}))); },
     reset() { data = {}; save(); },
 
     /* ---- profiles ---- */

@@ -77,6 +77,28 @@ EO.quizzes = [
     ]
   },
   {
+    id: 'q-phonics-2', audience: 'kids', title: 'Phonics Power: Magic E, Blends & Teams', icon: '🪄', character: 'zara',
+    random: 8,
+    questions: [
+      { type: 'choice', pic: '🎂', q: 'Which word has a Magic E?', options: ['cake', 'cat', 'cap'], answer: 'cake' },
+      { type: 'choice', q: 'kit + e = ?', options: ['kite', 'kit', 'kitten'], answer: 'kite' },
+      { type: 'choice', q: 'hop + e = ?', options: ['hope', 'hop', 'hip'], answer: 'hope' },
+      { type: 'choice', pic: '🐸', q: '__og — Which blend?', options: ['fr', 'sh', 'pl'], answer: 'fr' },
+      { type: 'choice', pic: '🥄', q: '__oon — Which blend?', options: ['sp', 'cr', 'th'], answer: 'sp' },
+      { type: 'choice', pic: '🐤', q: '__ick — Which sound?', options: ['ch', 'sh', 'wh'], answer: 'ch' },
+      { type: 'choice', pic: '🐚', q: '__ell — Which sound?', options: ['sh', 'ch', 'th'], answer: 'sh' },
+      { type: 'choice', pic: '⛵', q: 'b__t — Which team?', options: ['oa', 'ee', 'ai'], answer: 'oa' },
+      { type: 'choice', pic: '🐑', q: 'sh__p — Which team?', options: ['ee', 'oa', 'ai'], answer: 'ee' },
+      { type: 'listen', say: 'ship', answer: 'ship', options: ['ship', 'chip', 'sip'] },
+      { type: 'listen', say: 'cape', answer: 'cape', options: ['cap', 'cape', 'cup'] },
+      { type: 'listen', say: 'train', answer: 'train', options: ['train', 'rain', 'tray'] },
+      { type: 'spell', word: 'star', pic: '⭐' },
+      { type: 'spell', word: 'boat', pic: '⛵' },
+      { type: 'spell', word: 'chick', pic: '🐤' },
+      { type: 'order', title: 'Read and build the sentence', words: ['A', 'bee', 'is', 'in', 'the', 'tree.'] }
+    ]
+  },
+  {
     id: 'q-my-world', audience: 'kids', title: 'Body, Clothes, Weather & Feelings', icon: '🌦️', character: 'jelly',
     random: 8,
     questions: [

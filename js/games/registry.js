@@ -24,6 +24,5 @@ EO.gameList = [];
 EO.registerGame = function (game) { EO.gameList.push(game); };
 
 EO.comingSoonGames = [
-  { title: 'Word Search', icon: '🔎', description: 'Find hidden words in a grid of letters.' },
-  { title: 'Sentence Builder', icon: '🧱', description: 'Stack word blocks to build a sentence before time runs out.' }
+  // { title: 'My Next Game', icon: '🎯', description: 'Shows as a “coming soon” card until the game is added.' }
 ];
