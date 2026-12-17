@@ -22,9 +22,34 @@ EO.speech = (function () {
     synth.onvoiceschanged = pickVoice;
   }
 
-  function say(text, opts) {
-    if (!synth || !text) return;
-    opts = opts || {};
+  // Recorded clips (js/data/audio.js) play instead of the browser voice when a phrase has one.
+  let clip = null;
+  function stopClip() {
+    if (!clip) return;
+    const c = clip; clip = null;
+    c.onended = c.onerror = null;
+    try { c.pause(); } catch (e) {}
+  }
+  function cancel() {
+    stopClip();
+    if (synth) synth.cancel();
+  }
+
+  function playClip(src, opts) {
+    const a = new Audio(src);
+    clip = a;
+    if (EO.progress.get('slowSpeech')) a.playbackRate = 0.8;
+    let done = false;
+    const finish = () => { if (done || clip !== a) return; done = true; clip = null; if (opts.onend) opts.onend(); };
+    const fallback = () => { if (done || clip !== a) return; done = true; clip = null; synthSay(opts.text, opts); };
+    a.onended = finish;
+    a.onerror = fallback;
+    const p = a.play();
+    if (p && p.catch) p.catch(err => { if (err && err.name === 'AbortError') return; fallback(); });
+  }
+
+  function synthSay(text, opts) {
+    if (!synth) return;
     // read "Hey → Dear", "he / she / it" and syllables "rab · bit" with short pauses; drop emoji
     text = String(text).replace(/\s*→\s*/g, ', ').replace(/\s+\/\s+/g, ', ').replace(/\s*·\s*/g, ', ')
       .replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '')
@@ -41,6 +66,15 @@ EO.speech = (function () {
     synth.speak(u);
   }
 
+  function say(text, opts) {
+    if (!text) return;
+    opts = opts || {};
+    cancel();
+    const src = EO.audioClip && EO.audioClip(text);
+    if (src && window.Audio) playClip(src, Object.assign({}, opts, { text }));
+    else synthSay(text, opts);
+  }
+
   /** Speak a list of phrases one after another. Returns a stop() function. */
   function sayList(list, onEach, gap) {
     let i = 0, stopped = false;
@@ -51,10 +85,10 @@ EO.speech = (function () {
       i++;
     }
     next();
-    return function stop() { stopped = true; if (synth) synth.cancel(); };
+    return function stop() { stopped = true; cancel(); };
   }
 
-  return { say, sayList, supported: !!synth };
+  return { say, sayList, cancel, supported: !!synth };
 })();
 
 /* ---------- Listening (speech recognition, en-US) for "say it" practice ---------- */
@@ -78,7 +112,7 @@ EO.listen = (function () {
   /** Listen once. cb({ ok, heard }) or cb({ error }). */
   function once(target, cb) {
     if (!SR) return cb({ error: 'Speech checking is not available in this browser.' });
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    EO.speech.cancel();
     const r = new SR();
     r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 5;
     let done = false;
@@ -104,7 +138,7 @@ EO.listen = (function () {
    */
   function record(seconds, onText, onDone) {
     if (!SR) { onDone({ text: '', error: 'Speech checking is not available in this browser.' }); return { stop() {}, cancel() {} }; }
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    EO.speech.cancel();
     const r = new SR();
     r.lang = 'en-US'; r.continuous = true; r.interimResults = true;
     let finalText = '', interim = '', done = false, stopped = false, fatal = '';

@@ -104,7 +104,7 @@ EO.exercises = (function () {
         const [w, t] = a.lines[i++];
         EO.speech.say(t, { pitch: pitches[who.indexOf(w) % pitches.length], onend: () => setTimeout(next, 450) });
       };
-      stopAudio = () => { stopped = true; if (window.speechSynthesis) speechSynthesis.cancel(); stopAudio = null; };
+      stopAudio = () => { stopped = true; EO.speech.cancel(); stopAudio = null; };
       if (btn) btn.textContent = '🔊 Playing…';
       next();
     }

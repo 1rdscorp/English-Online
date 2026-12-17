@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v8.0';
+const VERSION = 'eo-v8.1';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -19,7 +19,7 @@ const FILES = [
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
   'js/characters.js', 'js/core.js',
   'js/data/alphabet.js', 'js/data/kids-lessons.js', 'js/data/adult-lessons.js', 'js/data/quizzes.js',
-  'js/data/videos.js', 'js/data/verbs.js', 'js/data/writing.js', 'js/data/exams.js',
+  'js/data/videos.js', 'js/data/verbs.js', 'js/data/writing.js', 'js/data/exams.js', 'js/data/audio.js',
   'js/exercises.js', 'js/worksheets.js', 'js/certificates.js', 'js/level-tests.js', 'js/exam-page.js', 'js/verb-lab.js',
   'js/writing.js', 'js/profiles.js',
   'js/teacher.js',
@@ -27,6 +27,12 @@ const FILES = [
   'js/games/word-search.js',
   'js/games/sentence-builder.js',
   'js/games/bubble-pop.js', 'js/games/sort-it.js',
+  // recorded audio (js/data/audio.js)
+  'audio/adults/introductions/hi-how-are-you.mp3', 'audio/adults/introductions/hows-it-going.mp3', 'audio/adults/introductions/whats-up.mp3', 'audio/adults/introductions/nice-to-meet-you.mp3',
+  'audio/adults/introductions/what-do-you-do.mp3', 'audio/adults/introductions/where-are-you-from.mp3', 'audio/adults/introductions/have-a-good-one.mp3', 'audio/adults/introductions/take-care.mp3',
+  'audio/adults/introductions/dialogue-1.mp3', 'audio/adults/introductions/dialogue-2.mp3', 'audio/adults/introductions/dialogue-3.mp3', 'audio/adults/introductions/dialogue-4.mp3',
+  'audio/adults/introductions/dialogue-5.mp3', 'audio/adults/introductions/dialogue-6.mp3', 'audio/adults/introductions/dialogue-7.mp3', 'audio/adults/introductions/q-best-answer.mp3',
+  'audio/adults/introductions/q-what-do-you-do.mp3', 'audio/adults/introductions/q-nice-to-meet-you-blank.mp3', 'audio/adults/introductions/q-have-a-good-blank.mp3',
   'js/app.js'
 ];
 

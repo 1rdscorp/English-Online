@@ -651,7 +651,7 @@
   /* ---------------- ROUTER ---------------- */
   function route() {
     if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    EO.speech.cancel();
     document.body.classList.remove('printing-page');
     const parts = (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean);
     const [a, b, c, d] = parts;

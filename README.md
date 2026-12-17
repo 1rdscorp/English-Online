@@ -56,6 +56,7 @@ The mascots are **original SVG drawings**. They are inspired by popular *art sty
 | add **Bubble Pop** rounds | `js/games/bubble-pop.js` (`SETS`: a rule, the right words and the wrong words) |
 | add **Word Search / Sentence Builder** words | `js/games/word-search.js` (`ADULT_SETS`) and `js/games/sentence-builder.js` (`ADULT`); kids words and sentences come from the kids lessons automatically |
 | add a **new file** (script, image) | also add it to `FILES` in `sw.js` and change `VERSION`, so the offline app includes it |
+| add **recorded audio** (real voice instead of the browser voice) | put the mp3s in `audio/<kids or adults>/<lesson-id>/` and list each phrase → file in `js/data/audio.js`; phrases without a clip keep the browser voice. *Greetings & Introductions* uses the ElevenLabs voice “Roger” |
 | use **your own pictures** instead of emoji | put the image in `images/` and set `img: 'images/kids/apple.png'` on the vocab item |
 
 ## Accounts & sync
@@ -90,9 +91,9 @@ js/writing.js         writing checker + Writing Studio pages
 js/profiles.js        learners, backup / transfer code, install the app
 js/teacher.js         Teacher & Parent Corner: class progress, homework links
 js/app.js             pages and router
-js/data/*.js          alphabet, lessons, quizzes, exams, videos, verbs, writing tasks  ← content lives here
+js/data/*.js          alphabet, lessons, quizzes, exams, videos, verbs, writing tasks, recorded-audio list  ← content lives here
 js/games/*.js         games registry + Rory's Egg Catch, Memory Match, Spelling Bee, Verb Lab, Word Search, Sentence Builder, Bubble Pop, Sort It!
 docs/                 curriculum and video plan
 sw.js, manifest.webmanifest, icons/   offline app (service worker, app name and icons)
-videos/  images/      your media files
+videos/  images/  audio/   your media files (audio/ holds recorded voice clips)
 ```
