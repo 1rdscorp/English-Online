@@ -1169,5 +1169,559 @@ EO.adultLessons = [
       { type: 'choice', q: 'A friend asks: “Should I buy this car?” Good advice:', options: ['If I were you, I’d wait.', 'You must to wait.', 'You better to wait.'], answer: 'If I were you, I’d wait.' },
       { type: 'order', title: 'Put the words in order', words: ['Why', 'don’t', 'you', 'take', 'a', 'break?'] }
     ]
+  },
+
+  /* ================== STAGE 4 · Intermediate (English Grammar in Use order) ================== */
+  {
+    id: 'present-perfect', title: 'Have You Ever…? (Present Perfect)', icon: '🌍', level: 'Intermediate',
+    video: null,
+    intro: 'Talk about life experiences and things that started in the past and continue now — plus the American “Did you eat yet?”',
+    sections: [
+      {
+        type: 'vocab', title: 'Example Sentences',
+        items: [
+          { word: 'I’ve lived here for five years.',  pic: '🏠', sentence: 'Started in the past, still true now. for + a period of time' },
+          { word: 'She’s worked here since 2019.',    pic: '💼', sentence: 'since + a starting point' },
+          { word: 'Have you ever been to New York?',  pic: '🗽', sentence: 'Life experience. ever = at any time in your life' },
+          { word: 'I’ve never tried sushi.',          pic: '🍣', sentence: 'never = not at any time' },
+          { word: 'He’s just left.',                  pic: '🚪', sentence: 'just = a very short time ago' },
+          { word: 'I haven’t finished yet.',          pic: '⏳', sentence: 'yet = until now (in negatives and questions)' },
+          { word: 'We’ve already eaten.',             pic: '🍽️', sentence: 'already = sooner than expected' },
+          { word: 'Did you eat yet?',                 pic: '🇺🇸', sentence: 'Very common in American English: past simple with yet / already / just' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Grammar: Present Perfect',
+        html: `<table class="grammar">
+          <tr><th></th><th>I / you / we / they</th><th>he / she / it</th></tr>
+          <tr><td>➕</td><td>I <b>have (I’ve) worked</b></td><td>She <b>has (she’s) worked</b></td></tr>
+          <tr><td>➖</td><td>I <b>haven’t worked</b></td><td>She <b>hasn’t worked</b></td></tr>
+          <tr><td>❓</td><td><b>Have</b> you <b>worked</b>? — Yes, I have.</td><td><b>Has</b> she <b>worked</b>? — No, she hasn’t.</td></tr>
+        </table>
+        <b>Present perfect or past simple?</b><br>
+        ✓ I’<b>ve been</b> to Paris. (when? not important) &nbsp; ✓ I <b>went</b> to Paris <b>in 2019</b>. (finished time)<br>
+        ✗ I’ve seen him <b>yesterday</b>. → Never use the present perfect with <i>yesterday, last week, ago, in 2019</i>.<br>
+        🇺🇸 Americans often use the past simple with <b>just, already, yet</b>: <i>“I just ate.” “Did you finish yet?”</i> Both styles are correct in the U.S.<br>
+        🇺🇸 American past participle of <i>get</i>: <b>gotten</b> — <i>“It’s gotten cold.”</i>`
+      },
+      {
+        type: 'dialogue', title: 'Travel Talk',
+        lines: [
+          { who: 'Lisa', text: 'Have you ever been to Chicago?' },
+          { who: 'Omar', text: 'Yes, I have. I went there last summer.' },
+          { who: 'Lisa', text: 'Did you try deep-dish pizza?' },
+          { who: 'Omar', text: 'Of course! Have you been there?' },
+          { who: 'Lisa', text: 'No, I’ve never been, but I’ve always wanted to go.' },
+          { who: 'Omar', text: 'You should go in the fall. The weather’s great.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'I ___ in Texas since 2018.', options: ['have lived', 'lived', 'am living'], answer: 'have lived' },
+      { type: 'fill', sentence: 'She’s worked here ___ three years.', options: ['for', 'since', 'ago'], answer: 'for' },
+      { type: 'fill', sentence: 'I went to Miami two years ___.', options: ['ago', 'since', 'for'], answer: 'ago' },
+      { type: 'choice', q: 'Which sentence is NOT correct?', options: ['I’ve seen that movie yesterday.', 'I saw that movie yesterday.', 'I’ve seen that movie twice.'], answer: 'I’ve seen that movie yesterday.' },
+      { type: 'fill', sentence: '___ you ever eaten Thai food?', options: ['Have', 'Did', 'Are'], answer: 'Have' },
+      { type: 'choice', q: 'In American English, “I just ate.” is…', options: ['correct and very common', 'wrong — you must say “I’ve just eaten.”'], answer: 'correct and very common' },
+      { type: 'match', title: 'Match the verb to its past participle', pairs: [['go', 'gone'], ['see', 'seen'], ['eat', 'eaten'], ['write', 'written']] },
+      { type: 'type', q: 'Write the past participle of “be”.', answer: 'been' }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'future', title: 'Talking About the Future (will, going to)', icon: '🔮', level: 'Intermediate',
+    video: null,
+    intro: 'Predictions, plans, promises and schedules: choose between will, going to, and the present tenses.',
+    sections: [
+      {
+        type: 'vocab', title: 'Ways to Talk About the Future',
+        items: [
+          { word: 'I think it will rain tomorrow.',     pic: '🌧️', sentence: 'will = prediction or opinion (I think…, probably…)' },
+          { word: 'I’ll get the door!',                 pic: '🚪', sentence: 'will = a quick decision made right now' },
+          { word: 'I’ll help you with that.',           pic: '🤝', sentence: 'will = offers and promises' },
+          { word: 'We’re going to buy a house.',        pic: '🏡', sentence: 'going to = a plan we decided before' },
+          { word: 'Look at those clouds! It’s going to rain.', pic: '⛈️', sentence: 'going to = a prediction from what you can see now' },
+          { word: 'I’m meeting Sarah at 6.',            pic: '📅', sentence: 'present continuous = a fixed arrangement (it’s in the calendar)' },
+          { word: 'The train leaves at 8:15.',          pic: '🚆', sentence: 'present simple = timetables and schedules' },
+          { word: 'I’m gonna grab a coffee.',           pic: '☕', sentence: 'gonna = going to (casual American speech — don’t write it in emails)' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Which Future?',
+        html: `<table class="grammar">
+          <tr><th>Use</th><th>Form</th><th>Example</th></tr>
+          <tr><td>Prediction / opinion</td><td>will</td><td>She’ll love the gift.</td></tr>
+          <tr><td>Decision now, offer, promise</td><td>will</td><td>I’ll call you tonight. I won’t tell anyone.</td></tr>
+          <tr><td>Plan, intention</td><td>be going to</td><td>I’m going to start a new job.</td></tr>
+          <tr><td>Prediction with evidence</td><td>be going to</td><td>Watch out! You’re going to fall!</td></tr>
+          <tr><td>Arrangement with a time</td><td>present continuous</td><td>We’re flying to Denver on Friday.</td></tr>
+          <tr><td>Schedule, timetable</td><td>present simple</td><td>The movie starts at 7.</td></tr>
+        </table>
+        <b>won’t</b> = will not. &nbsp; 🇺🇸 “Shall I…?” is rare in American English — say <b>“Should I…?”</b> or <b>“Do you want me to…?”</b>`
+      },
+      {
+        type: 'dialogue', title: 'Weekend Plans',
+        lines: [
+          { who: 'Kate', text: 'What are you doing this weekend?' },
+          { who: 'Ben',  text: 'I’m going to paint my apartment.' },
+          { who: 'Kate', text: 'All by yourself? I’ll help you!' },
+          { who: 'Ben',  text: 'Really? Thanks! I’m picking up the paint on Saturday morning.' },
+          { who: 'Kate', text: 'Great. I’ll bring some pizza. It’s going to be fun.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'The phone is ringing! — Don’t worry, I ___ answer it.', options: ['will', 'am going to', 'am answering'], answer: 'will' },
+      { type: 'fill', sentence: 'We ___ visit my parents next month. We already bought the tickets.', options: ['are going to', 'will', 'visit'], answer: 'are going to' },
+      { type: 'fill', sentence: 'Look at that car! It ___ hit the fence!', options: ['is going to', 'will', 'hits'], answer: 'is going to' },
+      { type: 'fill', sentence: 'My flight ___ at 7:30 tomorrow morning.', options: ['leaves', 'is leave', 'will leaving'], answer: 'leaves' },
+      { type: 'choice', q: 'Which question is more common in American English?', options: ['Should I open the window?', 'Shall I open the window?'], answer: 'Should I open the window?' },
+      { type: 'choice', q: 'Where can you use “gonna”?', options: ['In casual speech', 'In a formal email'], answer: 'In casual speech' },
+      { type: 'order', title: 'Put the words in order', words: ['I', 'think', 'it', 'will', 'snow', 'tomorrow.'] }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'modals', title: 'Can, Could, Must, Might (Modal Verbs)', icon: '🔑', level: 'Intermediate',
+    video: null,
+    intro: 'Ability, permission, rules, possibility and guesses — with can, could, may, might, must, and have to.',
+    sections: [
+      {
+        type: 'vocab', title: 'Modal Verbs in Use',
+        items: [
+          { word: 'I can speak three languages.',  pic: '🗣️', sentence: 'ability now' },
+          { word: 'I could swim when I was five.', pic: '🏊', sentence: 'ability in the past' },
+          { word: 'Could you help me, please?',    pic: '🙏', sentence: 'polite request (more polite than “Can you…?”)' },
+          { word: 'May I come in?',                pic: '🚪', sentence: 'very polite permission (formal)' },
+          { word: 'You must wear a seat belt.',    pic: '🚗', sentence: 'a strong rule or law' },
+          { word: 'I have to work on Saturday.',   pic: '💼', sentence: 'necessity — the most common form in American speech' },
+          { word: 'You don’t have to come.',       pic: '🙂', sentence: 'not necessary — it’s your choice' },
+          { word: 'You can’t smoke here.',         pic: '🚭', sentence: 'not allowed (Americans rarely say “mustn’t”)' },
+          { word: 'It might rain later.',          pic: '🌦️', sentence: 'possibility (maybe) — may / might / could' },
+          { word: 'She must be tired.',            pic: '😴', sentence: 'a logical guess — I’m almost sure' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Modals at a Glance',
+        html: `<table class="grammar">
+          <tr><th>Meaning</th><th>Modal</th><th>Example</th></tr>
+          <tr><td>Ability</td><td>can / could</td><td>He can cook. He could read at four.</td></tr>
+          <tr><td>Permission</td><td>can / could / may</td><td>Can I sit here? May I help you?</td></tr>
+          <tr><td>Obligation</td><td>have to / must</td><td>I have to renew my license.</td></tr>
+          <tr><td>No obligation</td><td>don’t have to</td><td>You don’t have to tip at a fast-food counter.</td></tr>
+          <tr><td>Not allowed</td><td>can’t / mustn’t</td><td>You can’t park here.</td></tr>
+          <tr><td>Possibility</td><td>might / may / could</td><td>It might snow.</td></tr>
+          <tr><td>Deduction</td><td>must / can’t</td><td>That can’t be true!</td></tr>
+        </table>
+        No “to” and no “-s” after modals: ✓ She <b>can swim</b>. ✗ She cans swim. ✗ She can to swim.<br>
+        🇺🇸 Casual: <b>“I’ve got to go”</b> / <b>“I gotta go”</b> = I have to go.`
+      },
+      {
+        type: 'dialogue', title: 'First Day at Work',
+        lines: [
+          { who: 'Manager',  text: 'Welcome to the team! You have to clock in by nine.' },
+          { who: 'New hire', text: 'Can I work from home sometimes?' },
+          { who: 'Manager',  text: 'Yes, on Fridays. But you can’t park in the visitor lot.' },
+          { who: 'New hire', text: 'Got it. Do I have to wear a suit?' },
+          { who: 'Manager',  text: 'No, you don’t have to. Business casual is fine.' },
+          { who: 'New hire', text: 'Great. Could you show me where the kitchen is?' },
+          { who: 'Manager',  text: 'Sure! Follow me.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'You ___ wear a suit. Jeans are fine.', options: ['don’t have to', 'mustn’t', 'can’t'], answer: 'don’t have to' },
+      { type: 'fill', sentence: 'You ___ use your phone during the test. It’s against the rules.', options: ['can’t', 'don’t have to', 'might'], answer: 'can’t' },
+      { type: 'fill', sentence: '___ you pass the salt, please?', options: ['Could', 'Must', 'Might'], answer: 'Could' },
+      { type: 'fill', sentence: 'Take an umbrella. It ___ rain this afternoon.', options: ['might', 'must', 'has to'], answer: 'might' },
+      { type: 'fill', sentence: 'He’s worked for 14 hours. He ___ be exhausted.', options: ['must', 'can’t', 'doesn’t have to'], answer: 'must' },
+      { type: 'choice', q: 'Which sentence is correct?', options: ['She can drive.', 'She cans drive.', 'She can to drive.'], answer: 'She can drive.' },
+      { type: 'match', title: 'Match the meaning to the modal', pairs: [['ability', 'can'], ['polite request', 'could you…?'], ['not necessary', 'don’t have to'], ['possibility', 'might']] }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'conditionals', title: 'If… (Conditionals & Wishes)', icon: '🤞', level: 'Intermediate',
+    video: null,
+    intro: 'Real and imaginary situations: “If it rains…”, “If I won the lottery…”, and “I wish…”',
+    sections: [
+      {
+        type: 'vocab', title: 'Conditional Sentences',
+        items: [
+          { word: 'If you heat ice, it melts.',              pic: '🧊', sentence: 'Zero conditional — always true: if + present, present' },
+          { word: 'If it rains, we’ll stay home.',           pic: '☔', sentence: 'First conditional — a real possibility: if + present, will' },
+          { word: 'If I won the lottery, I’d travel.',       pic: '💰', sentence: 'Second conditional — imaginary: if + past, would' },
+          { word: 'If I were you, I’d take the job.',        pic: '💡', sentence: 'Advice. Use “were” for all people.' },
+          { word: 'If I had known, I would have called.',    pic: '📞', sentence: 'Third conditional — imaginary past: if + had + p.p., would have + p.p.' },
+          { word: 'I wish I had more time.',                 pic: '⌛', sentence: 'wish + past = I want the present to be different' },
+          { word: 'I wish I hadn’t eaten so much.',          pic: '🍰', sentence: 'wish + past perfect = a regret about the past' },
+          { word: 'Unless you hurry, you’ll miss the bus.',  pic: '🚌', sentence: 'unless = if … not' }
+        ]
+      },
+      {
+        type: 'tip', title: 'The Four Conditionals',
+        html: `<table class="grammar">
+          <tr><th>Type</th><th>If-clause</th><th>Main clause</th><th>Example</th></tr>
+          <tr><td>Zero (facts)</td><td>present</td><td>present</td><td>If you press this, it turns on.</td></tr>
+          <tr><td>First (real future)</td><td>present</td><td>will + verb</td><td>If I see her, I’ll tell her.</td></tr>
+          <tr><td>Second (imaginary now)</td><td>past</td><td>would + verb</td><td>If I had a car, I’d drive to work.</td></tr>
+          <tr><td>Third (imaginary past)</td><td>had + p.p.</td><td>would have + p.p.</td><td>If we’d left earlier, we wouldn’t have missed the flight.</td></tr>
+        </table>
+        ✗ <i>If it will rain…</i> → ✓ <i>If it <b>rains</b>…</i> (no “will” in the if-clause).<br>
+        Use a comma when the if-clause comes first. 🇺🇸 You will hear “If I <b>was</b> you” in casual speech, but write “If I <b>were</b> you.”`
+      },
+      {
+        type: 'dialogue', title: 'Daydreaming',
+        lines: [
+          { who: 'Jen',  text: 'What would you do if you didn’t have to work?' },
+          { who: 'Luis', text: 'I’d travel around the country in an RV.' },
+          { who: 'Jen',  text: 'That sounds amazing. I wish I could do that.' },
+          { who: 'Luis', text: 'Well, if we save some money, we can take a road trip next summer.' },
+          { who: 'Jen',  text: 'Deal! If we leave in June, we’ll see the national parks before it gets too hot.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'If it ___ tomorrow, we’ll cancel the picnic.', options: ['rains', 'will rain', 'rained'], answer: 'rains' },
+      { type: 'fill', sentence: 'If I ___ a million dollars, I’d buy a house on the beach.', options: ['had', 'have', 'will have'], answer: 'had' },
+      { type: 'fill', sentence: 'If I were you, I ___ apologize.', options: ['would', 'will', 'am'], answer: 'would' },
+      { type: 'fill', sentence: 'If you mix red and blue, you ___ purple.', options: ['get', 'got', 'would got'], answer: 'get' },
+      { type: 'fill', sentence: 'I wish I ___ speak Japanese.', options: ['could', 'can', 'will'], answer: 'could' },
+      { type: 'choice', q: 'Which sentence is correct?', options: ['If I had studied, I would have passed.', 'If I would have studied, I passed.', 'If I studied, I would have pass.'], answer: 'If I had studied, I would have passed.' },
+      { type: 'order', title: 'Put the words in order', words: ['What', 'would', 'you', 'do', 'if', 'you', 'won?'] }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'passive', title: 'It Was Made in… (Passive Voice)', icon: '🏭', level: 'Intermediate',
+    video: null,
+    intro: 'Focus on the action, not the person: “English is spoken here,” “My car was stolen,” “Tips are not included.”',
+    sections: [
+      {
+        type: 'vocab', title: 'Passive Sentences',
+        items: [
+          { word: 'English is spoken all over the world.', pic: '🌍', sentence: 'present: am / is / are + past participle' },
+          { word: 'This phone was made in Korea.',         pic: '📱', sentence: 'past: was / were + past participle' },
+          { word: 'Your package will be delivered.',       pic: '📦', sentence: 'future: will be + past participle' },
+          { word: 'The house is being painted.',           pic: '🎨', sentence: 'continuous: is being + past participle' },
+          { word: 'My car has been stolen!',               pic: '🚗', sentence: 'present perfect: has been + past participle' },
+          { word: 'It was painted by Leonardo da Vinci.',  pic: '🖼️', sentence: 'by + the person — only when it’s important' },
+          { word: 'Tips are not included.',                pic: '💵', sentence: 'Common on American restaurant receipts' },
+          { word: 'Credit cards are accepted.',            pic: '💳', sentence: 'Common store sign' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Active → Passive',
+        html: `Use the passive when <b>the action</b> is more important than who did it, or when we don’t know who did it.<br>
+        Active: <i>Someone <b>stole</b> my bike.</i> → Passive: <i>My bike <b>was stolen</b>.</i>
+        <table class="grammar">
+          <tr><th>Tense</th><th>Passive form</th><th>Example</th></tr>
+          <tr><td>Present simple</td><td>is / are + p.p.</td><td>The office is cleaned every night.</td></tr>
+          <tr><td>Past simple</td><td>was / were + p.p.</td><td>The bridge was built in 1937.</td></tr>
+          <tr><td>Present perfect</td><td>has / have been + p.p.</td><td>The meeting has been canceled.</td></tr>
+          <tr><td>Future</td><td>will be + p.p.</td><td>You will be contacted soon.</td></tr>
+          <tr><td>Modal</td><td>can / must be + p.p.</td><td>Phones must be turned off.</td></tr>
+        </table>
+        🇺🇸 Casual American English often uses <b>get</b>: <i>“He <b>got fired</b>.” “We <b>got paid</b> on Friday.”</i>`
+      },
+      {
+        type: 'dialogue', title: 'Office News',
+        lines: [
+          { who: 'Amy', text: 'Did you hear? The office is being remodeled next month.' },
+          { who: 'Dan', text: 'Really? Who told you?' },
+          { who: 'Amy', text: 'It was announced in the meeting. New desks have already been ordered.' },
+          { who: 'Dan', text: 'Where will we work?' },
+          { who: 'Amy', text: 'We’ll be moved to the third floor for two weeks.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'Spanish ___ in Mexico.', options: ['is spoken', 'speaks', 'is speaking'], answer: 'is spoken' },
+      { type: 'fill', sentence: 'The first iPhone ___ in 2007.', options: ['was released', 'released', 'is released'], answer: 'was released' },
+      { type: 'fill', sentence: 'Your order ___ tomorrow.', options: ['will be shipped', 'will ship it', 'is shipping by'], answer: 'will be shipped' },
+      { type: 'fill', sentence: 'My wallet has ___ stolen!', options: ['been', 'be', 'being'], answer: 'been' },
+      { type: 'choice', q: 'Make it passive: “Someone cleans the office every night.”', options: ['The office is cleaned every night.', 'The office cleans every night.', 'The office was cleaning every night.'], answer: 'The office is cleaned every night.' },
+      { type: 'fill', sentence: 'Casual American English: He ___ fired last week.', options: ['got', 'get', 'gets'], answer: 'got' },
+      { type: 'order', title: 'Put the words in order', words: ['The', 'package', 'was', 'delivered', 'yesterday.'] }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'reported-speech', title: 'He Said That… (Reported Speech)', icon: '💬', level: 'Intermediate',
+    video: null,
+    intro: 'Tell someone what another person said or asked: “She said she was tired.” “He asked where I lived.”',
+    sections: [
+      {
+        type: 'vocab', title: 'Direct → Reported',
+        items: [
+          { word: 'She said she was tired.',       pic: '😴', sentence: '“I’m tired.” — am → was' },
+          { word: 'He said he worked in Boston.',  pic: '🏙️', sentence: '“I work in Boston.” — work → worked' },
+          { word: 'She said she was leaving.',     pic: '🚪', sentence: '“I’m leaving.” — am leaving → was leaving' },
+          { word: 'He said he had seen it.',       pic: '🎬', sentence: '“I saw it.” — saw → had seen' },
+          { word: 'She said she would call me.',   pic: '📞', sentence: '“I’ll call you.” — will → would' },
+          { word: 'He said he could help.',        pic: '🤝', sentence: '“I can help.” — can → could' },
+          { word: 'She asked if I was OK.',        pic: '❓', sentence: '“Are you OK?” — yes/no question → asked if / whether' },
+          { word: 'He asked where I lived.',       pic: '🏠', sentence: '“Where do you live?” — no “do”, normal word order' },
+          { word: 'She told me to sit down.',      pic: '🪑', sentence: '“Sit down.” — told + person + to + verb' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Say or Tell? And Time Words',
+        html: `<b>say</b> something: <i>She said (that) she was busy.</i> &nbsp; <b>tell</b> someone: <i>She told <b>me</b> (that) she was busy.</i>
+        <table class="grammar">
+          <tr><th>Direct</th><th>Reported</th></tr>
+          <tr><td>now</td><td>then</td></tr>
+          <tr><td>today / tonight</td><td>that day / that night</td></tr>
+          <tr><td>tomorrow</td><td>the next day</td></tr>
+          <tr><td>yesterday</td><td>the day before</td></tr>
+          <tr><td>here / this</td><td>there / that</td></tr>
+        </table>
+        🇺🇸 If something is still true, Americans often keep the present: <i>“He said he <b>lives</b> in Boston.”</i>`
+      },
+      {
+        type: 'dialogue', title: 'Passing on a Message',
+        lines: [
+          { who: 'Mia',  text: 'Did Jake call?' },
+          { who: 'Noah', text: 'Yes. He said he was running late.' },
+          { who: 'Mia',  text: 'Did he say why?' },
+          { who: 'Noah', text: 'He said there was a lot of traffic on the highway. He asked if we could start without him.' },
+          { who: 'Mia',  text: 'OK. Did he tell you when he’d get here?' },
+          { who: 'Noah', text: 'He told me not to wait. He said he’d be here by eight.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: '“I’m hungry.” → She said she ___ hungry.', options: ['was', 'were', 'is being'], answer: 'was' },
+      { type: 'fill', sentence: '“I will help you.” → He said he ___ help me.', options: ['would', 'will', 'can'], answer: 'would' },
+      { type: 'fill', sentence: 'She ___ me that she was moving to Denver.', options: ['told', 'said', 'asked'], answer: 'told' },
+      { type: 'fill', sentence: 'He ___ that he liked the movie.', options: ['said', 'told', 'asked'], answer: 'said' },
+      { type: 'choice', q: '“Where do you work?” → She asked me…', options: ['where I worked.', 'where did I work.', 'where do I work.'], answer: 'where I worked.' },
+      { type: 'choice', q: '“Close the door.” → He told me…', options: ['to close the door.', 'close the door.', 'that close the door.'], answer: 'to close the door.' },
+      { type: 'type', q: '“Do you like coffee?” → She asked ___ I liked coffee.', answer: ['if', 'whether'] }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'questions', title: 'Asking Questions (and Question Tags)', icon: '❓', level: 'Intermediate',
+    video: null,
+    intro: 'Build questions with the right word order, ask politely, and check information with tags like “isn’t it?”',
+    sections: [
+      {
+        type: 'vocab', title: 'Question Patterns',
+        items: [
+          { word: 'Where do you work?',                pic: '🏢', sentence: 'question word + do/does + subject + verb' },
+          { word: 'What time did the meeting start?',  pic: '⏰', sentence: 'past: did + base verb' },
+          { word: 'Who called you?',                   pic: '📱', sentence: 'Subject question (who = the caller): no do / did' },
+          { word: 'Who did you call?',                 pic: '☎️', sentence: 'Object question: uses did' },
+          { word: 'How long have you lived here?',     pic: '⏳', sentence: 'how long + present perfect' },
+          { word: 'Do you know where the station is?', pic: '🚉', sentence: 'Indirect question: polite, normal word order' },
+          { word: 'It’s cold today, isn’t it?',        pic: '🥶', sentence: 'Tag: positive sentence → negative tag' },
+          { word: 'You don’t eat meat, do you?',       pic: '🥗', sentence: 'Tag: negative sentence → positive tag' },
+          { word: 'You’re from Ohio, right?',          pic: '🇺🇸', sentence: 'Casual American English: “right?” works as a tag' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Word Order and Tags',
+        html: `<b>Q-A-S-V:</b> Question word + Auxiliary + Subject + Verb → <i><b>Where</b> <b>did</b> <b>you</b> <b>go</b>?</i>
+        <table class="grammar">
+          <tr><th>Sentence</th><th>Tag</th></tr>
+          <tr><td>She can swim,</td><td>can’t she?</td></tr>
+          <tr><td>They went home,</td><td>didn’t they?</td></tr>
+          <tr><td>You’ve been here before,</td><td>haven’t you?</td></tr>
+          <tr><td>He isn’t ready,</td><td>is he?</td></tr>
+          <tr><td>I’m late,</td><td>aren’t I?</td></tr>
+        </table>
+        Falling voice ↘ = you expect “yes” (checking). Rising voice ↗ = you really don’t know.<br>
+        Polite: ✓ <i>Can you tell me where <b>the bank is</b>?</i> ✗ <i>…where is the bank?</i>`
+      },
+      {
+        type: 'dialogue', title: 'Meeting a Neighbor',
+        lines: [
+          { who: 'Greg',  text: 'You just moved in, didn’t you?' },
+          { who: 'Priya', text: 'Yes, last week. I’m Priya.' },
+          { who: 'Greg',  text: 'Welcome! Where did you move from?' },
+          { who: 'Priya', text: 'From Atlanta. Do you know where the nearest grocery store is?' },
+          { who: 'Greg',  text: 'Sure, it’s two blocks away. You have a dog, don’t you?' },
+          { who: 'Priya', text: 'I do! Who told you?' },
+          { who: 'Greg',  text: 'I heard him barking. He’s cute, isn’t he?' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'Where ___ you live?', options: ['do', 'does', 'are'], answer: 'do' },
+      { type: 'fill', sentence: 'What ___ she say?', options: ['did', 'does she', 'was'], answer: 'did' },
+      { type: 'choice', q: 'Someone called you, but you don’t know who. You ask:', options: ['Who called you?', 'Who did call you?', 'Who you called?'], answer: 'Who called you?' },
+      { type: 'fill', sentence: 'It’s a beautiful day, ___?', options: ['isn’t it', 'is it', 'doesn’t it'], answer: 'isn’t it' },
+      { type: 'fill', sentence: 'You can swim, ___?', options: ['can’t you', 'don’t you', 'can you'], answer: 'can’t you' },
+      { type: 'choice', q: 'Which polite question is correct?', options: ['Do you know where the restroom is?', 'Do you know where is the restroom?', 'Where the restroom is?'], answer: 'Do you know where the restroom is?' },
+      { type: 'order', title: 'Put the words in order', words: ['How', 'long', 'have', 'you', 'worked', 'here?'] }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'ing-or-to', title: 'Enjoy Doing / Want to Do (-ing or to?)', icon: '🎯', level: 'Intermediate',
+    video: null,
+    intro: 'Some verbs take -ing, some take to + verb, and some change their meaning. Learn the common American patterns.',
+    sections: [
+      {
+        type: 'vocab', title: 'Verb Patterns',
+        items: [
+          { word: 'I enjoy cooking.',                  pic: '🍳', sentence: 'enjoy + -ing' },
+          { word: 'She finished writing the report.',  pic: '📄', sentence: 'finish + -ing' },
+          { word: 'Do you mind waiting?',              pic: '⏱️', sentence: 'mind + -ing' },
+          { word: 'He suggested going to the beach.',  pic: '🏖️', sentence: 'suggest + -ing' },
+          { word: 'I want to learn Spanish.',          pic: '🗣️', sentence: 'want + to + verb' },
+          { word: 'We decided to move to Florida.',    pic: '🌴', sentence: 'decide + to + verb' },
+          { word: 'She promised to call.',             pic: '🤞', sentence: 'promise + to + verb' },
+          { word: 'I’m looking forward to seeing you.', pic: '👋', sentence: 'look forward to + -ing (here “to” is a preposition!)' },
+          { word: 'I like swimming. / I like to swim.', pic: '🏊', sentence: 'like, love, hate, start, begin: -ing or to' },
+          { word: 'I stopped smoking.',                pic: '🚭', sentence: 'stop + -ing = quit. “I stopped to smoke” = I stopped in order to smoke.' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Which Pattern?',
+        html: `<table class="grammar">
+          <tr><th>+ -ing</th><th>+ to + verb</th><th>Both</th></tr>
+          <tr><td>enjoy, finish, mind, avoid, suggest, keep, consider, practice, quit, miss</td>
+              <td>want, need, decide, hope, plan, promise, learn, agree, refuse, would like</td>
+              <td>like, love, hate, start, begin, continue, prefer</td></tr>
+        </table>
+        <b>Meaning changes:</b> <i>I remember <b>locking</b> the door</i> (I did it, and I remember) / <i>Remember <b>to lock</b> the door</i> (don’t forget).<br>
+        After a <b>preposition</b>, always -ing: <i>good <b>at</b> cooking, interested <b>in</b> learning, thanks <b>for</b> coming</i>.<br>
+        🇺🇸 American spelling: <b>practice</b> is both the noun and the verb.`
+      },
+      {
+        type: 'dialogue', title: 'Making Weekend Plans',
+        lines: [
+          { who: 'Erin', text: 'Do you want to go hiking on Saturday?' },
+          { who: 'Matt', text: 'I’d love to! I’ve been meaning to try that new trail.' },
+          { who: 'Erin', text: 'Great. I suggest leaving early to avoid the heat.' },
+          { who: 'Matt', text: 'Good idea. I don’t mind getting up at six.' },
+          { who: 'Erin', text: 'Perfect. Don’t forget to bring water!' },
+          { who: 'Matt', text: 'I won’t. I’m really looking forward to getting outside.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'I enjoy ___ in the park.', options: ['walking', 'to walk', 'walk'], answer: 'walking' },
+      { type: 'fill', sentence: 'We decided ___ a new car.', options: ['to buy', 'buying', 'buy'], answer: 'to buy' },
+      { type: 'fill', sentence: 'Would you mind ___ the window?', options: ['opening', 'to open', 'open'], answer: 'opening' },
+      { type: 'fill', sentence: 'I’m looking forward to ___ you.', options: ['seeing', 'see', 'saw'], answer: 'seeing' },
+      { type: 'fill', sentence: 'She’s really good at ___.', options: ['dancing', 'dance', 'to dance'], answer: 'dancing' },
+      { type: 'choice', q: '“I stopped smoking.” means…', options: ['I quit smoking.', 'I stopped what I was doing so I could smoke.'], answer: 'I quit smoking.' },
+      { type: 'type', q: 'Complete: Thanks for ___ (come)!', answer: 'coming' }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'articles', title: 'A, An, The (Articles)', icon: '📰', level: 'Intermediate',
+    video: null,
+    intro: 'When to use a, an, the — or nothing at all. Includes American habits like “in the hospital.”',
+    sections: [
+      {
+        type: 'vocab', title: 'Articles in Use',
+        items: [
+          { word: 'I have a dog.',               pic: '🐕', sentence: 'a / an = one, not specific, first mention' },
+          { word: 'The dog is very friendly.',   pic: '🐶', sentence: 'the = we know which one (second mention)' },
+          { word: 'She’s an engineer.',          pic: '👷', sentence: 'a / an with jobs' },
+          { word: 'an hour, a university',       pic: '⏰', sentence: '“an” before a vowel SOUND: an hour (silent h), a university (“you”)' },
+          { word: 'The sun is hot.',             pic: '☀️', sentence: 'the = there is only one' },
+          { word: 'I love music.',               pic: '🎵', sentence: 'no article = things in general' },
+          { word: 'Dogs are loyal.',             pic: '🐾', sentence: 'plural nouns in general: no article' },
+          { word: 'He’s in the hospital.',       pic: '🏥', sentence: '🇺🇸 Americans say “in the hospital” (British: in hospital)' },
+          { word: 'I go to work by bus.',        pic: '🚌', sentence: 'no article: go to work / school / bed, by bus / car' },
+          { word: 'the United States',           pic: '🗺️', sentence: '“the” with States, Kingdom, Republic; no “the” with Mexico, Canada, Japan' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Places and Names',
+        html: `<table class="grammar">
+          <tr><th>With “the”</th><th>No article</th></tr>
+          <tr><td>the Pacific Ocean, the Mississippi River, the Rocky Mountains, the Great Lakes</td><td>Lake Michigan, Mount Rushmore</td></tr>
+          <tr><td>the United States, the Philippines</td><td>Canada, Mexico, Texas</td></tr>
+          <tr><td>the White House, the Golden Gate Bridge</td><td>Main Street, Central Park, JFK Airport</td></tr>
+        </table>
+        🇺🇸 American: <i>go to <b>college</b></i> (no article), <i>in <b>the</b> hospital</i>, <i>on <b>the</b> weekend</i>.`
+      },
+      {
+        type: 'dialogue', title: 'Movie Night',
+        lines: [
+          { who: 'Zoe',  text: 'I saw a great movie last night.' },
+          { who: 'Eric', text: 'Oh yeah? What was the movie about?' },
+          { who: 'Zoe',  text: 'It was about an astronaut who gets lost on the moon.' },
+          { who: 'Eric', text: 'Sounds cool. Where did you see it?' },
+          { who: 'Zoe',  text: 'At the theater on Main Street. It’s an hour long, so it’s perfect for a weeknight.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'I bought ___ umbrella.', options: ['an', 'a', 'the'], answer: 'an' },
+      { type: 'fill', sentence: 'I bought an umbrella. ___ umbrella is red.', options: ['The', 'An', 'A'], answer: 'The' },
+      { type: 'fill', sentence: 'She’s ___ doctor.', options: ['a', 'the', '— (nothing)'], answer: 'a' },
+      { type: 'fill', sentence: '___ moon is beautiful tonight.', options: ['The', 'A', '— (nothing)'], answer: 'The' },
+      { type: 'choice', q: 'Talking about cats in general:', options: ['Cats are cute.', 'The cats are cute in general.'], answer: 'Cats are cute.' },
+      { type: 'choice', q: 'Which is American English?', options: ['My aunt is in the hospital.', 'My aunt is in hospital.'], answer: 'My aunt is in the hospital.' },
+      { type: 'fill', sentence: 'I visited ___ United States last year.', options: ['the', 'a', '— (nothing)'], answer: 'the' },
+      { type: 'choice', q: 'Which is correct?', options: ['an hour', 'a hour'], answer: 'an hour' }
+    ]
+  },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'phrasal-verbs', title: 'Everyday Phrasal Verbs', icon: '⚙️', level: 'Intermediate',
+    video: null,
+    intro: 'Americans use phrasal verbs all the time: pick up, figure out, run out of, hang out… Learn the most useful ones.',
+    sections: [
+      {
+        type: 'vocab', title: 'Top Everyday Phrasal Verbs',
+        items: [
+          { word: 'get up',     pic: '⏰', sentence: 'leave your bed: “I get up at 6:30.”' },
+          { word: 'pick up',    pic: '🚗', sentence: 'collect someone or something: “Can you pick me up at the airport?”' },
+          { word: 'figure out', pic: '🧠', sentence: 'understand or solve: “I can’t figure out this form.”' },
+          { word: 'run out of', pic: '🥛', sentence: 'have none left: “We ran out of milk.”' },
+          { word: 'look for',   pic: '🔎', sentence: 'try to find: “I’m looking for my keys.”' },
+          { word: 'find out',   pic: '💡', sentence: 'learn information: “I found out the store closes at nine.”' },
+          { word: 'turn off',   pic: '🔌', sentence: 'stop a machine or light: “Turn off the TV.” (opposite: turn on)' },
+          { word: 'fill out',   pic: '📝', sentence: '🇺🇸 complete a form: “Please fill out this form.” (British: fill in)' },
+          { word: 'check in',   pic: '🏨', sentence: 'register at a hotel or airport' },
+          { word: 'hang out',   pic: '🛋️', sentence: 'spend relaxed time: “We hung out at the mall.”' },
+          { word: 'give up',    pic: '🏳️', sentence: 'stop trying: “Don’t give up!”' },
+          { word: 'show up',    pic: '👋', sentence: 'arrive, appear: “He showed up late.”' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Where Does the Object Go?',
+        html: `<b>Separable</b>: the object can go in the middle — and a <b>pronoun must</b> go in the middle:<br>
+        ✓ Turn off the light. ✓ Turn the light off. ✓ Turn <b>it</b> off. ✗ Turn off it.<br>
+        <b>Inseparable</b>: the object always goes after: ✓ I’m looking <b>for my keys</b>. ✗ I’m looking my keys for.
+        <table class="grammar">
+          <tr><th>Phrasal verb (everyday)</th><th>One word (formal)</th></tr>
+          <tr><td>find out</td><td>discover</td></tr>
+          <tr><td>figure out</td><td>solve</td></tr>
+          <tr><td>put off</td><td>postpone</td></tr>
+          <tr><td>call off</td><td>cancel</td></tr>
+          <tr><td>show up</td><td>arrive</td></tr>
+        </table>`
+      },
+      {
+        type: 'dialogue', title: 'Roommates',
+        lines: [
+          { who: 'Chris', text: 'Hey, we ran out of coffee.' },
+          { who: 'Dana',  text: 'Again? I’ll pick some up on my way home.' },
+          { who: 'Chris', text: 'Thanks. Did you find out about the apartment?' },
+          { who: 'Dana',  text: 'Yeah, we need to fill out an application by Friday.' },
+          { who: 'Chris', text: 'OK, let’s figure it out tonight. Want to hang out after?' },
+          { who: 'Dana',  text: 'Sure! Let’s order pizza.' }
+        ]
+      }
+    ],
+    exercises: [
+      { type: 'fill', sentence: 'We ran ___ of milk. Can you buy some?', options: ['out', 'off', 'up'], answer: 'out' },
+      { type: 'fill', sentence: 'Can you pick me ___ at five?', options: ['up', 'on', 'out'], answer: 'up' },
+      { type: 'fill', sentence: 'American English: Please fill ___ this form.', options: ['out', 'up', 'on'], answer: 'out' },
+      { type: 'choice', q: '“I can’t figure out this math problem.” “Figure out” means…', options: ['understand or solve', 'draw', 'forget'], answer: 'understand or solve' },
+      { type: 'choice', q: 'Which is correct?', options: ['Turn it off.', 'Turn off it.'], answer: 'Turn it off.' },
+      { type: 'match', title: 'Match the phrasal verb to the formal word', pairs: [['call off', 'cancel'], ['put off', 'postpone'], ['find out', 'discover'], ['show up', 'arrive']] },
+      { type: 'type', q: 'Don’t give ___! You can do it.', answer: 'up' }
+    ]
   }
 ];

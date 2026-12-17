@@ -56,7 +56,7 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | K20 | Action verbs (run, jump, swim — "I can…") | ✅ Stage 3 |
 | K21 | Prepositions (in, on, under) | ✅ Stage 3 |
 | K22 | Days, months & holidays (Thanksgiving, July 4th) | ✅ Stage 3 |
-| K23 | Simple sentences & reading (short picture stories) | Stage 4 |
+| K23 | Simple sentences & reading (short picture stories) | ✅ Stage 4 |
 
 ## ADULTS track
 
@@ -99,16 +99,16 @@ the books, because they are copyrighted. Keep the books out of the repository.
 ### Intermediate (*English Grammar in Use* order)
 | # | Lesson | GIU units | Status |
 |---|---|---|---|
-| A25 | Present Perfect (+ American "Did you eat yet?") | 7–14 | Stage 4 |
-| A26 | Future: will / going to / present for future | 19–25 | Stage 4 |
-| A27 | Modals: can, could, must, have to, may, might | 26–37 | Stage 4 |
-| A28 | Conditionals & wishes (If I won…, I wish…) | 38–41; EME2 U18–19 | Stage 4 |
-| A29 | Passive voice | 42–46 | Stage 4 |
-| A30 | Reported speech | 47–48 | Stage 4 |
-| A31 | Questions & question tags | 49–52; EME1 U4 | Stage 4 |
-| A32 | -ing or to? (enjoy doing / want to do) | 53–68 | Stage 4 |
-| A33 | Articles: a/an/the | 69–78; Swick U2 | Stage 4 |
-| A34 | Phrasal verbs (American everyday) | 137–145; Collins | Stage 4 |
+| A25 | Present Perfect (+ American "Did you eat yet?") | 7–14 | ✅ Stage 4 |
+| A26 | Future: will / going to / present for future | 19–25 | ✅ Stage 4 |
+| A27 | Modals: can, could, must, have to, may, might | 26–37 | ✅ Stage 4 |
+| A28 | Conditionals & wishes (If I won…, I wish…) | 38–41; EME2 U18–19 | ✅ Stage 4 |
+| A29 | Passive voice | 42–46 | ✅ Stage 4 |
+| A30 | Reported speech | 47–48 | ✅ Stage 4 |
+| A31 | Questions & question tags | 49–52; EME1 U4 | ✅ Stage 4 |
+| A32 | -ing or to? (enjoy doing / want to do) | 53–68 | ✅ Stage 4 |
+| A33 | Articles: a/an/the | 69–78; Swick U2 | ✅ Stage 4 |
+| A34 | Phrasal verbs (American everyday) | 137–145; Collins | ✅ Stage 4 |
 
 ### Advanced (Oxford Advanced + Cody)
 Stage 5: complex sentences, relative clauses, formal vs. informal style, writing emails and essays, pronunciation and stress.
@@ -122,6 +122,6 @@ Stage 5: complex sentences, relative clauses, formal vs. informal style, writing
 | **1** | Website framework, 4 original characters, interactive alphabet, 8 kids lessons, 11 adult lessons, interactive exercise at the end of every lesson, 8 quizzes, games section + Rory's Egg Catch dino game, video slots in every lesson | ✅ Done |
 | **2** | Kids K9–K16 (phonics, sight words, body, clothes, weather, feelings, school); Adults A6–A9, A16–A19; microphone "say it" pronunciation practice on every lesson; new exercise type "spell the word"; 4 new review quizzes; game #2: Memory Match | ✅ Done |
 | **3** | Kids K17–K22 (Explorer level); Adults A20–A24 (A22–A24 as a new Pre-Intermediate level); 4 new quizzes; game #3: Spelling Bee; printable worksheets for every lesson + the alphabet (with answer keys); printable certificates for each level | ✅ Done |
-| **4** | Adults intermediate A25–A34; Verb Lab (Collins-style verb tables, irregular verbs game); review tests by level | Next |
-| **5** | Advanced track; writing practice; optional accounts so progress syncs across devices; works offline (installable app) | |
+| **4** | Adults intermediate A25–A34; Kids K23 picture stories; Verb Lab (138-verb reference with American forms and tables for 9 tenses, plus an irregular-verbs game with Forms and Speed modes); 7 level review tests with a per-lesson report; 2 new Memory Match sets; Intermediate certificate | ✅ Done |
+| **5** | Advanced track; writing practice; optional accounts so progress syncs across devices; works offline (installable app) | Next |
 | ongoing | Your videos for each section (see `docs/VIDEO_PLAN.md`), more games | |

@@ -53,6 +53,7 @@ That's it. The video replaces the placeholder automatically.
 | `kids/actions` | Rory's action workout (run, jump, swim, dance); can / can't challenge with the mascots |
 | `kids/where-is-it` | Max hides his red ball (in, on, under, next to, behind, in front of); kids guess where it is |
 | `kids/calendar` | Days song; a year of American holidays month by month; 7/4 = July 4th |
+| `kids/stories` | Story time: the mascots act out the three picture stories; read along with the words on screen; point to each word; ask “What happens next?” |
 
 ### Adults
 | File / key | Outline |
@@ -81,3 +82,13 @@ That's it. The video replaces the placeholder automatically.
 | `adults/past-continuous` | "Where were you when…?" story; was/were + -ing; when vs. while; state verbs |
 | `adults/agreeing` | Lunch conversation; me too / me neither; So do I / Neither can I with the right helper verb |
 | `adults/advice` | A friend with a problem; should, ought to, had better, If I were you…; soft to strong advice |
+| `adults/present-perfect` | “Have you ever…?” interview game; ever/never; for vs. since; American “Did you eat yet?” vs. “Have you eaten yet?” |
+| `adults/future` | Planning a weekend trip; will (decisions, promises) vs. going to (plans, evidence); present continuous for appointments |
+| `adults/modals` | Workplace rules and possibilities; can/could, must/have to, may/might; “gotta” in casual speech |
+| `adults/conditionals` | “What would you do if you won the lottery?” street interviews; zero/first/second conditional; I wish… |
+| `adults/passive` | Factory tour: how things are made; “Made in the U.S.A.”; is made / was built / will be delivered |
+| `adults/reported-speech` | Office gossip scene: retelling what people said; say vs. tell; tense backshift |
+| `adults/questions` | Talk-show host asking questions; Wh- questions; indirect questions (Can you tell me where…?); tags (isn’t it?) |
+| `adults/ing-or-to` | A day of choices: enjoy doing, want to do, stop doing vs. stop to do; common verb lists |
+| `adults/articles` | Shopping list and news headlines; a/an/the/no article; the U.S., the Pacific; go to school vs. the school |
+| `adults/phrasal-verbs` | A morning routine told with phrasal verbs (wake up, figure out, run out of); separable vs. inseparable |

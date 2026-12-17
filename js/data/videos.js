@@ -36,6 +36,7 @@ EO.videos = {
   'kids/actions':       null,
   'kids/where-is-it':   null,
   'kids/calendar':      null,
+  'kids/stories':       null,
 
   /* ---- Adults ---- */
   'adults/introductions':      null,
@@ -61,7 +62,18 @@ EO.videos = {
   'adults/clothes-shopping':   null,
   'adults/past-continuous':    null,
   'adults/agreeing':           null,
-  'adults/advice':             null
+  'adults/advice':             null,
+  /* Intermediate (Stage 4) */
+  'adults/present-perfect':     null,
+  'adults/future':              null,
+  'adults/modals':              null,
+  'adults/conditionals':        null,
+  'adults/passive':             null,
+  'adults/reported-speech':     null,
+  'adults/questions':           null,
+  'adults/ing-or-to':           null,
+  'adults/articles':            null,
+  'adults/phrasal-verbs':       null
 };
 
 /* Apply the table above to the lessons. */

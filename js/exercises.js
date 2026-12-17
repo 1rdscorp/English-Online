@@ -51,7 +51,7 @@ EO.exercises = (function () {
 
   /**
    * Run a list of questions inside `el`.
-   * opts: { title, character, kids (bool), onFinish(correct, total, stars), backHref }
+   * opts: { title, character, kids (bool), onFinish(correct, total, stars), onAnswer(question, ok), onRestart, backHref, backLabel }
    */
   function run(el, questions, opts) {
     opts = opts || {};
@@ -90,6 +90,7 @@ EO.exercises = (function () {
     /** Called once per question with whether it was right. */
     function answered(ok, correctText) {
       if (ok) { correct++; EO.sfx.good(); } else { EO.sfx.bad(); }
+      if (opts.onAnswer) opts.onAnswer(questions[idx], ok);
       const msg = ok ? U.sample(PRAISE, 1)[0] : `${U.sample(OOPS, 1)[0]}${correctText ? `<br><small>Answer: <b>${U.esc(correctText)}</b></small>` : ''}`;
       el.querySelector('.ex-mascot-slot').innerHTML = mascot(msg, ok ? 'good' : 'bad');
       if (ok && opts.kids) EO.speech.say(U.sample(PRAISE, 1)[0]);

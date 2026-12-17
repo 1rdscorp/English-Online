@@ -13,7 +13,7 @@ EO.certs = (function () {
   const U = EO.util;
   const KID_LEVEL_NAMES = { Starter: 'First Words', Phonics: 'Phonics', Reading: 'Reading', Explorer: 'Explorer' };
   const KID_LEVEL_ICONS = { Starter: '🌟', Phonics: '🔤', Reading: '📖', Explorer: '🚀' };
-  const ADULT_LEVEL_ICONS = { Beginner: '📘', Elementary: '📗', 'Pre-Intermediate': '📙' };
+  const ADULT_LEVEL_ICONS = { Beginner: '📘', Elementary: '📗', 'Pre-Intermediate': '📙', Intermediate: '📕' };
 
   function levels(list) {
     const out = [];

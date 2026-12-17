@@ -119,6 +119,12 @@ EO.worksheets = (function () {
       key.push(['Put the words in order', ex.order.map((x, i) => `${i + 1}. ${x.words.join(' ')}`).join(' · ')]);
     }
 
+    // Read a story (lessons with stories)
+    const story = l.sections.find(x => x.type === 'story');
+    if (story) {
+      html += sec(`Read the story: “${U.esc(story.title)}”`, `<ol class="ws-story">${story.pages.map(pg => `<li><span class="ws-story-pic">${pg.pic || ''}</span> ${U.esc(pg.text)}</li>`).join('')}</ol>`);
+    }
+
     // 6. Draw
     html += sec('Draw and write.', `<div class="ws-draw"><div class="ws-draw-box"></div><p>Draw something from this lesson. Write the word:</p>${line('full')}</div>`);
 

@@ -20,6 +20,17 @@
       title: '💼 Jobs ↔ workplaces',
       pairs: [['nurse', 'hospital'], ['teacher', 'school'], ['server', 'restaurant'], ['cashier', 'store'], ['mechanic', 'garage'],
               ['pilot', 'airplane'], ['chef', 'kitchen'], ['librarian', 'library'], ['farmer', 'farm'], ['bank teller', 'bank']]
+    },
+    'adult-participles': {
+      title: '🧪 Past participles (I have…)',
+      pairs: [['go', 'gone'], ['see', 'seen'], ['eat', 'eaten'], ['write', 'written'], ['take', 'taken'], ['get', 'gotten'],
+              ['speak', 'spoken'], ['break', 'broken'], ['drive', 'driven'], ['give', 'given'], ['forget', 'forgotten'], ['be', 'been']]
+    },
+    'adult-phrasal': {
+      title: '🔗 Phrasal verbs ↔ meanings',
+      pairs: [['give up', 'stop trying'], ['find out', 'discover'], ['look for', 'try to find'], ['turn down', 'say no to'],
+              ['pick up', 'collect'], ['run out of', 'have none left'], ['figure out', 'understand'], ['show up', 'arrive'],
+              ['put off', 'delay'], ['get along', 'be friendly'], ['call off', 'cancel'], ['look forward to', 'be excited about']]
     }
   };
   const SKIP = ['sight-words', 'word-families', 'short-vowels', 'numbers', 'hello'];

@@ -940,5 +940,71 @@ EO.kidsLessons = [
       { type: 'match', title: 'Match the holiday', pairs: [['🦃', 'Thanksgiving'], ['🎃', 'Halloween'], ['🎄', 'Christmas'], ['🎆', 'Fourth of July']] },
       { type: 'order', title: 'Build the question', words: ['What', 'day', 'is', 'it', 'today?'] }
     ]
+  },
+
+  /* ================== STAGE 4 · Reading ================== */
+  {
+    id: 'stories', title: 'Story Time: Picture Stories', icon: '📚', character: 'rory', level: 'Reading',
+    video: null,
+    intro: "Let's read short stories together! Tap a page to hear it, or press the button to hear the whole story.",
+    sections: [
+      {
+        type: 'vocab', title: 'Story Words',
+        items: [
+          { word: 'park',       pic: '🏞️', sentence: 'Rory goes to the park.' },
+          { word: 'nest',       pic: '🪺', sentence: 'He sees a big nest.' },
+          { word: 'egg',        pic: '🥚', sentence: 'There is a blue egg.' },
+          { word: 'beach',      pic: '🏖️', sentence: 'Jelly Jo is at the beach.' },
+          { word: 'shell',      pic: '🐚', sentence: 'She finds a pink shell.' },
+          { word: 'wave',       pic: '🌊', sentence: 'A big wave comes.' },
+          { word: 'hammer',     pic: '🔨', sentence: 'Zara has a hammer.' },
+          { word: 'puppy',      pic: '🐶', sentence: 'A puppy comes to see.' }
+        ]
+      },
+      {
+        type: 'story', title: 'Rory Finds an Egg',
+        pages: [
+          { pic: '🦖🌳', text: 'Rory goes to the park.' },
+          { pic: '🪺',   text: 'He sees a big nest.' },
+          { pic: '🥚',   text: 'In the nest, there is a blue egg.' },
+          { pic: '🐣',   text: 'Crack! A baby bird comes out.' },
+          { pic: '👋',   text: 'Rory says, “Hello, little bird!”' }
+        ]
+      },
+      {
+        type: 'story', title: 'Jelly Jo at the Beach',
+        pages: [
+          { pic: '🏖️', text: 'Jelly Jo is at the beach.' },
+          { pic: '🐚', text: 'She finds a pink shell.' },
+          { pic: '🏰', text: 'She makes a sandcastle.' },
+          { pic: '🌊', text: 'Oh no! A big wave comes.' },
+          { pic: '😂', text: 'The sandcastle is gone. Jelly Jo laughs.' }
+        ]
+      },
+      {
+        type: 'story', title: 'Max and Zara Build a House',
+        pages: [
+          { pic: '🧱', text: 'Max has red blocks.' },
+          { pic: '🔨', text: 'Zara has a hammer.' },
+          { pic: '🏠', text: 'They build a little house.' },
+          { pic: '🐶', text: 'A puppy comes to see.' },
+          { pic: '❤️', text: 'Now the puppy has a home!' }
+        ]
+      },
+      {
+        type: 'tip', title: 'Reading Tips',
+        html: 'Move your finger under each word as you read. 👉<br>' +
+              'A sentence starts with a <b>big letter</b> and ends with a period <b>( . )</b> or an exclamation point <b>( ! )</b>.'
+      }
+    ],
+    exercises: [
+      { type: 'choice', q: 'Rory Finds an Egg: What color is the egg? 🥚', options: ['blue', 'red', 'green'], answer: 'blue' },
+      { type: 'choice', q: 'What comes out of the egg?', options: ['a baby bird 🐣', 'a fish 🐟', 'a puppy 🐶'], answer: 'a baby bird 🐣' },
+      { type: 'choice', q: 'Where is Jelly Jo?', options: ['at the beach', 'at school', 'at the park'], answer: 'at the beach' },
+      { type: 'fill', pic: '🐚', sentence: 'She finds a pink ___.', options: ['shell', 'egg', 'hat'], answer: 'shell' },
+      { type: 'choice', q: 'What happens to the sandcastle? 🌊', options: ['It is gone.', 'It gets bigger.', 'It flies away.'], answer: 'It is gone.' },
+      { type: 'choice', q: 'Who comes to see the little house?', options: ['a puppy', 'a cat', 'a bird'], answer: 'a puppy' },
+      { type: 'order', title: 'Build the sentence', words: ['Max', 'has', 'red', 'blocks.'] }
+    ]
   }
 ];

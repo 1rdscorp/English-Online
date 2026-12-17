@@ -16,6 +16,8 @@
  *   #/print/<kids|adults>/<id>   printable worksheet (also #/print/kids/alphabet)
  *   #/certificates          certificates and progress
  *   #/certificate/<id>      one printable certificate
+ *   #/verbs                 Verb Lab: verb list and conjugation tables (#/verbs/<verb> opens one)
+ *   #/tests                 level review tests (#/test/<key> takes one)
  */
 (function () {
   const U = EO.util;
@@ -106,7 +108,7 @@
         ${U.starsHTML(EO.progress.stars('kids-alphabet'))}
       </a>
       ${groupByLevel(EO.kidsLessons, { Starter: '🌟 First Words', Phonics: '🔤 Phonics', Reading: '📖 Reading', Explorer: '🚀 Explorer' })
-        .map(([lvl, ls]) => `<h2 class="section-title">${U.esc(lvl)}</h2>
+        .map(([lvl, ls]) => `<h2 class="section-title">${U.esc(lvl)} ${EO.levelTests.levelLink('kids', ls[0].level)}</h2>
         <div class="lesson-grid">${ls.map(l => lessonCard('kids', l)).join('')}</div>`).join('')}
       <div class="row center gap-top">
         <a class="btn big" href="#/quizzes">📝 Kids quizzes</a>
@@ -138,9 +140,13 @@
         <p class="muted">🔊 Tip: tap any phrase to hear it with an American accent. Use the 🐢 button at the top to slow the audio down.</p>
       </div>
       ${Object.entries(levels).map(([lvl, ls]) => `
-        <h2 class="section-title">${U.esc(lvl)}</h2>
+        <h2 class="section-title">${U.esc(lvl)} ${EO.levelTests.levelLink('adults', lvl)}</h2>
         <div class="lesson-grid">${ls.map(l => lessonCard('adults', l)).join('')}</div>`).join('')}
-      <div class="row center gap-top"><a class="btn big" href="#/quizzes">📝 Adult quizzes</a><a class="btn big" href="#/certificates">🎓 My certificates</a></div>`;
+      <a class="feature-card verb-feature" href="#/verbs">
+        <span class="abc">🧪</span>
+        <span><strong>Verb Lab</strong><br><small>Look up ${EO.verbs.list.length} verbs: past forms, -ing forms, and tables for every tense. Then practice irregular verbs in the Verb Lab game.</small></span>
+      </a>
+      <div class="row center gap-top"><a class="btn big" href="#/quizzes">📝 Adult quizzes & level tests</a><a class="btn big" href="#/games/verb-lab">🧪 Verb Lab game</a><a class="btn big" href="#/certificates">🎓 My certificates</a></div>`;
   }
 
   /* ---------------- ONE LESSON ---------------- */
@@ -173,6 +179,15 @@
             </div>`;
           }).join('')}</div>
           <button class="btn play-dialogue">▶ Play the whole conversation</button></section>`;
+      case 'story':
+        return `<section class="l-section story"><h2>📖 ${U.esc(s.title || 'Story')}</h2>
+          <div class="story-pages">${s.pages.map((pg, i) => `
+            <button class="story-page" data-say="${U.esc(pg.text)}">
+              <span class="story-num">${i + 1}</span>
+              <span class="story-pic" aria-hidden="true">${pg.pic || ''}</span>
+              <p>${U.esc(pg.text)}</p>
+            </button>`).join('')}</div>
+          <button class="btn primary read-story">▶ Read the story to me</button></section>`;
       default:
         return '';
     }
@@ -209,6 +224,11 @@
         <div><h2>Printable worksheet</h2><p>${aud === 'kids' ? 'Trace, match, and draw on paper — great for home or class.' : 'Practice on paper, with an answer key for teachers.'}</p></div>
         <a class="btn big" href="#/print/${aud}/${l.id}">Worksheet ➜</a>
       </section>
+      ${aud === 'adults' && l.level === 'Intermediate' ? `<section class="practice-cta verb-cta">
+        <span class="l-ico big">🧪</span>
+        <div><h2>Verb Lab</h2><p>Check any verb’s past forms and see it in every tense — positive, negative and questions.</p></div>
+        <a class="btn big" href="#/verbs">Verb Lab ➜</a>
+      </section>` : ''}
       <div class="row between gap-top">
         <a class="btn" href="#/${aud}">← All lessons</a>
         ${next ? `<a class="btn" href="#/${aud}/lesson/${next.id}">Next: ${U.esc(next.title)} →</a>` : ''}
@@ -227,6 +247,14 @@
         bubbles.forEach((b, j) => b.classList.toggle('speaking', j === i));
       }, 350);
     }));
+    app.querySelectorAll('.story-page').forEach(b => b.addEventListener('click', () => EO.speech.say(b.dataset.say)));
+    let stopStory = null;
+    app.querySelectorAll('.read-story').forEach(btn => btn.addEventListener('click', () => {
+      if (stopStory) stopStory();
+      const pages = [...btn.parentElement.querySelectorAll('.story-page')];
+      stopStory = EO.speech.sayList(pages.map(b => b.dataset.say), i => pages.forEach((b, j) => b.classList.toggle('speaking', j === i)), 500);
+    }));
+    cleanup = () => { if (stopStory) stopStory(); };
     app.querySelectorAll('.sing').forEach(btn => btn.addEventListener('click', () => {
       const ps = [...btn.parentElement.querySelectorAll('.song-lines p')];
       EO.speech.sayList(ps.map(p => p.textContent), i => ps.forEach((p, j) => p.classList.toggle('speaking', j === i)));
@@ -434,7 +462,8 @@
       <h2 class="section-title">🧒 Kids Quizzes</h2>
       <div class="lesson-grid">${EO.quizzes.filter(q => q.audience === 'kids').map(card).join('')}</div>
       <h2 class="section-title">🧑‍💼 Adult Quizzes</h2>
-      <div class="lesson-grid">${EO.quizzes.filter(q => q.audience === 'adults').map(card).join('')}</div>`;
+      <div class="lesson-grid">${EO.quizzes.filter(q => q.audience === 'adults').map(card).join('')}</div>
+      ${EO.levelTests.sectionHTML()}`;
   }
 
   function quizPage(id) {
@@ -460,6 +489,19 @@
       onRestart: () => quizPage(id),
       onFinish: (c, t, stars) => { EO.progress.setStars(q.id, stars); updateStarCount(); EO.certs.announce(app.querySelector('.ex-host .results')); }
     });
+  }
+
+  function testPage(key) {
+    const t = EO.levelTests.find(key);
+    if (!t) return notFound();
+    setTheme('quizzes');
+    EO.levelTests.page(app, t, crumbs([['Home', '#/'], ['Quizzes', '#/quizzes'], [t.title, '']]), updateStarCount, () => testPage(key));
+  }
+
+  /* ---------------- VERB LAB ---------------- */
+  function verbsPage(verb) {
+    setTheme('adults');
+    EO.verbLab.page(app, crumbs([['Home', '#/'], ['Adults', '#/adults'], ['Verb Lab', '']]), verb ? decodeURIComponent(verb) : null);
   }
 
   /* ---------------- GAMES ---------------- */
@@ -566,6 +608,9 @@
     else if (a === 'print' && (b === 'kids' || b === 'adults') && c) worksheetPage(b, c);
     else if (a === 'certificates') certificatesPage();
     else if (a === 'certificate' && b) certificatePage(b);
+    else if (a === 'verbs') verbsPage(b);
+    else if (a === 'tests') { quizList(); setTimeout(() => { const h = app.querySelector('#level-tests'); if (h) h.scrollIntoView(); }, 0); }
+    else if (a === 'test' && b) testPage(b);
     else notFound();
     updateStarCount();
     window.scrollTo(0, 0);

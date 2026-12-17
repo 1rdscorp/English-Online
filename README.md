@@ -13,15 +13,16 @@ It is a plain static website: no build step and nothing to install.
 
 Audio uses the browser's built-in text-to-speech with an American (`en-US`) voice. It works best in Chrome, Edge or Safari.
 
-## What's inside (Stages 1–3)
+## What's inside (Stages 1–4)
 
 | Section | Contents |
 |---|---|
-| 🧒 **Kids** | Interactive alphabet (tap and listen, uppercase/lowercase, "say all the letters", tracing, ABC games) + 22 lessons. **First Words:** Colors, Numbers, Animals, Hello & Goodbye, Family, Food, Shapes, Dino Opposites, My Body, Clothes, Weather & Seasons, Feelings, At School. **Phonics:** Short Vowels, Rhyming Words. **Reading:** Sight Words. **Explorer:** Numbers 11–100, Toys & Play, My House, Action Words (can/can't), Where Is It? (in, on, under), Days, Months & Holidays |
-| 🧑‍💼 **Adults** | 24 lessons. **Beginner:** Introductions, my/your/whose, To Be, Time & Dates, Money & Shopping, Invitations, Food & Offers, Jobs, Comparing. **Elementary:** Restaurant, Present Simple, Present Continuous, Directions, Health/Doctor, Home & Address, Phone & Appointments, Transportation & Rules, Past Simple, American vs. British English, Travel & Airports, Clothes Shopping & Returns. **Pre-Intermediate:** Past Continuous, Agreeing (So do I / Neither can I), Giving Advice (should, had better) |
+| 🧒 **Kids** | Interactive alphabet (tap and listen, uppercase/lowercase, "say all the letters", tracing, ABC games) + 23 lessons. **First Words:** Colors, Numbers, Animals, Hello & Goodbye, Family, Food, Shapes, Dino Opposites, My Body, Clothes, Weather & Seasons, Feelings, At School. **Phonics:** Short Vowels, Rhyming Words. **Reading:** Sight Words, Story Time (three picture stories, read aloud page by page). **Explorer:** Numbers 11–100, Toys & Play, My House, Action Words (can/can't), Where Is It? (in, on, under), Days, Months & Holidays |
+| 🧑‍💼 **Adults** | 34 lessons. **Beginner:** Introductions, my/your/whose, To Be, Time & Dates, Money & Shopping, Invitations, Food & Offers, Jobs, Comparing. **Elementary:** Restaurant, Present Simple, Present Continuous, Directions, Health/Doctor, Home & Address, Phone & Appointments, Transportation & Rules, Past Simple, American vs. British English, Travel & Airports, Clothes Shopping & Returns. **Pre-Intermediate:** Past Continuous, Agreeing (So do I / Neither can I), Giving Advice (should, had better). **Intermediate:** Present Perfect, Future (will / going to), Modal Verbs, Conditionals & Wishes, Passive Voice, Reported Speech, Questions & Question Tags, -ing or to?, Articles, Phrasal Verbs |
+| 🧪 **Verb Lab** | A reference of 138 common verbs (97 irregular) with American forms (gotten, dove, learned): past, past participle, -ing, and tables for 9 tenses in positive, negative and question form. Search, filter, tap to hear, print the list |
 | 🎤 **Speaking** | Every lesson has a "Say it" practice. In Chrome, Edge or Safari the microphone checks the learner's pronunciation (en-US); in other browsers it becomes "listen and repeat" |
-| 📝 **Quizzes** | 8 kids quizzes + 8 adult quizzes; questions are picked at random each time |
-| 🎮 **Games** | *Rory's Egg Catch*, an original dinosaur letter game (First Letter, Spell It, Big & Small) · *Memory Match* (pictures ↔ words for kids; American ↔ British words, past verbs and jobs for adults) · *Spelling Bee* (hear a word and spell it: three kids levels with pictures, American spellings and commonly misspelled words for adults) |
+| 📝 **Quizzes & level tests** | 8 kids quizzes + 8 adult quizzes; questions are picked at random each time. 7 **level tests** (3 kids, 4 adults) cover every lesson in a level, need 70% to pass, and show which lessons to review |
+| 🎮 **Games** | *Rory's Egg Catch*, an original dinosaur letter game (First Letter, Spell It, Big & Small) · *Memory Match* (pictures ↔ words for kids; American ↔ British words, past verbs, past participles, phrasal verbs and jobs for adults) · *Spelling Bee* (hear a word and spell it: three kids levels with pictures, American spellings and commonly misspelled words for adults) · *Verb Lab* (irregular verbs: type the past forms, or a 60-second Speed round) |
 | 🖨️ **Worksheets** | Every lesson (and the alphabet) has a printable worksheet, made automatically from the lesson: tracing, matching, circling, unscrambling and drawing for kids; vocabulary, fill-in, multiple choice, matching and writing for adults. Optional answer key on its own page; "New version" mixes the questions again |
 | 🏆 **Certificates** | Earned by finishing each level (and the final quizzes and Spelling Bee). Type a name, then print a landscape certificate with the date. Click the ⭐ star counter at the top to see them |
 | 🎬 **Videos** | Every lesson has a video slot, ready for your videos |
@@ -41,6 +42,8 @@ The mascots are **original SVG drawings**. They are inspired by popular *art sty
 | add a **quiz** | `js/data/quizzes.js` |
 | add a **video** | `js/data/videos.js` (see `docs/VIDEO_PLAN.md`) |
 | add a **game** | create `js/games/<name>.js`, then add a `<script>` line to `index.html` (see `js/games/registry.js`) |
+| add a **verb** | `js/data/verbs.js` (one line per verb; spelling rules are automatic) |
+| add a **level test** | `js/level-tests.js` (one line per test) |
 | add a **certificate** | `js/certificates.js` (new lesson levels get one automatically) |
 | use **your own pictures** instead of emoji | put the image in `images/` and set `img: 'images/kids/apple.png'` on the vocab item |
 
@@ -59,9 +62,11 @@ js/core.js            speech (en-US), sound effects, progress, video embeds
 js/exercises.js       exercise and quiz engine
 js/worksheets.js      printable worksheets (built from the lessons)
 js/certificates.js    certificates (which levels earn them, and the printable design)
+js/level-tests.js     level review tests
+js/verb-lab.js        Verb Lab reference page
 js/app.js             pages and router
-js/data/*.js          alphabet, lessons, quizzes, videos  ← content lives here
-js/games/*.js         games registry + Rory's Egg Catch, Memory Match, Spelling Bee
+js/data/*.js          alphabet, lessons, quizzes, videos, verbs  ← content lives here
+js/games/*.js         games registry + Rory's Egg Catch, Memory Match, Spelling Bee, Verb Lab
 docs/                 curriculum and video plan
 videos/  images/      your media files
 ```
