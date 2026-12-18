@@ -149,7 +149,7 @@ EO.exercises = (function () {
     function wireIn(root) {
       root.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', e => {
         e.stopPropagation();
-        EO.speech.say(b.getAttribute('data-say'));
+        EO.speech.say(b.getAttribute('data-say'), { clip: b.getAttribute('data-clip') || undefined });
       }));
     }
 
@@ -227,10 +227,10 @@ EO.exercises = (function () {
           const opts4 = U.shuffle([q.letter].concat(U.sample(letters.filter(l => l !== q.letter), 3)));
           const info = EO.alphabet.find(a => a.L === q.letter);
           shell(`<div class="ex-q"><p class="ex-label">Listen and tap the letter</p>
-            <button class="btn-listen" data-say="${U.esc(info ? info.say : q.letter)}">🔊 Listen</button></div>
+            <button class="btn-listen" data-say="${U.esc(info ? info.say : q.letter)}" data-clip="${EO.alphabetClip(q.letter) || ''}">🔊 Listen</button></div>
             <div class="ex-options letters"></div>`);
           optionButtons(opts4, q.letter);
-          setTimeout(() => EO.speech.say(info ? info.say : q.letter), 350);
+          setTimeout(() => EO.speech.say(info ? info.say : q.letter, { clip: EO.alphabetClip(q.letter) }), 350);
           break;
         }
         case 'spell':

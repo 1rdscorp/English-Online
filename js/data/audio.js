@@ -60,5 +60,15 @@ window.EO = window.EO || {};
     ['Complete the goodbye: “Have a good ___!”', 'q-have-a-good-blank'],
   ]);
 
-  EO.audioClipList = function () { return Object.values(clips); };
+  /* Kids · The Alphabet — ElevenLabs voice "Roger", words from the "A to Z" song video.
+     <letter>.mp3 says "A! A is for apple."; letter-<letter>.mp3 is just the letter name
+     (cut from the same recording). Used by the Alphabet page, the ABC games and Egg Catch. */
+  const ABC = 'audio/kids/alphabet/';
+  EO.alphabetClip = L => (/^[A-Z]$/i.test(L || '') ? ABC + 'letter-' + L.toLowerCase() + '.mp3' : null);
+  EO.alphabetLineClip = L => (/^[A-Z]$/i.test(L || '') ? ABC + L.toLowerCase() + '.mp3' : null);
+
+  EO.audioClipList = function () {
+    const abc = 'abcdefghijklmnopqrstuvwxyz'.split('').flatMap(l => [ABC + l + '.mp3', ABC + 'letter-' + l + '.mp3']);
+    return Object.values(clips).concat(abc);
+  };
 })();

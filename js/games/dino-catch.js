@@ -105,13 +105,13 @@
         target = { letter: a.L, pic: a.pic, word: a.word, label: '_' + a.word.slice(1), speak: a.word };
       } else if (mode === 'case') {
         const L = U.sample(LETTERS, 1)[0];
-        target = { letter: L.toLowerCase(), pic: '', word: L, label: L, speak: (EO.alphabet.find(a => a.L === L) || {}).say || L };
+        target = { letter: L.toLowerCase(), pic: '', word: L, label: L, speak: (EO.alphabet.find(a => a.L === L) || {}).say || L, clip: EO.alphabetClip(L) };
       } else {
         const pool = level < 3 ? SPELL_WORDS.filter(w => w[0].length === 3) : SPELL_WORDS;
         const [w, pic] = U.sample(pool, 1)[0];
         target = { word: w, pic, pos: 0, letter: w[0], speak: w.toLowerCase() };
       }
-      EO.speech.say(target.speak);
+      EO.speech.say(target.speak, { clip: target.clip });
     }
 
     function start(m) {
@@ -432,7 +432,7 @@
     hold(container.querySelector('.ctl.left'), 'left');
     hold(container.querySelector('.ctl.right'), 'right');
     container.querySelector('.ctl.pause').addEventListener('click', togglePause);
-    container.querySelector('.ctl.say').addEventListener('click', () => target && EO.speech.say(target.speak));
+    container.querySelector('.ctl.say').addEventListener('click', () => target && EO.speech.say(target.speak, { clip: target.clip }));
 
     const vis = () => { if (document.hidden && state === 'play') togglePause(); };
     document.addEventListener('visibilitychange', vis);

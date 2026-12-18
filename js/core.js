@@ -70,18 +70,20 @@ EO.speech = (function () {
     if (!text) return;
     opts = opts || {};
     cancel();
-    const src = EO.audioClip && EO.audioClip(text);
+    // opts.clip names a recording directly; otherwise look the phrase up in js/data/audio.js
+    const src = opts.clip || (EO.audioClip && EO.audioClip(text));
     if (src && window.Audio) playClip(src, Object.assign({}, opts, { text }));
     else synthSay(text, opts);
   }
 
-  /** Speak a list of phrases one after another. Returns a stop() function. */
+  /** Speak a list of phrases one after another (strings, or { text, clip }). Returns a stop() function. */
   function sayList(list, onEach, gap) {
     let i = 0, stopped = false;
     function next() {
       if (stopped || i >= list.length) { if (onEach) onEach(-1); return; }
       if (onEach) onEach(i);
-      say(list[i], { onend: () => setTimeout(next, gap || 250) });
+      const item = list[i];
+      say(typeof item === 'string' ? item : item.text, { clip: item.clip, onend: () => setTimeout(next, gap || 250) });
       i++;
     }
     next();

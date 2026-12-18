@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v8.2';
+const VERSION = 'eo-v8.3';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -33,6 +33,20 @@ const FILES = [
   'audio/adults/introductions/dialogue-1-emily.mp3', 'audio/adults/introductions/dialogue-2.mp3', 'audio/adults/introductions/dialogue-3-emily.mp3', 'audio/adults/introductions/dialogue-4.mp3',
   'audio/adults/introductions/dialogue-5-emily.mp3', 'audio/adults/introductions/dialogue-6.mp3', 'audio/adults/introductions/dialogue-7-emily.mp3', 'audio/adults/introductions/q-best-answer.mp3',
   'audio/adults/introductions/q-what-do-you-do.mp3', 'audio/adults/introductions/q-nice-to-meet-you-blank.mp3', 'audio/adults/introductions/q-have-a-good-blank.mp3',
+  // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
+  'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
+  'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
+  'audio/kids/alphabet/e.mp3', 'audio/kids/alphabet/letter-e.mp3', 'audio/kids/alphabet/f.mp3', 'audio/kids/alphabet/letter-f.mp3',
+  'audio/kids/alphabet/g.mp3', 'audio/kids/alphabet/letter-g.mp3', 'audio/kids/alphabet/h.mp3', 'audio/kids/alphabet/letter-h.mp3',
+  'audio/kids/alphabet/i.mp3', 'audio/kids/alphabet/letter-i.mp3', 'audio/kids/alphabet/j.mp3', 'audio/kids/alphabet/letter-j.mp3',
+  'audio/kids/alphabet/k.mp3', 'audio/kids/alphabet/letter-k.mp3', 'audio/kids/alphabet/l.mp3', 'audio/kids/alphabet/letter-l.mp3',
+  'audio/kids/alphabet/m.mp3', 'audio/kids/alphabet/letter-m.mp3', 'audio/kids/alphabet/n.mp3', 'audio/kids/alphabet/letter-n.mp3',
+  'audio/kids/alphabet/o.mp3', 'audio/kids/alphabet/letter-o.mp3', 'audio/kids/alphabet/p.mp3', 'audio/kids/alphabet/letter-p.mp3',
+  'audio/kids/alphabet/q.mp3', 'audio/kids/alphabet/letter-q.mp3', 'audio/kids/alphabet/r.mp3', 'audio/kids/alphabet/letter-r.mp3',
+  'audio/kids/alphabet/s.mp3', 'audio/kids/alphabet/letter-s.mp3', 'audio/kids/alphabet/t.mp3', 'audio/kids/alphabet/letter-t.mp3',
+  'audio/kids/alphabet/u.mp3', 'audio/kids/alphabet/letter-u.mp3', 'audio/kids/alphabet/v.mp3', 'audio/kids/alphabet/letter-v.mp3',
+  'audio/kids/alphabet/w.mp3', 'audio/kids/alphabet/letter-w.mp3', 'audio/kids/alphabet/x.mp3', 'audio/kids/alphabet/letter-x.mp3',
+  'audio/kids/alphabet/y.mp3', 'audio/kids/alphabet/letter-y.mp3', 'audio/kids/alphabet/z.mp3', 'audio/kids/alphabet/letter-z.mp3',
   'js/app.js'
 ];
 

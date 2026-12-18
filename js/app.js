@@ -394,7 +394,7 @@
     }
     function say(i) {
       const a = EO.alphabet[i];
-      EO.speech.say(`${a.say}. ${a.say} is for ${a.word}.`);
+      EO.speech.say(`${a.say}. ${a.say} is for ${a.word}.`, { clip: EO.alphabetLineClip(a.L) });
     }
 
     tiles.forEach(t => t.addEventListener('click', () => {
@@ -409,7 +409,7 @@
     app.querySelector('.sing-abc').addEventListener('click', e => {
       if (stopSong) { stopSong(); stopSong = null; e.target.textContent = '🎵 Say all the letters'; return; }
       e.target.textContent = '⏹ Stop';
-      stopSong = EO.speech.sayList(EO.alphabet.map(a => a.say), i => {
+      stopSong = EO.speech.sayList(EO.alphabet.map(a => ({ text: a.say, clip: EO.alphabetClip(a.L) })), i => {
         if (i < 0) { stopSong = null; e.target.textContent = '🎵 Say all the letters'; tiles.forEach(t => t.classList.remove('active')); return; }
         tiles.forEach((t, j) => t.classList.toggle('active', j === i));
       }, 60);
