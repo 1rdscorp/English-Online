@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v8.4';
+const VERSION = 'eo-v8.5';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -33,6 +33,11 @@ const FILES = [
   'audio/adults/introductions/dialogue-1-emily.mp3', 'audio/adults/introductions/dialogue-2.mp3', 'audio/adults/introductions/dialogue-3-emily.mp3', 'audio/adults/introductions/dialogue-4.mp3',
   'audio/adults/introductions/dialogue-5-emily.mp3', 'audio/adults/introductions/dialogue-6.mp3', 'audio/adults/introductions/dialogue-7-emily.mp3', 'audio/adults/introductions/q-best-answer.mp3',
   'audio/adults/introductions/q-what-do-you-do.mp3', 'audio/adults/introductions/q-nice-to-meet-you-blank.mp3', 'audio/adults/introductions/q-have-a-good-blank.mp3',
+  'audio/adults/my-your-whose/whats-your-name.mp3', 'audio/adults/my-your-whose/this-is-my-car.mp3', 'audio/adults/my-your-whose/is-this-your-phone.mp3', 'audio/adults/my-your-whose/thats-his-wallet.mp3',
+  'audio/adults/my-your-whose/this-is-her-laptop.mp3', 'audio/adults/my-your-whose/this-is-our-house.mp3', 'audio/adults/my-your-whose/thats-their-dog.mp3', 'audio/adults/my-your-whose/whose-keys-are-these.mp3',
+  'audio/adults/my-your-whose/dialogue-1-mia.mp3', 'audio/adults/my-your-whose/dialogue-2.mp3', 'audio/adults/my-your-whose/dialogue-3-mia.mp3', 'audio/adults/my-your-whose/dialogue-4.mp3',
+  'audio/adults/my-your-whose/dialogue-5-mia.mp3', 'audio/adults/my-your-whose/dialogue-6.mp3', 'audio/adults/my-your-whose/q-her-blank.mp3', 'audio/adults/my-your-whose/q-their-blank.mp3',
+  'audio/adults/my-your-whose/q-whose-blank.mp3', 'audio/adults/my-your-whose/q-choose.mp3', 'audio/adults/my-your-whose/q-short-form.mp3', 'audio/adults/my-your-whose/is-this-your-camera.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

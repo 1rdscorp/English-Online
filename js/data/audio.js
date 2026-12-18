@@ -60,6 +60,34 @@ window.EO = window.EO || {};
     ['Complete the goodbye: “Have a good ___!”', 'q-have-a-good-blank'],
   ]);
 
+  /* Adults · What’s Your Name? (my, your, whose) — ElevenLabs voices (American English):
+     Mia's dialogue lines (*-mia) are "Bella"; everything else (Ben, David, cards, questions) is "Roger". */
+  add('audio/adults/my-your-whose/', [
+    // Look and Listen
+    ['What’s your name?', 'whats-your-name'],
+    ['This is my car.', 'this-is-my-car'],
+    ['Is this your phone?', 'is-this-your-phone'],
+    ['That’s his wallet.', 'thats-his-wallet'],
+    ['This is her laptop.', 'this-is-her-laptop'],
+    ['This is our house.', 'this-is-our-house'],
+    ['That’s their dog.', 'thats-their-dog'],
+    ['Whose keys are these?', 'whose-keys-are-these'],
+    // dialogue "Lost and Found"
+    ['Excuse me. Is this your wallet?', 'dialogue-1-mia'],
+    ['No, it isn’t. My wallet is brown.', 'dialogue-2'],
+    ['Whose wallet is it, then?', 'dialogue-3-mia'],
+    ['I don’t know. Maybe it’s David’s.', 'dialogue-4'],
+    ['David! Is this your wallet?', 'dialogue-5-mia'],
+    ['Yes, it is! Thank you so much!', 'dialogue-6'],
+    // practice questions
+    ['She is my sister. ___ name is Anne.', 'q-her-blank'],
+    ['Tom and Lisa live here. This is ___ house.', 'q-their-blank'],
+    ['___ book is this? — It’s Tom’s.', 'q-whose-blank'],
+    ['Choose the correct sentence.', 'q-choose'],
+    ['Short form: “My name is Sam.” → “My ___ Sam.”', 'q-short-form'],
+    ['Is this your camera?', 'is-this-your-camera'], // word-order answer
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
