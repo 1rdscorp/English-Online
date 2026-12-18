@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v8.5';
+const VERSION = 'eo-v8.6';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -38,6 +38,9 @@ const FILES = [
   'audio/adults/my-your-whose/dialogue-1-mia.mp3', 'audio/adults/my-your-whose/dialogue-2.mp3', 'audio/adults/my-your-whose/dialogue-3-mia.mp3', 'audio/adults/my-your-whose/dialogue-4.mp3',
   'audio/adults/my-your-whose/dialogue-5-mia.mp3', 'audio/adults/my-your-whose/dialogue-6.mp3', 'audio/adults/my-your-whose/q-her-blank.mp3', 'audio/adults/my-your-whose/q-their-blank.mp3',
   'audio/adults/my-your-whose/q-whose-blank.mp3', 'audio/adults/my-your-whose/q-choose.mp3', 'audio/adults/my-your-whose/q-short-form.mp3', 'audio/adults/my-your-whose/is-this-your-camera.mp3',
+  'audio/adults/time-dates/seven-oclock.mp3', 'audio/adults/time-dates/seven-thirty.mp3', 'audio/adults/time-dates/quarter-after-eight.mp3', 'audio/adults/time-dates/quarter-to-nine.mp3',
+  'audio/adults/time-dates/noon.mp3', 'audio/adults/time-dates/midnight.mp3', 'audio/adults/time-dates/q-date-means.mp3', 'audio/adults/time-dates/q-eight-fifteen.mp3',
+  'audio/adults/time-dates/q-two-afternoon.mp3', 'audio/adults/time-dates/q-birthday-blank.mp3', 'audio/adults/time-dates/q-class-blank.mp3', 'audio/adults/time-dates/q-ordinal-three.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

@@ -88,6 +88,25 @@ window.EO = window.EO || {};
     ['Is this your camera?', 'is-this-your-camera'], // word-order answer
   ]);
 
+  /* Adults · Numbers, Time & Dates — ElevenLabs voice "Roger". Digits in the questions are
+     recorded as words ("zero three, slash, zero five…") so the clip doesn't give the answer away. */
+  add('audio/adults/time-dates/', [
+    // Telling Time
+    ['It’s seven o’clock.', 'seven-oclock'],
+    ['It’s seven-thirty.', 'seven-thirty'],
+    ['It’s a quarter after eight.', 'quarter-after-eight'],
+    ['It’s a quarter to nine.', 'quarter-to-nine'],
+    ['It’s noon.', 'noon'],
+    ['It’s midnight.', 'midnight'],
+    // practice questions
+    ['In the U.S., 03/05/2026 means…', 'q-date-means'],
+    ['8:15 is…', 'q-eight-fifteen'],
+    ['2:00 in the afternoon is…', 'q-two-afternoon'],
+    ['My birthday is ___ June 10th.', 'q-birthday-blank'],
+    ['The class starts ___ 9 a.m.', 'q-class-blank'],
+    ['Write the ordinal number for 3 (as a word).', 'q-ordinal-three'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
