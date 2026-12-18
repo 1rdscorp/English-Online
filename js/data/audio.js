@@ -107,6 +107,24 @@ window.EO = window.EO || {};
     ['Write the ordinal number for 3 (as a word).', 'q-ordinal-three'],
   ]);
 
+  /* Adults · The Verb "To Be" — ElevenLabs voice "Roger". */
+  add('audio/adults/to-be/', [
+    // Example Sentences
+    ['I’m a student.', 'im-a-student'],
+    ['She’s a doctor.', 'shes-a-doctor'],
+    ['They’re from Texas.', 'theyre-from-texas'],
+    ['It’s cold today.', 'its-cold-today'],
+    ['I’m not tired.', 'im-not-tired'],
+    ['Are you ready?', 'are-you-ready'],
+    // practice questions
+    ['She ___ a nurse.', 'q-she-blank'],
+    ['We ___ from Florida.', 'q-we-blank'],
+    ['I ___ not hungry.', 'q-i-blank'],
+    ['“Are you busy?” — Choose the correct short answer.', 'q-are-you-busy'],
+    ['Is he your brother?', 'is-he-your-brother'], // word-order answer
+    ['Write the contraction of “they are”.', 'q-contraction-they-are'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

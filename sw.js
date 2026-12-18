@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v8.6';
+const VERSION = 'eo-v8.7';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -41,6 +41,9 @@ const FILES = [
   'audio/adults/time-dates/seven-oclock.mp3', 'audio/adults/time-dates/seven-thirty.mp3', 'audio/adults/time-dates/quarter-after-eight.mp3', 'audio/adults/time-dates/quarter-to-nine.mp3',
   'audio/adults/time-dates/noon.mp3', 'audio/adults/time-dates/midnight.mp3', 'audio/adults/time-dates/q-date-means.mp3', 'audio/adults/time-dates/q-eight-fifteen.mp3',
   'audio/adults/time-dates/q-two-afternoon.mp3', 'audio/adults/time-dates/q-birthday-blank.mp3', 'audio/adults/time-dates/q-class-blank.mp3', 'audio/adults/time-dates/q-ordinal-three.mp3',
+  'audio/adults/to-be/im-a-student.mp3', 'audio/adults/to-be/shes-a-doctor.mp3', 'audio/adults/to-be/theyre-from-texas.mp3', 'audio/adults/to-be/its-cold-today.mp3',
+  'audio/adults/to-be/im-not-tired.mp3', 'audio/adults/to-be/are-you-ready.mp3', 'audio/adults/to-be/q-she-blank.mp3', 'audio/adults/to-be/q-we-blank.mp3',
+  'audio/adults/to-be/q-i-blank.mp3', 'audio/adults/to-be/q-are-you-busy.mp3', 'audio/adults/to-be/is-he-your-brother.mp3', 'audio/adults/to-be/q-contraction-they-are.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
