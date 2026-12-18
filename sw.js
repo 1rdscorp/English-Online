@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v8.3';
+const VERSION = 'eo-v8.4';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -47,6 +47,14 @@ const FILES = [
   'audio/kids/alphabet/u.mp3', 'audio/kids/alphabet/letter-u.mp3', 'audio/kids/alphabet/v.mp3', 'audio/kids/alphabet/letter-v.mp3',
   'audio/kids/alphabet/w.mp3', 'audio/kids/alphabet/letter-w.mp3', 'audio/kids/alphabet/x.mp3', 'audio/kids/alphabet/letter-x.mp3',
   'audio/kids/alphabet/y.mp3', 'audio/kids/alphabet/letter-y.mp3', 'audio/kids/alphabet/z.mp3', 'audio/kids/alphabet/letter-z.mp3',
+  // Colors lesson in Roger's voice
+  'audio/kids/colors/black.mp3', 'audio/kids/colors/blue.mp3', 'audio/kids/colors/brown.mp3', 'audio/kids/colors/card-black.mp3',
+  'audio/kids/colors/card-blue.mp3', 'audio/kids/colors/card-brown.mp3', 'audio/kids/colors/card-green.mp3', 'audio/kids/colors/card-orange.mp3',
+  'audio/kids/colors/card-purple.mp3', 'audio/kids/colors/card-red.mp3', 'audio/kids/colors/card-white.mp3', 'audio/kids/colors/card-yellow.mp3',
+  'audio/kids/colors/green.mp3', 'audio/kids/colors/my-favorite-color.mp3', 'audio/kids/colors/orange.mp3', 'audio/kids/colors/purple.mp3',
+  'audio/kids/colors/q-banana-blank.mp3', 'audio/kids/colors/q-frog-blank.mp3', 'audio/kids/colors/red.mp3', 'audio/kids/colors/song-1.mp3',
+  'audio/kids/colors/song-2.mp3', 'audio/kids/colors/song-3.mp3', 'audio/kids/colors/song-4.mp3', 'audio/kids/colors/white.mp3',
+  'audio/kids/colors/yellow.mp3',
   'js/app.js'
 ];
 

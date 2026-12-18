@@ -60,6 +60,37 @@ window.EO = window.EO || {};
     ['Complete the goodbye: “Have a good ___!”', 'q-have-a-good-blank'],
   ]);
 
+  /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
+     <color>.mp3 is the word alone, cut from the same recording (practice games). */
+  add('audio/kids/colors/', [
+    ['red. The apple is red.', 'card-red'],
+    ['orange. The orange is orange.', 'card-orange'],
+    ['yellow. The banana is yellow.', 'card-yellow'],
+    ['green. The frog is green.', 'card-green'],
+    ['blue. The sky is blue.', 'card-blue'],
+    ['purple. The grapes are purple.', 'card-purple'],
+    ['brown. The bear is brown.', 'card-brown'],
+    ['black. The cat is black.', 'card-black'],
+    ['white. The snow is white.', 'card-white'],
+    ['red', 'red'],
+    ['orange', 'orange'],
+    ['yellow', 'yellow'],
+    ['green', 'green'],
+    ['blue', 'blue'],
+    ['purple', 'purple'],
+    ['brown', 'brown'],
+    ['black', 'black'],
+    ['white', 'white'],
+    ['The banana is ___.', 'q-banana-blank'],
+    ['The frog is ___.', 'q-frog-blank'],
+    ['My favorite color is blue', 'my-favorite-color'],
+    // Sing Along
+    ['Red and yellow, green and blue,', 'song-1'],
+    ['I can see the colors, how about you?', 'song-2'],
+    ['Purple, orange, black and white,', 'song-3'],
+    ['Colors, colors, shining bright!', 'song-4'],
+  ]);
+
   /* Kids · The Alphabet — ElevenLabs voice "Roger", words from the "A to Z" song video.
      <letter>.mp3 says "A! A is for apple."; letter-<letter>.mp3 is just the letter name
      (cut from the same recording). Used by the Alphabet page, the ABC games and Egg Catch. */
