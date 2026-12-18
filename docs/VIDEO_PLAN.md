@@ -30,7 +30,7 @@ That's it. The video replaces the placeholder automatically.
 ### Kids
 | File / key | Outline |
 |---|---|
-| `kids/alphabet` | Rory sings and says A–Z; each letter with its picture word (A is for apple…); show uppercase + lowercase; point out "Z = zee" |
+| `kids/alphabet` | ✅ **Added** — `videos/kids/alphabet.mp4` (“A to Z” song, 2:38). Outline: Rory sings and says A–Z; each letter with its picture word (A is for apple…); show uppercase + lowercase; point out "Z = zee" |
 | `kids/colors` | Jelly Jo shows colored objects; "What color is it?"; sing-along song from the lesson |
 | `kids/numbers` | Max counts objects 1–10; "How many?"; finger counting |
 | `kids/animals` | Rory visits a farm and a zoo; animal sounds (woof, moo, quack); a vs. an |

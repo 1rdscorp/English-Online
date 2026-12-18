@@ -13,7 +13,7 @@ window.EO = window.EO || {};
 
 EO.videos = {
   /* ---- Kids ---- */
-  'kids/alphabet':  null,
+  'kids/alphabet':  'videos/kids/alphabet.mp4',
   'kids/colors':    null,
   'kids/numbers':   null,
   'kids/animals':   null,
