@@ -598,6 +598,47 @@ window.EO = window.EO || {};
     ['That’s right. Thanks so much!', 'message-10'],
   ]);
 
+  /* Adults · Getting Around: Transportation & Rules — ElevenLabs voice "Roger"
+     (Grace in the dialogue: "Bella"). Road signs are recorded in a normal voice (“Stop.”, “Don’t walk.”);
+     numbers and prices as words (“the number twelve”, “two dollars and fifty cents”). */
+  add('audio/adults/transport/', [
+    // Getting Around
+    ['Which bus goes downtown?', 'which-bus-goes-downtown'],
+    ['How much is the fare?', 'how-much-is-the-fare'],
+    ['Where’s the subway station?', 'wheres-the-subway-station'],
+    ['a round-trip ticket', 'a-round-trip-ticket'],
+    ['a one-way ticket', 'a-one-way-ticket'],
+    ['Is this my stop?', 'is-this-my-stop'],
+    ['get on / get off the bus', 'get-on-get-off-the-bus'],
+    ['a ride-share / a cab', 'a-ride-share-a-cab'],
+    // American Road Signs (YIELD is also a matching word)
+    ['STOP', 'stop'],
+    ['YIELD', 'yield'],
+    ['NO PARKING', 'no-parking'],
+    ['ONE WAY', 'one-way'],
+    ['DON’T WALK', 'dont-walk'],
+    // practice questions and matching words
+    ['You ___ park here. There’s a NO PARKING sign.', 'q-blank-park-here'],
+    ['You ___ buy a ticket before you get on the train.', 'q-blank-buy-a-ticket'],
+    ['Kids under 5 ride free. You ___ pay for them.', 'q-kids-under-5-blank-pay'],
+    ['A YIELD sign means…', 'q-yield-sign-means'],
+    ['You want to go to Boston and come back. You buy…', 'q-boston-and-back'],
+    ['subway', 'subway'],
+    ['round-trip ticket', 'round-trip-ticket'],
+    ['cab', 'cab'],
+    // At the Bus Stop (Grace: Bella, Andre: Roger)
+    ['Excuse me, which bus goes to City Hall?', 'bus-1'],
+    ['The number 12. It comes every 15 minutes.', 'bus-2-grace'],
+    ['Great. How much is the fare?', 'bus-3'],
+    ['It’s $2.50. You have to pay with exact change or a transit card.', 'bus-4-grace'],
+    ['Oh, I only have a twenty. Can I buy a card on the bus?', 'bus-5'],
+    ['No, you can’t. But there’s a machine right over there.', 'bus-6-grace'],
+    ['Thanks! Do I have to change buses?', 'bus-7'],
+    ['No, you don’t have to. Just get off at Main Street. It’s the fourth stop.', 'bus-8-grace'],
+    ['Main Street, fourth stop. Got it. Thanks so much!', 'bus-9'],
+    ['You’re welcome. Oh, look, here comes your bus!', 'bus-10-grace'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

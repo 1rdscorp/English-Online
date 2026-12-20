@@ -984,6 +984,21 @@ EO.adultLessons = [
           <tr><td>❗ It’s necessary</td><td>You <b>have to</b> buy a ticket before you get on.</td></tr>
           <tr><td>🆗 Not necessary</td><td>You <b>don’t have to</b> pay for kids under 5.</td></tr>
         </table>`
+      },
+      {
+        type: 'dialogue', title: 'At the Bus Stop',
+        lines: [
+          { who: 'Andre', text: 'Excuse me, which bus goes to City Hall?' },
+          { who: 'Grace', text: 'The number 12. It comes every 15 minutes.' },
+          { who: 'Andre', text: 'Great. How much is the fare?' },
+          { who: 'Grace', text: 'It’s $2.50. You have to pay with exact change or a transit card.' },
+          { who: 'Andre', text: 'Oh, I only have a twenty. Can I buy a card on the bus?' },
+          { who: 'Grace', text: 'No, you can’t. But there’s a machine right over there.' },
+          { who: 'Andre', text: 'Thanks! Do I have to change buses?' },
+          { who: 'Grace', text: 'No, you don’t have to. Just get off at Main Street. It’s the fourth stop.' },
+          { who: 'Andre', text: 'Main Street, fourth stop. Got it. Thanks so much!' },
+          { who: 'Grace', text: 'You’re welcome. Oh, look, here comes your bus!' }
+        ]
       }
     ],
     exercises: [

@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.12';
+const VERSION = 'eo-v9.13';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -137,6 +137,14 @@ const FILES = [
   'audio/adults/phone/dentist-5-kim.mp3', 'audio/adults/phone/dentist-6.mp3', 'audio/adults/phone/message-1-julia.mp3', 'audio/adults/phone/message-2.mp3',
   'audio/adults/phone/message-3-julia.mp3', 'audio/adults/phone/message-4.mp3', 'audio/adults/phone/message-5-julia.mp3', 'audio/adults/phone/message-6.mp3',
   'audio/adults/phone/message-7-julia.mp3', 'audio/adults/phone/message-8.mp3', 'audio/adults/phone/message-9-julia.mp3', 'audio/adults/phone/message-10.mp3',
+  'audio/adults/transport/which-bus-goes-downtown.mp3', 'audio/adults/transport/how-much-is-the-fare.mp3', 'audio/adults/transport/wheres-the-subway-station.mp3', 'audio/adults/transport/a-round-trip-ticket.mp3',
+  'audio/adults/transport/a-one-way-ticket.mp3', 'audio/adults/transport/is-this-my-stop.mp3', 'audio/adults/transport/get-on-get-off-the-bus.mp3', 'audio/adults/transport/a-ride-share-a-cab.mp3',
+  'audio/adults/transport/stop.mp3', 'audio/adults/transport/yield.mp3', 'audio/adults/transport/no-parking.mp3', 'audio/adults/transport/one-way.mp3',
+  'audio/adults/transport/dont-walk.mp3', 'audio/adults/transport/q-blank-park-here.mp3', 'audio/adults/transport/q-blank-buy-a-ticket.mp3', 'audio/adults/transport/q-kids-under-5-blank-pay.mp3',
+  'audio/adults/transport/q-yield-sign-means.mp3', 'audio/adults/transport/q-boston-and-back.mp3', 'audio/adults/transport/subway.mp3', 'audio/adults/transport/round-trip-ticket.mp3',
+  'audio/adults/transport/cab.mp3', 'audio/adults/transport/bus-1.mp3', 'audio/adults/transport/bus-2-grace.mp3', 'audio/adults/transport/bus-3.mp3',
+  'audio/adults/transport/bus-4-grace.mp3', 'audio/adults/transport/bus-5.mp3', 'audio/adults/transport/bus-6-grace.mp3', 'audio/adults/transport/bus-7.mp3',
+  'audio/adults/transport/bus-8-grace.mp3', 'audio/adults/transport/bus-9.mp3', 'audio/adults/transport/bus-10-grace.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
