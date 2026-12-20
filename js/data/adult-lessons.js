@@ -310,6 +310,19 @@ EO.adultLessons = [
         ]
       },
       {
+        type: 'dialogue', title: 'Maybe Another Time',
+        lines: [
+          { who: 'Jessica', text: 'Hi, Ryan! Do you want to grab coffee after work?' },
+          { who: 'Ryan', text: 'Sorry, I can’t today. I have a doctor’s appointment.' },
+          { who: 'Jessica', text: 'Oh, no problem. How about tomorrow?' },
+          { who: 'Ryan', text: 'Tomorrow is busy too. Can I take a rain check?' },
+          { who: 'Jessica', text: 'Sure! Are you free on Friday?' },
+          { who: 'Ryan', text: 'Yes, I am. Friday sounds great.' },
+          { who: 'Jessica', text: 'Let’s meet at the coffee shop at 5:30.' },
+          { who: 'Ryan', text: 'Perfect! See you on Friday. Thanks for asking!' }
+        ]
+      },
+      {
         type: 'tip', title: 'Grammar & Culture',
         html: '<b>Would you like…?</b> is more polite than <b>Do you want…?</b><br>' +
               '<i>Would you like <b>to come</b>?</i> (+ to + verb) &nbsp;·&nbsp; <i>Let’s <b>go</b>!</i> (no “to”)<br>' +

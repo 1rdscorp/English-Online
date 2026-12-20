@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.0';
+const VERSION = 'eo-v9.1';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -55,6 +55,14 @@ const FILES = [
   'audio/adults/shopping/dialogue-1-lisa.mp3', 'audio/adults/shopping/dialogue-2.mp3', 'audio/adults/shopping/dialogue-3-lisa.mp3', 'audio/adults/shopping/dialogue-4.mp3',
   'audio/adults/shopping/dialogue-5-lisa.mp3', 'audio/adults/shopping/dialogue-6.mp3', 'audio/adults/shopping/dialogue-7-lisa.mp3', 'audio/adults/shopping/dialogue-8.mp3',
   'audio/adults/shopping/dialogue-9-lisa.mp3', 'audio/adults/shopping/dialogue-10.mp3',
+  'audio/adults/invitations/would-you-like-dinner.mp3', 'audio/adults/invitations/grab-coffee.mp3', 'audio/adults/invitations/are-you-free-saturday.mp3', 'audio/adults/invitations/lets-go-movies.mp3',
+  'audio/adults/invitations/how-about-friday.mp3', 'audio/adults/invitations/thatd-be-great.mp3', 'audio/adults/invitations/id-love-to.mp3', 'audio/adults/invitations/sounds-good.mp3',
+  'audio/adults/invitations/sorry-i-cant.mp3', 'audio/adults/invitations/maybe-another-time.mp3', 'audio/adults/invitations/rain-check.mp3', 'audio/adults/invitations/q-would-you-like-blank.mp3',
+  'audio/adults/invitations/q-lets-blank-movie.mp3', 'audio/adults/invitations/q-most-polite-no.mp3', 'audio/adults/invitations/q-rain-check-means.mp3', 'audio/adults/invitations/q-short-form.mp3',
+  'audio/adults/invitations/plans-1-lauren.mp3', 'audio/adults/invitations/plans-2.mp3', 'audio/adults/invitations/plans-3-lauren.mp3', 'audio/adults/invitations/plans-4.mp3',
+  'audio/adults/invitations/plans-5-lauren.mp3', 'audio/adults/invitations/plans-6.mp3', 'audio/adults/invitations/rain-1-jessica.mp3', 'audio/adults/invitations/rain-2.mp3',
+  'audio/adults/invitations/rain-3-jessica.mp3', 'audio/adults/invitations/rain-4.mp3', 'audio/adults/invitations/rain-5-jessica.mp3', 'audio/adults/invitations/rain-6.mp3',
+  'audio/adults/invitations/rain-7-jessica.mp3', 'audio/adults/invitations/rain-8.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

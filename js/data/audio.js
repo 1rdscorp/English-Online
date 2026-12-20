@@ -182,6 +182,44 @@ window.EO = window.EO || {};
     ['Thanks, you too!', 'dialogue-10'],
   ]);
 
+  /* Adults · Invitations — ElevenLabs voice "Roger" (Lauren and Jessica in the dialogues: "Bella"). */
+  add('audio/adults/invitations/', [
+    // Inviting / Saying Yes and No
+    ['Would you like to come to dinner?', 'would-you-like-dinner'],
+    ['Do you want to grab coffee?', 'grab-coffee'],
+    ['Are you free on Saturday?', 'are-you-free-saturday'],
+    ['Let’s go to the movies!', 'lets-go-movies'],
+    ['How about Friday night?', 'how-about-friday'],
+    ['That’d be great!', 'thatd-be-great'],
+    ['I’d love to!', 'id-love-to'],
+    ['Sounds good!', 'sounds-good'],
+    ['Sorry, I can’t. I have plans.', 'sorry-i-cant'],
+    ['Maybe another time?', 'maybe-another-time'],
+    ['Can I take a rain check?', 'rain-check'],
+    // practice questions
+    ['Would you like ___ to the party?', 'q-would-you-like-blank'],
+    ['Let’s ___ a movie tonight!', 'q-lets-blank-movie'],
+    ['Which is the most polite way to say no?', 'q-most-polite-no'],
+    ['“Can I take a rain check?” means…', 'q-rain-check-means'],
+    ['Short form: “That would be great!” → “___ be great!”', 'q-short-form'],
+    // Weekend Plans (Lauren: Bella, Omar: Roger)
+    ['Hey, are you free on Saturday?', 'plans-1-lauren'],
+    ['I think so. Why?', 'plans-2'],
+    ['We’re having a barbecue. Would you like to come?', 'plans-3-lauren'],
+    ['I’d love to! Should I bring anything?', 'plans-4'],
+    ['Maybe some drinks? It starts at 4.', 'plans-5-lauren'],
+    ['Sounds good. See you then!', 'plans-6'],
+    // Maybe Another Time (Jessica: Bella, Ryan: Roger)
+    ['Hi, Ryan! Do you want to grab coffee after work?', 'rain-1-jessica'],
+    ['Sorry, I can’t today. I have a doctor’s appointment.', 'rain-2'],
+    ['Oh, no problem. How about tomorrow?', 'rain-3-jessica'],
+    ['Tomorrow is busy too. Can I take a rain check?', 'rain-4'],
+    ['Sure! Are you free on Friday?', 'rain-5-jessica'],
+    ['Yes, I am. Friday sounds great.', 'rain-6'],
+    ['Let’s meet at the coffee shop at 5:30.', 'rain-7-jessica'],
+    ['Perfect! See you on Friday. Thanks for asking!', 'rain-8'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
