@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.5';
+const VERSION = 'eo-v9.6';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -85,6 +85,13 @@ const FILES = [
   'audio/adults/comparing/q-comparative-bad.mp3', 'audio/adults/comparing/apartment-1-rachel.mp3', 'audio/adults/comparing/apartment-2.mp3', 'audio/adults/comparing/apartment-3-rachel.mp3',
   'audio/adults/comparing/apartment-4.mp3', 'audio/adults/comparing/apartment-5-rachel.mp3', 'audio/adults/comparing/apartment-6.mp3', 'audio/adults/comparing/apartment-7-rachel.mp3',
   'audio/adults/comparing/apartment-8.mp3', 'audio/adults/comparing/apartment-9-rachel.mp3', 'audio/adults/comparing/apartment-10.mp3',
+  'audio/adults/restaurant/table-for-two.mp3', 'audio/adults/restaurant/can-i-get-a-coffee.mp3', 'audio/adults/restaurant/ill-have-the-burger.mp3', 'audio/adults/restaurant/for-here-or-to-go.mp3',
+  'audio/adults/restaurant/get-the-check.mp3', 'audio/adults/restaurant/can-i-get-a-refill.mp3', 'audio/adults/restaurant/q-ask-for-the.mp3', 'audio/adults/restaurant/q-take-it-home.mp3',
+  'audio/adults/restaurant/q-usual-tip.mp3', 'audio/adults/restaurant/q-blank-chicken-salad.mp3', 'audio/adults/restaurant/coffee-1-barista.mp3', 'audio/adults/restaurant/coffee-2.mp3',
+  'audio/adults/restaurant/coffee-3-barista.mp3', 'audio/adults/restaurant/coffee-4.mp3', 'audio/adults/restaurant/coffee-5-barista.mp3', 'audio/adults/restaurant/coffee-6.mp3',
+  'audio/adults/restaurant/coffee-7-barista.mp3', 'audio/adults/restaurant/dinner-1-server.mp3', 'audio/adults/restaurant/dinner-2.mp3', 'audio/adults/restaurant/dinner-3-server.mp3',
+  'audio/adults/restaurant/dinner-4.mp3', 'audio/adults/restaurant/dinner-5-server.mp3', 'audio/adults/restaurant/dinner-6.mp3', 'audio/adults/restaurant/dinner-7-server.mp3',
+  'audio/adults/restaurant/dinner-8.mp3', 'audio/adults/restaurant/dinner-9-server.mp3', 'audio/adults/restaurant/dinner-10.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

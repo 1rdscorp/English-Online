@@ -331,6 +331,42 @@ window.EO = window.EO || {};
     ['OK, you’re right. Cheaper and closer is better!', 'apartment-10'],
   ]);
 
+  /* Adults · At a Restaurant & Coffee Shop — ElevenLabs voice "Roger" (the barista and the server: "Bella").
+     The word-order answer “Can I get a refill?” plays the phrase card's clip. */
+  add('audio/adults/restaurant/', [
+    // Useful Phrases
+    ['Table for two, please.', 'table-for-two'],
+    ['Can I get a coffee?', 'can-i-get-a-coffee'],
+    ['I’ll have the burger.', 'ill-have-the-burger'],
+    ['For here or to go?', 'for-here-or-to-go'],
+    ['Could we get the check, please?', 'get-the-check'],
+    ['Can I get a refill?', 'can-i-get-a-refill'],
+    // practice questions
+    ['At the end of the meal in the U.S., you ask for the…', 'q-ask-for-the'],
+    ['“For here or to go?” — You want to take it home. You say…', 'q-take-it-home'],
+    ['A usual tip at an American restaurant is…', 'q-usual-tip'],
+    ['I’ll ___ the chicken salad, please.', 'q-blank-chicken-salad'],
+    // Ordering Coffee (Barista: Bella, Customer: Roger)
+    ['Hi there! What can I get for you?', 'coffee-1-barista'],
+    ['Hi! Can I get a large iced latte, please?', 'coffee-2'],
+    ['Sure. What kind of milk?', 'coffee-3-barista'],
+    ['Oat milk, please.', 'coffee-4'],
+    ['Is that for here or to go?', 'coffee-5-barista'],
+    ['To go, please.', 'coffee-6'],
+    ['That’ll be $5.75. Can I get a name for the order?', 'coffee-7-barista'],
+    // At Dinner (Server: Bella, Mark: Roger)
+    ['Hi, welcome in! Are you ready to order?', 'dinner-1-server'],
+    ['Yes. I’ll have the chicken sandwich, please.', 'dinner-2'],
+    ['Sure. Would you like fries or a salad with that?', 'dinner-3-server'],
+    ['Fries, please. And can I get a lemonade?', 'dinner-4'],
+    ['Of course. Anything else?', 'dinner-5-server'],
+    ['No, that’s all. Thanks.', 'dinner-6'],
+    ['How is everything?', 'dinner-7-server'],
+    ['It’s delicious, thank you! Could I get the check, please?', 'dinner-8'],
+    ['Sure, here you go. Pay whenever you’re ready.', 'dinner-9-server'],
+    ['Thanks! Keep the change.', 'dinner-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

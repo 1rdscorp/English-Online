@@ -556,6 +556,21 @@ EO.adultLessons = [
         ]
       },
       {
+        type: 'dialogue', title: 'At Dinner',
+        lines: [
+          { who: 'Server', text: 'Hi, welcome in! Are you ready to order?' },
+          { who: 'Mark', text: 'Yes. I’ll have the chicken sandwich, please.' },
+          { who: 'Server', text: 'Sure. Would you like fries or a salad with that?' },
+          { who: 'Mark', text: 'Fries, please. And can I get a lemonade?' },
+          { who: 'Server', text: 'Of course. Anything else?' },
+          { who: 'Mark', text: 'No, that’s all. Thanks.' },
+          { who: 'Server', text: 'How is everything?' },
+          { who: 'Mark', text: 'It’s delicious, thank you! Could I get the check, please?' },
+          { who: 'Server', text: 'Sure, here you go. Pay whenever you’re ready.' },
+          { who: 'Mark', text: 'Thanks! Keep the change.' }
+        ]
+      },
+      {
         type: 'tip', title: 'Tipping in the U.S.',
         html: 'At sit-down restaurants, people usually <b>tip 15–20%</b> of the bill for the server. Tips are a big part of servers’ pay. ' +
               'At coffee shops and counters, tipping is optional.'
