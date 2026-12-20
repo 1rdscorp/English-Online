@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.22';
+const VERSION = 'eo-v9.23';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -217,6 +217,15 @@ const FILES = [
   'audio/adults/future/vacation-5-olivia.mp3', 'audio/adults/future/vacation-6.mp3', 'audio/adults/future/vacation-7-olivia.mp3', 'audio/adults/future/vacation-8.mp3',
   'audio/adults/future/vacation-9-olivia.mp3', 'audio/adults/future/weekend-1-kate.mp3', 'audio/adults/future/weekend-2.mp3', 'audio/adults/future/weekend-3-kate.mp3',
   'audio/adults/future/weekend-4.mp3', 'audio/adults/future/weekend-5-kate.mp3',
+  'audio/adults/modals/can-speak.mp3', 'audio/adults/modals/can.mp3', 'audio/adults/modals/cant-smoke.mp3', 'audio/adults/modals/could-swim.mp3',
+  'audio/adults/modals/could-you-help.mp3', 'audio/adults/modals/could-you.mp3', 'audio/adults/modals/dont-have-to-come.mp3', 'audio/adults/modals/dont-have-to.mp3',
+  'audio/adults/modals/gym-1-ruby.mp3', 'audio/adults/modals/gym-10.mp3', 'audio/adults/modals/gym-2.mp3', 'audio/adults/modals/gym-3-ruby.mp3',
+  'audio/adults/modals/gym-4.mp3', 'audio/adults/modals/gym-5-ruby.mp3', 'audio/adults/modals/gym-6.mp3', 'audio/adults/modals/gym-7-ruby.mp3',
+  'audio/adults/modals/gym-8.mp3', 'audio/adults/modals/gym-9-ruby.mp3', 'audio/adults/modals/have-to-work.mp3', 'audio/adults/modals/may-i-come-in.mp3',
+  'audio/adults/modals/might-rain.mp3', 'audio/adults/modals/might.mp3', 'audio/adults/modals/must-be-tired.mp3', 'audio/adults/modals/must-seat-belt.mp3',
+  'audio/adults/modals/q-exhausted.mp3', 'audio/adults/modals/q-phone-test.mp3', 'audio/adults/modals/q-salt.mp3', 'audio/adults/modals/q-suit.mp3',
+  'audio/adults/modals/q-umbrella.mp3', 'audio/adults/modals/work-1-manager.mp3', 'audio/adults/modals/work-2.mp3', 'audio/adults/modals/work-3-manager.mp3',
+  'audio/adults/modals/work-4.mp3', 'audio/adults/modals/work-5-manager.mp3', 'audio/adults/modals/work-6.mp3', 'audio/adults/modals/work-7-manager.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

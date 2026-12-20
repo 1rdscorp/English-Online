@@ -1681,6 +1681,21 @@ EO.adultLessons = [
           { who: 'New hire', text: 'Great. Could you show me where the kitchen is?' },
           { who: 'Manager',  text: 'Sure! Follow me.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'At the Gym',
+        lines: [
+          { who: 'Ruby', text: 'Welcome to FitLife! How can I help you today?' },
+          { who: 'Luke', text: 'Hi, I’d like to join the gym. Do I have to sign a contract?' },
+          { who: 'Ruby', text: 'No, you don’t have to. You can pay month to month.' },
+          { who: 'Luke', text: 'Great. Can I bring a friend sometimes?' },
+          { who: 'Ruby', text: 'Sure, but guests must show a photo ID at the front desk.' },
+          { who: 'Luke', text: 'OK. Could you tell me when the pool is open?' },
+          { who: 'Ruby', text: 'It opens early, but it might be closed on Sunday for cleaning.' },
+          { who: 'Luke', text: 'No problem. I can’t swim very well anyway!' },
+          { who: 'Ruby', text: 'Then you could take a class. We have lessons for adults.' },
+          { who: 'Luke', text: 'Really? I’ve got to try that!' }
+        ]
       }
     ],
     exercises: [

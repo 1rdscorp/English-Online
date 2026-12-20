@@ -990,6 +990,46 @@ window.EO = window.EO || {};
     ['Definitely. My brother’s going to show me around the city.', 'vacation-10'],
   ]);
 
+  // Adults · Can, Could, Must, Might (Modal Verbs) — ElevenLabs voice "Roger" (the manager and Ruby in the dialogues: "Bella")
+  add('audio/adults/modals/', [
+    ['I can speak three languages.', 'can-speak'],
+    ['I could swim when I was five.', 'could-swim'],
+    ['Could you help me, please?', 'could-you-help'],
+    ['May I come in?', 'may-i-come-in'],
+    ['You must wear a seat belt.', 'must-seat-belt'],
+    ['I have to work on Saturday.', 'have-to-work'],
+    ['You don’t have to come.', 'dont-have-to-come'],
+    ['You can’t smoke here.', 'cant-smoke'],
+    ['It might rain later.', 'might-rain'],
+    ['She must be tired.', 'must-be-tired'],
+    ['You ___ wear a suit. Jeans are fine.', 'q-suit'],
+    ['You ___ use your phone during the test. It’s against the rules.', 'q-phone-test'],
+    ['___ you pass the salt, please?', 'q-salt'],
+    ['Take an umbrella. It ___ rain this afternoon.', 'q-umbrella'],
+    ['He’s worked for 14 hours. He ___ be exhausted.', 'q-exhausted'],
+    ['can', 'can'],
+    ['could you…?', 'could-you'],
+    ['don’t have to', 'dont-have-to'],
+    ['might', 'might'],
+    ['Welcome to the team! You have to clock in by nine.', 'work-1-manager'],
+    ['Can I work from home sometimes?', 'work-2'],
+    ['Yes, on Fridays. But you can’t park in the visitor lot.', 'work-3-manager'],
+    ['Got it. Do I have to wear a suit?', 'work-4'],
+    ['No, you don’t have to. Business casual is fine.', 'work-5-manager'],
+    ['Great. Could you show me where the kitchen is?', 'work-6'],
+    ['Sure! Follow me.', 'work-7-manager'],
+    ['Welcome to FitLife! How can I help you today?', 'gym-1-ruby'],
+    ['Hi, I’d like to join the gym. Do I have to sign a contract?', 'gym-2'],
+    ['No, you don’t have to. You can pay month to month.', 'gym-3-ruby'],
+    ['Great. Can I bring a friend sometimes?', 'gym-4'],
+    ['Sure, but guests must show a photo ID at the front desk.', 'gym-5-ruby'],
+    ['OK. Could you tell me when the pool is open?', 'gym-6'],
+    ['It opens early, but it might be closed on Sunday for cleaning.', 'gym-7-ruby'],
+    ['No problem. I can’t swim very well anyway!', 'gym-8'],
+    ['Then you could take a class. We have lessons for adults.', 'gym-9-ruby'],
+    ['Really? I’ve got to try that!', 'gym-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
