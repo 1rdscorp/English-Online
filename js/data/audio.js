@@ -434,6 +434,48 @@ window.EO = window.EO || {};
     ['No, don’t worry. My wife is driving. Have a safe flight!', 'airport-10'],
   ]);
 
+  /* Adults · Asking for Directions — ElevenLabs voice "Roger"
+     (the local and Lucy in the dialogues: "Bella"). */
+  add('audio/adults/directions/', [
+    // Direction Words
+    ['Go straight.', 'go-straight'],
+    ['Turn left. / Take a left.', 'turn-left-take-a-left'],
+    ['Turn right. / Take a right.', 'turn-right-take-a-right'],
+    ['a block', 'a-block'],
+    ['an intersection', 'an-intersection'],
+    ['on the corner', 'on-the-corner'],
+    ['across from', 'across-from'],
+    ['downtown', 'downtown'],
+    // matching game words (“go straight” uses the go-straight card)
+    ['turn left', 'turn-left'],
+    ['turn right', 'turn-right'],
+    ['intersection', 'intersection'],
+    // practice questions and the word-order answer
+    ['In an American city, “three blocks away” describes…', 'q-three-blocks-away'],
+    ['“Take a left” means…', 'q-take-a-left-means'],
+    ['The café is across ___ the park.', 'q-across-blank-park'],
+    ['How do I get to the museum', 'how-do-i-get-to-the-museum'],
+    // Excuse Me… (the local: Bella, the tourist: Roger)
+    ['Excuse me, how do I get to the train station?', 'excuse-1'],
+    ['Sure! Go straight for two blocks and take a left on Oak Street.', 'excuse-2-local'],
+    ['Two blocks, then left on Oak?', 'excuse-3'],
+    ['Yep. It’s on the right, across from the post office.', 'excuse-4-local'],
+    ['Is it far?', 'excuse-5'],
+    ['No, it’s about a five-minute walk.', 'excuse-6-local'],
+    ['Thanks so much!', 'excuse-7'],
+    // Finding a Pharmacy (Lucy: Bella, Dan: Roger)
+    ['Excuse me. Is there a pharmacy near here?', 'pharmacy-1-lucy'],
+    ['Yes, there’s one on Main Street. Are you walking or driving?', 'pharmacy-2'],
+    ['I’m walking.', 'pharmacy-3-lucy'],
+    ['OK. Go straight for three blocks to the intersection.', 'pharmacy-4'],
+    ['Three blocks, and then?', 'pharmacy-5-lucy'],
+    ['Then take a right on Main. The pharmacy is on the corner, across from the bank.', 'pharmacy-6'],
+    ['Is it far from here?', 'pharmacy-7-lucy'],
+    ['Not really. It’s about ten minutes on foot.', 'pharmacy-8'],
+    ['Great. Thank you so much!', 'pharmacy-9-lucy'],
+    ['You’re welcome. Have a nice day!', 'pharmacy-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

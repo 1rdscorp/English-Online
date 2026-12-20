@@ -730,6 +730,21 @@ EO.adultLessons = [
           { who: 'Local',   text: 'No, it’s about a five-minute walk.' },
           { who: 'Tourist', text: 'Thanks so much!' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Finding a Pharmacy',
+        lines: [
+          { who: 'Lucy', text: 'Excuse me. Is there a pharmacy near here?' },
+          { who: 'Dan',  text: 'Yes, there’s one on Main Street. Are you walking or driving?' },
+          { who: 'Lucy', text: 'I’m walking.' },
+          { who: 'Dan',  text: 'OK. Go straight for three blocks to the intersection.' },
+          { who: 'Lucy', text: 'Three blocks, and then?' },
+          { who: 'Dan',  text: 'Then take a right on Main. The pharmacy is on the corner, across from the bank.' },
+          { who: 'Lucy', text: 'Is it far from here?' },
+          { who: 'Dan',  text: 'Not really. It’s about ten minutes on foot.' },
+          { who: 'Lucy', text: 'Great. Thank you so much!' },
+          { who: 'Dan',  text: 'You’re welcome. Have a nice day!' }
+        ]
       }
     ],
     exercises: [

@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.8';
+const VERSION = 'eo-v9.9';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -105,6 +105,14 @@ const FILES = [
   'audio/adults/present-continuous/phone-4.mp3', 'audio/adults/present-continuous/phone-5-sarah.mp3', 'audio/adults/present-continuous/airport-1-kate.mp3', 'audio/adults/present-continuous/airport-2.mp3',
   'audio/adults/present-continuous/airport-3-kate.mp3', 'audio/adults/present-continuous/airport-4.mp3', 'audio/adults/present-continuous/airport-5-kate.mp3', 'audio/adults/present-continuous/airport-6.mp3',
   'audio/adults/present-continuous/airport-7-kate.mp3', 'audio/adults/present-continuous/airport-8.mp3', 'audio/adults/present-continuous/airport-9-kate.mp3', 'audio/adults/present-continuous/airport-10.mp3',
+  'audio/adults/directions/go-straight.mp3', 'audio/adults/directions/turn-left-take-a-left.mp3', 'audio/adults/directions/turn-right-take-a-right.mp3', 'audio/adults/directions/a-block.mp3',
+  'audio/adults/directions/an-intersection.mp3', 'audio/adults/directions/on-the-corner.mp3', 'audio/adults/directions/across-from.mp3', 'audio/adults/directions/downtown.mp3',
+  'audio/adults/directions/turn-left.mp3', 'audio/adults/directions/turn-right.mp3', 'audio/adults/directions/intersection.mp3', 'audio/adults/directions/q-three-blocks-away.mp3',
+  'audio/adults/directions/q-take-a-left-means.mp3', 'audio/adults/directions/q-across-blank-park.mp3', 'audio/adults/directions/how-do-i-get-to-the-museum.mp3', 'audio/adults/directions/excuse-1.mp3',
+  'audio/adults/directions/excuse-2-local.mp3', 'audio/adults/directions/excuse-3.mp3', 'audio/adults/directions/excuse-4-local.mp3', 'audio/adults/directions/excuse-5.mp3',
+  'audio/adults/directions/excuse-6-local.mp3', 'audio/adults/directions/excuse-7.mp3', 'audio/adults/directions/pharmacy-1-lucy.mp3', 'audio/adults/directions/pharmacy-2.mp3',
+  'audio/adults/directions/pharmacy-3-lucy.mp3', 'audio/adults/directions/pharmacy-4.mp3', 'audio/adults/directions/pharmacy-5-lucy.mp3', 'audio/adults/directions/pharmacy-6.mp3',
+  'audio/adults/directions/pharmacy-7-lucy.mp3', 'audio/adults/directions/pharmacy-8.mp3', 'audio/adults/directions/pharmacy-9-lucy.mp3', 'audio/adults/directions/pharmacy-10.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
