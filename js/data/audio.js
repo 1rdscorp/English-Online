@@ -680,6 +680,39 @@ window.EO = window.EO || {};
     ['I got home at midnight last night. That’s why I’m so tired!', 'chicago-10'],
   ]);
 
+  /* Adults · American vs. British English — ElevenLabs voice "Roger"
+     (Brooke in the dialogue: "Bella"). The card “subway” uses the clip from Getting Around. */
+  add('audio/adults/us-vs-uk/', [
+    // Words (American → British)
+    ['apartment', 'apartment'],
+    ['elevator', 'elevator'],
+    ['truck', 'truck'],
+    ['gas', 'gas'],
+    ['cookie', 'cookie'],
+    ['French fries', 'french-fries'],
+    ['chips', 'chips'],
+    ['vacation', 'vacation'],
+    ['fall', 'fall'],
+    ['trash', 'trash'],
+    ['sidewalk', 'sidewalk'],
+    // practice questions
+    ['Which is the American spelling?', 'q-american-spelling'],
+    ['In the U.S., a bag of “chips” is…', 'q-bag-of-chips'],
+    ['Most natural in American English:', 'q-most-natural'],
+    ['American English: The British “rubbish” is ___.', 'q-rubbish-blank'],
+    // A Visitor from London (Brooke: Bella, Oliver: Roger)
+    ['Welcome to New York, Oliver! How was your flight?', 'visit-1-brooke'],
+    ['Long, but fine. Is our flat far from here?', 'visit-2'],
+    ['Our apartment? No, it’s just ten minutes away. Here we say “apartment,” not “flat.”', 'visit-3-brooke'],
+    ['Got it. Is there a lift in the building?', 'visit-4'],
+    ['Yes, there’s an elevator. We live on the fifth floor.', 'visit-5-brooke'],
+    ['Great. I’m starving. Can we get some chips?', 'visit-6'],
+    ['Do you mean French fries? Here, chips come in a bag!', 'visit-7-brooke'],
+    ['Ha! So what do you call crisps?', 'visit-8'],
+    ['Chips! And a biscuit is a cookie. You’ll learn fast.', 'visit-9-brooke'],
+    ['This is going to be a fun holiday — sorry, vacation!', 'visit-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

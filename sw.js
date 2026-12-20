@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.14';
+const VERSION = 'eo-v9.15';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -153,6 +153,13 @@ const FILES = [
   'audio/adults/past-simple/monday-4.mp3', 'audio/adults/past-simple/monday-5-jessica.mp3', 'audio/adults/past-simple/chicago-1-natalie.mp3', 'audio/adults/past-simple/chicago-2.mp3',
   'audio/adults/past-simple/chicago-3-natalie.mp3', 'audio/adults/past-simple/chicago-4.mp3', 'audio/adults/past-simple/chicago-5-natalie.mp3', 'audio/adults/past-simple/chicago-6.mp3',
   'audio/adults/past-simple/chicago-7-natalie.mp3', 'audio/adults/past-simple/chicago-8.mp3', 'audio/adults/past-simple/chicago-9-natalie.mp3', 'audio/adults/past-simple/chicago-10.mp3',
+  'audio/adults/us-vs-uk/apartment.mp3', 'audio/adults/us-vs-uk/elevator.mp3', 'audio/adults/us-vs-uk/truck.mp3', 'audio/adults/us-vs-uk/gas.mp3',
+  'audio/adults/us-vs-uk/cookie.mp3', 'audio/adults/us-vs-uk/french-fries.mp3', 'audio/adults/us-vs-uk/chips.mp3', 'audio/adults/us-vs-uk/vacation.mp3',
+  'audio/adults/us-vs-uk/fall.mp3', 'audio/adults/us-vs-uk/trash.mp3', 'audio/adults/us-vs-uk/sidewalk.mp3', 'audio/adults/us-vs-uk/q-american-spelling.mp3',
+  'audio/adults/us-vs-uk/q-bag-of-chips.mp3', 'audio/adults/us-vs-uk/q-most-natural.mp3', 'audio/adults/us-vs-uk/q-rubbish-blank.mp3', 'audio/adults/us-vs-uk/visit-1-brooke.mp3',
+  'audio/adults/us-vs-uk/visit-2.mp3', 'audio/adults/us-vs-uk/visit-3-brooke.mp3', 'audio/adults/us-vs-uk/visit-4.mp3', 'audio/adults/us-vs-uk/visit-5-brooke.mp3',
+  'audio/adults/us-vs-uk/visit-6.mp3', 'audio/adults/us-vs-uk/visit-7-brooke.mp3', 'audio/adults/us-vs-uk/visit-8.mp3', 'audio/adults/us-vs-uk/visit-9-brooke.mp3',
+  'audio/adults/us-vs-uk/visit-10.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

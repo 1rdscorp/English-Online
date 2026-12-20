@@ -1121,6 +1121,21 @@ EO.adultLessons = [
           <tr><td>Monday <b>through</b> Friday</td><td>Monday <b>to</b> Friday</td></tr>
           <tr><td>The team <b>is</b> winning.</td><td>The team <b>are</b> winning.</td></tr>
         </table>`
+      },
+      {
+        type: 'dialogue', title: 'A Visitor from London',
+        lines: [
+          { who: 'Brooke', text: 'Welcome to New York, Oliver! How was your flight?' },
+          { who: 'Oliver', text: 'Long, but fine. Is our flat far from here?' },
+          { who: 'Brooke', text: 'Our apartment? No, it’s just ten minutes away. Here we say “apartment,” not “flat.”' },
+          { who: 'Oliver', text: 'Got it. Is there a lift in the building?' },
+          { who: 'Brooke', text: 'Yes, there’s an elevator. We live on the fifth floor.' },
+          { who: 'Oliver', text: 'Great. I’m starving. Can we get some chips?' },
+          { who: 'Brooke', text: 'Do you mean French fries? Here, chips come in a bag!' },
+          { who: 'Oliver', text: 'Ha! So what do you call crisps?' },
+          { who: 'Brooke', text: 'Chips! And a biscuit is a cookie. You’ll learn fast.' },
+          { who: 'Oliver', text: 'This is going to be a fun holiday — sorry, vacation!' }
+        ]
       }
     ],
     exercises: [
