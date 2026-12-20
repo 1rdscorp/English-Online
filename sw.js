@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.2';
+const VERSION = 'eo-v9.3';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -70,6 +70,15 @@ const FILES = [
   'audio/adults/food-offers/visit-3-host.mp3', 'audio/adults/food-offers/visit-4.mp3', 'audio/adults/food-offers/visit-5-host.mp3', 'audio/adults/food-offers/visit-6.mp3',
   'audio/adults/food-offers/list-1-emma.mp3', 'audio/adults/food-offers/list-2.mp3', 'audio/adults/food-offers/list-3-emma.mp3', 'audio/adults/food-offers/list-4.mp3',
   'audio/adults/food-offers/list-5-emma.mp3', 'audio/adults/food-offers/list-6.mp3', 'audio/adults/food-offers/list-7-emma.mp3', 'audio/adults/food-offers/list-8.mp3',
+  'audio/adults/jobs/a-nurse.mp3', 'audio/adults/jobs/a-teacher.mp3', 'audio/adults/jobs/a-cashier.mp3', 'audio/adults/jobs/a-server.mp3',
+  'audio/adults/jobs/a-cook.mp3', 'audio/adults/jobs/a-mechanic.mp3', 'audio/adults/jobs/an-engineer.mp3', 'audio/adults/jobs/an-accountant.mp3',
+  'audio/adults/jobs/a-police-officer.mp3', 'audio/adults/jobs/a-firefighter.mp3', 'audio/adults/jobs/a-mail-carrier.mp3', 'audio/adults/jobs/a-software-developer.mp3',
+  'audio/adults/jobs/q-shes-blank-engineer.mp3', 'audio/adults/jobs/q-work-blank-hospital.mp3', 'audio/adults/jobs/q-who-fixes-cars.mp3', 'audio/adults/jobs/q-postman.mp3',
+  'audio/adults/jobs/school.mp3', 'audio/adults/jobs/hospital.mp3', 'audio/adults/jobs/restaurant.mp3', 'audio/adults/jobs/store.mp3',
+  'audio/adults/jobs/talk-1.mp3', 'audio/adults/jobs/talk-2-priya.mp3', 'audio/adults/jobs/talk-3.mp3', 'audio/adults/jobs/talk-4-priya.mp3',
+  'audio/adults/jobs/talk-5.mp3', 'audio/adults/jobs/interview-1-carter.mp3', 'audio/adults/jobs/interview-2.mp3', 'audio/adults/jobs/interview-3-carter.mp3',
+  'audio/adults/jobs/interview-4.mp3', 'audio/adults/jobs/interview-5-carter.mp3', 'audio/adults/jobs/interview-6.mp3', 'audio/adults/jobs/interview-7-carter.mp3',
+  'audio/adults/jobs/interview-8.mp3', 'audio/adults/jobs/interview-9-carter.mp3', 'audio/adults/jobs/interview-10.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

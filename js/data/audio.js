@@ -256,6 +256,50 @@ window.EO = window.EO || {};
     ['About $40. That’s enough!', 'list-8'],
   ]);
 
+  /* Adults · Jobs & Work — ElevenLabs voice "Roger" (Priya and Ms. Carter in the dialogues: "Bella").
+     The word-order answer “What do you do?” already plays Roger's clip from Greetings. */
+  add('audio/adults/jobs/', [
+    // Jobs
+    ['a nurse', 'a-nurse'],
+    ['a teacher', 'a-teacher'],
+    ['a cashier', 'a-cashier'],
+    ['a server', 'a-server'],
+    ['a cook', 'a-cook'],
+    ['a mechanic', 'a-mechanic'],
+    ['an engineer', 'an-engineer'],
+    ['an accountant', 'an-accountant'],
+    ['a police officer', 'a-police-officer'],
+    ['a firefighter', 'a-firefighter'],
+    ['a mail carrier', 'a-mail-carrier'],
+    ['a software developer', 'a-software-developer'],
+    // practice questions, and the places in the matching game
+    ['She’s ___ engineer.', 'q-shes-blank-engineer'],
+    ['I work ___ a hospital.', 'q-work-blank-hospital'],
+    ['Who fixes cars?', 'q-who-fixes-cars'],
+    ['The American, gender-neutral word for “postman” is…', 'q-postman'],
+    ['school', 'school'],
+    ['hospital', 'hospital'],
+    ['restaurant', 'restaurant'],
+    ['store', 'store'],
+    // Small Talk (Nick: Roger, Priya: Bella)
+    ['So, what do you do?', 'talk-1'],
+    ['I’m a nurse. I work at Mercy Hospital.', 'talk-2-priya'],
+    ['Wow, that’s a hard job. Do you like it?', 'talk-3'],
+    ['I love it, but the hours are long. What about you?', 'talk-4-priya'],
+    ['I work in sales for a tech company.', 'talk-5'],
+    // A Job Interview (Ms. Carter: Bella, Kevin: Roger)
+    ['Good morning! Please have a seat.', 'interview-1-carter'],
+    ['Thank you. Nice to meet you.', 'interview-2'],
+    ['So, tell me about yourself. What do you do now?', 'interview-3-carter'],
+    ['I’m a cook. I work at a small restaurant downtown.', 'interview-4'],
+    ['Why do you want to work for our company?', 'interview-5-carter'],
+    ['I want to learn new things, and I love working with people.', 'interview-6'],
+    ['Great. Can you work on weekends?', 'interview-7-carter'],
+    ['Yes, I can. I’m free on Saturdays and Sundays.', 'interview-8'],
+    ['Perfect. We’ll call you next week.', 'interview-9-carter'],
+    ['Thank you for your time!', 'interview-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

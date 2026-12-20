@@ -440,6 +440,21 @@ EO.adultLessons = [
           { who: 'Priya', text: 'I love it, but the hours are long. What about you?' },
           { who: 'Nick',  text: 'I work in sales for a tech company.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'A Job Interview',
+        lines: [
+          { who: 'Ms. Carter', text: 'Good morning! Please have a seat.' },
+          { who: 'Kevin', text: 'Thank you. Nice to meet you.' },
+          { who: 'Ms. Carter', text: 'So, tell me about yourself. What do you do now?' },
+          { who: 'Kevin', text: 'I’m a cook. I work at a small restaurant downtown.' },
+          { who: 'Ms. Carter', text: 'Why do you want to work for our company?' },
+          { who: 'Kevin', text: 'I want to learn new things, and I love working with people.' },
+          { who: 'Ms. Carter', text: 'Great. Can you work on weekends?' },
+          { who: 'Kevin', text: 'Yes, I can. I’m free on Saturdays and Sundays.' },
+          { who: 'Ms. Carter', text: 'Perfect. We’ll call you next week.' },
+          { who: 'Kevin', text: 'Thank you for your time!' }
+        ]
       }
     ],
     exercises: [
