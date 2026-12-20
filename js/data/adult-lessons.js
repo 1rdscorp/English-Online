@@ -1748,6 +1748,21 @@ EO.adultLessons = [
           { who: 'Luis', text: 'Well, if we save some money, we can take a road trip next summer.' },
           { who: 'Jen',  text: 'Deal! If we leave in June, we’ll see the national parks before it gets too hot.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Missed Flight',
+        lines: [
+          { who: 'Sienna', text: 'Ugh, I missed my flight to Denver this morning.' },
+          { who: 'Nate', text: 'Oh no! What happened?' },
+          { who: 'Sienna', text: 'There was so much traffic. If I had left earlier, I would have made it.' },
+          { who: 'Nate', text: 'That’s too bad. Can you get another flight?' },
+          { who: 'Sienna', text: 'Yes, but if I take the next one, I’ll miss my cousin’s wedding dinner.' },
+          { who: 'Nate', text: 'If I were you, I’d call the airline right away. They might have an earlier flight.' },
+          { who: 'Sienna', text: 'Good idea. I wish I had checked the traffic before I left.' },
+          { who: 'Nate', text: 'Don’t be too hard on yourself. If you hurry, you can still get there tonight.' },
+          { who: 'Sienna', text: 'You’re right. If they find me a seat, I’ll buy you coffee next week!' },
+          { who: 'Nate', text: 'Deal. Good luck!' }
+        ]
       }
     ],
     exercises: [

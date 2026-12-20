@@ -1030,6 +1030,39 @@ window.EO = window.EO || {};
     ['Really? I’ve got to try that!', 'gym-10'],
   ]);
 
+  // Adults · If… (Conditionals & Wishes) — ElevenLabs voice "Roger" (Jen and Sienna in the dialogues: "Bella")
+  add('audio/adults/conditionals/', [
+    ['If you heat ice, it melts.', 'heat-ice'],
+    ['If it rains, we’ll stay home.', 'if-it-rains'],
+    ['If I won the lottery, I’d travel.', 'won-lottery'],
+    ['If I were you, I’d take the job.', 'if-i-were-you'],
+    ['If I had known, I would have called.', 'had-known'],
+    ['I wish I had more time.', 'wish-more-time'],
+    ['I wish I hadn’t eaten so much.', 'wish-hadnt-eaten'],
+    ['Unless you hurry, you’ll miss the bus.', 'unless-hurry'],
+    ['If it ___ tomorrow, we’ll cancel the picnic.', 'q-picnic'],
+    ['If I ___ a million dollars, I’d buy a house on the beach.', 'q-million'],
+    ['If I were you, I ___ apologize.', 'q-apologize'],
+    ['If you mix red and blue, you ___ purple.', 'q-purple'],
+    ['I wish I ___ speak Japanese.', 'q-japanese'],
+    ['What would you do if you won?', 'what-if-you-won'],
+    ['What would you do if you didn’t have to work?', 'dream-1-jen'],
+    ['I’d travel around the country in an RV.', 'dream-2'],
+    ['That sounds amazing. I wish I could do that.', 'dream-3-jen'],
+    ['Well, if we save some money, we can take a road trip next summer.', 'dream-4'],
+    ['Deal! If we leave in June, we’ll see the national parks before it gets too hot.', 'dream-5-jen'],
+    ['Ugh, I missed my flight to Denver this morning.', 'flight-1-sienna'],
+    ['Oh no! What happened?', 'flight-2'],
+    ['There was so much traffic. If I had left earlier, I would have made it.', 'flight-3-sienna'],
+    ['That’s too bad. Can you get another flight?', 'flight-4'],
+    ['Yes, but if I take the next one, I’ll miss my cousin’s wedding dinner.', 'flight-5-sienna'],
+    ['If I were you, I’d call the airline right away. They might have an earlier flight.', 'flight-6'],
+    ['Good idea. I wish I had checked the traffic before I left.', 'flight-7-sienna'],
+    ['Don’t be too hard on yourself. If you hurry, you can still get there tonight.', 'flight-8'],
+    ['You’re right. If they find me a seat, I’ll buy you coffee next week!', 'flight-9-sienna'],
+    ['Deal. Good luck!', 'flight-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

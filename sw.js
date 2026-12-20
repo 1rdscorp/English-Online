@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.23';
+const VERSION = 'eo-v9.24';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -226,6 +226,14 @@ const FILES = [
   'audio/adults/modals/q-exhausted.mp3', 'audio/adults/modals/q-phone-test.mp3', 'audio/adults/modals/q-salt.mp3', 'audio/adults/modals/q-suit.mp3',
   'audio/adults/modals/q-umbrella.mp3', 'audio/adults/modals/work-1-manager.mp3', 'audio/adults/modals/work-2.mp3', 'audio/adults/modals/work-3-manager.mp3',
   'audio/adults/modals/work-4.mp3', 'audio/adults/modals/work-5-manager.mp3', 'audio/adults/modals/work-6.mp3', 'audio/adults/modals/work-7-manager.mp3',
+  'audio/adults/conditionals/dream-1-jen.mp3', 'audio/adults/conditionals/dream-2.mp3', 'audio/adults/conditionals/dream-3-jen.mp3', 'audio/adults/conditionals/dream-4.mp3',
+  'audio/adults/conditionals/dream-5-jen.mp3', 'audio/adults/conditionals/flight-1-sienna.mp3', 'audio/adults/conditionals/flight-10.mp3', 'audio/adults/conditionals/flight-2.mp3',
+  'audio/adults/conditionals/flight-3-sienna.mp3', 'audio/adults/conditionals/flight-4.mp3', 'audio/adults/conditionals/flight-5-sienna.mp3', 'audio/adults/conditionals/flight-6.mp3',
+  'audio/adults/conditionals/flight-7-sienna.mp3', 'audio/adults/conditionals/flight-8.mp3', 'audio/adults/conditionals/flight-9-sienna.mp3', 'audio/adults/conditionals/had-known.mp3',
+  'audio/adults/conditionals/heat-ice.mp3', 'audio/adults/conditionals/if-i-were-you.mp3', 'audio/adults/conditionals/if-it-rains.mp3', 'audio/adults/conditionals/q-apologize.mp3',
+  'audio/adults/conditionals/q-japanese.mp3', 'audio/adults/conditionals/q-million.mp3', 'audio/adults/conditionals/q-picnic.mp3', 'audio/adults/conditionals/q-purple.mp3',
+  'audio/adults/conditionals/unless-hurry.mp3', 'audio/adults/conditionals/what-if-you-won.mp3', 'audio/adults/conditionals/wish-hadnt-eaten.mp3', 'audio/adults/conditionals/wish-more-time.mp3',
+  'audio/adults/conditionals/won-lottery.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
