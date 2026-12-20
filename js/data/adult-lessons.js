@@ -231,6 +231,21 @@ EO.adultLessons = [
         type: 'tip', title: 'Good to Know',
         html: 'In most U.S. states, <b>sales tax</b> is added at the register, so the price on the tag is not the final price. ' +
               'A shop is often called a <b>store</b>, and a shopping center is a <b>mall</b>.'
+      },
+      {
+        type: 'dialogue', title: 'At the Store',
+        lines: [
+          { who: 'Lisa', text: 'Hi there! Can I help you?' },
+          { who: 'Mike', text: 'Yes, please. How much is this jacket?' },
+          { who: 'Lisa', text: 'It’s $40. But it’s on sale today, so it’s only $30.' },
+          { who: 'Mike', text: 'Great! Do you have it in a medium?' },
+          { who: 'Lisa', text: 'Yes, we do. Here you go. The fitting room is over there.' },
+          { who: 'Mike', text: 'Thanks! It fits. I’ll take it.' },
+          { who: 'Lisa', text: 'OK. With tax, that’s $32.40. Cash or card?' },
+          { who: 'Mike', text: 'Card, please. Can I get a receipt?' },
+          { who: 'Lisa', text: 'Sure. Here’s your receipt. Have a nice day!' },
+          { who: 'Mike', text: 'Thanks, you too!' }
+        ]
       }
     ],
     exercises: [

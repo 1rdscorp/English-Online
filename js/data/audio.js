@@ -134,6 +134,44 @@ window.EO = window.EO || {};
     ['Great. I’m ready!', 'dialogue-8'],
   ]);
 
+  /* Adults · Money & Shopping — ElevenLabs voice "Roger" (Lisa in the dialogue: "Bella"). */
+  add('audio/adults/shopping/', [
+    // U.S. Money
+    ['a penny', 'a-penny'],
+    ['a nickel', 'a-nickel'],
+    ['a dime', 'a-dime'],
+    ['a quarter', 'a-quarter'],
+    ['a dollar bill', 'a-dollar-bill'],
+    ['$4.99', 'four-ninety-nine'],
+    // In the Store
+    ['How much is this?', 'how-much-is-this'],
+    ['Do you have this in a medium?', 'in-a-medium'],
+    ['Can I try this on?', 'can-i-try-this-on'],
+    ['It’s on sale.', 'its-on-sale'],
+    ['Cash or card?', 'cash-or-card'],
+    ['Can I get a receipt?', 'can-i-get-a-receipt'],
+    // practice questions (the matching game reads 1¢ as "1 cent")
+    ['A quarter is worth…', 'q-quarter-worth'],
+    ['Which coin is 10 cents?', 'q-which-coin-10'],
+    ['Can I ___ this on?', 'q-try-blank'],
+    ['How much is this jacket?', 'how-much-is-this-jacket'],
+    ['1 cent', '1-cent'],
+    ['5 cents', '5-cents'],
+    ['10 cents', '10-cents'],
+    ['25 cents', '25-cents'],
+    // dialogue "At the Store": Lisa's lines (*-lisa) are "Bella", Mike's are "Roger"
+    ['Hi there! Can I help you?', 'dialogue-1-lisa'],
+    ['Yes, please. How much is this jacket?', 'dialogue-2'],
+    ['It’s $40. But it’s on sale today, so it’s only $30.', 'dialogue-3-lisa'],
+    ['Great! Do you have it in a medium?', 'dialogue-4'],
+    ['Yes, we do. Here you go. The fitting room is over there.', 'dialogue-5-lisa'],
+    ['Thanks! It fits. I’ll take it.', 'dialogue-6'],
+    ['OK. With tax, that’s $32.40. Cash or card?', 'dialogue-7-lisa'],
+    ['Card, please. Can I get a receipt?', 'dialogue-8'],
+    ['Sure. Here’s your receipt. Have a nice day!', 'dialogue-9-lisa'],
+    ['Thanks, you too!', 'dialogue-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

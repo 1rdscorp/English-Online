@@ -55,7 +55,7 @@ EO.exercises = (function () {
 
   /** Strip emoji so the speech engine reads only words. */
   function speakable(s) {
-    return String(s).replace(/___/g, 'blank').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu, '').trim();
+    return String(s).replace(/___/g, 'blank').replace(/\b(\d+)¢/g, (m, n) => n + (n === '1' ? ' cent' : ' cents')).replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu, '').trim();
   }
 
   function norm(s) {

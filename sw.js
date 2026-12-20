@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v8.8';
+const VERSION = 'eo-v8.9';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -46,6 +46,14 @@ const FILES = [
   'audio/adults/to-be/q-i-blank.mp3', 'audio/adults/to-be/q-are-you-busy.mp3', 'audio/adults/to-be/is-he-your-brother.mp3', 'audio/adults/to-be/q-contraction-they-are.mp3',
   'audio/adults/to-be/dialogue-1-sarah.mp3', 'audio/adults/to-be/dialogue-2.mp3', 'audio/adults/to-be/dialogue-3-sarah.mp3', 'audio/adults/to-be/dialogue-4.mp3',
   'audio/adults/to-be/dialogue-5-sarah.mp3', 'audio/adults/to-be/dialogue-6.mp3', 'audio/adults/to-be/dialogue-7-sarah.mp3', 'audio/adults/to-be/dialogue-8.mp3',
+  'audio/adults/shopping/a-penny.mp3', 'audio/adults/shopping/a-nickel.mp3', 'audio/adults/shopping/a-dime.mp3', 'audio/adults/shopping/a-quarter.mp3',
+  'audio/adults/shopping/a-dollar-bill.mp3', 'audio/adults/shopping/four-ninety-nine.mp3', 'audio/adults/shopping/how-much-is-this.mp3', 'audio/adults/shopping/in-a-medium.mp3',
+  'audio/adults/shopping/can-i-try-this-on.mp3', 'audio/adults/shopping/its-on-sale.mp3', 'audio/adults/shopping/cash-or-card.mp3', 'audio/adults/shopping/can-i-get-a-receipt.mp3',
+  'audio/adults/shopping/q-quarter-worth.mp3', 'audio/adults/shopping/q-which-coin-10.mp3', 'audio/adults/shopping/q-try-blank.mp3', 'audio/adults/shopping/how-much-is-this-jacket.mp3',
+  'audio/adults/shopping/1-cent.mp3', 'audio/adults/shopping/5-cents.mp3', 'audio/adults/shopping/10-cents.mp3', 'audio/adults/shopping/25-cents.mp3',
+  'audio/adults/shopping/dialogue-1-lisa.mp3', 'audio/adults/shopping/dialogue-2.mp3', 'audio/adults/shopping/dialogue-3-lisa.mp3', 'audio/adults/shopping/dialogue-4.mp3',
+  'audio/adults/shopping/dialogue-5-lisa.mp3', 'audio/adults/shopping/dialogue-6.mp3', 'audio/adults/shopping/dialogue-7-lisa.mp3', 'audio/adults/shopping/dialogue-8.mp3',
+  'audio/adults/shopping/dialogue-9-lisa.mp3', 'audio/adults/shopping/dialogue-10.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
