@@ -1184,13 +1184,28 @@ EO.adultLessons = [
         lines: [
           { who: 'Agent',     text: 'Hi there! Where are you flying today?' },
           { who: 'Passenger', text: 'To Chicago.' },
-          { who: 'Agent',     text: 'Can I see your ID, please?' },
+          { who: 'Agent',     text: 'May I see your ID, please?' },
           { who: 'Passenger', text: 'Sure. Here’s my passport.' },
           { who: 'Agent',     text: 'Are you checking any bags today?' },
           { who: 'Passenger', text: 'Just one. This small one is my carry-on.' },
           { who: 'Agent',     text: 'Great. Here’s your boarding pass. You’re at gate C7, and boarding starts at 2:15.' },
           { who: 'Passenger', text: 'Thanks! Is the flight on time?' },
           { who: 'Agent',     text: 'Yes, it is. Have a nice flight!' }
+        ]
+      },
+      {
+        type: 'dialogue', title: 'At the Gate',
+        lines: [
+          { who: 'Ethan', text: 'Excuse me, is this the gate for Flight 482 to Denver?' },
+          { who: 'Sofia', text: 'Yes, it is. But I’m sorry, the flight is delayed.' },
+          { who: 'Ethan', text: 'Oh no. How long is the delay?' },
+          { who: 'Sofia', text: 'About two hours. The plane is still in Dallas because of the weather.' },
+          { who: 'Ethan', text: 'I have a layover in Denver. I might miss my next flight.' },
+          { who: 'Sofia', text: 'Let me check. What’s your final destination?' },
+          { who: 'Ethan', text: 'Seattle. My connecting flight leaves at 6:40.' },
+          { who: 'Sofia', text: 'OK, I can put you on a later flight to Seattle at 8:15. Is that OK?' },
+          { who: 'Ethan', text: 'Yes, that works. Thank you so much!' },
+          { who: 'Sofia', text: 'You’re welcome. Here’s your new boarding pass. Have a safe trip!' }
         ]
       }
     ],

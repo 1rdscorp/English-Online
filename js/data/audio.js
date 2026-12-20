@@ -713,6 +713,51 @@ window.EO = window.EO || {};
     ['This is going to be a fun holiday — sorry, vacation!', 'visit-10'],
   ]);
 
+  /* Adults · Travel & Airports — ElevenLabs voice "Roger"
+     (the check-in agent and Sofia in the dialogues: "Bella"). The matching word “round-trip ticket”
+     uses the clip from Getting Around. Times and flight numbers are recorded as words. */
+  add('audio/adults/travel/', [
+    // At the Airport
+    ['Can I see your ID, please?', 'can-i-see-your-id'],
+    ['boarding pass', 'boarding-pass'],
+    ['carry-on', 'carry-on'],
+    ['checked bag', 'checked-bag'],
+    ['security', 'security'],
+    ['gate', 'gate'],
+    ['layover', 'layover'],
+    ['delayed', 'delayed'],
+    ['baggage claim', 'baggage-claim'],
+    ['customs', 'customs'],
+    // practice questions, the word-order answer and the matching word
+    ['A small bag you take on the plane with you is a…', 'q-small-bag'],
+    ['Where do you pick up your bags after the flight?', 'q-pick-up-bags'],
+    ['Our flight is ___. It will leave two hours late.', 'q-flight-is-blank'],
+    ['Liquids in your carry-on must be…', 'q-liquids'],
+    ['Is the flight on time?', 'is-the-flight-on-time'],
+    ['line', 'line'],
+    // At the Check-in Counter (Agent: Bella, Passenger: Roger)
+    ['Hi there! Where are you flying today?', 'checkin-1-agent'],
+    ['To Chicago.', 'checkin-2'],
+    ['May I see your ID, please?', 'checkin-3-agent'],
+    ['Sure. Here’s my passport.', 'checkin-4'],
+    ['Are you checking any bags today?', 'checkin-5-agent'],
+    ['Just one. This small one is my carry-on.', 'checkin-6'],
+    ['Great. Here’s your boarding pass. You’re at gate C7, and boarding starts at 2:15.', 'checkin-7-agent'],
+    ['Thanks! Is the flight on time?', 'checkin-8'],
+    ['Yes, it is. Have a nice flight!', 'checkin-9-agent'],
+    // At the Gate (Sofia: Bella, Ethan: Roger)
+    ['Excuse me, is this the gate for Flight 482 to Denver?', 'gate-1'],
+    ['Yes, it is. But I’m sorry, the flight is delayed.', 'gate-2-sofia'],
+    ['Oh no. How long is the delay?', 'gate-3'],
+    ['About two hours. The plane is still in Dallas because of the weather.', 'gate-4-sofia'],
+    ['I have a layover in Denver. I might miss my next flight.', 'gate-5'],
+    ['Let me check. What’s your final destination?', 'gate-6-sofia'],
+    ['Seattle. My connecting flight leaves at 6:40.', 'gate-7'],
+    ['OK, I can put you on a later flight to Seattle at 8:15. Is that OK?', 'gate-8-sofia'],
+    ['Yes, that works. Thank you so much!', 'gate-9'],
+    ['You’re welcome. Here’s your new boarding pass. Have a safe trip!', 'gate-10-sofia'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

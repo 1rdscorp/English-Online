@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.15';
+const VERSION = 'eo-v9.16';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -160,6 +160,15 @@ const FILES = [
   'audio/adults/us-vs-uk/visit-2.mp3', 'audio/adults/us-vs-uk/visit-3-brooke.mp3', 'audio/adults/us-vs-uk/visit-4.mp3', 'audio/adults/us-vs-uk/visit-5-brooke.mp3',
   'audio/adults/us-vs-uk/visit-6.mp3', 'audio/adults/us-vs-uk/visit-7-brooke.mp3', 'audio/adults/us-vs-uk/visit-8.mp3', 'audio/adults/us-vs-uk/visit-9-brooke.mp3',
   'audio/adults/us-vs-uk/visit-10.mp3',
+  'audio/adults/travel/can-i-see-your-id.mp3', 'audio/adults/travel/boarding-pass.mp3', 'audio/adults/travel/carry-on.mp3', 'audio/adults/travel/checked-bag.mp3',
+  'audio/adults/travel/security.mp3', 'audio/adults/travel/gate.mp3', 'audio/adults/travel/layover.mp3', 'audio/adults/travel/delayed.mp3',
+  'audio/adults/travel/baggage-claim.mp3', 'audio/adults/travel/customs.mp3', 'audio/adults/travel/q-small-bag.mp3', 'audio/adults/travel/q-pick-up-bags.mp3',
+  'audio/adults/travel/q-flight-is-blank.mp3', 'audio/adults/travel/q-liquids.mp3', 'audio/adults/travel/is-the-flight-on-time.mp3', 'audio/adults/travel/line.mp3',
+  'audio/adults/travel/checkin-1-agent.mp3', 'audio/adults/travel/checkin-2.mp3', 'audio/adults/travel/checkin-3-agent.mp3', 'audio/adults/travel/checkin-4.mp3',
+  'audio/adults/travel/checkin-5-agent.mp3', 'audio/adults/travel/checkin-6.mp3', 'audio/adults/travel/checkin-7-agent.mp3', 'audio/adults/travel/checkin-8.mp3',
+  'audio/adults/travel/checkin-9-agent.mp3', 'audio/adults/travel/gate-1.mp3', 'audio/adults/travel/gate-2-sofia.mp3', 'audio/adults/travel/gate-3.mp3',
+  'audio/adults/travel/gate-4-sofia.mp3', 'audio/adults/travel/gate-5.mp3', 'audio/adults/travel/gate-6-sofia.mp3', 'audio/adults/travel/gate-7.mp3',
+  'audio/adults/travel/gate-8-sofia.mp3', 'audio/adults/travel/gate-9.mp3', 'audio/adults/travel/gate-10-sofia.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
