@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.9';
+const VERSION = 'eo-v9.10';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -113,6 +113,14 @@ const FILES = [
   'audio/adults/directions/excuse-6-local.mp3', 'audio/adults/directions/excuse-7.mp3', 'audio/adults/directions/pharmacy-1-lucy.mp3', 'audio/adults/directions/pharmacy-2.mp3',
   'audio/adults/directions/pharmacy-3-lucy.mp3', 'audio/adults/directions/pharmacy-4.mp3', 'audio/adults/directions/pharmacy-5-lucy.mp3', 'audio/adults/directions/pharmacy-6.mp3',
   'audio/adults/directions/pharmacy-7-lucy.mp3', 'audio/adults/directions/pharmacy-8.mp3', 'audio/adults/directions/pharmacy-9-lucy.mp3', 'audio/adults/directions/pharmacy-10.mp3',
+  'audio/adults/health/i-have-a-headache.mp3', 'audio/adults/health/i-have-a-sore-throat.mp3', 'audio/adults/health/i-have-a-fever.mp3', 'audio/adults/health/i-have-a-cold.mp3',
+  'audio/adults/health/i-have-a-cough.mp3', 'audio/adults/health/i-have-a-stomachache.mp3', 'audio/adults/health/my-back-hurts.mp3', 'audio/adults/health/i-feel-dizzy.mp3',
+  'audio/adults/health/q-whats-the-matter.mp3', 'audio/adults/health/q-fever-blank-stay-home.mp3', 'audio/adults/health/q-my-back-blank.mp3', 'audio/adults/health/q-emergency-number.mp3',
+  'audio/adults/health/q-pick-up-prescription.mp3', 'audio/adults/health/q-sore-blank.mp3', 'audio/adults/health/office-1-doctor.mp3', 'audio/adults/health/office-2.mp3',
+  'audio/adults/health/office-3-doctor.mp3', 'audio/adults/health/office-4.mp3', 'audio/adults/health/office-5-doctor.mp3', 'audio/adults/health/office-6.mp3',
+  'audio/adults/health/office-7-doctor.mp3', 'audio/adults/health/pharmacy-1-megan.mp3', 'audio/adults/health/pharmacy-2.mp3', 'audio/adults/health/pharmacy-3-megan.mp3',
+  'audio/adults/health/pharmacy-4.mp3', 'audio/adults/health/pharmacy-5-megan.mp3', 'audio/adults/health/pharmacy-6.mp3', 'audio/adults/health/pharmacy-7-megan.mp3',
+  'audio/adults/health/pharmacy-8.mp3', 'audio/adults/health/pharmacy-9-megan.mp3', 'audio/adults/health/pharmacy-10.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

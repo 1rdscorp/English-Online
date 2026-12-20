@@ -787,6 +787,21 @@ EO.adultLessons = [
         ]
       },
       {
+        type: 'dialogue', title: 'At the Pharmacy',
+        lines: [
+          { who: 'Megan', text: 'Hi there. How can I help you?' },
+          { who: 'Chris', text: 'Hi. I’m here to pick up a prescription for Chris Wilson.' },
+          { who: 'Megan', text: 'Sure. Can I see your insurance card, please?' },
+          { who: 'Chris', text: 'Here you go.' },
+          { who: 'Megan', text: 'Thanks. Here’s your medicine. Take one pill twice a day, with food.' },
+          { who: 'Chris', text: 'Twice a day, with food. Got it.' },
+          { who: 'Megan', text: 'And you shouldn’t drink alcohol with it. How are you feeling?' },
+          { who: 'Chris', text: 'Not great. I have a bad cough and a headache.' },
+          { who: 'Megan', text: 'I’m sorry. You should get some rest and drink lots of water.' },
+          { who: 'Chris', text: 'I will. Thanks for your help!' }
+        ]
+      },
+      {
         type: 'tip', title: 'Advice: should / shouldn’t',
         html: '<i>You <b>should</b> see a doctor.</i> &nbsp; <i>You <b>shouldn’t</b> go to work.</i> &nbsp; <i>You <b>need to</b> take this medicine twice a day.</i><br>' +
               '🇺🇸 <b>Good to know:</b> In the U.S., medicine is sold at a <b>pharmacy</b> or <b>drugstore</b>. You often show your <b>insurance card</b> at the doctor’s office. ' +

@@ -476,6 +476,46 @@ window.EO = window.EO || {};
     ['You’re welcome. Have a nice day!', 'pharmacy-10'],
   ]);
 
+  /* Adults · Health: At the Doctor — ElevenLabs voice "Roger"
+     (the doctor and Megan in the dialogues: "Bella"). */
+  add('audio/adults/health/', [
+    // What’s the Matter?
+    ['I have a headache.', 'i-have-a-headache'],
+    ['I have a sore throat.', 'i-have-a-sore-throat'],
+    ['I have a fever.', 'i-have-a-fever'],
+    ['I have a cold.', 'i-have-a-cold'],
+    ['I have a cough.', 'i-have-a-cough'],
+    ['I have a stomachache.', 'i-have-a-stomachache'],
+    ['My back hurts.', 'my-back-hurts'],
+    ['I feel dizzy.', 'i-feel-dizzy'],
+    // practice questions
+    ['The doctor asks “What’s the matter?” — The best answer is…', 'q-whats-the-matter'],
+    ['You have a fever. You ___ stay home.', 'q-fever-blank-stay-home'],
+    ['My back ___.', 'q-my-back-blank'],
+    ['In the U.S., the emergency phone number is…', 'q-emergency-number'],
+    ['Where do you pick up a prescription?', 'q-pick-up-prescription'],
+    ['“I have a sore ___.” (It hurts when I swallow.)', 'q-sore-blank'],
+    // At the Doctor’s Office (the doctor: Bella, the patient: Roger)
+    ['Hi, I’m Dr. Lee. What seems to be the problem?', 'office-1-doctor'],
+    ['I have a sore throat and a fever.', 'office-2'],
+    ['How long have you felt this way?', 'office-3-doctor'],
+    ['Since Monday.', 'office-4'],
+    ['OK, it looks like strep throat. I’ll write you a prescription. You should rest and drink lots of fluids.', 'office-5-doctor'],
+    ['Thank you. Do I need to come back?', 'office-6'],
+    ['Only if you don’t feel better in a few days.', 'office-7-doctor'],
+    // At the Pharmacy (Megan: Bella, Chris: Roger)
+    ['Hi there. How can I help you?', 'pharmacy-1-megan'],
+    ['Hi. I’m here to pick up a prescription for Chris Wilson.', 'pharmacy-2'],
+    ['Sure. Can I see your insurance card, please?', 'pharmacy-3-megan'],
+    ['Here you go.', 'pharmacy-4'],
+    ['Thanks. Here’s your medicine. Take one pill twice a day, with food.', 'pharmacy-5-megan'],
+    ['Twice a day, with food. Got it.', 'pharmacy-6'],
+    ['And you shouldn’t drink alcohol with it. How are you feeling?', 'pharmacy-7-megan'],
+    ['Not great. I have a bad cough and a headache.', 'pharmacy-8'],
+    ['I’m sorry. You should get some rest and drink lots of water.', 'pharmacy-9-megan'],
+    ['I will. Thanks for your help!', 'pharmacy-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
