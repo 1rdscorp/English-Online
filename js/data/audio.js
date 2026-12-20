@@ -639,6 +639,47 @@ window.EO = window.EO || {};
     ['You’re welcome. Oh, look, here comes your bus!', 'bus-10-grace'],
   ]);
 
+  /* Adults · What Did You Do Last Weekend? (Past Simple) — ElevenLabs voice "Roger"
+     (Jessica and Natalie in the dialogues: "Bella"). */
+  add('audio/adults/past-simple/', [
+    // Common Past Verbs
+    ['I watched a movie.', 'i-watched-a-movie'],
+    ['We played basketball.', 'we-played-basketball'],
+    ['She went to the beach.', 'she-went-to-the-beach'],
+    ['He bought a new phone.', 'he-bought-a-new-phone'],
+    ['They ate pizza.', 'they-ate-pizza'],
+    ['I saw my friends.', 'i-saw-my-friends'],
+    ['We had a great time.', 'we-had-a-great-time'],
+    ['I got home late.', 'i-got-home-late'],
+    // practice questions, the word-order answer and the matching words
+    ['Yesterday I ___ to the store.', 'q-yesterday-blank-store'],
+    ['She didn’t ___ the email.', 'q-didnt-blank-email'],
+    ['___ you see the game last night?', 'q-blank-you-see-game'],
+    ['Write the past form of “get”.', 'q-past-form-of-get'],
+    ['What did you do on the weekend?', 'what-did-you-do-on-the-weekend'],
+    ['bought', 'bought'],
+    ['ate', 'ate'],
+    ['saw', 'saw'],
+    ['had', 'had'],
+    // Monday Morning at Work (Jessica: Bella, Kevin: Roger)
+    ['Hi, Kevin! How was your weekend?', 'monday-1-jessica'],
+    ['It was great, thanks. I went hiking with my brother.', 'monday-2'],
+    ['Nice! Where did you go?', 'monday-3-jessica'],
+    ['We drove to a state park. We saw a deer!', 'monday-4'],
+    ['Cool! I didn’t do much. I just stayed home and watched TV.', 'monday-5-jessica'],
+    // A Weekend in Chicago (Natalie: Bella, Marcus: Roger)
+    ['Hi, Marcus! You look tired. What did you do last weekend?', 'chicago-1-natalie'],
+    ['I visited my sister in Chicago. We had a really busy weekend.', 'chicago-2'],
+    ['Fun! What did you do there?', 'chicago-3-natalie'],
+    ['On Saturday, we walked by the lake and ate deep-dish pizza.', 'chicago-4'],
+    ['Yum! Did you go to any museums?', 'chicago-5-natalie'],
+    ['Yes, we did. We went to the art museum on Sunday morning.', 'chicago-6'],
+    ['Did you take a lot of pictures?', 'chicago-7-natalie'],
+    ['No, I didn’t. I forgot my phone at her apartment!', 'chicago-8'],
+    ['Oh no! When did you get back?', 'chicago-9-natalie'],
+    ['I got home at midnight last night. That’s why I’m so tired!', 'chicago-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

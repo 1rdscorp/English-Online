@@ -1050,6 +1050,21 @@ EO.adultLessons = [
           { who: 'Kevin',   text: 'We drove to a state park. We saw a deer!' },
           { who: 'Jessica', text: 'Cool! I didn’t do much. I just stayed home and watched TV.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'A Weekend in Chicago',
+        lines: [
+          { who: 'Natalie', text: 'Hi, Marcus! You look tired. What did you do last weekend?' },
+          { who: 'Marcus',  text: 'I visited my sister in Chicago. We had a really busy weekend.' },
+          { who: 'Natalie', text: 'Fun! What did you do there?' },
+          { who: 'Marcus',  text: 'On Saturday, we walked by the lake and ate deep-dish pizza.' },
+          { who: 'Natalie', text: 'Yum! Did you go to any museums?' },
+          { who: 'Marcus',  text: 'Yes, we did. We went to the art museum on Sunday morning.' },
+          { who: 'Natalie', text: 'Did you take a lot of pictures?' },
+          { who: 'Marcus',  text: 'No, I didn’t. I forgot my phone at her apartment!' },
+          { who: 'Natalie', text: 'Oh no! When did you get back?' },
+          { who: 'Marcus',  text: 'I got home at midnight last night. That’s why I’m so tired!' }
+        ]
       }
     ],
     exercises: [

@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.13';
+const VERSION = 'eo-v9.14';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -145,6 +145,14 @@ const FILES = [
   'audio/adults/transport/cab.mp3', 'audio/adults/transport/bus-1.mp3', 'audio/adults/transport/bus-2-grace.mp3', 'audio/adults/transport/bus-3.mp3',
   'audio/adults/transport/bus-4-grace.mp3', 'audio/adults/transport/bus-5.mp3', 'audio/adults/transport/bus-6-grace.mp3', 'audio/adults/transport/bus-7.mp3',
   'audio/adults/transport/bus-8-grace.mp3', 'audio/adults/transport/bus-9.mp3', 'audio/adults/transport/bus-10-grace.mp3',
+  'audio/adults/past-simple/i-watched-a-movie.mp3', 'audio/adults/past-simple/we-played-basketball.mp3', 'audio/adults/past-simple/she-went-to-the-beach.mp3', 'audio/adults/past-simple/he-bought-a-new-phone.mp3',
+  'audio/adults/past-simple/they-ate-pizza.mp3', 'audio/adults/past-simple/i-saw-my-friends.mp3', 'audio/adults/past-simple/we-had-a-great-time.mp3', 'audio/adults/past-simple/i-got-home-late.mp3',
+  'audio/adults/past-simple/q-yesterday-blank-store.mp3', 'audio/adults/past-simple/q-didnt-blank-email.mp3', 'audio/adults/past-simple/q-blank-you-see-game.mp3', 'audio/adults/past-simple/q-past-form-of-get.mp3',
+  'audio/adults/past-simple/what-did-you-do-on-the-weekend.mp3', 'audio/adults/past-simple/bought.mp3', 'audio/adults/past-simple/ate.mp3', 'audio/adults/past-simple/saw.mp3',
+  'audio/adults/past-simple/had.mp3', 'audio/adults/past-simple/monday-1-jessica.mp3', 'audio/adults/past-simple/monday-2.mp3', 'audio/adults/past-simple/monday-3-jessica.mp3',
+  'audio/adults/past-simple/monday-4.mp3', 'audio/adults/past-simple/monday-5-jessica.mp3', 'audio/adults/past-simple/chicago-1-natalie.mp3', 'audio/adults/past-simple/chicago-2.mp3',
+  'audio/adults/past-simple/chicago-3-natalie.mp3', 'audio/adults/past-simple/chicago-4.mp3', 'audio/adults/past-simple/chicago-5-natalie.mp3', 'audio/adults/past-simple/chicago-6.mp3',
+  'audio/adults/past-simple/chicago-7-natalie.mp3', 'audio/adults/past-simple/chicago-8.mp3', 'audio/adults/past-simple/chicago-9-natalie.mp3', 'audio/adults/past-simple/chicago-10.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
