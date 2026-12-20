@@ -188,6 +188,21 @@ EO.adultLessons = [
         html: 'In the U.S. the <b>month comes first</b>: <b>07/04/2026</b> = <b>July 4th, 2026</b>.<br>' +
               'Say it: <i>“July fourth, twenty twenty-six.”</i> Use ordinal numbers for days: first, second, third, fourth… twenty-first.<br>' +
               'Prepositions: <b>on</b> Monday / on May 5th, <b>in</b> May / in 2026, <b>at</b> 6 p.m.'
+      },
+      {
+        type: 'dialogue', title: 'Making Plans',
+        lines: [
+          { who: 'Anna', text: 'Hi, Tom! What time is it?' },
+          { who: 'Tom', text: 'It’s a quarter to nine.' },
+          { who: 'Anna', text: 'Great, I’m early. My class starts at 9:30.' },
+          { who: 'Tom', text: 'Hey, when is your birthday?' },
+          { who: 'Anna', text: 'It’s on June 10th. When is yours?' },
+          { who: 'Tom', text: 'It’s in October — October 3rd.' },
+          { who: 'Anna', text: 'Are you free on Saturday? I’m having a barbecue at noon.' },
+          { who: 'Tom', text: 'This Saturday, May 16th?' },
+          { who: 'Anna', text: 'Yes! It’s from noon to 4 p.m.' },
+          { who: 'Tom', text: 'Sounds great. See you on Saturday!' }
+        ]
       }
     ],
     exercises: [

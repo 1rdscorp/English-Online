@@ -88,7 +88,7 @@ window.EO = window.EO || {};
     ['Is this your camera?', 'is-this-your-camera'], // word-order answer
   ]);
 
-  /* Adults · Numbers, Time & Dates — ElevenLabs voice "Roger". Digits in the questions are
+  /* Adults · Numbers, Time & Dates — ElevenLabs voice "Roger" (Anna in the dialogue: "Bella"). Digits in the questions are
      recorded as words ("zero three, slash, zero five…") so the clip doesn't give the answer away. */
   add('audio/adults/time-dates/', [
     // Telling Time
@@ -105,6 +105,16 @@ window.EO = window.EO || {};
     ['My birthday is ___ June 10th.', 'q-birthday-blank'],
     ['The class starts ___ 9 a.m.', 'q-class-blank'],
     ['Write the ordinal number for 3 (as a word).', 'q-ordinal-three'],
+    // Making Plans (Anna: Bella, Tom: Roger). Tom's “It’s a quarter to nine.” reuses the card clip above.
+    ['Hi, Tom! What time is it?', 'dialogue-1-anna'],
+    ['Great, I’m early. My class starts at 9:30.', 'dialogue-3-anna'],
+    ['Hey, when is your birthday?', 'dialogue-4'],
+    ['It’s on June 10th. When is yours?', 'dialogue-5-anna'],
+    ['It’s in October — October 3rd.', 'dialogue-6'],
+    ['Are you free on Saturday? I’m having a barbecue at noon.', 'dialogue-7-anna'],
+    ['This Saturday, May 16th?', 'dialogue-8'],
+    ['Yes! It’s from noon to 4 p.m.', 'dialogue-9-anna'],
+    ['Sounds great. See you on Saturday!', 'dialogue-10'],
   ]);
 
   /* Adults · The Verb "To Be" — ElevenLabs voice "Roger" (Ms. Lee in the dialogue: "Bella"). */
