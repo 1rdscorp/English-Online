@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.16';
+const VERSION = 'eo-v9.17';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -169,6 +169,15 @@ const FILES = [
   'audio/adults/travel/checkin-9-agent.mp3', 'audio/adults/travel/gate-1.mp3', 'audio/adults/travel/gate-2-sofia.mp3', 'audio/adults/travel/gate-3.mp3',
   'audio/adults/travel/gate-4-sofia.mp3', 'audio/adults/travel/gate-5.mp3', 'audio/adults/travel/gate-6-sofia.mp3', 'audio/adults/travel/gate-7.mp3',
   'audio/adults/travel/gate-8-sofia.mp3', 'audio/adults/travel/gate-9.mp3', 'audio/adults/travel/gate-10-sofia.mp3',
+  'audio/adults/clothes-shopping/exchange.mp3', 'audio/adults/clothes-shopping/fit-1-chloe.mp3', 'audio/adults/clothes-shopping/fit-10.mp3', 'audio/adults/clothes-shopping/fit-2.mp3',
+  'audio/adults/clothes-shopping/fit-3-chloe.mp3', 'audio/adults/clothes-shopping/fit-4.mp3', 'audio/adults/clothes-shopping/fit-5-chloe.mp3', 'audio/adults/clothes-shopping/fit-6.mp3',
+  'audio/adults/clothes-shopping/fit-7-chloe.mp3', 'audio/adults/clothes-shopping/fit-8.mp3', 'audio/adults/clothes-shopping/fit-9-chloe.mp3', 'audio/adults/clothes-shopping/fitting-room.mp3',
+  'audio/adults/clothes-shopping/its-too-tight.mp3', 'audio/adults/clothes-shopping/pants.mp3', 'audio/adults/clothes-shopping/q-final-sale.mp3', 'audio/adults/clothes-shopping/q-jeans-too-blank.mp3',
+  'audio/adults/clothes-shopping/q-paper-you-paid.mp3', 'audio/adults/clothes-shopping/q-price-tag.mp3', 'audio/adults/clothes-shopping/q-wear-a-shirt.mp3', 'audio/adults/clothes-shopping/receipt.mp3',
+  'audio/adults/clothes-shopping/refund.mp3', 'audio/adults/clothes-shopping/register.mp3', 'audio/adults/clothes-shopping/return.mp3', 'audio/adults/clothes-shopping/service-1-clerk.mp3',
+  'audio/adults/clothes-shopping/service-2.mp3', 'audio/adults/clothes-shopping/service-3-clerk.mp3', 'audio/adults/clothes-shopping/service-4.mp3', 'audio/adults/clothes-shopping/service-5-clerk.mp3',
+  'audio/adults/clothes-shopping/service-6.mp3', 'audio/adults/clothes-shopping/service-7-clerk.mp3', 'audio/adults/clothes-shopping/store-credit.mp3', 'audio/adults/clothes-shopping/sweater.mp3',
+  'audio/adults/clothes-shopping/what-size-are-you.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

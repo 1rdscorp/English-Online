@@ -1264,6 +1264,21 @@ EO.adultLessons = [
           { who: 'Clerk',    text: 'Of course. Let me check if we have it in stock… Here you go!' },
           { who: 'Customer', text: 'Thanks so much!' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'In the Fitting Room',
+        lines: [
+          { who: 'Chloe', text: 'Hi! Are you finding everything OK?' },
+          { who: 'Tyler', text: 'Yes, thanks. I like these pants. Can I try them on?' },
+          { who: 'Chloe', text: 'Sure! The fitting room is in the back. What size are you?' },
+          { who: 'Tyler', text: 'I usually wear a 32.' },
+          { who: 'Chloe', text: 'OK. How do they fit?' },
+          { who: 'Tyler', text: 'They’re too loose. Do you have them in a 30?' },
+          { who: 'Chloe', text: 'Yes, here you go. And good news: they’re on sale today. 30% off!' },
+          { who: 'Tyler', text: 'Great! These fit perfectly. Can I return them if I change my mind?' },
+          { who: 'Chloe', text: 'Sure. You can return them within 30 days. Just keep your receipt.' },
+          { who: 'Tyler', text: 'Perfect. I’ll take them!' }
+        ]
       }
     ],
     exercises: [

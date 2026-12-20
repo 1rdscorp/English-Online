@@ -758,6 +758,50 @@ window.EO = window.EO || {};
     ['You’re welcome. Here’s your new boarding pass. Have a safe trip!', 'gate-10-sofia'],
   ]);
 
+  /* Adults · Clothes Shopping & Returns — ElevenLabs voice "Roger"
+     (the clerk and Chloe in the dialogues: "Bella"). “Can I try this on?”, “Do you have this in a medium?”,
+     “It’s on sale.” and “Thanks so much!” use the Roger clips from Money & Shopping and Directions.
+     Prices and sizes are recorded as words. */
+  add('audio/adults/clothes-shopping/', [
+    // In the Store
+    ['fitting room', 'fitting-room'],
+    ['What size are you?', 'what-size-are-you'],
+    ['It’s too tight.', 'its-too-tight'],
+    ['receipt', 'receipt'],
+    ['return', 'return'],
+    ['exchange', 'exchange'],
+    ['refund', 'refund'],
+    ['store credit', 'store-credit'],
+    // practice questions and the matching words
+    ['You want to wear a shirt in the store before you buy it. You ask…', 'q-wear-a-shirt'],
+    ['These jeans are too ___. I need a bigger size.', 'q-jeans-too-blank'],
+    ['The paper that shows what you paid is the…', 'q-paper-you-paid'],
+    ['The price tag says $20, but you pay $21.60. Why?', 'q-price-tag'],
+    ['“Final sale” means…', 'q-final-sale'],
+    ['sweater', 'sweater'],
+    ['pants', 'pants'],
+    ['register', 'register'],
+    // At Customer Service (Clerk: Bella, Customer: Roger)
+    ['Hi, how can I help you?', 'service-1-clerk'],
+    ['I’d like to return this sweater. It’s too small.', 'service-2'],
+    ['Sure. Do you have the receipt?', 'service-3-clerk'],
+    ['Yes, here it is.', 'service-4'],
+    ['Would you like a refund or an exchange?', 'service-5-clerk'],
+    ['Can I exchange it for a large?', 'service-6'],
+    ['Of course. Let me check if we have it in stock… Here you go!', 'service-7-clerk'],
+    // In the Fitting Room (Chloe: Bella, Tyler: Roger)
+    ['Hi! Are you finding everything OK?', 'fit-1-chloe'],
+    ['Yes, thanks. I like these pants. Can I try them on?', 'fit-2'],
+    ['Sure! The fitting room is in the back. What size are you?', 'fit-3-chloe'],
+    ['I usually wear a 32.', 'fit-4'],
+    ['OK. How do they fit?', 'fit-5-chloe'],
+    ['They’re too loose. Do you have them in a 30?', 'fit-6'],
+    ['Yes, here you go. And good news: they’re on sale today. 30% off!', 'fit-7-chloe'],
+    ['Great! These fit perfectly. Can I return them if I change my mind?', 'fit-8'],
+    ['Sure. You can return them within 30 days. Just keep your receipt.', 'fit-9-chloe'],
+    ['Perfect. I’ll take them!', 'fit-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
