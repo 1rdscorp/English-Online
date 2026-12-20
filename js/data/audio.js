@@ -802,6 +802,44 @@ window.EO = window.EO || {};
     ['Perfect. I’ll take them!', 'fit-10'],
   ]);
 
+  /* Adults · What Were You Doing? (Past Continuous) — ElevenLabs voice "Roger"
+     (Ashley and Paige in the dialogues: "Bella"). “Which sentence is correct?” uses the earlier
+     Roger clip. Times are recorded as words. */
+  add('audio/adults/past-continuous/', [
+    // Example Sentences
+    ['I was having breakfast when you called.', 'having-breakfast'],
+    ['It was raining all morning.', 'raining-all-morning'],
+    ['We were watching TV at 9 p.m.', 'watching-tv-at-9'],
+    ['What were you doing last night?', 'what-were-you-doing-last-night'],
+    ['She wasn’t listening.', 'she-wasnt-listening'],
+    ['While I was driving, I saw an accident.', 'while-i-was-driving'],
+    ['The power went out while we were cooking.', 'power-went-out'],
+    // practice questions and the word-order answer
+    ['I ___ dinner when you called.', 'q-blank-dinner'],
+    ['They ___ TV at 10 p.m. last night.', 'q-they-blank-tv'],
+    ['While I was jogging, I ___ my neighbor.', 'q-jogging-blank'],
+    ['___ you sleeping when I called?', 'q-blank-you-sleeping'],
+    ['Make it negative: “She was listening.” → She ___ listening.', 'q-make-it-negative'],
+    ['What were you doing at 8 p.m.?', 'what-were-you-doing-at-8'],
+    // Where Were You? (Ashley: Bella, Mike: Roger)
+    ['Hey, I called you at eight last night. What were you doing?', 'where-1-ashley'],
+    ['Sorry! I was helping my son with his homework.', 'where-2'],
+    ['No worries. Were you watching the game after that?', 'where-3-ashley'],
+    ['Yeah, I was. But I fell asleep while I was watching it!', 'where-4'],
+    ['Ha! You missed a great ending.', 'where-5-ashley'],
+    // The Storm (Paige: Bella, Owen: Roger)
+    ['Did you hear the storm last night?', 'storm-1-paige'],
+    ['Yes! I was cooking dinner when the power went out.', 'storm-2'],
+    ['Oh no! What did you do?', 'storm-3-paige'],
+    ['I lit some candles. My kids were doing their homework, so they were happy to stop!', 'storm-4'],
+    ['Ha! We were watching a movie when the lights went off.', 'storm-5-paige'],
+    ['Did you see the end of it?', 'storm-6'],
+    ['No. And my husband was taking a shower at the time!', 'storm-7-paige'],
+    ['Oh no! Was the water cold?', 'storm-8'],
+    ['Very cold. He wasn’t happy.', 'storm-9-paige'],
+    ['Well, at least it was a good story for today!', 'storm-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

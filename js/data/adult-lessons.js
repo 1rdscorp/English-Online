@@ -1330,6 +1330,21 @@ EO.adultLessons = [
           { who: 'Mike',   text: 'Yeah, I was. But I fell asleep while I was watching it!' },
           { who: 'Ashley', text: 'Ha! You missed a great ending.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'The Storm',
+        lines: [
+          { who: 'Paige', text: 'Did you hear the storm last night?' },
+          { who: 'Owen',  text: 'Yes! I was cooking dinner when the power went out.' },
+          { who: 'Paige', text: 'Oh no! What did you do?' },
+          { who: 'Owen',  text: 'I lit some candles. My kids were doing their homework, so they were happy to stop!' },
+          { who: 'Paige', text: 'Ha! We were watching a movie when the lights went off.' },
+          { who: 'Owen',  text: 'Did you see the end of it?' },
+          { who: 'Paige', text: 'No. And my husband was taking a shower at the time!' },
+          { who: 'Owen',  text: 'Oh no! Was the water cold?' },
+          { who: 'Paige', text: 'Very cold. He wasn’t happy.' },
+          { who: 'Owen',  text: 'Well, at least it was a good story for today!' }
+        ]
       }
     ],
     exercises: [
