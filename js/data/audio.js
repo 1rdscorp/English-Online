@@ -956,6 +956,40 @@ window.EO = window.EO || {};
     ['No, I haven’t. Let’s go!', 'catch-10'],
   ]);
 
+  // Adults · Talking About the Future — ElevenLabs voice "Roger" (Kate and Olivia in the dialogues: "Bella")
+  add('audio/adults/future/', [
+    ['I think it will rain tomorrow.', 'think-rain'],
+    ['I’ll get the door!', 'ill-get-the-door'],
+    ['I’ll help you with that.', 'ill-help-you'],
+    ['We’re going to buy a house.', 'going-to-buy-house'],
+    ['Look at those clouds! It’s going to rain.', 'look-clouds'],
+    ['I’m meeting Sarah at 6.', 'meeting-sarah'],
+    ['The train leaves at 8:15.', 'train-leaves'],
+    ['I’m gonna grab a coffee.', 'gonna-grab-coffee'],
+    ['The phone is ringing! — Don’t worry, I ___ answer it.', 'q-phone-ringing'],
+    ['We ___ visit my parents next month. We already bought the tickets.', 'q-visit-parents'],
+    ['Look at that car! It ___ hit the fence!', 'q-car-fence'],
+    ['My flight ___ at 7:30 tomorrow morning.', 'q-flight'],
+    ['Which question is more common in American English?', 'q-more-common'],
+    ['Where can you use “gonna”?', 'q-gonna'],
+    ['I think it will snow tomorrow.', 'think-snow'],
+    ['What are you doing this weekend?', 'weekend-1-kate'],
+    ['I’m going to paint my apartment.', 'weekend-2'],
+    ['All by yourself? I’ll help you!', 'weekend-3-kate'],
+    ['Really? Thanks! I’m picking up the paint on Saturday morning.', 'weekend-4'],
+    ['Great. I’ll bring some pizza. It’s going to be fun.', 'weekend-5-kate'],
+    ['So, what are you going to do on your vacation?', 'vacation-1-olivia'],
+    ['I’m going to visit my brother in Seattle. I’m flying out on Friday.', 'vacation-2'],
+    ['Nice! What time does your flight leave?', 'vacation-3-olivia'],
+    ['It leaves really early, so I’m gonna need a lot of coffee!', 'vacation-4'],
+    ['Ha! Do you want me to drive you to the airport?', 'vacation-5-olivia'],
+    ['Really? That would be great. I’ll buy you lunch when I get back.', 'vacation-6'],
+    ['Deal. Do you think it will rain there?', 'vacation-7-olivia'],
+    ['Probably. It’s Seattle! I’ll pack an umbrella.', 'vacation-8'],
+    ['Good idea. Are you going to see the Space Needle?', 'vacation-9-olivia'],
+    ['Definitely. My brother’s going to show me around the city.', 'vacation-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

@@ -1607,6 +1607,21 @@ EO.adultLessons = [
           { who: 'Ben',  text: 'Really? Thanks! I’m picking up the paint on Saturday morning.' },
           { who: 'Kate', text: 'Great. I’ll bring some pizza. It’s going to be fun.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Vacation Plans',
+        lines: [
+          { who: 'Olivia', text: 'So, what are you going to do on your vacation?' },
+          { who: 'Mason', text: 'I’m going to visit my brother in Seattle. I’m flying out on Friday.' },
+          { who: 'Olivia', text: 'Nice! What time does your flight leave?' },
+          { who: 'Mason', text: 'It leaves really early, so I’m gonna need a lot of coffee!' },
+          { who: 'Olivia', text: 'Ha! Do you want me to drive you to the airport?' },
+          { who: 'Mason', text: 'Really? That would be great. I’ll buy you lunch when I get back.' },
+          { who: 'Olivia', text: 'Deal. Do you think it will rain there?' },
+          { who: 'Mason', text: 'Probably. It’s Seattle! I’ll pack an umbrella.' },
+          { who: 'Olivia', text: 'Good idea. Are you going to see the Space Needle?' },
+          { who: 'Mason', text: 'Definitely. My brother’s going to show me around the city.' }
+        ]
       }
     ],
     exercises: [

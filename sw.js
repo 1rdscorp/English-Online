@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.21';
+const VERSION = 'eo-v9.22';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -209,6 +209,14 @@ const FILES = [
   'audio/adults/present-perfect/q-three-years.mp3', 'audio/adults/present-perfect/seen.mp3', 'audio/adults/present-perfect/shes-worked-here-since.mp3', 'audio/adults/present-perfect/travel-1-lisa.mp3',
   'audio/adults/present-perfect/travel-2.mp3', 'audio/adults/present-perfect/travel-3-lisa.mp3', 'audio/adults/present-perfect/travel-4.mp3', 'audio/adults/present-perfect/travel-5-lisa.mp3',
   'audio/adults/present-perfect/travel-6.mp3', 'audio/adults/present-perfect/weve-already-eaten.mp3', 'audio/adults/present-perfect/written.mp3',
+  'audio/adults/future/going-to-buy-house.mp3', 'audio/adults/future/gonna-grab-coffee.mp3', 'audio/adults/future/ill-get-the-door.mp3', 'audio/adults/future/ill-help-you.mp3',
+  'audio/adults/future/look-clouds.mp3', 'audio/adults/future/meeting-sarah.mp3', 'audio/adults/future/q-car-fence.mp3', 'audio/adults/future/q-flight.mp3',
+  'audio/adults/future/q-gonna.mp3', 'audio/adults/future/q-more-common.mp3', 'audio/adults/future/q-phone-ringing.mp3', 'audio/adults/future/q-visit-parents.mp3',
+  'audio/adults/future/think-rain.mp3', 'audio/adults/future/think-snow.mp3', 'audio/adults/future/train-leaves.mp3', 'audio/adults/future/vacation-1-olivia.mp3',
+  'audio/adults/future/vacation-10.mp3', 'audio/adults/future/vacation-2.mp3', 'audio/adults/future/vacation-3-olivia.mp3', 'audio/adults/future/vacation-4.mp3',
+  'audio/adults/future/vacation-5-olivia.mp3', 'audio/adults/future/vacation-6.mp3', 'audio/adults/future/vacation-7-olivia.mp3', 'audio/adults/future/vacation-8.mp3',
+  'audio/adults/future/vacation-9-olivia.mp3', 'audio/adults/future/weekend-1-kate.mp3', 'audio/adults/future/weekend-2.mp3', 'audio/adults/future/weekend-3-kate.mp3',
+  'audio/adults/future/weekend-4.mp3', 'audio/adults/future/weekend-5-kate.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
