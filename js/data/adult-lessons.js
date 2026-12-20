@@ -611,6 +611,21 @@ EO.adultLessons = [
           <tr><td>❓</td><td><b>Do</b> you work?</td><td><b>Does</b> she work?</td></tr>
         </table>
         Frequency words go <b>before</b> the main verb: <i>I <b>always</b> drink coffee. He <b>never</b> eats breakfast.</i>`
+      },
+      {
+        type: 'dialogue', title: 'A Typical Day',
+        lines: [
+          { who: 'Sarah', text: 'What time do you usually get up?' },
+          { who: 'Jake', text: 'I get up at 6:30 on weekdays. How about you?' },
+          { who: 'Sarah', text: 'Wow, that’s early! I usually wake up at 8.' },
+          { who: 'Jake', text: 'Do you eat breakfast?' },
+          { who: 'Sarah', text: 'No, I don’t. I just have a cup of coffee.' },
+          { who: 'Jake', text: 'Really? I always eat a big breakfast. How do you get to work?' },
+          { who: 'Sarah', text: 'I take the bus. It takes about 20 minutes.' },
+          { who: 'Jake', text: 'I drive. My commute is almost an hour!' },
+          { who: 'Sarah', text: 'That’s long! What do you do in the evening?' },
+          { who: 'Jake', text: 'I usually cook dinner and watch TV. I go to bed at 10.' }
+        ]
       }
     ],
     exercises: [

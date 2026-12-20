@@ -367,6 +367,36 @@ window.EO = window.EO || {};
     ['Thanks! Keep the change.', 'dinner-10'],
   ]);
 
+  /* Adults · Daily Routines — ElevenLabs voice "Roger" (Sarah in the dialogue: "Bella").
+     Times are recorded as words (“six thirty”, “ten”). */
+  add('audio/adults/daily-routine/', [
+    // Routine Verbs
+    ['wake up', 'wake-up'],
+    ['take a shower', 'take-a-shower'],
+    ['eat breakfast', 'eat-breakfast'],
+    ['commute', 'commute'],
+    ['work', 'work'],
+    ['cook dinner', 'cook-dinner'],
+    ['go to bed', 'go-to-bed'],
+    // practice questions and the word-order answer
+    ['She ___ up at 6 a.m.', 'q-she-blank-up'],
+    ['They ___ like coffee.', 'q-they-blank-like-coffee'],
+    ['___ he work on Saturdays?', 'q-blank-he-work'],
+    ['Write the he/she form of “go”: She ___ to bed at 10.', 'q-he-she-form-go'],
+    ['I always drink coffee in the morning', 'i-always-drink-coffee'],
+    // A Typical Day (Sarah: Bella, Jake: Roger)
+    ['What time do you usually get up?', 'day-1-sarah'],
+    ['I get up at 6:30 on weekdays. How about you?', 'day-2'],
+    ['Wow, that’s early! I usually wake up at 8.', 'day-3-sarah'],
+    ['Do you eat breakfast?', 'day-4'],
+    ['No, I don’t. I just have a cup of coffee.', 'day-5-sarah'],
+    ['Really? I always eat a big breakfast. How do you get to work?', 'day-6'],
+    ['I take the bus. It takes about 20 minutes.', 'day-7-sarah'],
+    ['I drive. My commute is almost an hour!', 'day-8'],
+    ['That’s long! What do you do in the evening?', 'day-9-sarah'],
+    ['I usually cook dinner and watch TV. I go to bed at 10.', 'day-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

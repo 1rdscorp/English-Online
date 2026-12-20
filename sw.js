@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.6';
+const VERSION = 'eo-v9.7';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -92,6 +92,12 @@ const FILES = [
   'audio/adults/restaurant/coffee-7-barista.mp3', 'audio/adults/restaurant/dinner-1-server.mp3', 'audio/adults/restaurant/dinner-2.mp3', 'audio/adults/restaurant/dinner-3-server.mp3',
   'audio/adults/restaurant/dinner-4.mp3', 'audio/adults/restaurant/dinner-5-server.mp3', 'audio/adults/restaurant/dinner-6.mp3', 'audio/adults/restaurant/dinner-7-server.mp3',
   'audio/adults/restaurant/dinner-8.mp3', 'audio/adults/restaurant/dinner-9-server.mp3', 'audio/adults/restaurant/dinner-10.mp3',
+  'audio/adults/daily-routine/wake-up.mp3', 'audio/adults/daily-routine/take-a-shower.mp3', 'audio/adults/daily-routine/eat-breakfast.mp3', 'audio/adults/daily-routine/commute.mp3',
+  'audio/adults/daily-routine/work.mp3', 'audio/adults/daily-routine/cook-dinner.mp3', 'audio/adults/daily-routine/go-to-bed.mp3', 'audio/adults/daily-routine/q-she-blank-up.mp3',
+  'audio/adults/daily-routine/q-they-blank-like-coffee.mp3', 'audio/adults/daily-routine/q-blank-he-work.mp3', 'audio/adults/daily-routine/q-he-she-form-go.mp3', 'audio/adults/daily-routine/i-always-drink-coffee.mp3',
+  'audio/adults/daily-routine/day-1-sarah.mp3', 'audio/adults/daily-routine/day-2.mp3', 'audio/adults/daily-routine/day-3-sarah.mp3', 'audio/adults/daily-routine/day-4.mp3',
+  'audio/adults/daily-routine/day-5-sarah.mp3', 'audio/adults/daily-routine/day-6.mp3', 'audio/adults/daily-routine/day-7-sarah.mp3', 'audio/adults/daily-routine/day-8.mp3',
+  'audio/adults/daily-routine/day-9-sarah.mp3', 'audio/adults/daily-routine/day-10.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
