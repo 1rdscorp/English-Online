@@ -300,6 +300,37 @@ window.EO = window.EO || {};
     ['Thank you for your time!', 'interview-10'],
   ]);
 
+  /* Adults · Comparing Things — ElevenLabs voice "Roger" (Rachel in the dialogue: "Bella").
+     “Choose the correct sentence.” already plays Roger's clip from What's Your Name?. */
+  add('audio/adults/comparing/', [
+    // Examples
+    ['Texas is bigger than California.', 'texas-bigger'],
+    ['Alaska is the biggest state.', 'alaska-biggest'],
+    ['The train is cheaper than a plane.', 'train-cheaper'],
+    ['This phone is more expensive.', 'phone-more-expensive'],
+    ['It’s the most beautiful park.', 'most-beautiful-park'],
+    ['This pizza is better.', 'pizza-better'],
+    ['The traffic is worse today.', 'traffic-worse'],
+    ['My car is as fast as yours.', 'as-fast-as'],
+    // practice questions
+    ['New York is ___ than Boston.', 'q-new-york-blank'],
+    ['This is ___ restaurant in town.', 'q-blank-restaurant'],
+    ['Flying is ___ than driving.', 'q-flying-blank'],
+    ['My test was easy, but your test was ___.', 'q-test-easy-blank'],
+    ['Write the comparative of “bad”.', 'q-comparative-bad'],
+    // Which Apartment? (Rachel: Bella, Mike: Roger)
+    ['So, which apartment do you like better?', 'apartment-1-rachel'],
+    ['I like the one on Oak Street. It’s bigger than the other one.', 'apartment-2'],
+    ['Yes, but it’s more expensive. The Pine Street apartment is cheaper.', 'apartment-3-rachel'],
+    ['That’s true. But the Oak Street kitchen is the nicest kitchen we saw.', 'apartment-4'],
+    ['I agree. The kitchen is great. But Pine Street is closer to my office.', 'apartment-5-rachel'],
+    ['How far is it?', 'apartment-6'],
+    ['It’s only ten minutes. Oak Street is twenty-five minutes away.', 'apartment-7-rachel'],
+    ['Hmm. The traffic is worse in the morning, too.', 'apartment-8'],
+    ['So, I think Pine Street is the best choice for us.', 'apartment-9-rachel'],
+    ['OK, you’re right. Cheaper and closer is better!', 'apartment-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

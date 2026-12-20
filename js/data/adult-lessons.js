@@ -500,6 +500,21 @@ EO.adultLessons = [
       {
         type: 'tip', title: 'Giving Opinions',
         html: '<i>“I think the blue one is better.”</i> — <i>“I agree.”</i> / <i>“Really? I don’t think so. I like the red one.”</i>'
+      },
+      {
+        type: 'dialogue', title: 'Which Apartment?',
+        lines: [
+          { who: 'Rachel', text: 'So, which apartment do you like better?' },
+          { who: 'Mike', text: 'I like the one on Oak Street. It’s bigger than the other one.' },
+          { who: 'Rachel', text: 'Yes, but it’s more expensive. The Pine Street apartment is cheaper.' },
+          { who: 'Mike', text: 'That’s true. But the Oak Street kitchen is the nicest kitchen we saw.' },
+          { who: 'Rachel', text: 'I agree. The kitchen is great. But Pine Street is closer to my office.' },
+          { who: 'Mike', text: 'How far is it?' },
+          { who: 'Rachel', text: 'It’s only ten minutes. Oak Street is twenty-five minutes away.' },
+          { who: 'Mike', text: 'Hmm. The traffic is worse in the morning, too.' },
+          { who: 'Rachel', text: 'So, I think Pine Street is the best choice for us.' },
+          { who: 'Mike', text: 'OK, you’re right. Cheaper and closer is better!' }
+        ]
       }
     ],
     exercises: [

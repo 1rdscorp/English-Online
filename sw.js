@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.4';
+const VERSION = 'eo-v9.5';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -79,6 +79,12 @@ const FILES = [
   'audio/adults/jobs/talk-5.mp3', 'audio/adults/jobs/interview-1-carter.mp3', 'audio/adults/jobs/interview-2.mp3', 'audio/adults/jobs/interview-3-carter.mp3',
   'audio/adults/jobs/interview-4.mp3', 'audio/adults/jobs/interview-5-carter.mp3', 'audio/adults/jobs/interview-6.mp3', 'audio/adults/jobs/interview-7-carter.mp3',
   'audio/adults/jobs/interview-8.mp3', 'audio/adults/jobs/interview-9-carter.mp3', 'audio/adults/jobs/interview-10.mp3',
+  'audio/adults/comparing/texas-bigger.mp3', 'audio/adults/comparing/alaska-biggest.mp3', 'audio/adults/comparing/train-cheaper.mp3', 'audio/adults/comparing/phone-more-expensive.mp3',
+  'audio/adults/comparing/most-beautiful-park.mp3', 'audio/adults/comparing/pizza-better.mp3', 'audio/adults/comparing/traffic-worse.mp3', 'audio/adults/comparing/as-fast-as.mp3',
+  'audio/adults/comparing/q-new-york-blank.mp3', 'audio/adults/comparing/q-blank-restaurant.mp3', 'audio/adults/comparing/q-flying-blank.mp3', 'audio/adults/comparing/q-test-easy-blank.mp3',
+  'audio/adults/comparing/q-comparative-bad.mp3', 'audio/adults/comparing/apartment-1-rachel.mp3', 'audio/adults/comparing/apartment-2.mp3', 'audio/adults/comparing/apartment-3-rachel.mp3',
+  'audio/adults/comparing/apartment-4.mp3', 'audio/adults/comparing/apartment-5-rachel.mp3', 'audio/adults/comparing/apartment-6.mp3', 'audio/adults/comparing/apartment-7-rachel.mp3',
+  'audio/adults/comparing/apartment-8.mp3', 'audio/adults/comparing/apartment-9-rachel.mp3', 'audio/adults/comparing/apartment-10.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
