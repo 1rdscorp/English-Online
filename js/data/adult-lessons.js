@@ -1468,6 +1468,21 @@ EO.adultLessons = [
           { who: 'Sam',  text: 'If I were you, I’d make an appointment today. And maybe you shouldn’t look at your screen so much.' },
           { who: 'Nina', text: 'You’re right. I’d better call the clinic now.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Should I Take the Job?',
+        lines: [
+          { who: 'Derek',  text: 'Can I ask you something? I got a job offer in Portland.' },
+          { who: 'Hailey', text: 'Congratulations! Are you going to take it?' },
+          { who: 'Derek',  text: 'I don’t know. The pay is better, but I’d have to move.' },
+          { who: 'Hailey', text: 'Why don’t you make a list of the pros and cons?' },
+          { who: 'Derek',  text: 'Good idea. What would you do?' },
+          { who: 'Hailey', text: 'If I were you, I’d visit the city first.' },
+          { who: 'Derek',  text: 'That makes sense. But they want an answer by Friday.' },
+          { who: 'Hailey', text: 'Then you’d better book a flight soon!' },
+          { who: 'Derek',  text: 'You’re right. I should call them today and ask a few questions, too.' },
+          { who: 'Hailey', text: 'Exactly. You ought to get all the facts before you decide.' }
+        ]
       }
     ],
     exercises: [

@@ -880,6 +880,43 @@ window.EO = window.EO || {};
     ['So am I. Let’s find the snacks!', 'party-10'],
   ]);
 
+  /* Adults · Giving Advice (should, had better) — ElevenLabs voice "Roger"
+     (Nina and Hailey in the dialogues: "Bella"). */
+  add('audio/adults/advice/', [
+    // Advice Phrases
+    ['You should see a doctor.', 'you-should-see-a-doctor'],
+    ['You shouldn’t stay up so late.', 'you-shouldnt-stay-up'],
+    ['Should I take the job?', 'should-i-take-the-job'],
+    ['Why don’t you take a break?', 'why-dont-you-take-a-break'],
+    ['If I were you, I’d call her.', 'if-i-were-you'],
+    ['You’d better hurry, or you’ll miss the bus.', 'youd-better-hurry'],
+    ['You ought to save some money.', 'you-ought-to-save'],
+    ['Maybe you could ask your manager.', 'maybe-you-could-ask'],
+    // practice questions (the word-order answer uses the “Why don’t you take a break?” card)
+    ['You look tired. You ___ go to bed early.', 'q-look-tired'],
+    ['You ___ eat so much sugar. It’s bad for your teeth.', 'q-sugar'],
+    ['You’d better ___, or you’ll be late.', 'q-better-blank'],
+    ['Which is the strongest warning?', 'q-strongest-warning'],
+    ['A friend asks: “Should I buy this car?” Good advice:', 'q-buy-this-car'],
+    // A Friend Needs Advice (Nina: Bella, Sam: Roger)
+    ['I’ve had a headache for three days.', 'friend-1-nina'],
+    ['Oh no. You should see a doctor.', 'friend-2'],
+    ['I don’t have time. I’m so busy at work.', 'friend-3-nina'],
+    ['If I were you, I’d make an appointment today. And maybe you shouldn’t look at your screen so much.', 'friend-4'],
+    ['You’re right. I’d better call the clinic now.', 'friend-5-nina'],
+    // Should I Take the Job? (Hailey: Bella, Derek: Roger)
+    ['Can I ask you something? I got a job offer in Portland.', 'job-1'],
+    ['Congratulations! Are you going to take it?', 'job-2-hailey'],
+    ['I don’t know. The pay is better, but I’d have to move.', 'job-3'],
+    ['Why don’t you make a list of the pros and cons?', 'job-4-hailey'],
+    ['Good idea. What would you do?', 'job-5'],
+    ['If I were you, I’d visit the city first.', 'job-6-hailey'],
+    ['That makes sense. But they want an answer by Friday.', 'job-7'],
+    ['Then you’d better book a flight soon!', 'job-8-hailey'],
+    ['You’re right. I should call them today and ask a few questions, too.', 'job-9'],
+    ['Exactly. You ought to get all the facts before you decide.', 'job-10-hailey'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

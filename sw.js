@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.19';
+const VERSION = 'eo-v9.20';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -193,6 +193,13 @@ const FILES = [
   'audio/adults/agreeing/q-cant-swim.mp3', 'audio/adults/agreeing/q-concert.mp3', 'audio/adults/agreeing/q-have-a-dog.mp3', 'audio/adults/agreeing/q-love-coffee.mp3',
   'audio/adults/agreeing/q-mushrooms.mp3', 'audio/adults/agreeing/q-tired.mp3', 'audio/adults/agreeing/really-i-dont.mp3', 'audio/adults/agreeing/so-am-i.mp3',
   'audio/adults/agreeing/so-can-i.mp3', 'audio/adults/agreeing/so-did-i.mp3', 'audio/adults/agreeing/so-do-i.mp3',
+  'audio/adults/advice/friend-1-nina.mp3', 'audio/adults/advice/friend-2.mp3', 'audio/adults/advice/friend-3-nina.mp3', 'audio/adults/advice/friend-4.mp3',
+  'audio/adults/advice/friend-5-nina.mp3', 'audio/adults/advice/if-i-were-you.mp3', 'audio/adults/advice/job-1.mp3', 'audio/adults/advice/job-10-hailey.mp3',
+  'audio/adults/advice/job-2-hailey.mp3', 'audio/adults/advice/job-3.mp3', 'audio/adults/advice/job-4-hailey.mp3', 'audio/adults/advice/job-5.mp3',
+  'audio/adults/advice/job-6-hailey.mp3', 'audio/adults/advice/job-7.mp3', 'audio/adults/advice/job-8-hailey.mp3', 'audio/adults/advice/job-9.mp3',
+  'audio/adults/advice/maybe-you-could-ask.mp3', 'audio/adults/advice/q-better-blank.mp3', 'audio/adults/advice/q-buy-this-car.mp3', 'audio/adults/advice/q-look-tired.mp3',
+  'audio/adults/advice/q-strongest-warning.mp3', 'audio/adults/advice/q-sugar.mp3', 'audio/adults/advice/should-i-take-the-job.mp3', 'audio/adults/advice/why-dont-you-take-a-break.mp3',
+  'audio/adults/advice/you-ought-to-save.mp3', 'audio/adults/advice/you-should-see-a-doctor.mp3', 'audio/adults/advice/you-shouldnt-stay-up.mp3', 'audio/adults/advice/youd-better-hurry.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
