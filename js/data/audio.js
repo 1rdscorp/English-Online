@@ -397,6 +397,43 @@ window.EO = window.EO || {};
     ['I usually cook dinner and watch TV. I go to bed at 10.', 'day-10'],
   ]);
 
+  /* Adults · What Are You Doing Now? (Present Continuous) — ElevenLabs voice "Roger"
+     (Sarah and Kate in the dialogues: "Bella"). */
+  add('audio/adults/present-continuous/', [
+    // Right Now…
+    ['I’m cooking dinner.', 'im-cooking-dinner'],
+    ['She’s talking on the phone.', 'shes-talking-on-the-phone'],
+    ['They’re working in the yard.', 'theyre-working-in-the-yard'],
+    ['He’s driving to work.', 'hes-driving-to-work'],
+    ['We’re watching a movie.', 'were-watching-a-movie'],
+    ['It’s raining.', 'its-raining'],
+    ['The kids are swimming.', 'the-kids-are-swimming'],
+    // practice questions and the word-order answer
+    ['Be quiet! The baby ___.', 'q-baby-blank'],
+    ['I usually ___ the bus to work.', 'q-usually-blank-bus'],
+    ['Look! It ___.', 'q-look-it-blank'],
+    ['Which sentence is correct?', 'q-which-correct'],
+    ['Write the -ing form of “swim”.', 'q-ing-form-swim'],
+    ['What are you doing right now', 'what-are-you-doing-right-now'],
+    // On the Phone (Sarah: Bella, Mike: Roger)
+    ['Hey, Mike! What are you doing?', 'phone-1-sarah'],
+    ['I’m making lunch. What’s up?', 'phone-2'],
+    ['We’re going to the park. Do you want to come?', 'phone-3-sarah'],
+    ['Sure! Is it raining there?', 'phone-4'],
+    ['No, the sun is shining. See you in twenty minutes!', 'phone-5-sarah'],
+    // At the Airport (Kate: Bella, Ben: Roger)
+    ['Hi, Ben! Can you hear me?', 'airport-1-kate'],
+    ['Yes, but it’s really loud. Where are you?', 'airport-2'],
+    ['I’m at the airport. I’m waiting for my flight to Miami.', 'airport-3-kate'],
+    ['Nice! Are you traveling for work?', 'airport-4'],
+    ['No, I’m visiting my sister this week.', 'airport-5-kate'],
+    ['That’s great. Is your flight on time?', 'airport-6'],
+    ['No, it’s delayed. So I’m eating a sandwich and reading a book.', 'airport-7-kate'],
+    ['Ha! I’m sitting in traffic, so I understand.', 'airport-8'],
+    ['Oh no! Are you driving right now?', 'airport-9-kate'],
+    ['No, don’t worry. My wife is driving. Have a safe flight!', 'airport-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

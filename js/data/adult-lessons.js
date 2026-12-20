@@ -674,6 +674,21 @@ EO.adultLessons = [
           { who: 'Mike',  text: 'Sure! Is it raining there?' },
           { who: 'Sarah', text: 'No, the sun is shining. See you in twenty minutes!' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'At the Airport',
+        lines: [
+          { who: 'Kate', text: 'Hi, Ben! Can you hear me?' },
+          { who: 'Ben',  text: 'Yes, but it’s really loud. Where are you?' },
+          { who: 'Kate', text: 'I’m at the airport. I’m waiting for my flight to Miami.' },
+          { who: 'Ben',  text: 'Nice! Are you traveling for work?' },
+          { who: 'Kate', text: 'No, I’m visiting my sister this week.' },
+          { who: 'Ben',  text: 'That’s great. Is your flight on time?' },
+          { who: 'Kate', text: 'No, it’s delayed. So I’m eating a sandwich and reading a book.' },
+          { who: 'Ben',  text: 'Ha! I’m sitting in traffic, so I understand.' },
+          { who: 'Kate', text: 'Oh no! Are you driving right now?' },
+          { who: 'Ben',  text: 'No, don’t worry. My wife is driving. Have a safe flight!' }
+        ]
       }
     ],
     exercises: [

@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.7';
+const VERSION = 'eo-v9.8';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -98,6 +98,13 @@ const FILES = [
   'audio/adults/daily-routine/day-1-sarah.mp3', 'audio/adults/daily-routine/day-2.mp3', 'audio/adults/daily-routine/day-3-sarah.mp3', 'audio/adults/daily-routine/day-4.mp3',
   'audio/adults/daily-routine/day-5-sarah.mp3', 'audio/adults/daily-routine/day-6.mp3', 'audio/adults/daily-routine/day-7-sarah.mp3', 'audio/adults/daily-routine/day-8.mp3',
   'audio/adults/daily-routine/day-9-sarah.mp3', 'audio/adults/daily-routine/day-10.mp3',
+  'audio/adults/present-continuous/im-cooking-dinner.mp3', 'audio/adults/present-continuous/shes-talking-on-the-phone.mp3', 'audio/adults/present-continuous/theyre-working-in-the-yard.mp3', 'audio/adults/present-continuous/hes-driving-to-work.mp3',
+  'audio/adults/present-continuous/were-watching-a-movie.mp3', 'audio/adults/present-continuous/its-raining.mp3', 'audio/adults/present-continuous/the-kids-are-swimming.mp3', 'audio/adults/present-continuous/q-baby-blank.mp3',
+  'audio/adults/present-continuous/q-usually-blank-bus.mp3', 'audio/adults/present-continuous/q-look-it-blank.mp3', 'audio/adults/present-continuous/q-which-correct.mp3', 'audio/adults/present-continuous/q-ing-form-swim.mp3',
+  'audio/adults/present-continuous/what-are-you-doing-right-now.mp3', 'audio/adults/present-continuous/phone-1-sarah.mp3', 'audio/adults/present-continuous/phone-2.mp3', 'audio/adults/present-continuous/phone-3-sarah.mp3',
+  'audio/adults/present-continuous/phone-4.mp3', 'audio/adults/present-continuous/phone-5-sarah.mp3', 'audio/adults/present-continuous/airport-1-kate.mp3', 'audio/adults/present-continuous/airport-2.mp3',
+  'audio/adults/present-continuous/airport-3-kate.mp3', 'audio/adults/present-continuous/airport-4.mp3', 'audio/adults/present-continuous/airport-5-kate.mp3', 'audio/adults/present-continuous/airport-6.mp3',
+  'audio/adults/present-continuous/airport-7-kate.mp3', 'audio/adults/present-continuous/airport-8.mp3', 'audio/adults/present-continuous/airport-9-kate.mp3', 'audio/adults/present-continuous/airport-10.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
