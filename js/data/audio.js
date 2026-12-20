@@ -107,7 +107,7 @@ window.EO = window.EO || {};
     ['Write the ordinal number for 3 (as a word).', 'q-ordinal-three'],
   ]);
 
-  /* Adults · The Verb "To Be" — ElevenLabs voice "Roger". */
+  /* Adults · The Verb "To Be" — ElevenLabs voice "Roger" (Ms. Lee in the dialogue: "Bella"). */
   add('audio/adults/to-be/', [
     // Example Sentences
     ['I’m a student.', 'im-a-student'],
@@ -123,6 +123,15 @@ window.EO = window.EO || {};
     ['“Are you busy?” — Choose the correct short answer.', 'q-are-you-busy'],
     ['Is he your brother?', 'is-he-your-brother'], // word-order answer
     ['Write the contraction of “they are”.', 'q-contraction-they-are'],
+    // dialogue "First Day of Class": Ms. Lee's lines (*-sarah) are "Bella", Jake's are "Roger"
+    ['Hi! Are you a new student?', 'dialogue-1-sarah'],
+    ['Yes, I am. I’m Jake. I’m from Ohio.', 'dialogue-2'],
+    ['Nice to meet you, Jake. Is this your first class?', 'dialogue-3-sarah'],
+    ['No, it isn’t. It’s my second class today. Are you a student, too?', 'dialogue-4'],
+    ['No, I’m not. I’m the teacher! I’m Ms. Lee.', 'dialogue-5-sarah'],
+    ['Oh, sorry, Ms. Lee! Where is our classroom?', 'dialogue-6'],
+    ['It’s room 12. The other students are there now.', 'dialogue-7-sarah'],
+    ['Great. I’m ready!', 'dialogue-8'],
   ]);
 
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");

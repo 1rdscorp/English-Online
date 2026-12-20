@@ -137,6 +137,19 @@ EO.adultLessons = [
         html: '<i>Are you a teacher?</i> — <b>Yes, I am.</b> / <b>No, I’m not.</b><br>' +
               '<i>Is he American?</i> — <b>Yes, he is.</b> / <b>No, he isn’t.</b><br>' +
               'Note: we don’t contract in short “yes” answers: say <b>“Yes, I am.”</b> (not “Yes, I’m.”)'
+      },
+      {
+        type: 'dialogue', title: 'First Day of Class',
+        lines: [
+          { who: 'Ms. Lee', text: 'Hi! Are you a new student?' },
+          { who: 'Jake',    text: 'Yes, I am. I’m Jake. I’m from Ohio.' },
+          { who: 'Ms. Lee', text: 'Nice to meet you, Jake. Is this your first class?' },
+          { who: 'Jake',    text: 'No, it isn’t. It’s my second class today. Are you a student, too?' },
+          { who: 'Ms. Lee', text: 'No, I’m not. I’m the teacher! I’m Ms. Lee.' },
+          { who: 'Jake',    text: 'Oh, sorry, Ms. Lee! Where is our classroom?' },
+          { who: 'Ms. Lee', text: 'It’s room 12. The other students are there now.' },
+          { who: 'Jake',    text: 'Great. I’m ready!' }
+        ]
       }
     ],
     exercises: [

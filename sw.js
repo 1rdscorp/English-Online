@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v8.7';
+const VERSION = 'eo-v8.8';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -44,6 +44,8 @@ const FILES = [
   'audio/adults/to-be/im-a-student.mp3', 'audio/adults/to-be/shes-a-doctor.mp3', 'audio/adults/to-be/theyre-from-texas.mp3', 'audio/adults/to-be/its-cold-today.mp3',
   'audio/adults/to-be/im-not-tired.mp3', 'audio/adults/to-be/are-you-ready.mp3', 'audio/adults/to-be/q-she-blank.mp3', 'audio/adults/to-be/q-we-blank.mp3',
   'audio/adults/to-be/q-i-blank.mp3', 'audio/adults/to-be/q-are-you-busy.mp3', 'audio/adults/to-be/is-he-your-brother.mp3', 'audio/adults/to-be/q-contraction-they-are.mp3',
+  'audio/adults/to-be/dialogue-1-sarah.mp3', 'audio/adults/to-be/dialogue-2.mp3', 'audio/adults/to-be/dialogue-3-sarah.mp3', 'audio/adults/to-be/dialogue-4.mp3',
+  'audio/adults/to-be/dialogue-5-sarah.mp3', 'audio/adults/to-be/dialogue-6.mp3', 'audio/adults/to-be/dialogue-7-sarah.mp3', 'audio/adults/to-be/dialogue-8.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
