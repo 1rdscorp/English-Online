@@ -840,6 +840,46 @@ window.EO = window.EO || {};
     ['Well, at least it was a good story for today!', 'storm-10'],
   ]);
 
+  /* Adults · Me Too! (So do I / Neither can I) — ElevenLabs voice "Roger"
+     (Rachel and Jenna in the dialogues: "Bella"). */
+  add('audio/adults/agreeing/', [
+    // Agreeing Phrases
+    ['Me too.', 'me-too'],
+    ['Me neither.', 'me-neither'],
+    ['So do I.', 'so-do-i'],
+    ['Neither do I.', 'neither-do-i'],
+    ['So am I.', 'so-am-i'],
+    ['Neither can I.', 'neither-can-i'],
+    ['So did I.', 'so-did-i'],
+    ['Really? I don’t.', 'really-i-dont'],
+    // practice questions and the matching word
+    ['“I’m tired.” — “So ___ I.”', 'q-tired'],
+    ['“I can’t swim.” — “Neither ___ I.”', 'q-cant-swim'],
+    ['“I went to the concert.” — “So ___ I.”', 'q-concert'],
+    ['“I don’t like mushrooms.” You agree:', 'q-mushrooms'],
+    ['“I love coffee.” You disagree politely:', 'q-love-coffee'],
+    ['Agree: “I have a dog.” — “So ___ I.”', 'q-have-a-dog'],
+    ['So can I.', 'so-can-i'],
+    // Lunch with a New Coworker (Rachel: Bella, Tom: Roger)
+    ['I’m so hungry.', 'lunch-1-rachel'],
+    ['So am I! I didn’t have breakfast.', 'lunch-2'],
+    ['Neither did I. I was running late.', 'lunch-3-rachel'],
+    ['I love the tacos here.', 'lunch-4'],
+    ['Me too! But I don’t like the spicy salsa.', 'lunch-5-rachel'],
+    ['Really? I love it!', 'lunch-6'],
+    // At a Party (Jenna: Bella, Marco: Roger)
+    ['Hi! I’m Jenna. I don’t really know anyone here.', 'party-1-jenna'],
+    ['Neither do I! I’m Marco. I just moved here from Texas.', 'party-2'],
+    ['Really? So did I! I’m from Austin.', 'party-3-jenna'],
+    ['No way! I’m from Houston. I miss the food.', 'party-4'],
+    ['Me too. I can’t find good barbecue here.', 'party-5-jenna'],
+    ['Neither can I. But I love the parks in this city.', 'party-6'],
+    ['So do I. I go running every morning.', 'party-7-jenna'],
+    ['Really? I don’t. I’m not a morning person!', 'party-8'],
+    ['Ha! Well, I’m getting hungry.', 'party-9-jenna'],
+    ['So am I. Let’s find the snacks!', 'party-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

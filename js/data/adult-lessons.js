@@ -1401,6 +1401,21 @@ EO.adultLessons = [
           { who: 'Rachel', text: 'Me too! But I don’t like the spicy salsa.' },
           { who: 'Tom',    text: 'Really? I love it!' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'At a Party',
+        lines: [
+          { who: 'Jenna', text: 'Hi! I’m Jenna. I don’t really know anyone here.' },
+          { who: 'Marco', text: 'Neither do I! I’m Marco. I just moved here from Texas.' },
+          { who: 'Jenna', text: 'Really? So did I! I’m from Austin.' },
+          { who: 'Marco', text: 'No way! I’m from Houston. I miss the food.' },
+          { who: 'Jenna', text: 'Me too. I can’t find good barbecue here.' },
+          { who: 'Marco', text: 'Neither can I. But I love the parks in this city.' },
+          { who: 'Jenna', text: 'So do I. I go running every morning.' },
+          { who: 'Marco', text: 'Really? I don’t. I’m not a morning person!' },
+          { who: 'Jenna', text: 'Ha! Well, I’m getting hungry.' },
+          { who: 'Marco', text: 'So am I. Let’s find the snacks!' }
+        ]
       }
     ],
     exercises: [

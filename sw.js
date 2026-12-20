@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.18';
+const VERSION = 'eo-v9.19';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -185,6 +185,14 @@ const FILES = [
   'audio/adults/past-continuous/storm-7-paige.mp3', 'audio/adults/past-continuous/storm-8.mp3', 'audio/adults/past-continuous/storm-9-paige.mp3', 'audio/adults/past-continuous/watching-tv-at-9.mp3',
   'audio/adults/past-continuous/what-were-you-doing-at-8.mp3', 'audio/adults/past-continuous/what-were-you-doing-last-night.mp3', 'audio/adults/past-continuous/where-1-ashley.mp3', 'audio/adults/past-continuous/where-2.mp3',
   'audio/adults/past-continuous/where-3-ashley.mp3', 'audio/adults/past-continuous/where-4.mp3', 'audio/adults/past-continuous/where-5-ashley.mp3', 'audio/adults/past-continuous/while-i-was-driving.mp3',
+  'audio/adults/agreeing/lunch-1-rachel.mp3', 'audio/adults/agreeing/lunch-2.mp3', 'audio/adults/agreeing/lunch-3-rachel.mp3', 'audio/adults/agreeing/lunch-4.mp3',
+  'audio/adults/agreeing/lunch-5-rachel.mp3', 'audio/adults/agreeing/lunch-6.mp3', 'audio/adults/agreeing/me-neither.mp3', 'audio/adults/agreeing/me-too.mp3',
+  'audio/adults/agreeing/neither-can-i.mp3', 'audio/adults/agreeing/neither-do-i.mp3', 'audio/adults/agreeing/party-1-jenna.mp3', 'audio/adults/agreeing/party-10.mp3',
+  'audio/adults/agreeing/party-2.mp3', 'audio/adults/agreeing/party-3-jenna.mp3', 'audio/adults/agreeing/party-4.mp3', 'audio/adults/agreeing/party-5-jenna.mp3',
+  'audio/adults/agreeing/party-6.mp3', 'audio/adults/agreeing/party-7-jenna.mp3', 'audio/adults/agreeing/party-8.mp3', 'audio/adults/agreeing/party-9-jenna.mp3',
+  'audio/adults/agreeing/q-cant-swim.mp3', 'audio/adults/agreeing/q-concert.mp3', 'audio/adults/agreeing/q-have-a-dog.mp3', 'audio/adults/agreeing/q-love-coffee.mp3',
+  'audio/adults/agreeing/q-mushrooms.mp3', 'audio/adults/agreeing/q-tired.mp3', 'audio/adults/agreeing/really-i-dont.mp3', 'audio/adults/agreeing/so-am-i.mp3',
+  'audio/adults/agreeing/so-can-i.mp3', 'audio/adults/agreeing/so-did-i.mp3', 'audio/adults/agreeing/so-do-i.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
