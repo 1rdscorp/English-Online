@@ -526,7 +526,11 @@ a.star-pill:hover { background: #FFE9A8; }
   border: 2px solid #DDE6EF; background: #fff; box-shadow: 0 3px 0 rgba(0, 0, 0, .1);
 }
 .sb-game.kids .sb-key { background: #FFFBEA; }
-.sb-key:active { transform: translateY(2px); box-shadow: none; }
+.sb-key:active, .sb-key.hit { transform: translateY(2px); box-shadow: none; }
+.sb-key.hit { background: #FFE58F; }
+.sb-kbhint { margin-top: 10px; }
+.sb-kbhint kbd, .sb-start kbd { font: inherit; font-size: .85em; padding: 1px 6px; border: 1px solid #ccc; border-bottom-width: 2px; border-radius: 5px; background: #fff; }
+@media (hover: none) and (pointer: coarse) { .sb-kbhint, .sb-start .sb-kbline { display: none; } }
 .sb-key.wide { min-width: 110px; font-size: 1rem; }
 .sb-enter.ready { background: var(--brand); color: #fff; border-color: var(--brand); }
 .sb-next { margin-top: 10px; }

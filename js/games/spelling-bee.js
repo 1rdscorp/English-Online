@@ -123,6 +123,7 @@
             </select>
           </label>
           <button class="btn primary big sb-go">🐝 Start</button>
+          <p class="muted small sb-kbline">⌨️ Press <kbd>Enter</kbd> to start. You can type the letters on your keyboard.</p>
           <p class="muted small">Best score: <b>${EO.progress.best('spelling-bee')}</b>${EO.speech.supported ? '' : ' · 🔇 Your browser can’t speak, so you will see a picture or a clue instead.'}</p>
         </div>`;
       container.querySelector('.sb-list').addEventListener('change', e => { listKey = e.target.value; });
@@ -165,6 +166,7 @@
             ${rows.map(r => `<div class="sb-row">${r.split('').map(c => `<button class="sb-key" data-k="${c}">${c}</button>`).join('')}</div>`).join('')}
             <div class="sb-row"><button class="sb-key wide sb-back" data-k="back" aria-label="Delete">⌫</button><button class="sb-key wide sb-enter" data-k="enter">Check ✔</button></div>
           </div>
+          <p class="muted small center sb-kbhint">⌨️ Or use your keyboard: type the letters · <kbd>Backspace</kbd> delete · <kbd>Enter</kbd> check · <kbd>Space</kbd> hear again</p>
         </div>`;
       const $ = c => container.querySelector(c);
       $('.sb-hear').addEventListener('click', () => sayWord());
@@ -320,14 +322,44 @@
       if (EO.certs) EO.certs.announce(container.querySelector('.results'));
     }
 
+    /* letter from a key press; e.code works with any layout (Russian, Spanish…) and with IME keyboards */
+    function keyLetter(e) {
+      if (/^[a-zA-Z]$/.test(e.key)) return e.key.toLowerCase();
+      const m = /^Key([A-Z])$/.exec(e.code || '');
+      return m ? m[1].toLowerCase() : '';
+    }
+
+    function flashKey(k) {
+      const b = container.querySelector(`.sb-key[data-k="${k}"]`);
+      if (!b) return;
+      b.classList.add('hit');
+      setTimeout(() => b.classList.remove('hit'), 150);
+    }
+
     function onKey(e) {
-      if (locked || !container.querySelector('.sb-game')) return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
       const t = e.target;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA')) return;
-      if (e.key === 'Backspace') { e.preventDefault(); press('back'); }
-      else if (e.key === 'Enter') { e.preventDefault(); press('enter'); }
-      else if (/^[a-zA-Z]$/.test(e.key)) press(e.key.toLowerCase());
+      const enter = e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter';
+      // start screen: Enter starts the game
+      const go = container.querySelector('.sb-go');
+      if (go) { if (enter) { e.preventDefault(); start(); } return; }
+      // results screen: Enter plays again
+      const again = container.querySelector('.results .again');
+      if (again) { if (enter) { e.preventDefault(); start(); } return; }
+      if (!container.querySelector('.sb-game')) return;
+      // after the second miss: Enter goes to the next word
+      const next = container.querySelector('.sb-next');
+      if (next) { if (enter) { e.preventDefault(); next.click(); } return; }
+      // Space hears the word again (and never re-clicks a focused button)
+      if (e.key === ' ' || e.code === 'Space') { e.preventDefault(); if (!e.repeat) sayWord(); return; }
+      if (locked) { if (enter) e.preventDefault(); return; }
+      if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); flashKey('back'); press('back'); }
+      else if (enter) { e.preventDefault(); flashKey('enter'); press('enter'); }
+      else {
+        const k = keyLetter(e);
+        if (k) { e.preventDefault(); flashKey(k); press(k); }
+      }
     }
     document.addEventListener('keydown', onKey);
 
