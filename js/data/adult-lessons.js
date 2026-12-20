@@ -920,6 +920,21 @@ EO.adultLessons = [
           { who: 'Receptionist', text: 'How about 4:30?' },
           { who: 'Caller',       text: 'That’s perfect. My name is Tom Novak — N-O-V-A-K.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Taking a Message',
+        lines: [
+          { who: 'Julia', text: 'Good morning, Green Tree Insurance. This is Julia speaking.' },
+          { who: 'Kevin', text: 'Hi, this is Kevin Clark. Can I speak to Ms. Davis, please?' },
+          { who: 'Julia', text: 'I’m sorry, she’s in a meeting right now. Can I take a message?' },
+          { who: 'Kevin', text: 'Yes, please. Can you ask her to call me back?' },
+          { who: 'Julia', text: 'Sure. Could you spell your last name, please?' },
+          { who: 'Kevin', text: 'It’s Clark — C-L-A-R-K.' },
+          { who: 'Julia', text: 'Thanks. And what’s your phone number?' },
+          { who: 'Kevin', text: 'It’s (312) 555-0198.' },
+          { who: 'Julia', text: 'Let me read that back: three-one-two, five-five-five, oh-one-nine-eight.' },
+          { who: 'Kevin', text: 'That’s right. Thanks so much!' }
+        ]
       }
     ],
     exercises: [

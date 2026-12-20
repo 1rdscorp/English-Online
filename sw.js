@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.11';
+const VERSION = 'eo-v9.12';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -129,6 +129,14 @@ const FILES = [
   'audio/adults/home/moved-1-hannah.mp3', 'audio/adults/home/moved-2.mp3', 'audio/adults/home/moved-3-hannah.mp3', 'audio/adults/home/moved-4.mp3',
   'audio/adults/home/moved-5-hannah.mp3', 'audio/adults/home/moved-6.mp3', 'audio/adults/home/moved-7-hannah.mp3', 'audio/adults/home/moved-8.mp3',
   'audio/adults/home/moved-9-hannah.mp3', 'audio/adults/home/moved-10.mp3',
+  'audio/adults/phone/hi-this-is-anna.mp3', 'audio/adults/phone/can-i-speak-to-mr-brown.mp3', 'audio/adults/phone/hold-on-a-second.mp3', 'audio/adults/phone/can-i-leave-a-message.mp3',
+  'audio/adults/phone/could-you-spell-that.mp3', 'audio/adults/phone/sorry-youre-breaking-up.mp3', 'audio/adults/phone/ill-call-you-back.mp3', 'audio/adults/phone/id-like-to-make-an-appointment.mp3',
+  'audio/adults/phone/does-tuesday-at-3-work.mp3', 'audio/adults/phone/i-need-to-reschedule.mp3', 'audio/adults/phone/i-need-to-cancel.mp3', 'audio/adults/phone/q-on-the-phone-you-say.mp3',
+  'audio/adults/phone/q-cant-go-monday.mp3', 'audio/adults/phone/q-say-zero.mp3', 'audio/adults/phone/q-blank-a-message.mp3', 'audio/adults/phone/q-3pm-blank-for-you.mp3',
+  'audio/adults/phone/dentist-1-kim.mp3', 'audio/adults/phone/dentist-2.mp3', 'audio/adults/phone/dentist-3-kim.mp3', 'audio/adults/phone/dentist-4.mp3',
+  'audio/adults/phone/dentist-5-kim.mp3', 'audio/adults/phone/dentist-6.mp3', 'audio/adults/phone/message-1-julia.mp3', 'audio/adults/phone/message-2.mp3',
+  'audio/adults/phone/message-3-julia.mp3', 'audio/adults/phone/message-4.mp3', 'audio/adults/phone/message-5-julia.mp3', 'audio/adults/phone/message-6.mp3',
+  'audio/adults/phone/message-7-julia.mp3', 'audio/adults/phone/message-8.mp3', 'audio/adults/phone/message-9-julia.mp3', 'audio/adults/phone/message-10.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

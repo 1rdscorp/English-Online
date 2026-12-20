@@ -555,6 +555,49 @@ window.EO = window.EO || {};
     ['Yes, the bus stop is right in front of my building!', 'moved-10'],
   ]);
 
+  /* Adults · On the Phone & Appointments — ElevenLabs voice "Roger"
+     (the receptionist and Julia in the dialogues: "Bella"). Times and phone numbers are recorded as words
+     (“ten A M”, “three one two, five five five, oh one nine eight”); spelled names letter by letter. */
+  add('audio/adults/phone/', [
+    // Phone Phrases
+    ['Hi, this is Anna.', 'hi-this-is-anna'],
+    ['Can I speak to Mr. Brown?', 'can-i-speak-to-mr-brown'],
+    ['Hold on a second, please.', 'hold-on-a-second'],
+    ['Can I leave a message?', 'can-i-leave-a-message'],
+    ['Could you spell that, please?', 'could-you-spell-that'],
+    ['Sorry, you’re breaking up.', 'sorry-youre-breaking-up'],
+    ['I’ll call you back.', 'ill-call-you-back'],
+    // Appointments
+    ['I’d like to make an appointment.', 'id-like-to-make-an-appointment'],
+    ['Does Tuesday at 3 work for you?', 'does-tuesday-at-3-work'],
+    ['I need to reschedule.', 'i-need-to-reschedule'],
+    ['I need to cancel my appointment.', 'i-need-to-cancel'],
+    // practice questions (the word-order answer uses “Could you spell that, please?” above)
+    ['On the phone, you say…', 'q-on-the-phone-you-say'],
+    ['You can’t go to your appointment on Monday, but you can go on Wednesday. You say…', 'q-cant-go-monday'],
+    ['How do Americans usually say 0 in a phone number?', 'q-say-zero'],
+    ['Mr. Brown isn’t here. Can I ___ a message?', 'q-blank-a-message'],
+    ['“Does 3 p.m. ___ for you?” (= Is 3 p.m. OK for you?)', 'q-3pm-blank-for-you'],
+    // Calling the Dentist (the receptionist, Kim: Bella; the caller, Tom: Roger)
+    ['Bright Smile Dental, this is Kim. How can I help you?', 'dentist-1-kim'],
+    ['Hi, I’d like to make an appointment for a cleaning.', 'dentist-2'],
+    ['Sure. Does Thursday at 10 a.m. work for you?', 'dentist-3-kim'],
+    ['Hmm, I work in the morning. Do you have anything in the afternoon?', 'dentist-4'],
+    ['How about 4:30?', 'dentist-5-kim'],
+    ['That’s perfect. My name is Tom Novak — N-O-V-A-K.', 'dentist-6'],
+    // Taking a Message (Julia: Bella, Kevin: Roger)
+    ['Good morning, Green Tree Insurance. This is Julia speaking.', 'message-1-julia'],
+    ['Hi, this is Kevin Clark. Can I speak to Ms. Davis, please?', 'message-2'],
+    ['I’m sorry, she’s in a meeting right now. Can I take a message?', 'message-3-julia'],
+    ['Yes, please. Can you ask her to call me back?', 'message-4'],
+    ['Sure. Could you spell your last name, please?', 'message-5-julia'],
+    ['It’s Clark — C-L-A-R-K.', 'message-6'],
+    ['Thanks. And what’s your phone number?', 'message-7-julia'],
+    ['It’s (312) 555-0198.', 'message-8'],
+    ['Let me read that back: three-one-two, five-five-five, oh-one-nine-eight.', 'message-9-julia'],
+    ['That’s right. Thanks so much!', 'message-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
