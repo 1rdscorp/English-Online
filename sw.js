@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.20';
+const VERSION = 'eo-v9.21';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -200,6 +200,15 @@ const FILES = [
   'audio/adults/advice/maybe-you-could-ask.mp3', 'audio/adults/advice/q-better-blank.mp3', 'audio/adults/advice/q-buy-this-car.mp3', 'audio/adults/advice/q-look-tired.mp3',
   'audio/adults/advice/q-strongest-warning.mp3', 'audio/adults/advice/q-sugar.mp3', 'audio/adults/advice/should-i-take-the-job.mp3', 'audio/adults/advice/why-dont-you-take-a-break.mp3',
   'audio/adults/advice/you-ought-to-save.mp3', 'audio/adults/advice/you-should-see-a-doctor.mp3', 'audio/adults/advice/you-shouldnt-stay-up.mp3', 'audio/adults/advice/youd-better-hurry.mp3',
+  'audio/adults/present-perfect/catch-1-ava.mp3', 'audio/adults/present-perfect/catch-10.mp3', 'audio/adults/present-perfect/catch-2.mp3', 'audio/adults/present-perfect/catch-3-ava.mp3',
+  'audio/adults/present-perfect/catch-4.mp3', 'audio/adults/present-perfect/catch-5-ava.mp3', 'audio/adults/present-perfect/catch-6.mp3', 'audio/adults/present-perfect/catch-7-ava.mp3',
+  'audio/adults/present-perfect/catch-8.mp3', 'audio/adults/present-perfect/catch-9-ava.mp3', 'audio/adults/present-perfect/did-you-eat-yet.mp3', 'audio/adults/present-perfect/eaten.mp3',
+  'audio/adults/present-perfect/gone.mp3', 'audio/adults/present-perfect/have-you-ever-been-ny.mp3', 'audio/adults/present-perfect/hes-just-left.mp3', 'audio/adults/present-perfect/i-havent-finished-yet.mp3',
+  'audio/adults/present-perfect/ive-lived-here.mp3', 'audio/adults/present-perfect/ive-never-tried-sushi.mp3', 'audio/adults/present-perfect/q-i-just-ate.mp3', 'audio/adults/present-perfect/q-miami.mp3',
+  'audio/adults/present-perfect/q-not-correct.mp3', 'audio/adults/present-perfect/q-participle-be.mp3', 'audio/adults/present-perfect/q-texas.mp3', 'audio/adults/present-perfect/q-thai-food.mp3',
+  'audio/adults/present-perfect/q-three-years.mp3', 'audio/adults/present-perfect/seen.mp3', 'audio/adults/present-perfect/shes-worked-here-since.mp3', 'audio/adults/present-perfect/travel-1-lisa.mp3',
+  'audio/adults/present-perfect/travel-2.mp3', 'audio/adults/present-perfect/travel-3-lisa.mp3', 'audio/adults/present-perfect/travel-4.mp3', 'audio/adults/present-perfect/travel-5-lisa.mp3',
+  'audio/adults/present-perfect/travel-6.mp3', 'audio/adults/present-perfect/weve-already-eaten.mp3', 'audio/adults/present-perfect/written.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

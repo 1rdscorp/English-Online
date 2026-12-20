@@ -1538,6 +1538,21 @@ EO.adultLessons = [
           { who: 'Lisa', text: 'No, I’ve never been, but I’ve always wanted to go.' },
           { who: 'Omar', text: 'You should go in the fall. The weather’s great.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Catching Up',
+        lines: [
+          { who: 'Ava', text: 'Hey, Kyle! I haven’t seen you in ages. How have you been?' },
+          { who: 'Kyle', text: 'Great, thanks! I’ve just started a new job.' },
+          { who: 'Ava', text: 'Congratulations! How long have you worked there?' },
+          { who: 'Kyle', text: 'For two weeks. I haven’t learned everyone’s names yet!' },
+          { who: 'Ava', text: 'Ha! Have you ever worked in an office before?' },
+          { who: 'Kyle', text: 'No, I’ve never had an office job. It’s very different.' },
+          { who: 'Ava', text: 'I bet. Hey, did you eat yet? I’m going to get lunch.' },
+          { who: 'Kyle', text: 'Not yet. I’ve already had two coffees, though!' },
+          { who: 'Ava', text: 'Then you need some real food. Have you tried the new Thai place?' },
+          { who: 'Kyle', text: 'No, I haven’t. Let’s go!' }
+        ]
       }
     ],
     exercises: [

@@ -917,6 +917,45 @@ window.EO = window.EO || {};
     ['Exactly. You ought to get all the facts before you decide.', 'job-10-hailey'],
   ]);
 
+  // Adults · Have You Ever…? (Present Perfect) — ElevenLabs voice "Roger" (Lisa and Ava in the dialogues: "Bella")
+  add('audio/adults/present-perfect/', [
+    ['I’ve lived here for five years.', 'ive-lived-here'],
+    ['She’s worked here since 2019.', 'shes-worked-here-since'],
+    ['Have you ever been to New York?', 'have-you-ever-been-ny'],
+    ['I’ve never tried sushi.', 'ive-never-tried-sushi'],
+    ['He’s just left.', 'hes-just-left'],
+    ['I haven’t finished yet.', 'i-havent-finished-yet'],
+    ['We’ve already eaten.', 'weve-already-eaten'],
+    ['Did you eat yet?', 'did-you-eat-yet'],
+    ['I ___ in Texas since 2018.', 'q-texas'],
+    ['She’s worked here ___ three years.', 'q-three-years'],
+    ['I went to Miami two years ___.', 'q-miami'],
+    ['Which sentence is NOT correct?', 'q-not-correct'],
+    ['___ you ever eaten Thai food?', 'q-thai-food'],
+    ['In American English, “I just ate.” is…', 'q-i-just-ate'],
+    ['Write the past participle of “be”.', 'q-participle-be'],
+    ['gone', 'gone'],
+    ['seen', 'seen'],
+    ['eaten', 'eaten'],
+    ['written', 'written'],
+    ['Have you ever been to Chicago?', 'travel-1-lisa'],
+    ['Yes, I have. I went there last summer.', 'travel-2'],
+    ['Did you try deep-dish pizza?', 'travel-3-lisa'],
+    ['Of course! Have you been there?', 'travel-4'],
+    ['No, I’ve never been, but I’ve always wanted to go.', 'travel-5-lisa'],
+    ['You should go in the fall. The weather’s great.', 'travel-6'],
+    ['Hey, Kyle! I haven’t seen you in ages. How have you been?', 'catch-1-ava'],
+    ['Great, thanks! I’ve just started a new job.', 'catch-2'],
+    ['Congratulations! How long have you worked there?', 'catch-3-ava'],
+    ['For two weeks. I haven’t learned everyone’s names yet!', 'catch-4'],
+    ['Ha! Have you ever worked in an office before?', 'catch-5-ava'],
+    ['No, I’ve never had an office job. It’s very different.', 'catch-6'],
+    ['I bet. Hey, did you eat yet? I’m going to get lunch.', 'catch-7-ava'],
+    ['Not yet. I’ve already had two coffees, though!', 'catch-8'],
+    ['Then you need some real food. Have you tried the new Thai place?', 'catch-9-ava'],
+    ['No, I haven’t. Let’s go!', 'catch-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
