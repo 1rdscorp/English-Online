@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.10';
+const VERSION = 'eo-v9.11';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -121,6 +121,14 @@ const FILES = [
   'audio/adults/health/office-7-doctor.mp3', 'audio/adults/health/pharmacy-1-megan.mp3', 'audio/adults/health/pharmacy-2.mp3', 'audio/adults/health/pharmacy-3-megan.mp3',
   'audio/adults/health/pharmacy-4.mp3', 'audio/adults/health/pharmacy-5-megan.mp3', 'audio/adults/health/pharmacy-6.mp3', 'audio/adults/health/pharmacy-7-megan.mp3',
   'audio/adults/health/pharmacy-8.mp3', 'audio/adults/health/pharmacy-9-megan.mp3', 'audio/adults/health/pharmacy-10.mp3',
+  'audio/adults/home/the-living-room.mp3', 'audio/adults/home/the-kitchen.mp3', 'audio/adults/home/the-bedroom.mp3', 'audio/adults/home/the-bathroom.mp3',
+  'audio/adults/home/the-yard.mp3', 'audio/adults/home/the-garage.mp3', 'audio/adults/home/the-first-floor.mp3', 'audio/adults/home/in.mp3',
+  'audio/adults/home/on.mp3', 'audio/adults/home/under.mp3', 'audio/adults/home/next-to.mp3', 'audio/adults/home/between.mp3',
+  'audio/adults/home/behind.mp3', 'audio/adults/home/in-front-of.mp3', 'audio/adults/home/q-live-blank-oak-street.mp3', 'audio/adults/home/q-live-blank-125-oak.mp3',
+  'audio/adults/home/q-cat-blank-bed.mp3', 'audio/adults/home/q-zip-62704.mp3', 'audio/adults/home/q-first-floor.mp3', 'audio/adults/home/the-keys-are-on-the-table.mp3',
+  'audio/adults/home/moved-1-hannah.mp3', 'audio/adults/home/moved-2.mp3', 'audio/adults/home/moved-3-hannah.mp3', 'audio/adults/home/moved-4.mp3',
+  'audio/adults/home/moved-5-hannah.mp3', 'audio/adults/home/moved-6.mp3', 'audio/adults/home/moved-7-hannah.mp3', 'audio/adults/home/moved-8.mp3',
+  'audio/adults/home/moved-9-hannah.mp3', 'audio/adults/home/moved-10.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

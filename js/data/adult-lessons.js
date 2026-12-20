@@ -852,6 +852,21 @@ EO.adultLessons = [
         html: 'An American address looks like this:<br><code>Maria Lopez<br>125 Oak Street, Apt. 4B<br>Springfield, IL 62704</code><br>' +
               'Number + street, then apartment, then <b>city, state (2 letters), ZIP code</b>.<br>' +
               'Prepositions: I live <b>in</b> Springfield. I live <b>on</b> Oak Street. I live <b>at</b> 125 Oak Street.'
+      },
+      {
+        type: 'dialogue', title: 'A New Apartment',
+        lines: [
+          { who: 'Hannah', text: 'Hi, Josh! I heard you moved. Where do you live now?' },
+          { who: 'Josh',   text: 'I live on Maple Avenue, in a new apartment building.' },
+          { who: 'Hannah', text: 'Nice! What’s your address?' },
+          { who: 'Josh',   text: 'It’s 48 Maple Avenue, Apartment 3C.' },
+          { who: 'Hannah', text: 'Is it big?' },
+          { who: 'Josh',   text: 'Not really. It has one bedroom, a small kitchen, and a living room.' },
+          { who: 'Hannah', text: 'Is there a yard?' },
+          { who: 'Josh',   text: 'No, but there’s a park behind the building.' },
+          { who: 'Hannah', text: 'That sounds great. Is it near the bus stop?' },
+          { who: 'Josh',   text: 'Yes, the bus stop is right in front of my building!' }
+        ]
       }
     ],
     exercises: [

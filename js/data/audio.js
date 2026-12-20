@@ -516,6 +516,45 @@ window.EO = window.EO || {};
     ['I will. Thanks for your help!', 'pharmacy-10'],
   ]);
 
+  /* Adults · Where I Live (Home & Address) — ElevenLabs voice "Roger"
+     (Hannah in the dialogue: "Bella"). Numbers are recorded as words (“forty-eight”, “six two seven oh four”). */
+  add('audio/adults/home/', [
+    // Rooms and Places
+    ['the living room', 'the-living-room'],
+    ['the kitchen', 'the-kitchen'],
+    ['the bedroom', 'the-bedroom'],
+    ['the bathroom', 'the-bathroom'],
+    ['the yard', 'the-yard'],
+    ['the garage', 'the-garage'],
+    ['the first floor', 'the-first-floor'],
+    // Where Is It? (also used by the kids lesson “Where Is It?”)
+    ['in', 'in'],
+    ['on', 'on'],
+    ['under', 'under'],
+    ['next to', 'next-to'],
+    ['between', 'between'],
+    ['behind', 'behind'],
+    ['in front of', 'in-front-of'],
+    // practice questions and the word-order answer
+    ['I live ___ Oak Street.', 'q-live-blank-oak-street'],
+    ['I live ___ 125 Oak Street.', 'q-live-blank-125-oak'],
+    ['The cat is ___ the bed. (You can’t see it!)', 'q-cat-blank-bed'],
+    ['In an American address, “62704” is the…', 'q-zip-62704'],
+    ['In the U.S., the “first floor” is…', 'q-first-floor'],
+    ['The keys are on the table', 'the-keys-are-on-the-table'],
+    // A New Apartment (Hannah: Bella, Josh: Roger)
+    ['Hi, Josh! I heard you moved. Where do you live now?', 'moved-1-hannah'],
+    ['I live on Maple Avenue, in a new apartment building.', 'moved-2'],
+    ['Nice! What’s your address?', 'moved-3-hannah'],
+    ['It’s 48 Maple Avenue, Apartment 3C.', 'moved-4'],
+    ['Is it big?', 'moved-5-hannah'],
+    ['Not really. It has one bedroom, a small kitchen, and a living room.', 'moved-6'],
+    ['Is there a yard?', 'moved-7-hannah'],
+    ['No, but there’s a park behind the building.', 'moved-8'],
+    ['That sounds great. Is it near the bus stop?', 'moved-9-hannah'],
+    ['Yes, the bus stop is right in front of my building!', 'moved-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
