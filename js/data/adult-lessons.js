@@ -378,6 +378,19 @@ EO.adultLessons = [
           { who: 'Host',  text: 'How much sugar do you want?' },
           { who: 'Guest', text: 'No sugar, thanks.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Making a Grocery List',
+        lines: [
+          { who: 'Emma', text: 'We need to go grocery shopping. Is there any milk?' },
+          { who: 'Daniel', text: 'No, there isn’t any milk. Let’s get a gallon.' },
+          { who: 'Emma', text: 'OK. How many eggs do we have?' },
+          { who: 'Daniel', text: 'Just two. We need a dozen.' },
+          { who: 'Emma', text: 'Are there any bananas?' },
+          { who: 'Daniel', text: 'Yes, there are some bananas. But there isn’t any bread.' },
+          { who: 'Emma', text: 'Let’s get a loaf of bread, too. How much money do we have?' },
+          { who: 'Daniel', text: 'About $40. That’s enough!' }
+        ]
       }
     ],
     exercises: [

@@ -220,6 +220,42 @@ window.EO = window.EO || {};
     ['Perfect! See you on Friday. Thanks for asking!', 'rain-8'],
   ]);
 
+  /* Adults · Food & Offers — ElevenLabs voice "Roger" (the host and Emma in the dialogues: "Bella"). */
+  add('audio/adults/food-offers/', [
+    // At the Grocery Store
+    ['a dozen eggs', 'a-dozen-eggs'],
+    ['a gallon of milk', 'a-gallon-of-milk'],
+    ['a loaf of bread', 'a-loaf-of-bread'],
+    ['a pound of cheese', 'a-pound-of-cheese'],
+    ['a bunch of bananas', 'a-bunch-of-bananas'],
+    ['a bottle of water', 'a-bottle-of-water'],
+    ['a can of soup', 'a-can-of-soup'],
+    ['a bag of chips', 'a-bag-of-chips'],
+    // practice questions
+    ['How ___ eggs do we need?', 'q-how-blank-eggs'],
+    ['How ___ milk is in the fridge?', 'q-how-blank-milk'],
+    ['Is there ___ bread?', 'q-is-there-blank-bread'],
+    ['Would you like ___ coffee?', 'q-would-you-like-blank-coffee'],
+    ['A dozen eggs is…', 'q-dozen-eggs-is'],
+    ['Which noun is uncountable?', 'q-which-uncountable'],
+    // Visiting a Friend (Host: Bella, Guest: Roger)
+    ['Come on in! Would you like something to drink?', 'visit-1-host'],
+    ['Yes, please. Do you have any iced tea?', 'visit-2'],
+    ['Sure. Would you like some cookies, too?', 'visit-3-host'],
+    ['No, thanks. I’m fine. Just the tea, please.', 'visit-4'],
+    ['How much sugar do you want?', 'visit-5-host'],
+    ['No sugar, thanks.', 'visit-6'],
+    // Making a Grocery List (Emma: Bella, Daniel: Roger)
+    ['We need to go grocery shopping. Is there any milk?', 'list-1-emma'],
+    ['No, there isn’t any milk. Let’s get a gallon.', 'list-2'],
+    ['OK. How many eggs do we have?', 'list-3-emma'],
+    ['Just two. We need a dozen.', 'list-4'],
+    ['Are there any bananas?', 'list-5-emma'],
+    ['Yes, there are some bananas. But there isn’t any bread.', 'list-6'],
+    ['Let’s get a loaf of bread, too. How much money do we have?', 'list-7-emma'],
+    ['About $40. That’s enough!', 'list-8'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

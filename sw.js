@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.1';
+const VERSION = 'eo-v9.2';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -63,6 +63,13 @@ const FILES = [
   'audio/adults/invitations/plans-5-lauren.mp3', 'audio/adults/invitations/plans-6.mp3', 'audio/adults/invitations/rain-1-jessica.mp3', 'audio/adults/invitations/rain-2.mp3',
   'audio/adults/invitations/rain-3-jessica.mp3', 'audio/adults/invitations/rain-4.mp3', 'audio/adults/invitations/rain-5-jessica.mp3', 'audio/adults/invitations/rain-6.mp3',
   'audio/adults/invitations/rain-7-jessica.mp3', 'audio/adults/invitations/rain-8.mp3',
+  'audio/adults/food-offers/a-dozen-eggs.mp3', 'audio/adults/food-offers/a-gallon-of-milk.mp3', 'audio/adults/food-offers/a-loaf-of-bread.mp3', 'audio/adults/food-offers/a-pound-of-cheese.mp3',
+  'audio/adults/food-offers/a-bunch-of-bananas.mp3', 'audio/adults/food-offers/a-bottle-of-water.mp3', 'audio/adults/food-offers/a-can-of-soup.mp3', 'audio/adults/food-offers/a-bag-of-chips.mp3',
+  'audio/adults/food-offers/q-how-blank-eggs.mp3', 'audio/adults/food-offers/q-how-blank-milk.mp3', 'audio/adults/food-offers/q-is-there-blank-bread.mp3', 'audio/adults/food-offers/q-would-you-like-blank-coffee.mp3',
+  'audio/adults/food-offers/q-dozen-eggs-is.mp3', 'audio/adults/food-offers/q-which-uncountable.mp3', 'audio/adults/food-offers/visit-1-host.mp3', 'audio/adults/food-offers/visit-2.mp3',
+  'audio/adults/food-offers/visit-3-host.mp3', 'audio/adults/food-offers/visit-4.mp3', 'audio/adults/food-offers/visit-5-host.mp3', 'audio/adults/food-offers/visit-6.mp3',
+  'audio/adults/food-offers/list-1-emma.mp3', 'audio/adults/food-offers/list-2.mp3', 'audio/adults/food-offers/list-3-emma.mp3', 'audio/adults/food-offers/list-4.mp3',
+  'audio/adults/food-offers/list-5-emma.mp3', 'audio/adults/food-offers/list-6.mp3', 'audio/adults/food-offers/list-7-emma.mp3', 'audio/adults/food-offers/list-8.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
