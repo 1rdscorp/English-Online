@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.40';
+const VERSION = 'eo-v9.41';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -368,6 +368,15 @@ const FILES = [
   'audio/adults/small-talk-meetings/meet-6.mp3', 'audio/adults/small-talk-meetings/next-topic.mp3', 'audio/adults/small-talk-meetings/order-follow-up.mp3', 'audio/adults/small-talk-meetings/q-agenda.mp3',
   'audio/adults/small-talk-meetings/q-circle-back.mp3', 'audio/adults/small-talk-meetings/q-interrupt.mp3', 'audio/adults/small-talk-meetings/q-safe-question.mp3', 'audio/adults/small-talk-meetings/task-after.mp3',
   'audio/adults/small-talk-meetings/to-sum-up.mp3', 'audio/adults/small-talk-meetings/weekend.mp3',
+  'audio/adults/work-calls/ask-for-someone.mp3', 'audio/adults/work-calls/bad-connection.mp3', 'audio/adults/work-calls/breaking-up.mp3', 'audio/adults/work-calls/call-again-later.mp3',
+  'audio/adults/work-calls/call-back.mp3', 'audio/adults/work-calls/hold-please.mp3', 'audio/adults/work-calls/leave-message.mp3', 'audio/adults/work-calls/may-i-speak.mp3',
+  'audio/adults/work-calls/msg-1-wendy.mp3', 'audio/adults/work-calls/msg-10.mp3', 'audio/adults/work-calls/msg-2.mp3', 'audio/adults/work-calls/msg-3-wendy.mp3',
+  'audio/adults/work-calls/msg-4.mp3', 'audio/adults/work-calls/msg-5-wendy.mp3', 'audio/adults/work-calls/msg-6.mp3', 'audio/adults/work-calls/msg-7-wendy.mp3',
+  'audio/adults/work-calls/msg-8.mp3', 'audio/adults/work-calls/msg-9-wendy.mp3', 'audio/adults/work-calls/on-mute.mp3', 'audio/adults/work-calls/order-call-back.mp3',
+  'audio/adults/work-calls/please-wait.mp3', 'audio/adults/work-calls/q-nobody-hear.mp3', 'audio/adults/work-calls/q-repeat.mp3', 'audio/adults/work-calls/q-voicemail-end.mp3',
+  'audio/adults/work-calls/q-who-you-are.mp3', 'audio/adults/work-calls/repeat-that.mp3', 'audio/adults/work-calls/see-screen.mp3', 'audio/adults/work-calls/spell-that.mp3',
+  'audio/adults/work-calls/this-is-ana.mp3', 'audio/adults/work-calls/vcall-1.mp3', 'audio/adults/work-calls/vcall-2-ana.mp3', 'audio/adults/work-calls/vcall-3.mp3',
+  'audio/adults/work-calls/vcall-4-ana.mp3', 'audio/adults/work-calls/vcall-5.mp3', 'audio/adults/work-calls/vcall-6-ana.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

@@ -2905,6 +2905,21 @@ EO.adultLessons = [
           { who: 'Sam',  text: 'Yes, I can see the report. Oh, wait — you’re on mute!' },
           { who: 'Ana',  text: 'Oops! Thanks. Okay, let’s look at page two.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Leaving a Message',
+        lines: [
+          { who: 'Wendy', text: 'Good morning, Northfield Supply. This is Wendy. How can I help you?' },
+          { who: 'Hector', text: 'Hi, this is Hector Ruiz from Bayside Foods. May I speak with Mr. Cho, please?' },
+          { who: 'Wendy', text: 'Could you hold, please? I’ll check if he’s available.' },
+          { who: 'Hector', text: 'Sure, no problem.' },
+          { who: 'Wendy', text: 'I’m sorry, he’s in a meeting right now. Would you like to leave a message?' },
+          { who: 'Hector', text: 'Yes, please. Could you ask him to call me back this afternoon?' },
+          { who: 'Wendy', text: 'Of course. Could you spell your last name for me?' },
+          { who: 'Hector', text: 'Sure. It’s Ruiz: R as in Romeo, U as in Uniform, I as in India, Z as in Zebra.' },
+          { who: 'Wendy', text: 'Thank you. And what’s the best number to reach you?' },
+          { who: 'Hector', text: 'It’s 555-0187. Again, that’s 555-0187. Thanks so much!' }
+        ]
       }
     ],
     exercises: [

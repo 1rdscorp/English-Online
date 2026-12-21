@@ -1634,6 +1634,45 @@ window.EO = window.EO || {};
     ['Perfect. Let’s touch base again on Monday. Have a great holiday!', 'coffee-10'],
   ]);
 
+  // Adults · Phone & Video Calls at Work — ElevenLabs voice "Roger" (Ana and Wendy in the dialogues: "Bella")
+  add('audio/adults/work-calls/', [
+    ['This is Ana from Brightline.', 'this-is-ana'],
+    ['May I speak with…?', 'may-i-speak'],
+    ['Could you hold, please?', 'hold-please'],
+    ['leave a message', 'leave-message'],
+    ['call back', 'call-back'],
+    ['You’re on mute.', 'on-mute'],
+    ['You’re breaking up.', 'breaking-up'],
+    ['Can you see my screen?', 'see-screen'],
+    ['Could you repeat that?', 'repeat-that'],
+    ['Let me spell that.', 'spell-that'],
+    ['Hi, Ana! Can you hear me okay?', 'vcall-1'],
+    ['Hi, Sam. Sorry, you’re breaking up a little. Could you repeat that?', 'vcall-2-ana'],
+    ['Sure. I said, can you hear me now?', 'vcall-3'],
+    ['Yes, much better. I’m going to share my screen. Can you see it?', 'vcall-4-ana'],
+    ['Yes, I can see the report. Oh, wait — you’re on mute!', 'vcall-5'],
+    ['Oops! Thanks. Okay, let’s look at page two.', 'vcall-6-ana'],
+    ['How do you say who you are on the phone?', 'q-who-you-are'],
+    ['On a video call, nobody can hear you. Someone says…', 'q-nobody-hear'],
+    ['Could you ___ that, please? I didn’t catch it.', 'q-repeat'],
+    ['What should a voicemail end with?', 'q-voicemail-end'],
+    ['please wait', 'please-wait'],
+    ['call again later', 'call-again-later'],
+    ['bad connection', 'bad-connection'],
+    ['ask for someone', 'ask-for-someone'],
+    ['I’ll call you back in ten minutes.', 'order-call-back'],
+    ['Good morning, Northfield Supply. This is Wendy. How can I help you?', 'msg-1-wendy'],
+    ['Hi, this is Hector Ruiz from Bayside Foods. May I speak with Mr. Cho, please?', 'msg-2'],
+    ['Could you hold, please? I’ll check if he’s available.', 'msg-3-wendy'],
+    ['Sure, no problem.', 'msg-4'],
+    ['I’m sorry, he’s in a meeting right now. Would you like to leave a message?', 'msg-5-wendy'],
+    ['Yes, please. Could you ask him to call me back this afternoon?', 'msg-6'],
+    ['Of course. Could you spell your last name for me?', 'msg-7-wendy'],
+    ['Sure. It’s Ruiz: R as in Romeo, U as in Uniform, I as in India, Z as in Zebra.', 'msg-8'],
+    ['Thank you. And what’s the best number to reach you?', 'msg-9-wendy'],
+    ['It’s 555-0187. Again, that’s 555-0187. Thanks so much!', 'msg-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
