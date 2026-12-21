@@ -2688,6 +2688,21 @@ EO.adultLessons = [
           { who: 'Jamal', text: 'Yes, around fifty thousand. Now the ball is in their court.' },
           { who: 'Kim',   text: 'Great. Let’s touch base tomorrow and call it a day.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'A Busy Week',
+        lines: [
+          { who: 'Iris', text: 'Hey, you look tired. Are you OK?' },
+          { who: 'Nico', text: 'I’m a little under the weather, and I have to hit the books for my exam on Friday.' },
+          { who: 'Iris', text: 'Hang in there! Is the class hard?' },
+          { who: 'Nico', text: 'The first part was a piece of cake, but the math part is really tough.' },
+          { who: 'Iris', text: 'My roommate is great at math. Do you want me to ask her to help you?' },
+          { who: 'Nico', text: 'That would be amazing! But tutors cost an arm and a leg.' },
+          { who: 'Iris', text: 'Don’t worry, she’ll do it for free. Just buy her a coffee.' },
+          { who: 'Nico', text: 'Deal! Can you send me her number? I’ll touch base with her tonight.' },
+          { who: 'Iris', text: 'Sure. Now go home and get some rest. Let’s call it a day.' },
+          { who: 'Nico', text: 'Thanks, Iris. I owe you one!' }
+        ]
       }
     ],
     exercises: [

@@ -1514,6 +1514,46 @@ window.EO = window.EO || {};
     ['You’re welcome. See you on Saturday!', 'tshirts-10'],
   ]);
 
+  // Adults · American Idioms & Expressions — ElevenLabs voice "Roger" (Kim and Iris in the dialogues: "Bella")
+  add('audio/adults/idioms/', [
+    ['a piece of cake', 'piece-of-cake'],
+    ['break the ice', 'break-the-ice'],
+    ['hit the books', 'hit-the-books'],
+    ['under the weather', 'under-the-weather'],
+    ['call it a day', 'call-it-a-day'],
+    ['on the same page', 'same-page'],
+    ['a ballpark figure', 'ballpark-figure'],
+    ['touch base', 'touch-base'],
+    ['cost an arm and a leg', 'arm-and-leg'],
+    ['once in a blue moon', 'blue-moon'],
+    ['the ball is in your court', 'ball-in-court'],
+    ['hang in there', 'hang-in-there'],
+    ['How was the presentation? Was it a piece of cake?', 'office-1-kim'],
+    ['Not really. I was under the weather, but I hung in there.', 'office-2'],
+    ['Good for you! Did the client give you a ballpark figure?', 'office-3-kim'],
+    ['Yes, around fifty thousand. Now the ball is in their court.', 'office-4'],
+    ['Great. Let’s touch base tomorrow and call it a day.', 'office-5-kim'],
+    ['“The quiz was a piece of cake.” The quiz was…', 'q-quiz-cake'],
+    ['“I’m under the weather.” I feel…', 'q-under-weather'],
+    ['It’s late. Let’s call it a ___.', 'q-call-it-a'],
+    ['That new phone costs an arm and a ___!', 'q-arm-and-a'],
+    ['study hard', 'study-hard'],
+    ['very rarely', 'very-rarely'],
+    ['start talking', 'start-talking'],
+    ['agree', 'agree'],
+    ['Which is NOT a good place for many idioms?', 'q-not-good-place'],
+    ['Hey, you look tired. Are you OK?', 'week-1-iris'],
+    ['I’m a little under the weather, and I have to hit the books for my exam on Friday.', 'week-2'],
+    ['Hang in there! Is the class hard?', 'week-3-iris'],
+    ['The first part was a piece of cake, but the math part is really tough.', 'week-4'],
+    ['My roommate is great at math. Do you want me to ask her to help you?', 'week-5-iris'],
+    ['That would be amazing! But tutors cost an arm and a leg.', 'week-6'],
+    ['Don’t worry, she’ll do it for free. Just buy her a coffee.', 'week-7-iris'],
+    ['Deal! Can you send me her number? I’ll touch base with her tonight.', 'week-8'],
+    ['Sure. Now go home and get some rest. Let’s call it a day.', 'week-9-iris'],
+    ['Thanks, Iris. I owe you one!', 'week-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

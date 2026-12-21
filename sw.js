@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.37';
+const VERSION = 'eo-v9.38';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -340,6 +340,15 @@ const FILES = [
   'audio/adults/stress-rhythm/tshirts-1-nora.mp3', 'audio/adults/stress-rhythm/tshirts-10.mp3', 'audio/adults/stress-rhythm/tshirts-2.mp3', 'audio/adults/stress-rhythm/tshirts-3-nora.mp3',
   'audio/adults/stress-rhythm/tshirts-4.mp3', 'audio/adults/stress-rhythm/tshirts-5-nora.mp3', 'audio/adults/stress-rhythm/tshirts-6.mp3', 'audio/adults/stress-rhythm/tshirts-7-nora.mp3',
   'audio/adults/stress-rhythm/tshirts-8.mp3', 'audio/adults/stress-rhythm/tshirts-9-nora.mp3', 'audio/adults/stress-rhythm/water.mp3',
+  'audio/adults/idioms/agree.mp3', 'audio/adults/idioms/arm-and-leg.mp3', 'audio/adults/idioms/ball-in-court.mp3', 'audio/adults/idioms/ballpark-figure.mp3',
+  'audio/adults/idioms/blue-moon.mp3', 'audio/adults/idioms/break-the-ice.mp3', 'audio/adults/idioms/call-it-a-day.mp3', 'audio/adults/idioms/hang-in-there.mp3',
+  'audio/adults/idioms/hit-the-books.mp3', 'audio/adults/idioms/office-1-kim.mp3', 'audio/adults/idioms/office-2.mp3', 'audio/adults/idioms/office-3-kim.mp3',
+  'audio/adults/idioms/office-4.mp3', 'audio/adults/idioms/office-5-kim.mp3', 'audio/adults/idioms/piece-of-cake.mp3', 'audio/adults/idioms/q-arm-and-a.mp3',
+  'audio/adults/idioms/q-call-it-a.mp3', 'audio/adults/idioms/q-not-good-place.mp3', 'audio/adults/idioms/q-quiz-cake.mp3', 'audio/adults/idioms/q-under-weather.mp3',
+  'audio/adults/idioms/same-page.mp3', 'audio/adults/idioms/start-talking.mp3', 'audio/adults/idioms/study-hard.mp3', 'audio/adults/idioms/touch-base.mp3',
+  'audio/adults/idioms/under-the-weather.mp3', 'audio/adults/idioms/very-rarely.mp3', 'audio/adults/idioms/week-1-iris.mp3', 'audio/adults/idioms/week-10.mp3',
+  'audio/adults/idioms/week-2.mp3', 'audio/adults/idioms/week-3-iris.mp3', 'audio/adults/idioms/week-4.mp3', 'audio/adults/idioms/week-5-iris.mp3',
+  'audio/adults/idioms/week-6.mp3', 'audio/adults/idioms/week-7-iris.mp3', 'audio/adults/idioms/week-8.mp3', 'audio/adults/idioms/week-9-iris.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
