@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.33';
+const VERSION = 'eo-v9.34';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -309,6 +309,14 @@ const FILES = [
   'audio/adults/past-modals/q-cant-have-seen.mp3', 'audio/adults/past-modals/q-correct-writing.mp3', 'audio/adults/past-modals/q-failed-test.mp3', 'audio/adults/past-modals/q-had-known.mp3',
   'audio/adults/past-modals/q-left-earlier.mp3', 'audio/adults/past-modals/q-lights-off.mp3', 'audio/adults/past-modals/q-missed-bus.mp3', 'audio/adults/past-modals/should-have.mp3',
   'audio/adults/past-modals/would-have.mp3',
+  'audio/adults/formal-informal/asap.mp3', 'audio/adults/formal-informal/assist.mp3', 'audio/adults/formal-informal/email-1-lena.mp3', 'audio/adults/formal-informal/email-10.mp3',
+  'audio/adults/formal-informal/email-2.mp3', 'audio/adults/formal-informal/email-3-lena.mp3', 'audio/adults/formal-informal/email-4.mp3', 'audio/adults/formal-informal/email-5-lena.mp3',
+  'audio/adults/formal-informal/email-6.mp3', 'audio/adults/formal-informal/email-7-lena.mp3', 'audio/adults/formal-informal/email-8.mp3', 'audio/adults/formal-informal/email-9-lena.mp3',
+  'audio/adults/formal-informal/get-receive.mp3', 'audio/adults/formal-informal/gonna-going-to.mp3', 'audio/adults/formal-informal/help-assist.mp3', 'audio/adults/formal-informal/hey-dear.mp3',
+  'audio/adults/formal-informal/messages-friend.mp3', 'audio/adults/formal-informal/messages-manager.mp3', 'audio/adults/formal-informal/need-require.mp3', 'audio/adults/formal-informal/q-closing.mp3',
+  'audio/adults/formal-informal/q-greeting-job.mp3', 'audio/adults/formal-informal/q-more-formal.mp3', 'audio/adults/formal-informal/q-postponed.mp3', 'audio/adults/formal-informal/q-we-apologize.mp3',
+  'audio/adults/formal-informal/receive.mp3', 'audio/adults/formal-informal/require.mp3', 'audio/adults/formal-informal/sorry-apologize.mp3', 'audio/adults/formal-informal/thanks-thank-you.mp3',
+  'audio/adults/formal-informal/wanna-would-like-to.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

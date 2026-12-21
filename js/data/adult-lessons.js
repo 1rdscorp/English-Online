@@ -2431,6 +2431,21 @@ EO.adultLessons = [
           { who: 'To a friend', text: 'Hey! Can’t make it tonight, sorry. Gonna be stuck at work. Rain check?' },
           { who: 'To a manager', text: 'Hello Ms. Carter, unfortunately I will not be able to attend this evening’s meeting. Could we reschedule for tomorrow? Thank you for understanding.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Fixing an Email',
+        lines: [
+          { who: 'Lena', text: 'What are you working on, Victor? You look stressed.' },
+          { who: 'Victor', text: 'An email to a new client. Does this sound OK? “Hey, wanna meet next week?”' },
+          { who: 'Lena', text: 'Hmm, that’s too informal for someone you don’t know.' },
+          { who: 'Victor', text: 'Really? I write like that to my coworkers all the time.' },
+          { who: 'Lena', text: 'That’s fine for coworkers. For a new client, start with “Dear Mr. Lee” or “Hello Mr. Lee.”' },
+          { who: 'Victor', text: 'Got it. So instead of “wanna meet,” I should write “I would like to schedule a meeting”?' },
+          { who: 'Lena', text: 'Exactly. You could also ask, “Would you be available next Tuesday?”' },
+          { who: 'Victor', text: 'Much better. Should I end with “Thanks!” or “Cheers”?' },
+          { who: 'Lena', text: 'Try “Thank you for your time,” and then “Best regards.”' },
+          { who: 'Victor', text: 'Perfect. I’ll fix it before I hit send!' }
+        ]
       }
     ],
     exercises: [

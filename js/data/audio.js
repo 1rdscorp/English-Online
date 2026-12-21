@@ -1381,6 +1381,39 @@ window.EO = window.EO || {};
     ['Great idea. I should’ve thought of that myself!', 'birthday-10'],
   ]);
 
+  // Adults · Formal or Informal? (Choosing the Right Style) — ElevenLabs voice "Roger" (Lena in the dialogue: "Bella")
+  add('audio/adults/formal-informal/', [
+    ['Hey → Dear / Hello', 'hey-dear'],
+    ['gonna → going to', 'gonna-going-to'],
+    ['wanna → would like to', 'wanna-would-like-to'],
+    ['get → receive / obtain', 'get-receive'],
+    ['need → require', 'need-require'],
+    ['help → assist', 'help-assist'],
+    ['sorry → we apologize', 'sorry-apologize'],
+    ['Thanks! → Thank you for…', 'thanks-thank-you'],
+    ['ASAP → as soon as possible', 'asap'],
+    ['Which is more formal?', 'q-more-formal'],
+    ['Which greeting fits a job application email?', 'q-greeting-job'],
+    ['Formal: We ___ for the inconvenience.', 'q-we-apologize'],
+    ['Formal: The meeting has been ___ until Friday.', 'q-postponed'],
+    ['Which closing is the most formal?', 'q-closing'],
+    ['receive', 'receive'],
+    ['assist', 'assist'],
+    ['require', 'require'],
+    ['Hey! Can’t make it tonight, sorry. Gonna be stuck at work. Rain check?', 'messages-friend'],
+    ['Hello Ms. Carter, unfortunately I will not be able to attend this evening’s meeting. Could we reschedule for tomorrow? Thank you for understanding.', 'messages-manager'],
+    ['What are you working on, Victor? You look stressed.', 'email-1-lena'],
+    ['An email to a new client. Does this sound OK? “Hey, wanna meet next week?”', 'email-2'],
+    ['Hmm, that’s too informal for someone you don’t know.', 'email-3-lena'],
+    ['Really? I write like that to my coworkers all the time.', 'email-4'],
+    ['That’s fine for coworkers. For a new client, start with “Dear Mr. Lee” or “Hello Mr. Lee.”', 'email-5-lena'],
+    ['Got it. So instead of “wanna meet,” I should write “I would like to schedule a meeting”?', 'email-6'],
+    ['Exactly. You could also ask, “Would you be available next Tuesday?”', 'email-7-lena'],
+    ['Much better. Should I end with “Thanks!” or “Cheers”?', 'email-8'],
+    ['Try “Thank you for your time,” and then “Best regards.”', 'email-9-lena'],
+    ['Perfect. I’ll fix it before I hit send!', 'email-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
