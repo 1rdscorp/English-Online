@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.29';
+const VERSION = 'eo-v9.30';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -277,6 +277,16 @@ const FILES = [
   'audio/adults/articles/q-doctor.mp3', 'audio/adults/articles/q-moon.mp3', 'audio/adults/articles/q-umbrella-red.mp3', 'audio/adults/articles/q-visited-us.mp3',
   'audio/adults/articles/q-which-american.mp3', 'audio/adults/articles/q-which-is-correct.mp3', 'audio/adults/articles/sun-hot.mp3', 'audio/adults/articles/united-states.mp3',
   'audio/adults/articles/work-by-bus.mp3',
+  'audio/adults/phrasal-verbs/arrive.mp3', 'audio/adults/phrasal-verbs/call-off.mp3', 'audio/adults/phrasal-verbs/cancel.mp3', 'audio/adults/phrasal-verbs/check-in.mp3',
+  'audio/adults/phrasal-verbs/discover.mp3', 'audio/adults/phrasal-verbs/figure-out.mp3', 'audio/adults/phrasal-verbs/fill-out.mp3', 'audio/adults/phrasal-verbs/find-out.mp3',
+  'audio/adults/phrasal-verbs/get-up.mp3', 'audio/adults/phrasal-verbs/give-up.mp3', 'audio/adults/phrasal-verbs/hang-out.mp3', 'audio/adults/phrasal-verbs/look-for.mp3',
+  'audio/adults/phrasal-verbs/moving-1-kayla.mp3', 'audio/adults/phrasal-verbs/moving-10.mp3', 'audio/adults/phrasal-verbs/moving-2.mp3', 'audio/adults/phrasal-verbs/moving-3-kayla.mp3',
+  'audio/adults/phrasal-verbs/moving-4.mp3', 'audio/adults/phrasal-verbs/moving-5-kayla.mp3', 'audio/adults/phrasal-verbs/moving-6.mp3', 'audio/adults/phrasal-verbs/moving-7-kayla.mp3',
+  'audio/adults/phrasal-verbs/moving-8.mp3', 'audio/adults/phrasal-verbs/moving-9-kayla.mp3', 'audio/adults/phrasal-verbs/pick-up.mp3', 'audio/adults/phrasal-verbs/postpone.mp3',
+  'audio/adults/phrasal-verbs/put-off.mp3', 'audio/adults/phrasal-verbs/q-figure-means.mp3', 'audio/adults/phrasal-verbs/q-fill-form.mp3', 'audio/adults/phrasal-verbs/q-give-up.mp3',
+  'audio/adults/phrasal-verbs/q-pick-five.mp3', 'audio/adults/phrasal-verbs/q-ran-milk.mp3', 'audio/adults/phrasal-verbs/roommates-1.mp3', 'audio/adults/phrasal-verbs/roommates-2-dana.mp3',
+  'audio/adults/phrasal-verbs/roommates-3.mp3', 'audio/adults/phrasal-verbs/roommates-4-dana.mp3', 'audio/adults/phrasal-verbs/roommates-5.mp3', 'audio/adults/phrasal-verbs/roommates-6-dana.mp3',
+  'audio/adults/phrasal-verbs/run-out-of.mp3', 'audio/adults/phrasal-verbs/show-up.mp3', 'audio/adults/phrasal-verbs/turn-off.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

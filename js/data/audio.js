@@ -1244,6 +1244,49 @@ window.EO = window.EO || {};
     ['Then an older cat is perfect. Let’s go on the weekend!', 'cat-10'],
   ]);
 
+  // Adults · Everyday Phrasal Verbs — ElevenLabs voice "Roger" (Dana and Kayla in the dialogues: "Bella")
+  add('audio/adults/phrasal-verbs/', [
+    ['get up', 'get-up'],
+    ['pick up', 'pick-up'],
+    ['figure out', 'figure-out'],
+    ['run out of', 'run-out-of'],
+    ['look for', 'look-for'],
+    ['find out', 'find-out'],
+    ['turn off', 'turn-off'],
+    ['fill out', 'fill-out'],
+    ['check in', 'check-in'],
+    ['hang out', 'hang-out'],
+    ['give up', 'give-up'],
+    ['show up', 'show-up'],
+    ['We ran ___ of milk. Can you buy some?', 'q-ran-milk'],
+    ['Can you pick me ___ at five?', 'q-pick-five'],
+    ['American English: Please fill ___ this form.', 'q-fill-form'],
+    ['“I can’t figure out this math problem.” “Figure out” means…', 'q-figure-means'],
+    ['Don’t give ___! You can do it.', 'q-give-up'],
+    ['call off', 'call-off'],
+    ['put off', 'put-off'],
+    ['cancel', 'cancel'],
+    ['postpone', 'postpone'],
+    ['discover', 'discover'],
+    ['arrive', 'arrive'],
+    ['Hey, we ran out of coffee.', 'roommates-1'],
+    ['Again? I’ll pick some up on my way home.', 'roommates-2-dana'],
+    ['Thanks. Did you find out about the apartment?', 'roommates-3'],
+    ['Yeah, we need to fill out an application by Friday.', 'roommates-4-dana'],
+    ['OK, let’s figure it out tonight. Want to hang out after?', 'roommates-5'],
+    ['Sure! Let’s order pizza.', 'roommates-6-dana'],
+    ['Thanks for showing up so early!', 'moving-1-kayla'],
+    ['No problem. I got up at six. Where should I start?', 'moving-2'],
+    ['Can you pick up those boxes and put them in the truck?', 'moving-3-kayla'],
+    ['Sure. Did you figure out how to get the couch through the door?', 'moving-4'],
+    ['Not yet. We might have to take the legs off.', 'moving-5-kayla'],
+    ['Good idea. Oh no, I think we ran out of tape.', 'moving-6'],
+    ['I’ll look for some in the kitchen.', 'moving-7-kayla'],
+    ['Never mind, I found some! It was under this jacket.', 'moving-8'],
+    ['Great. Let’s finish up and grab some lunch.', 'moving-9-kayla'],
+    ['Sounds good. I’m not giving up until this truck is full!', 'moving-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

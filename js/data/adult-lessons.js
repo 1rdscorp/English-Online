@@ -2171,6 +2171,21 @@ EO.adultLessons = [
           { who: 'Chris', text: 'OK, let’s figure it out tonight. Want to hang out after?' },
           { who: 'Dana',  text: 'Sure! Let’s order pizza.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Moving Day',
+        lines: [
+          { who: 'Kayla', text: 'Thanks for showing up so early!' },
+          { who: 'Ross', text: 'No problem. I got up at six. Where should I start?' },
+          { who: 'Kayla', text: 'Can you pick up those boxes and put them in the truck?' },
+          { who: 'Ross', text: 'Sure. Did you figure out how to get the couch through the door?' },
+          { who: 'Kayla', text: 'Not yet. We might have to take the legs off.' },
+          { who: 'Ross', text: 'Good idea. Oh no, I think we ran out of tape.' },
+          { who: 'Kayla', text: 'I’ll look for some in the kitchen.' },
+          { who: 'Ross', text: 'Never mind, I found some! It was under this jacket.' },
+          { who: 'Kayla', text: 'Great. Let’s finish up and grab some lunch.' },
+          { who: 'Ross', text: 'Sounds good. I’m not giving up until this truck is full!' }
+        ]
       }
     ],
     exercises: [
