@@ -1133,6 +1133,43 @@ window.EO = window.EO || {};
     ['Congratulations! I told you that you’d get it!', 'news-10'],
   ]);
 
+  // Adults · Asking Questions (and Question Tags) — ElevenLabs voice "Roger" (Priya and Vanessa in the dialogues: "Bella")
+  add('audio/adults/questions/', [
+    ['Where do you work?', 'where-work'],
+    ['What time did the meeting start?', 'meeting-start'],
+    ['Who called you?', 'who-called-you'],
+    ['Who did you call?', 'who-did-you-call'],
+    ['How long have you lived here?', 'how-long-lived'],
+    ['Do you know where the station is?', 'where-station'],
+    ['It’s cold today, isn’t it?', 'cold-isnt-it'],
+    ['You don’t eat meat, do you?', 'dont-eat-meat'],
+    ['You’re from Ohio, right?', 'from-ohio'],
+    ['Where ___ you live?', 'q-where-live'],
+    ['What ___ she say?', 'q-what-say'],
+    ['Someone called you, but you don’t know who. You ask:', 'q-someone-called'],
+    ['It’s a beautiful day, ___?', 'q-beautiful-day'],
+    ['You can swim, ___?', 'q-can-swim'],
+    ['Which polite question is correct?', 'q-polite-correct'],
+    ['How long have you worked here?', 'how-long-worked'],
+    ['You just moved in, didn’t you?', 'neighbor-1'],
+    ['Yes, last week. I’m Priya.', 'neighbor-2-priya'],
+    ['Welcome! Where did you move from?', 'neighbor-3'],
+    ['From Atlanta. Do you know where the nearest grocery store is?', 'neighbor-4-priya'],
+    ['Sure, it’s two blocks away. You have a dog, don’t you?', 'neighbor-5'],
+    ['I do! Who told you?', 'neighbor-6-priya'],
+    ['I heard him barking. He’s cute, isn’t he?', 'neighbor-7'],
+    ['You’re the new designer, aren’t you?', 'work-1-vanessa'],
+    ['Yes, I am. I’m Trevor. Can you tell me where the break room is?', 'work-2'],
+    ['Sure, it’s down the hall on the left. How long have you been in Chicago?', 'work-3-vanessa'],
+    ['Only a month. Who usually orders lunch on Fridays?', 'work-4'],
+    ['Our manager does. You like pizza, don’t you?', 'work-5-vanessa'],
+    ['I love it! What time do people usually leave?', 'work-6'],
+    ['Around 5:30. Do you know who your team leader is?', 'work-7-vanessa'],
+    ['I think it’s Daniel, isn’t it?', 'work-8'],
+    ['That’s right. He’s really nice. Let me know if you need anything, OK?', 'work-9-vanessa'],
+    ['I hope so! Thanks for all your help.', 'work-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

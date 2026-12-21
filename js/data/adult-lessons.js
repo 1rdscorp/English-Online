@@ -1959,6 +1959,21 @@ EO.adultLessons = [
           { who: 'Priya', text: 'I do! Who told you?' },
           { who: 'Greg',  text: 'I heard him barking. He’s cute, isn’t he?' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'First Day at Work',
+        lines: [
+          { who: 'Vanessa', text: 'You’re the new designer, aren’t you?' },
+          { who: 'Trevor', text: 'Yes, I am. I’m Trevor. Can you tell me where the break room is?' },
+          { who: 'Vanessa', text: 'Sure, it’s down the hall on the left. How long have you been in Chicago?' },
+          { who: 'Trevor', text: 'Only a month. Who usually orders lunch on Fridays?' },
+          { who: 'Vanessa', text: 'Our manager does. You like pizza, don’t you?' },
+          { who: 'Trevor', text: 'I love it! What time do people usually leave?' },
+          { who: 'Vanessa', text: 'Around 5:30. Do you know who your team leader is?' },
+          { who: 'Trevor', text: 'I think it’s Daniel, isn’t it?' },
+          { who: 'Vanessa', text: 'That’s right. He’s really nice. Let me know if you need anything, OK?' },
+          { who: 'Trevor', text: 'I hope so! Thanks for all your help.' }
+        ]
       }
     ],
     exercises: [

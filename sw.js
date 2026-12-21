@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.26';
+const VERSION = 'eo-v9.27';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -250,6 +250,15 @@ const FILES = [
   'audio/adults/reported-speech/q-like-coffee.mp3', 'audio/adults/reported-speech/q-said-movie.mp3', 'audio/adults/reported-speech/q-told-denver.mp3', 'audio/adults/reported-speech/q-where-work.mp3',
   'audio/adults/reported-speech/q-will-help.mp3', 'audio/adults/reported-speech/said-boston.mp3', 'audio/adults/reported-speech/said-call-me.mp3', 'audio/adults/reported-speech/said-could-help.mp3',
   'audio/adults/reported-speech/said-leaving.mp3', 'audio/adults/reported-speech/said-seen-it.mp3', 'audio/adults/reported-speech/said-tired.mp3', 'audio/adults/reported-speech/told-sit-down.mp3',
+  'audio/adults/questions/cold-isnt-it.mp3', 'audio/adults/questions/dont-eat-meat.mp3', 'audio/adults/questions/from-ohio.mp3', 'audio/adults/questions/how-long-lived.mp3',
+  'audio/adults/questions/how-long-worked.mp3', 'audio/adults/questions/meeting-start.mp3', 'audio/adults/questions/neighbor-1.mp3', 'audio/adults/questions/neighbor-2-priya.mp3',
+  'audio/adults/questions/neighbor-3.mp3', 'audio/adults/questions/neighbor-4-priya.mp3', 'audio/adults/questions/neighbor-5.mp3', 'audio/adults/questions/neighbor-6-priya.mp3',
+  'audio/adults/questions/neighbor-7.mp3', 'audio/adults/questions/q-beautiful-day.mp3', 'audio/adults/questions/q-can-swim.mp3', 'audio/adults/questions/q-polite-correct.mp3',
+  'audio/adults/questions/q-someone-called.mp3', 'audio/adults/questions/q-what-say.mp3', 'audio/adults/questions/q-where-live.mp3', 'audio/adults/questions/where-station.mp3',
+  'audio/adults/questions/where-work.mp3', 'audio/adults/questions/who-called-you.mp3', 'audio/adults/questions/who-did-you-call.mp3', 'audio/adults/questions/work-1-vanessa.mp3',
+  'audio/adults/questions/work-10.mp3', 'audio/adults/questions/work-2.mp3', 'audio/adults/questions/work-3-vanessa.mp3', 'audio/adults/questions/work-4.mp3',
+  'audio/adults/questions/work-5-vanessa.mp3', 'audio/adults/questions/work-6.mp3', 'audio/adults/questions/work-7-vanessa.mp3', 'audio/adults/questions/work-8.mp3',
+  'audio/adults/questions/work-9-vanessa.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
