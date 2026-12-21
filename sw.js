@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.27';
+const VERSION = 'eo-v9.28';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -259,6 +259,15 @@ const FILES = [
   'audio/adults/questions/work-10.mp3', 'audio/adults/questions/work-2.mp3', 'audio/adults/questions/work-3-vanessa.mp3', 'audio/adults/questions/work-4.mp3',
   'audio/adults/questions/work-5-vanessa.mp3', 'audio/adults/questions/work-6.mp3', 'audio/adults/questions/work-7-vanessa.mp3', 'audio/adults/questions/work-8.mp3',
   'audio/adults/questions/work-9-vanessa.mp3',
+  'audio/adults/ing-or-to/decided-florida.mp3', 'audio/adults/ing-or-to/enjoy-cooking.mp3', 'audio/adults/ing-or-to/finished-report.mp3', 'audio/adults/ing-or-to/forward-seeing.mp3',
+  'audio/adults/ing-or-to/like-swimming.mp3', 'audio/adults/ing-or-to/mind-waiting.mp3', 'audio/adults/ing-or-to/plans-1-erin.mp3', 'audio/adults/ing-or-to/plans-2.mp3',
+  'audio/adults/ing-or-to/plans-3-erin.mp3', 'audio/adults/ing-or-to/plans-4.mp3', 'audio/adults/ing-or-to/plans-5-erin.mp3', 'audio/adults/ing-or-to/plans-6.mp3',
+  'audio/adults/ing-or-to/promised-call.mp3', 'audio/adults/ing-or-to/q-decided-car.mp3', 'audio/adults/ing-or-to/q-enjoy-park.mp3', 'audio/adults/ing-or-to/q-forward-you.mp3',
+  'audio/adults/ing-or-to/q-good-at.mp3', 'audio/adults/ing-or-to/q-mind-window.mp3', 'audio/adults/ing-or-to/q-stopped-means.mp3', 'audio/adults/ing-or-to/q-thanks-coming.mp3',
+  'audio/adults/ing-or-to/resolutions-1-leah.mp3', 'audio/adults/ing-or-to/resolutions-10.mp3', 'audio/adults/ing-or-to/resolutions-2.mp3', 'audio/adults/ing-or-to/resolutions-3-leah.mp3',
+  'audio/adults/ing-or-to/resolutions-4.mp3', 'audio/adults/ing-or-to/resolutions-5-leah.mp3', 'audio/adults/ing-or-to/resolutions-6.mp3', 'audio/adults/ing-or-to/resolutions-7-leah.mp3',
+  'audio/adults/ing-or-to/resolutions-8.mp3', 'audio/adults/ing-or-to/resolutions-9-leah.mp3', 'audio/adults/ing-or-to/stopped-smoking.mp3', 'audio/adults/ing-or-to/suggested-beach.mp3',
+  'audio/adults/ing-or-to/want-spanish.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

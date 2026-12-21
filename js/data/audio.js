@@ -1170,6 +1170,43 @@ window.EO = window.EO || {};
     ['I hope so! Thanks for all your help.', 'work-10'],
   ]);
 
+  // Adults · Enjoy Doing / Want to Do (-ing or to?) — ElevenLabs voice "Roger" (Erin and Leah in the dialogues: "Bella")
+  add('audio/adults/ing-or-to/', [
+    ['I enjoy cooking.', 'enjoy-cooking'],
+    ['She finished writing the report.', 'finished-report'],
+    ['Do you mind waiting?', 'mind-waiting'],
+    ['He suggested going to the beach.', 'suggested-beach'],
+    ['I want to learn Spanish.', 'want-spanish'],
+    ['We decided to move to Florida.', 'decided-florida'],
+    ['She promised to call.', 'promised-call'],
+    ['I’m looking forward to seeing you.', 'forward-seeing'],
+    ['I like swimming. / I like to swim.', 'like-swimming'],
+    ['I stopped smoking.', 'stopped-smoking'],
+    ['I enjoy ___ in the park.', 'q-enjoy-park'],
+    ['We decided ___ a new car.', 'q-decided-car'],
+    ['Would you mind ___ the window?', 'q-mind-window'],
+    ['I’m looking forward to ___ you.', 'q-forward-you'],
+    ['She’s really good at ___.', 'q-good-at'],
+    ['“I stopped smoking.” means…', 'q-stopped-means'],
+    ['Complete: Thanks for ___ (come)!', 'q-thanks-coming'],
+    ['Do you want to go hiking on Saturday?', 'plans-1-erin'],
+    ['I’d love to! I’ve been meaning to try that new trail.', 'plans-2'],
+    ['Great. I suggest leaving early to avoid the heat.', 'plans-3-erin'],
+    ['Good idea. I don’t mind getting up at six.', 'plans-4'],
+    ['Perfect. Don’t forget to bring water!', 'plans-5-erin'],
+    ['I won’t. I’m really looking forward to getting outside.', 'plans-6'],
+    ['Have you decided to make any New Year’s resolutions?', 'resolutions-1-leah'],
+    ['Yes. I want to stop eating so much junk food.', 'resolutions-2'],
+    ['Good for you! I’m planning to start running in the mornings.', 'resolutions-3-leah'],
+    ['Really? I thought you hated getting up early.', 'resolutions-4'],
+    ['I do, but I’ve promised to try it for a month.', 'resolutions-5-leah'],
+    ['I’d like to learn the guitar, too. I keep putting it off.', 'resolutions-6'],
+    ['You should! My brother enjoys playing every weekend.', 'resolutions-7-leah'],
+    ['Maybe he wouldn’t mind giving me a few lessons.', 'resolutions-8'],
+    ['I’m sure he’d be happy to help. I’ll ask him.', 'resolutions-9-leah'],
+    ['Thanks! I’m looking forward to getting started.', 'resolutions-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

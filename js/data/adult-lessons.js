@@ -2029,6 +2029,21 @@ EO.adultLessons = [
           { who: 'Erin', text: 'Perfect. Don’t forget to bring water!' },
           { who: 'Matt', text: 'I won’t. I’m really looking forward to getting outside.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'New Year’s Resolutions',
+        lines: [
+          { who: 'Leah', text: 'Have you decided to make any New Year’s resolutions?' },
+          { who: 'Jared', text: 'Yes. I want to stop eating so much junk food.' },
+          { who: 'Leah', text: 'Good for you! I’m planning to start running in the mornings.' },
+          { who: 'Jared', text: 'Really? I thought you hated getting up early.' },
+          { who: 'Leah', text: 'I do, but I’ve promised to try it for a month.' },
+          { who: 'Jared', text: 'I’d like to learn the guitar, too. I keep putting it off.' },
+          { who: 'Leah', text: 'You should! My brother enjoys playing every weekend.' },
+          { who: 'Jared', text: 'Maybe he wouldn’t mind giving me a few lessons.' },
+          { who: 'Leah', text: 'I’m sure he’d be happy to help. I’ll ask him.' },
+          { who: 'Jared', text: 'Thanks! I’m looking forward to getting started.' }
+        ]
       }
     ],
     exercises: [
