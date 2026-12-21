@@ -3047,6 +3047,21 @@ EO.adultLessons = [
           { who: 'Buyer',  text: 'That sounds like a win-win. Would you mind putting that in writing?' },
           { who: 'Seller', text: 'Not at all. It’s a deal!' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Moving a Deadline',
+        lines: [
+          { who: 'Helena', text: 'Hi Wade, I was wondering if you could finish the design by Friday.' },
+          { who: 'Wade', text: 'I see your point, but that might be difficult. I have two other projects this week.' },
+          { who: 'Helena', text: 'I understand. Would you mind sending me the first part on Friday, then?' },
+          { who: 'Wade', text: 'Not at all. What if I send the rest next Wednesday?' },
+          { who: 'Helena', text: 'Hmm, I’m not sure the client will agree to Wednesday. Could we meet halfway, on Monday?' },
+          { who: 'Wade', text: 'Monday works if someone can help me with the pictures.' },
+          { who: 'Helena', text: 'Good idea. I’ll ask the team to help you.' },
+          { who: 'Wade', text: 'Great. Then you get it sooner, and I don’t have to work all weekend.' },
+          { who: 'Helena', text: 'That’s a win-win. So, the first part on Friday and the rest on Monday?' },
+          { who: 'Wade', text: 'Yes. It’s a deal!' }
+        ]
       }
     ],
     exercises: [

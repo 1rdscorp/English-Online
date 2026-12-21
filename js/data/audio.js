@@ -1711,6 +1711,45 @@ window.EO = window.EO || {};
     ['Thanks, Fiona! If I don’t know an answer, I’ll say, “Let me check and get back to you.”', 'practice-10'],
   ]);
 
+  // Adults · Polite Requests, Disagreeing & Negotiating — ElevenLabs voice "Roger" (the Seller and Helena in the dialogues: "Bella")
+  add('audio/adults/polite-negotiating/', [
+    ['Would you mind…?', 'would-you-mind'],
+    ['I was wondering if…', 'wondering-if'],
+    ['I see your point, but…', 'see-your-point'],
+    ['I’m not sure I agree.', 'not-sure-agree'],
+    ['That might be difficult.', 'might-be-difficult'],
+    ['What if we…?', 'what-if-we'],
+    ['compromise', 'compromise'],
+    ['meet halfway', 'meet-halfway'],
+    ['a win-win', 'win-win'],
+    ['It’s a deal.', 'its-a-deal'],
+    ['We like your product, but I was wondering if there’s any flexibility on the price.', 'price-1'],
+    ['I see your point. Our price is fifty dollars per unit.', 'price-2-seller'],
+    ['That might be difficult for our budget. What if we order five hundred units?', 'price-3'],
+    ['For five hundred, we could meet halfway at forty-five dollars.', 'price-4-seller'],
+    ['That sounds like a win-win. Would you mind putting that in writing?', 'price-5'],
+    ['Not at all. It’s a deal!', 'price-6-seller'],
+    ['Which request is the most polite?', 'q-most-polite'],
+    ['Would you mind ___ the door?', 'q-mind-door'],
+    ['“Would you mind helping me?” — “Not at all.” This means…', 'q-not-at-all'],
+    ['Choose the softest way to disagree.', 'q-softest'],
+    ['agree on the middle', 'agree-middle'],
+    ['good for both', 'good-for-both'],
+    ['we agree', 'we-agree'],
+    ['a polite no', 'polite-no'],
+    ['I was wondering if we could meet tomorrow.', 'order-meet-tomorrow'],
+    ['Hi Wade, I was wondering if you could finish the design by Friday.', 'deadline-1-helena'],
+    ['I see your point, but that might be difficult. I have two other projects this week.', 'deadline-2'],
+    ['I understand. Would you mind sending me the first part on Friday, then?', 'deadline-3-helena'],
+    ['Not at all. What if I send the rest next Wednesday?', 'deadline-4'],
+    ['Hmm, I’m not sure the client will agree to Wednesday. Could we meet halfway, on Monday?', 'deadline-5-helena'],
+    ['Monday works if someone can help me with the pictures.', 'deadline-6'],
+    ['Good idea. I’ll ask the team to help you.', 'deadline-7-helena'],
+    ['Great. Then you get it sooner, and I don’t have to work all weekend.', 'deadline-8'],
+    ['That’s a win-win. So, the first part on Friday and the rest on Monday?', 'deadline-9-helena'],
+    ['Yes. It’s a deal!', 'deadline-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

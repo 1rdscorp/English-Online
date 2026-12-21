@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.42';
+const VERSION = 'eo-v9.43';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -386,6 +386,15 @@ const FILES = [
   'audio/adults/presentations/qtr-1-priya.mp3', 'audio/adults/presentations/qtr-2-priya.mp3', 'audio/adults/presentations/qtr-3-priya.mp3', 'audio/adults/presentations/qtr-4-priya.mp3',
   'audio/adults/presentations/qtr-5.mp3', 'audio/adults/presentations/qtr-6-priya.mp3', 'audio/adults/presentations/sharp-increase.mp3', 'audio/adults/presentations/talk-about.mp3',
   'audio/adults/presentations/three-parts.mp3', 'audio/adults/presentations/up.mp3',
+  'audio/adults/polite-negotiating/agree-middle.mp3', 'audio/adults/polite-negotiating/compromise.mp3', 'audio/adults/polite-negotiating/deadline-1-helena.mp3', 'audio/adults/polite-negotiating/deadline-10.mp3',
+  'audio/adults/polite-negotiating/deadline-2.mp3', 'audio/adults/polite-negotiating/deadline-3-helena.mp3', 'audio/adults/polite-negotiating/deadline-4.mp3', 'audio/adults/polite-negotiating/deadline-5-helena.mp3',
+  'audio/adults/polite-negotiating/deadline-6.mp3', 'audio/adults/polite-negotiating/deadline-7-helena.mp3', 'audio/adults/polite-negotiating/deadline-8.mp3', 'audio/adults/polite-negotiating/deadline-9-helena.mp3',
+  'audio/adults/polite-negotiating/good-for-both.mp3', 'audio/adults/polite-negotiating/its-a-deal.mp3', 'audio/adults/polite-negotiating/meet-halfway.mp3', 'audio/adults/polite-negotiating/might-be-difficult.mp3',
+  'audio/adults/polite-negotiating/not-sure-agree.mp3', 'audio/adults/polite-negotiating/order-meet-tomorrow.mp3', 'audio/adults/polite-negotiating/polite-no.mp3', 'audio/adults/polite-negotiating/price-1.mp3',
+  'audio/adults/polite-negotiating/price-2-seller.mp3', 'audio/adults/polite-negotiating/price-3.mp3', 'audio/adults/polite-negotiating/price-4-seller.mp3', 'audio/adults/polite-negotiating/price-5.mp3',
+  'audio/adults/polite-negotiating/price-6-seller.mp3', 'audio/adults/polite-negotiating/q-mind-door.mp3', 'audio/adults/polite-negotiating/q-most-polite.mp3', 'audio/adults/polite-negotiating/q-not-at-all.mp3',
+  'audio/adults/polite-negotiating/q-softest.mp3', 'audio/adults/polite-negotiating/see-your-point.mp3', 'audio/adults/polite-negotiating/we-agree.mp3', 'audio/adults/polite-negotiating/what-if-we.mp3',
+  'audio/adults/polite-negotiating/win-win.mp3', 'audio/adults/polite-negotiating/wondering-if.mp3', 'audio/adults/polite-negotiating/would-you-mind.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
