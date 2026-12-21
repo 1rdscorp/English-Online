@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.35';
+const VERSION = 'eo-v9.36';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -325,6 +325,14 @@ const FILES = [
   'audio/adults/emails/model-greeting.mp3', 'audio/adults/emails/model-purpose.mp3', 'audio/adults/emails/model-request.mp3', 'audio/adults/emails/model-subject.mp3',
   'audio/adults/emails/order-writing-job.mp3', 'audio/adults/emails/please-find-attached.mp3', 'audio/adults/emails/q-find-attached.mp3', 'audio/adults/emails/q-look-forward.mp3',
   'audio/adults/emails/q-punctuation.mp3', 'audio/adults/emails/q-purpose.mp3', 'audio/adults/emails/q-subject-line.mp3',
+  'audio/adults/paragraphs-essays/another-reason.mp3', 'audio/adults/paragraphs-essays/essay-1-hazel.mp3', 'audio/adults/paragraphs-essays/essay-10.mp3', 'audio/adults/paragraphs-essays/essay-2.mp3',
+  'audio/adults/paragraphs-essays/essay-3-hazel.mp3', 'audio/adults/paragraphs-essays/essay-4.mp3', 'audio/adults/paragraphs-essays/essay-5-hazel.mp3', 'audio/adults/paragraphs-essays/essay-6.mp3',
+  'audio/adults/paragraphs-essays/essay-7-hazel.mp3', 'audio/adults/paragraphs-essays/essay-8.mp3', 'audio/adults/paragraphs-essays/essay-9-hazel.mp3', 'audio/adults/paragraphs-essays/first-second-finally.mp3',
+  'audio/adults/paragraphs-essays/for-example.mp3', 'audio/adults/paragraphs-essays/hook-thesis.mp3', 'audio/adults/paragraphs-essays/in-conclusion.mp3', 'audio/adults/paragraphs-essays/makes-point-real.mp3',
+  'audio/adults/paragraphs-essays/model-concluding.mp3', 'audio/adults/paragraphs-essays/model-example.mp3', 'audio/adults/paragraphs-essays/model-support-1.mp3', 'audio/adults/paragraphs-essays/model-support-2.mp3',
+  'audio/adults/paragraphs-essays/model-topic.mp3', 'audio/adults/paragraphs-essays/on-the-other-hand.mp3', 'audio/adults/paragraphs-essays/one-reason-details.mp3', 'audio/adults/paragraphs-essays/order-walk-to-work.mp3',
+  'audio/adults/paragraphs-essays/q-bike-lanes.mp3', 'audio/adults/paragraphs-essays/q-not-belong.mp3', 'audio/adults/paragraphs-essays/q-thesis-where.mp3', 'audio/adults/paragraphs-essays/q-topic-sentence.mp3',
+  'audio/adults/paragraphs-essays/restate-main-idea.mp3', 'audio/adults/paragraphs-essays/thesis.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

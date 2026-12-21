@@ -1449,6 +1449,40 @@ window.EO = window.EO || {};
     ['Great. I’ll end with “I look forward to hearing from you. Best regards.”', 'followup-10'],
   ]);
 
+  // Adults · Paragraphs & Essays — ElevenLabs voice "Roger" (Hazel in the dialogue: "Bella")
+  add('audio/adults/paragraphs-essays/', [
+    ['Public libraries are one of the most useful places in an American town.', 'model-topic'],
+    ['First, they are free, so anyone can borrow books, movies and even laptops.', 'model-support-1'],
+    ['Second, many libraries offer English classes, job help and story time for kids.', 'model-support-2'],
+    ['For example, my local library helped me write my first résumé.', 'model-example'],
+    ['For these reasons, everyone should get a library card.', 'model-concluding'],
+    ['First, / Second, / Finally,', 'first-second-finally'],
+    ['For example,', 'for-example'],
+    ['Another reason is', 'another-reason'],
+    ['On the other hand,', 'on-the-other-hand'],
+    ['In conclusion,', 'in-conclusion'],
+    ['thesis', 'thesis'],
+    ['What is a topic sentence?', 'q-topic-sentence'],
+    ['Where is the thesis in a five-paragraph essay?', 'q-thesis-where'],
+    ['___, cities should build more bike lanes because they are safe, cheap and healthy.', 'q-bike-lanes'],
+    ['For example, I walk to work every day.', 'order-walk-to-work'],
+    ['Which sentence does NOT belong in a paragraph about healthy breakfasts?', 'q-not-belong'],
+    ['hook + thesis', 'hook-thesis'],
+    ['one reason + details', 'one-reason-details'],
+    ['restate the main idea', 'restate-main-idea'],
+    ['makes a point real', 'makes-point-real'],
+    ['How’s your essay going? It’s due on Friday, right?', 'essay-1-hazel'],
+    ['Slowly. The topic is “Should high school start later?” I don’t know where to begin.', 'essay-2'],
+    ['Start with your thesis. What’s your main idea?', 'essay-3-hazel'],
+    ['I think school should start later, because teenagers need more sleep.', 'essay-4'],
+    ['Good. That’s one reason. Can you think of two more?', 'essay-5-hazel'],
+    ['Students would get better grades, and there would be fewer car accidents in the morning.', 'essay-6'],
+    ['Great! That’s three body paragraphs. Use one reason in each.', 'essay-7-hazel'],
+    ['And I need an example for each reason, right?', 'essay-8'],
+    ['Yes. Then finish with “In conclusion,” and restate your thesis in new words.', 'essay-9-hazel'],
+    ['That sounds much easier now. Thanks for the help!', 'essay-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

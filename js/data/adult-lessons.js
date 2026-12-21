@@ -2563,6 +2563,21 @@ EO.adultLessons = [
           { word: 'In conclusion,',    pic: '🏁', sentence: 'start your final paragraph' },
           { word: 'thesis',            pic: '🎯', sentence: 'the main idea of an essay, usually at the end of the introduction' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Planning an Essay',
+        lines: [
+          { who: 'Hazel', text: 'How’s your essay going? It’s due on Friday, right?' },
+          { who: 'Felipe', text: 'Slowly. The topic is “Should high school start later?” I don’t know where to begin.' },
+          { who: 'Hazel', text: 'Start with your thesis. What’s your main idea?' },
+          { who: 'Felipe', text: 'I think school should start later, because teenagers need more sleep.' },
+          { who: 'Hazel', text: 'Good. That’s one reason. Can you think of two more?' },
+          { who: 'Felipe', text: 'Students would get better grades, and there would be fewer car accidents in the morning.' },
+          { who: 'Hazel', text: 'Great! That’s three body paragraphs. Use one reason in each.' },
+          { who: 'Felipe', text: 'And I need an example for each reason, right?' },
+          { who: 'Hazel', text: 'Yes. Then finish with “In conclusion,” and restate your thesis in new words.' },
+          { who: 'Felipe', text: 'That sounds much easier now. Thanks for the help!' }
+        ]
       }
     ],
     exercises: [
