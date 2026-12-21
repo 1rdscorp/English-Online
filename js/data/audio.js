@@ -1596,6 +1596,44 @@ window.EO = window.EO || {};
     ['Perfect. Thank you so much. I’m looking forward to working with you!', 'offer-10'],
   ]);
 
+  // Adults · Small Talk & Meetings — ElevenLabs voice "Roger" (Lisa, Carla and Gloria in the dialogues: "Bella")
+  add('audio/adults/small-talk-meetings/', [
+    ['agenda', 'agenda'],
+    ['Let’s get started.', 'get-started'],
+    ['action item', 'action-item'],
+    ['Can I jump in?', 'jump-in'],
+    ['Let’s circle back to that.', 'circle-back'],
+    ['to sum up', 'to-sum-up'],
+    ['follow-up email', 'follow-up-email'],
+    ['How was your weekend?', 'weekend'],
+    ['Any plans for the holiday?', 'holiday-plans'],
+    ['Morning, everyone! How was your weekend?', 'meet-1-lisa'],
+    ['Pretty good, thanks. I finally watched the game. How about you?', 'meet-2'],
+    ['Nice and quiet. Okay, let’s get started. The first item on the agenda is the new website.', 'meet-3-lisa'],
+    ['Can I jump in? The designer needs our feedback by Wednesday.', 'meet-4-carla'],
+    ['Good point. Dev, can you take that action item?', 'meet-5-lisa'],
+    ['Sure, I’ll send everyone a follow-up email this afternoon.', 'meet-6'],
+    ['Which is a safe small-talk question at work?', 'q-safe-question'],
+    ['“Let’s circle back to that” means…', 'q-circle-back'],
+    ['The first item on the ___ is the budget.', 'q-agenda'],
+    ['How can you politely interrupt in a meeting?', 'q-interrupt'],
+    ['beginning', 'beginning'],
+    ['next topic', 'next-topic'],
+    ['end', 'end'],
+    ['task after', 'task-after'],
+    ['I’ll send a follow-up email this afternoon.', 'order-follow-up'],
+    ['Hi Simon! Any plans for the holiday?', 'coffee-1-gloria'],
+    ['Yes, I’m driving to Denver to see my parents. How about you?', 'coffee-2'],
+    ['Just relaxing at home. Oh, it’s ten o’clock. Let’s get started.', 'coffee-3-gloria'],
+    ['Sure. What’s first on the agenda?', 'coffee-4'],
+    ['The holiday sales report. Can you give us a quick update?', 'coffee-5-gloria'],
+    ['Sales are up five percent this month, mostly online.', 'coffee-6'],
+    ['Great news! Let’s circle back to the ad budget next week.', 'coffee-7-gloria'],
+    ['Sounds good. Who will take the action item for the report?', 'coffee-8'],
+    ['I will. So, to sum up: sales are up, and I’ll send the report on Friday.', 'coffee-9-gloria'],
+    ['Perfect. Let’s touch base again on Monday. Have a great holiday!', 'coffee-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.39';
+const VERSION = 'eo-v9.40';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -359,6 +359,15 @@ const FILES = [
   'audio/adults/job-interviews/q-resume.mp3', 'audio/adults/job-interviews/q-star-r.mp3', 'audio/adults/job-interviews/q-thank-you.mp3', 'audio/adults/job-interviews/q-weakness.mp3',
   'audio/adults/job-interviews/resume.mp3', 'audio/adults/job-interviews/salary-range.mp3', 'audio/adults/job-interviews/strengths.mp3', 'audio/adults/job-interviews/teamwork.mp3',
   'audio/adults/job-interviews/time-to-finish.mp3', 'audio/adults/job-interviews/weakness.mp3',
+  'audio/adults/small-talk-meetings/action-item.mp3', 'audio/adults/small-talk-meetings/agenda.mp3', 'audio/adults/small-talk-meetings/beginning.mp3', 'audio/adults/small-talk-meetings/circle-back.mp3',
+  'audio/adults/small-talk-meetings/coffee-1-gloria.mp3', 'audio/adults/small-talk-meetings/coffee-10.mp3', 'audio/adults/small-talk-meetings/coffee-2.mp3', 'audio/adults/small-talk-meetings/coffee-3-gloria.mp3',
+  'audio/adults/small-talk-meetings/coffee-4.mp3', 'audio/adults/small-talk-meetings/coffee-5-gloria.mp3', 'audio/adults/small-talk-meetings/coffee-6.mp3', 'audio/adults/small-talk-meetings/coffee-7-gloria.mp3',
+  'audio/adults/small-talk-meetings/coffee-8.mp3', 'audio/adults/small-talk-meetings/coffee-9-gloria.mp3', 'audio/adults/small-talk-meetings/end.mp3', 'audio/adults/small-talk-meetings/follow-up-email.mp3',
+  'audio/adults/small-talk-meetings/get-started.mp3', 'audio/adults/small-talk-meetings/holiday-plans.mp3', 'audio/adults/small-talk-meetings/jump-in.mp3', 'audio/adults/small-talk-meetings/meet-1-lisa.mp3',
+  'audio/adults/small-talk-meetings/meet-2.mp3', 'audio/adults/small-talk-meetings/meet-3-lisa.mp3', 'audio/adults/small-talk-meetings/meet-4-carla.mp3', 'audio/adults/small-talk-meetings/meet-5-lisa.mp3',
+  'audio/adults/small-talk-meetings/meet-6.mp3', 'audio/adults/small-talk-meetings/next-topic.mp3', 'audio/adults/small-talk-meetings/order-follow-up.mp3', 'audio/adults/small-talk-meetings/q-agenda.mp3',
+  'audio/adults/small-talk-meetings/q-circle-back.mp3', 'audio/adults/small-talk-meetings/q-interrupt.mp3', 'audio/adults/small-talk-meetings/q-safe-question.mp3', 'audio/adults/small-talk-meetings/task-after.mp3',
+  'audio/adults/small-talk-meetings/to-sum-up.mp3', 'audio/adults/small-talk-meetings/weekend.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

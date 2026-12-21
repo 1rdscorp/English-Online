@@ -2834,6 +2834,21 @@ EO.adultLessons = [
           { who: 'Lisa',  text: 'Good point. Dev, can you take that action item?' },
           { who: 'Dev',   text: 'Sure, I’ll send everyone a follow-up email this afternoon.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Coffee Before the Meeting',
+        lines: [
+          { who: 'Gloria', text: 'Hi Simon! Any plans for the holiday?' },
+          { who: 'Simon', text: 'Yes, I’m driving to Denver to see my parents. How about you?' },
+          { who: 'Gloria', text: 'Just relaxing at home. Oh, it’s ten o’clock. Let’s get started.' },
+          { who: 'Simon', text: 'Sure. What’s first on the agenda?' },
+          { who: 'Gloria', text: 'The holiday sales report. Can you give us a quick update?' },
+          { who: 'Simon', text: 'Sales are up five percent this month, mostly online.' },
+          { who: 'Gloria', text: 'Great news! Let’s circle back to the ad budget next week.' },
+          { who: 'Simon', text: 'Sounds good. Who will take the action item for the report?' },
+          { who: 'Gloria', text: 'I will. So, to sum up: sales are up, and I’ll send the report on Friday.' },
+          { who: 'Simon', text: 'Perfect. Let’s touch base again on Monday. Have a great holiday!' }
+        ]
       }
     ],
     exercises: [
