@@ -2096,6 +2096,21 @@ EO.adultLessons = [
           { who: 'Eric', text: 'Sounds cool. Where did you see it?' },
           { who: 'Zoe',  text: 'At the theater on Main Street. It’s an hour long, so it’s perfect for a weeknight.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Adopting a Cat',
+        lines: [
+          { who: 'Tessa', text: 'I’m thinking about getting a cat.' },
+          { who: 'Wes', text: 'That’s a great idea! Do you want a kitten or an adult cat?' },
+          { who: 'Tessa', text: 'An adult cat, I think. Kittens need a lot of attention.' },
+          { who: 'Wes', text: 'True. There’s an animal shelter near the library.' },
+          { who: 'Tessa', text: 'Is it the one on Oak Street?' },
+          { who: 'Wes', text: 'Yes, that’s the one. My sister got a dog there last year.' },
+          { who: 'Tessa', text: 'What’s the dog like?' },
+          { who: 'Wes', text: 'He’s a big, friendly golden retriever. The kids love him.' },
+          { who: 'Tessa', text: 'Cats are easier, though. I work long hours at the hospital.' },
+          { who: 'Wes', text: 'Then an older cat is perfect. Let’s go on the weekend!' }
+        ]
       }
     ],
     exercises: [

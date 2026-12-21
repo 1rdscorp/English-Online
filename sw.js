@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.28';
+const VERSION = 'eo-v9.29';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -268,6 +268,15 @@ const FILES = [
   'audio/adults/ing-or-to/resolutions-4.mp3', 'audio/adults/ing-or-to/resolutions-5-leah.mp3', 'audio/adults/ing-or-to/resolutions-6.mp3', 'audio/adults/ing-or-to/resolutions-7-leah.mp3',
   'audio/adults/ing-or-to/resolutions-8.mp3', 'audio/adults/ing-or-to/resolutions-9-leah.mp3', 'audio/adults/ing-or-to/stopped-smoking.mp3', 'audio/adults/ing-or-to/suggested-beach.mp3',
   'audio/adults/ing-or-to/want-spanish.mp3',
+  'audio/adults/articles/an-engineer.mp3', 'audio/adults/articles/an-hour-university.mp3', 'audio/adults/articles/cat-1-tessa.mp3', 'audio/adults/articles/cat-10.mp3',
+  'audio/adults/articles/cat-2.mp3', 'audio/adults/articles/cat-3-tessa.mp3', 'audio/adults/articles/cat-4.mp3', 'audio/adults/articles/cat-5-tessa.mp3',
+  'audio/adults/articles/cat-6.mp3', 'audio/adults/articles/cat-7-tessa.mp3', 'audio/adults/articles/cat-8.mp3', 'audio/adults/articles/cat-9-tessa.mp3',
+  'audio/adults/articles/dog-friendly.mp3', 'audio/adults/articles/dogs-loyal.mp3', 'audio/adults/articles/have-a-dog.mp3', 'audio/adults/articles/in-hospital.mp3',
+  'audio/adults/articles/love-music.mp3', 'audio/adults/articles/movie-1-zoe.mp3', 'audio/adults/articles/movie-2.mp3', 'audio/adults/articles/movie-3-zoe.mp3',
+  'audio/adults/articles/movie-4.mp3', 'audio/adults/articles/movie-5-zoe.mp3', 'audio/adults/articles/q-bought-umbrella.mp3', 'audio/adults/articles/q-cats-general.mp3',
+  'audio/adults/articles/q-doctor.mp3', 'audio/adults/articles/q-moon.mp3', 'audio/adults/articles/q-umbrella-red.mp3', 'audio/adults/articles/q-visited-us.mp3',
+  'audio/adults/articles/q-which-american.mp3', 'audio/adults/articles/q-which-is-correct.mp3', 'audio/adults/articles/sun-hot.mp3', 'audio/adults/articles/united-states.mp3',
+  'audio/adults/articles/work-by-bus.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

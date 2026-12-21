@@ -1207,6 +1207,43 @@ window.EO = window.EO || {};
     ['Thanks! I’m looking forward to getting started.', 'resolutions-10'],
   ]);
 
+  // Adults · A, An, The (Articles) — ElevenLabs voice "Roger" (Zoe and Tessa in the dialogues: "Bella")
+  add('audio/adults/articles/', [
+    ['I have a dog.', 'have-a-dog'],
+    ['The dog is very friendly.', 'dog-friendly'],
+    ['She’s an engineer.', 'an-engineer'],
+    ['an hour, a university', 'an-hour-university'],
+    ['The sun is hot.', 'sun-hot'],
+    ['I love music.', 'love-music'],
+    ['Dogs are loyal.', 'dogs-loyal'],
+    ['He’s in the hospital.', 'in-hospital'],
+    ['I go to work by bus.', 'work-by-bus'],
+    ['the United States', 'united-states'],
+    ['I bought ___ umbrella.', 'q-bought-umbrella'],
+    ['I bought an umbrella. ___ umbrella is red.', 'q-umbrella-red'],
+    ['She’s ___ doctor.', 'q-doctor'],
+    ['___ moon is beautiful tonight.', 'q-moon'],
+    ['Talking about cats in general:', 'q-cats-general'],
+    ['Which is American English?', 'q-which-american'],
+    ['I visited ___ United States last year.', 'q-visited-us'],
+    ['Which is correct?', 'q-which-is-correct'],
+    ['I saw a great movie last night.', 'movie-1-zoe'],
+    ['Oh yeah? What was the movie about?', 'movie-2'],
+    ['It was about an astronaut who gets lost on the moon.', 'movie-3-zoe'],
+    ['Sounds cool. Where did you see it?', 'movie-4'],
+    ['At the theater on Main Street. It’s an hour long, so it’s perfect for a weeknight.', 'movie-5-zoe'],
+    ['I’m thinking about getting a cat.', 'cat-1-tessa'],
+    ['That’s a great idea! Do you want a kitten or an adult cat?', 'cat-2'],
+    ['An adult cat, I think. Kittens need a lot of attention.', 'cat-3-tessa'],
+    ['True. There’s an animal shelter near the library.', 'cat-4'],
+    ['Is it the one on Oak Street?', 'cat-5-tessa'],
+    ['Yes, that’s the one. My sister got a dog there last year.', 'cat-6'],
+    ['What’s the dog like?', 'cat-7-tessa'],
+    ['He’s a big, friendly golden retriever. The kids love him.', 'cat-8'],
+    ['Cats are easier, though. I work long hours at the hospital.', 'cat-9-tessa'],
+    ['Then an older cat is perfect. Let’s go on the weekend!', 'cat-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
