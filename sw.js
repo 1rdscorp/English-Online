@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.38';
+const VERSION = 'eo-v9.39';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -349,6 +349,16 @@ const FILES = [
   'audio/adults/idioms/under-the-weather.mp3', 'audio/adults/idioms/very-rarely.mp3', 'audio/adults/idioms/week-1-iris.mp3', 'audio/adults/idioms/week-10.mp3',
   'audio/adults/idioms/week-2.mp3', 'audio/adults/idioms/week-3-iris.mp3', 'audio/adults/idioms/week-4.mp3', 'audio/adults/idioms/week-5-iris.mp3',
   'audio/adults/idioms/week-6.mp3', 'audio/adults/idioms/week-7-iris.mp3', 'audio/adults/idioms/week-8.mp3', 'audio/adults/idioms/week-9-iris.mp3',
+  'audio/adults/job-interviews/apply-for.mp3', 'audio/adults/job-interviews/benefits.mp3', 'audio/adults/job-interviews/contact-again.mp3', 'audio/adults/job-interviews/cover-letter.mp3',
+  'audio/adults/job-interviews/deadline.mp3', 'audio/adults/job-interviews/follow-up.mp3', 'audio/adults/job-interviews/give-job.mp3', 'audio/adults/job-interviews/hire.mp3',
+  'audio/adults/job-interviews/insurance-pto.mp3', 'audio/adults/job-interviews/job-1-reed.mp3', 'audio/adults/job-interviews/job-2.mp3', 'audio/adults/job-interviews/job-3-reed.mp3',
+  'audio/adults/job-interviews/job-4.mp3', 'audio/adults/job-interviews/job-5-reed.mp3', 'audio/adults/job-interviews/job-6.mp3', 'audio/adults/job-interviews/job-opening.mp3',
+  'audio/adults/job-interviews/offer-1-sloane.mp3', 'audio/adults/job-interviews/offer-10.mp3', 'audio/adults/job-interviews/offer-2.mp3', 'audio/adults/job-interviews/offer-3-sloane.mp3',
+  'audio/adults/job-interviews/offer-4.mp3', 'audio/adults/job-interviews/offer-5-sloane.mp3', 'audio/adults/job-interviews/offer-6.mp3', 'audio/adults/job-interviews/offer-7-sloane.mp3',
+  'audio/adults/job-interviews/offer-8.mp3', 'audio/adults/job-interviews/offer-9-sloane.mp3', 'audio/adults/job-interviews/order-five-years.mp3', 'audio/adults/job-interviews/q-apply-for.mp3',
+  'audio/adults/job-interviews/q-resume.mp3', 'audio/adults/job-interviews/q-star-r.mp3', 'audio/adults/job-interviews/q-thank-you.mp3', 'audio/adults/job-interviews/q-weakness.mp3',
+  'audio/adults/job-interviews/resume.mp3', 'audio/adults/job-interviews/salary-range.mp3', 'audio/adults/job-interviews/strengths.mp3', 'audio/adults/job-interviews/teamwork.mp3',
+  'audio/adults/job-interviews/time-to-finish.mp3', 'audio/adults/job-interviews/weakness.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

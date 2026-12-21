@@ -1554,6 +1554,48 @@ window.EO = window.EO || {};
     ['Thanks, Iris. I owe you one!', 'week-10'],
   ]);
 
+  // Adults · Job Interviews — ElevenLabs voice "Roger" (Ms. Reed and Sloane in the dialogues: "Bella")
+  add('audio/adults/job-interviews/', [
+    ['résumé', 'resume'],
+    ['cover letter', 'cover-letter'],
+    ['job opening', 'job-opening'],
+    ['apply for', 'apply-for'],
+    ['strengths', 'strengths'],
+    ['weakness', 'weakness'],
+    ['teamwork', 'teamwork'],
+    ['deadline', 'deadline'],
+    ['salary range', 'salary-range'],
+    ['benefits', 'benefits'],
+    ['hire', 'hire'],
+    ['follow up', 'follow-up'],
+    ['Thanks for coming in. So, tell me about yourself.', 'job-1-reed'],
+    ['Sure. I’m a customer service specialist with five years of experience in retail and online support.', 'job-2'],
+    ['Can you tell me about a time you solved a difficult problem?', 'job-3-reed'],
+    ['Last year our online orders were arriving late. I created a simple tracking sheet, and complaints went down by thirty percent.', 'job-4'],
+    ['Impressive. Do you have any questions for me?', 'job-5-reed'],
+    ['Yes. What would success look like in the first ninety days?', 'job-6'],
+    ['In the U.S., the document with your work history is usually called a…', 'q-resume'],
+    ['The “R” in STAR means…', 'q-star-r'],
+    ['I’m writing to apply ___ the marketing position.', 'q-apply-for'],
+    ['“What is your weakness?” Which answer is best?', 'q-weakness'],
+    ['When should you send a thank-you email after an interview?', 'q-thank-you'],
+    ['give someone a job', 'give-job'],
+    ['time to finish', 'time-to-finish'],
+    ['insurance and PTO', 'insurance-pto'],
+    ['contact again', 'contact-again'],
+    ['I have five years of experience in sales.', 'order-five-years'],
+    ['Hi Malik, this is Sloane from Brightway. Do you have a minute?', 'offer-1-sloane'],
+    ['Of course! Thanks for calling. I sent you a thank-you email yesterday.', 'offer-2'],
+    ['We got it, thank you. I have good news. The team would like to hire you.', 'offer-3-sloane'],
+    ['That’s wonderful! I’m really excited about this position.', 'offer-4'],
+    ['The salary range for this job is $60,000 to $65,000 a year.', 'offer-5-sloane'],
+    ['That sounds good. Could you tell me a little about the benefits?', 'offer-6'],
+    ['Sure. You get health insurance, two weeks of PTO and a retirement plan.', 'offer-7-sloane'],
+    ['Great. When would you like me to start?', 'offer-8'],
+    ['How about Monday, June 2? I’ll email you the offer letter today.', 'offer-9-sloane'],
+    ['Perfect. Thank you so much. I’m looking forward to working with you!', 'offer-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

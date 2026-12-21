@@ -2765,6 +2765,21 @@ EO.adultLessons = [
           { who: 'Ms. Reed', text: 'Impressive. Do you have any questions for me?' },
           { who: 'Omar',     text: 'Yes. What would success look like in the first ninety days?' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Talking About the Offer',
+        lines: [
+          { who: 'Sloane', text: 'Hi Malik, this is Sloane from Brightway. Do you have a minute?' },
+          { who: 'Malik', text: 'Of course! Thanks for calling. I sent you a thank-you email yesterday.' },
+          { who: 'Sloane', text: 'We got it, thank you. I have good news. The team would like to hire you.' },
+          { who: 'Malik', text: 'That’s wonderful! I’m really excited about this position.' },
+          { who: 'Sloane', text: 'The salary range for this job is $60,000 to $65,000 a year.' },
+          { who: 'Malik', text: 'That sounds good. Could you tell me a little about the benefits?' },
+          { who: 'Sloane', text: 'Sure. You get health insurance, two weeks of PTO and a retirement plan.' },
+          { who: 'Malik', text: 'Great. When would you like me to start?' },
+          { who: 'Sloane', text: 'How about Monday, June 2? I’ll email you the offer letter today.' },
+          { who: 'Malik', text: 'Perfect. Thank you so much. I’m looking forward to working with you!' }
+        ]
       }
     ],
     exercises: [
