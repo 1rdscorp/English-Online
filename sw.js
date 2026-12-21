@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.32';
+const VERSION = 'eo-v9.33';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -301,6 +301,14 @@ const FILES = [
   'audio/adults/linking-ideas/in-addition.mp3', 'audio/adults/linking-ideas/purpose.mp3', 'audio/adults/linking-ideas/q-flight-snow.mp3', 'audio/adults/linking-ideas/q-late-working.mp3',
   'audio/adults/linking-ideas/q-meeting-late.mp3', 'audio/adults/linking-ideas/q-saved-car.mp3', 'audio/adults/linking-ideas/q-traffic.mp3', 'audio/adults/linking-ideas/result.mp3',
   'audio/adults/linking-ideas/so-that.mp3', 'audio/adults/linking-ideas/therefore.mp3', 'audio/adults/linking-ideas/unless.mp3',
+  'audio/adults/past-modals/birthday-1-rosa.mp3', 'audio/adults/past-modals/birthday-10.mp3', 'audio/adults/past-modals/birthday-2.mp3', 'audio/adults/past-modals/birthday-3-rosa.mp3',
+  'audio/adults/past-modals/birthday-4.mp3', 'audio/adults/past-modals/birthday-5-rosa.mp3', 'audio/adults/past-modals/birthday-6.mp3', 'audio/adults/past-modals/birthday-7-rosa.mp3',
+  'audio/adults/past-modals/birthday-8.mp3', 'audio/adults/past-modals/birthday-9-rosa.mp3', 'audio/adults/past-modals/cant-have.mp3', 'audio/adults/past-modals/could-have.mp3',
+  'audio/adults/past-modals/interview-1.mp3', 'audio/adults/past-modals/interview-2-tara.mp3', 'audio/adults/past-modals/interview-3.mp3', 'audio/adults/past-modals/interview-4-tara.mp3',
+  'audio/adults/past-modals/interview-5.mp3', 'audio/adults/past-modals/interview-6-tara.mp3', 'audio/adults/past-modals/might-have.mp3', 'audio/adults/past-modals/must-have.mp3',
+  'audio/adults/past-modals/q-cant-have-seen.mp3', 'audio/adults/past-modals/q-correct-writing.mp3', 'audio/adults/past-modals/q-failed-test.mp3', 'audio/adults/past-modals/q-had-known.mp3',
+  'audio/adults/past-modals/q-left-earlier.mp3', 'audio/adults/past-modals/q-lights-off.mp3', 'audio/adults/past-modals/q-missed-bus.mp3', 'audio/adults/past-modals/should-have.mp3',
+  'audio/adults/past-modals/would-have.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

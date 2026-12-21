@@ -2364,6 +2364,21 @@ EO.adultLessons = [
           { who: 'Ben',  text: 'I did. If I hadn’t called, they wouldn’t have given me a new time.' },
           { who: 'Tara', text: 'Great! So it all worked out.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'A Forgotten Birthday',
+        lines: [
+          { who: 'Rosa', text: 'You look upset. What’s wrong?' },
+          { who: 'Nathan', text: 'I forgot my brother’s birthday yesterday. I should have written it down.' },
+          { who: 'Rosa', text: 'Oh no. He must have been disappointed.' },
+          { who: 'Nathan', text: 'He was. He might have thought I didn’t care.' },
+          { who: 'Rosa', text: 'You could have sent him a message last night.' },
+          { who: 'Nathan', text: 'I know. If I had checked my calendar, I would have remembered.' },
+          { who: 'Rosa', text: 'Well, he can’t have stayed angry for long. You two are close.' },
+          { who: 'Nathan', text: 'True. I called him this morning and apologized.' },
+          { who: 'Rosa', text: 'That was the right thing to do. Maybe take him to dinner?' },
+          { who: 'Nathan', text: 'Great idea. I should’ve thought of that myself!' }
+        ]
       }
     ],
     exercises: [

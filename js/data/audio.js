@@ -1348,6 +1348,39 @@ window.EO = window.EO || {};
     ['Let me know how it goes. Even though it’s scary, it’s worth asking!', 'home-10'],
   ]);
 
+  // Adults · I Should Have… (Past Modals & Regrets) — ElevenLabs voice "Roger" (Tara and Rosa in the dialogues: "Bella")
+  add('audio/adults/past-modals/', [
+    ['should have + past participle', 'should-have'],
+    ['could have + past participle', 'could-have'],
+    ['might have + past participle', 'might-have'],
+    ['must have + past participle', 'must-have'],
+    ['can’t have + past participle', 'cant-have'],
+    ['would have + past participle', 'would-have'],
+    ['I failed the test. I ___ studied harder.', 'q-failed-test'],
+    ['The lights are off. They ___ gone to bed.', 'q-lights-off'],
+    ['If I had known, I ___ helped you.', 'q-had-known'],
+    ['If she ___ the bus, she would have been on time.', 'q-missed-bus'],
+    ['Which is correct in writing?', 'q-correct-writing'],
+    ['“He can’t have seen us.” means…', 'q-cant-have-seen'],
+    ['Complete: If we had left earlier, we wouldn’t have ___ (miss) the train.', 'q-left-earlier'],
+    ['I missed my job interview this morning.', 'interview-1'],
+    ['Oh no! What happened? You must have been so stressed.', 'interview-2-tara'],
+    ['My alarm didn’t go off. I should have set two alarms.', 'interview-3'],
+    ['You could have called them right away.', 'interview-4-tara'],
+    ['I did. If I hadn’t called, they wouldn’t have given me a new time.', 'interview-5'],
+    ['Great! So it all worked out.', 'interview-6-tara'],
+    ['You look upset. What’s wrong?', 'birthday-1-rosa'],
+    ['I forgot my brother’s birthday yesterday. I should have written it down.', 'birthday-2'],
+    ['Oh no. He must have been disappointed.', 'birthday-3-rosa'],
+    ['He was. He might have thought I didn’t care.', 'birthday-4'],
+    ['You could have sent him a message last night.', 'birthday-5-rosa'],
+    ['I know. If I had checked my calendar, I would have remembered.', 'birthday-6'],
+    ['Well, he can’t have stayed angry for long. You two are close.', 'birthday-7-rosa'],
+    ['True. I called him this morning and apologized.', 'birthday-8'],
+    ['That was the right thing to do. Maybe take him to dinner?', 'birthday-9-rosa'],
+    ['Great idea. I should’ve thought of that myself!', 'birthday-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
