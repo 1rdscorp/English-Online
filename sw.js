@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.30';
+const VERSION = 'eo-v9.31';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -287,6 +287,13 @@ const FILES = [
   'audio/adults/phrasal-verbs/q-pick-five.mp3', 'audio/adults/phrasal-verbs/q-ran-milk.mp3', 'audio/adults/phrasal-verbs/roommates-1.mp3', 'audio/adults/phrasal-verbs/roommates-2-dana.mp3',
   'audio/adults/phrasal-verbs/roommates-3.mp3', 'audio/adults/phrasal-verbs/roommates-4-dana.mp3', 'audio/adults/phrasal-verbs/roommates-5.mp3', 'audio/adults/phrasal-verbs/roommates-6-dana.mp3',
   'audio/adults/phrasal-verbs/run-out-of.mp3', 'audio/adults/phrasal-verbs/show-up.mp3', 'audio/adults/phrasal-verbs/turn-off.mp3',
+  'audio/adults/relative-clauses/car-bought-red.mp3', 'audio/adults/relative-clauses/neighbor-1-nadia.mp3', 'audio/adults/relative-clauses/neighbor-10.mp3', 'audio/adults/relative-clauses/neighbor-2.mp3',
+  'audio/adults/relative-clauses/neighbor-3-nadia.mp3', 'audio/adults/relative-clauses/neighbor-4.mp3', 'audio/adults/relative-clauses/neighbor-5-nadia.mp3', 'audio/adults/relative-clauses/neighbor-6.mp3',
+  'audio/adults/relative-clauses/neighbor-7-nadia.mp3', 'audio/adults/relative-clauses/neighbor-8.mp3', 'audio/adults/relative-clauses/neighbor-9-nadia.mp3', 'audio/adults/relative-clauses/party-1-maya.mp3',
+  'audio/adults/relative-clauses/party-2.mp3', 'audio/adults/relative-clauses/party-3-maya.mp3', 'audio/adults/relative-clauses/party-4.mp3', 'audio/adults/relative-clauses/party-5-maya.mp3',
+  'audio/adults/relative-clauses/q-doctor-treated.mp3', 'audio/adults/relative-clauses/q-friend-sister.mp3', 'audio/adults/relative-clauses/q-leave-out-that.mp3', 'audio/adults/relative-clauses/q-town-grew.mp3',
+  'audio/adults/relative-clauses/that.mp3', 'audio/adults/relative-clauses/when.mp3', 'audio/adults/relative-clauses/where.mp3', 'audio/adults/relative-clauses/which.mp3',
+  'audio/adults/relative-clauses/who.mp3', 'audio/adults/relative-clauses/whose.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

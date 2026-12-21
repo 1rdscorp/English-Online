@@ -1287,6 +1287,36 @@ window.EO = window.EO || {};
     ['Sounds good. I’m not giving up until this truck is full!', 'moving-10'],
   ]);
 
+  // Adults · The Person Who… (Relative Clauses) — ElevenLabs voice "Roger" (Maya and Nadia in the dialogues: "Bella")
+  add('audio/adults/relative-clauses/', [
+    ['who', 'who'],
+    ['which', 'which'],
+    ['that', 'that'],
+    ['whose', 'whose'],
+    ['where', 'where'],
+    ['when', 'when'],
+    ['The doctor ___ treated me was very patient.', 'q-doctor-treated'],
+    ['This is the town ___ I grew up.', 'q-town-grew'],
+    ['I have a friend ___ sister is a pilot.', 'q-friend-sister'],
+    ['In which sentence can you leave out “that”?', 'q-leave-out-that'],
+    ['The car that I bought is red.', 'car-bought-red'],
+    ['Who’s the woman who’s talking to Sam?', 'party-1-maya'],
+    ['That’s Rachel, the architect who designed the new library.', 'party-2'],
+    ['The library that opened last month? It’s beautiful!', 'party-3-maya'],
+    ['Yeah. Her husband, whose restaurant is on Main Street, is here too.', 'party-4'],
+    ['Oh, the place where we had tacos? I love that place.', 'party-5-maya'],
+    ['Hi! Are you the new neighbor who moved into 4B?', 'neighbor-1-nadia'],
+    ['Yes, I’m Felix. I just moved here from Denver.', 'neighbor-2'],
+    ['Welcome! I’m Nadia. Is there anything that you need?', 'neighbor-3-nadia'],
+    ['Actually, do you know a store where I can buy groceries?', 'neighbor-4'],
+    ['Sure. There’s a market on Pine Street that’s open until ten.', 'neighbor-5-nadia'],
+    ['Great. And is there a gym that’s close to here?', 'neighbor-6'],
+    ['Yes, the one my sister goes to is just around the corner.', 'neighbor-7-nadia'],
+    ['Perfect. I also need a dentist whose office is nearby.', 'neighbor-8'],
+    ['Dr. Lopez, who lives on the first floor, is a dentist!', 'neighbor-9-nadia'],
+    ['Wow, this is a building where everyone is helpful!', 'neighbor-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

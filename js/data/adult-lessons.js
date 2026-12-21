@@ -2238,6 +2238,21 @@ EO.adultLessons = [
           { who: 'Leo',  text: 'Yeah. Her husband, whose restaurant is on Main Street, is here too.' },
           { who: 'Maya', text: 'Oh, the place where we had tacos? I love that place.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'The New Neighbor',
+        lines: [
+          { who: 'Nadia', text: 'Hi! Are you the new neighbor who moved into 4B?' },
+          { who: 'Felix', text: 'Yes, I’m Felix. I just moved here from Denver.' },
+          { who: 'Nadia', text: 'Welcome! I’m Nadia. Is there anything that you need?' },
+          { who: 'Felix', text: 'Actually, do you know a store where I can buy groceries?' },
+          { who: 'Nadia', text: 'Sure. There’s a market on Pine Street that’s open until ten.' },
+          { who: 'Felix', text: 'Great. And is there a gym that’s close to here?' },
+          { who: 'Nadia', text: 'Yes, the one my sister goes to is just around the corner.' },
+          { who: 'Felix', text: 'Perfect. I also need a dentist whose office is nearby.' },
+          { who: 'Nadia', text: 'Dr. Lopez, who lives on the first floor, is a dentist!' },
+          { who: 'Felix', text: 'Wow, this is a building where everyone is helpful!' }
+        ]
       }
     ],
     exercises: [
