@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.24';
+const VERSION = 'eo-v9.25';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -234,6 +234,14 @@ const FILES = [
   'audio/adults/conditionals/q-japanese.mp3', 'audio/adults/conditionals/q-million.mp3', 'audio/adults/conditionals/q-picnic.mp3', 'audio/adults/conditionals/q-purple.mp3',
   'audio/adults/conditionals/unless-hurry.mp3', 'audio/adults/conditionals/what-if-you-won.mp3', 'audio/adults/conditionals/wish-hadnt-eaten.mp3', 'audio/adults/conditionals/wish-more-time.mp3',
   'audio/adults/conditionals/won-lottery.mp3',
+  'audio/adults/passive/car-stolen.mp3', 'audio/adults/passive/credit-cards.mp3', 'audio/adults/passive/da-vinci.mp3', 'audio/adults/passive/house-painted.mp3',
+  'audio/adults/passive/made-in-korea.mp3', 'audio/adults/passive/office-1-amy.mp3', 'audio/adults/passive/office-2.mp3', 'audio/adults/passive/office-3-amy.mp3',
+  'audio/adults/passive/office-4.mp3', 'audio/adults/passive/office-5-amy.mp3', 'audio/adults/passive/package-delivered.mp3', 'audio/adults/passive/package-yesterday.mp3',
+  'audio/adults/passive/q-got-fired.mp3', 'audio/adults/passive/q-iphone.mp3', 'audio/adults/passive/q-make-passive.mp3', 'audio/adults/passive/q-order.mp3',
+  'audio/adults/passive/q-spanish.mp3', 'audio/adults/passive/q-wallet.mp3', 'audio/adults/passive/repair-1-holly.mp3', 'audio/adults/passive/repair-10.mp3',
+  'audio/adults/passive/repair-2.mp3', 'audio/adults/passive/repair-3-holly.mp3', 'audio/adults/passive/repair-4.mp3', 'audio/adults/passive/repair-5-holly.mp3',
+  'audio/adults/passive/repair-6.mp3', 'audio/adults/passive/repair-7-holly.mp3', 'audio/adults/passive/repair-8.mp3', 'audio/adults/passive/repair-9-holly.mp3',
+  'audio/adults/passive/spoken-world.mp3', 'audio/adults/passive/tips-not-included.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

@@ -1817,6 +1817,21 @@ EO.adultLessons = [
           { who: 'Dan', text: 'Where will we work?' },
           { who: 'Amy', text: 'We’ll be moved to the third floor for two weeks.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'At the Repair Shop',
+        lines: [
+          { who: 'Holly', text: 'Hi, I’m here to pick up my car. Has it been fixed yet?' },
+          { who: 'Grant', text: 'Almost. The brakes were replaced this morning.' },
+          { who: 'Holly', text: 'Great! Was the oil changed too?' },
+          { who: 'Grant', text: 'Yes, that was done yesterday. Right now, the car is being washed.' },
+          { who: 'Holly', text: 'Wow, thanks! How much do I owe you?' },
+          { who: 'Grant', text: 'The total is $200. Tax is included.' },
+          { who: 'Holly', text: 'Are credit cards accepted?' },
+          { who: 'Grant', text: 'Of course. Your receipt will be emailed to you.' },
+          { who: 'Holly', text: 'Perfect. I was told it would take a week, so this is great news!' },
+          { who: 'Grant', text: 'Glad to hear it. Your keys can be picked up at the front desk.' }
+        ]
       }
     ],
     exercises: [

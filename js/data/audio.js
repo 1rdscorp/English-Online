@@ -1063,6 +1063,40 @@ window.EO = window.EO || {};
     ['Deal. Good luck!', 'flight-10'],
   ]);
 
+  // Adults · It Was Made in… (Passive Voice) — ElevenLabs voice "Roger" (Amy and Holly in the dialogues: "Bella")
+  add('audio/adults/passive/', [
+    ['English is spoken all over the world.', 'spoken-world'],
+    ['This phone was made in Korea.', 'made-in-korea'],
+    ['Your package will be delivered.', 'package-delivered'],
+    ['The house is being painted.', 'house-painted'],
+    ['My car has been stolen!', 'car-stolen'],
+    ['It was painted by Leonardo da Vinci.', 'da-vinci'],
+    ['Tips are not included.', 'tips-not-included'],
+    ['Credit cards are accepted.', 'credit-cards'],
+    ['Spanish ___ in Mexico.', 'q-spanish'],
+    ['The first iPhone ___ in 2007.', 'q-iphone'],
+    ['Your order ___ tomorrow.', 'q-order'],
+    ['My wallet has ___ stolen!', 'q-wallet'],
+    ['Make it passive: “Someone cleans the office every night.”', 'q-make-passive'],
+    ['Casual American English: He ___ fired last week.', 'q-got-fired'],
+    ['The package was delivered yesterday.', 'package-yesterday'],
+    ['Did you hear? The office is being remodeled next month.', 'office-1-amy'],
+    ['Really? Who told you?', 'office-2'],
+    ['It was announced in the meeting. New desks have already been ordered.', 'office-3-amy'],
+    ['Where will we work?', 'office-4'],
+    ['We’ll be moved to the third floor for two weeks.', 'office-5-amy'],
+    ['Hi, I’m here to pick up my car. Has it been fixed yet?', 'repair-1-holly'],
+    ['Almost. The brakes were replaced this morning.', 'repair-2'],
+    ['Great! Was the oil changed too?', 'repair-3-holly'],
+    ['Yes, that was done yesterday. Right now, the car is being washed.', 'repair-4'],
+    ['Wow, thanks! How much do I owe you?', 'repair-5-holly'],
+    ['The total is $200. Tax is included.', 'repair-6'],
+    ['Are credit cards accepted?', 'repair-7-holly'],
+    ['Of course. Your receipt will be emailed to you.', 'repair-8'],
+    ['Perfect. I was told it would take a week, so this is great news!', 'repair-9-holly'],
+    ['Glad to hear it. Your keys can be picked up at the front desk.', 'repair-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
