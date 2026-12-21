@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.41';
+const VERSION = 'eo-v9.42';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -377,6 +377,15 @@ const FILES = [
   'audio/adults/work-calls/q-who-you-are.mp3', 'audio/adults/work-calls/repeat-that.mp3', 'audio/adults/work-calls/see-screen.mp3', 'audio/adults/work-calls/spell-that.mp3',
   'audio/adults/work-calls/this-is-ana.mp3', 'audio/adults/work-calls/vcall-1.mp3', 'audio/adults/work-calls/vcall-2-ana.mp3', 'audio/adults/work-calls/vcall-3.mp3',
   'audio/adults/work-calls/vcall-4-ana.mp3', 'audio/adults/work-calls/vcall-5.mp3', 'audio/adults/work-calls/vcall-6-ana.mp3',
+  'audio/adults/presentations/a-lot.mp3', 'audio/adults/presentations/any-questions.mp3', 'audio/adults/presentations/down.mp3', 'audio/adults/presentations/dropped-slightly.mp3',
+  'audio/adults/presentations/first-next-finally.mp3', 'audio/adults/presentations/great-question.mp3', 'audio/adults/presentations/move-on-to.mp3', 'audio/adults/presentations/no-change.mp3',
+  'audio/adults/presentations/on-this-slide.mp3', 'audio/adults/presentations/order-next-slide.mp3', 'audio/adults/presentations/practice-1-fiona.mp3', 'audio/adults/presentations/practice-10.mp3',
+  'audio/adults/presentations/practice-2.mp3', 'audio/adults/presentations/practice-3-fiona.mp3', 'audio/adults/presentations/practice-4.mp3', 'audio/adults/presentations/practice-5-fiona.mp3',
+  'audio/adults/presentations/practice-6.mp3', 'audio/adults/presentations/practice-7-fiona.mp3', 'audio/adults/presentations/practice-8.mp3', 'audio/adults/presentations/practice-9-fiona.mp3',
+  'audio/adults/presentations/q-costs.mp3', 'audio/adults/presentations/q-dont-know.mp3', 'audio/adults/presentations/q-rose-sharply.mp3', 'audio/adults/presentations/q-starts.mp3',
+  'audio/adults/presentations/qtr-1-priya.mp3', 'audio/adults/presentations/qtr-2-priya.mp3', 'audio/adults/presentations/qtr-3-priya.mp3', 'audio/adults/presentations/qtr-4-priya.mp3',
+  'audio/adults/presentations/qtr-5.mp3', 'audio/adults/presentations/qtr-6-priya.mp3', 'audio/adults/presentations/sharp-increase.mp3', 'audio/adults/presentations/talk-about.mp3',
+  'audio/adults/presentations/three-parts.mp3', 'audio/adults/presentations/up.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

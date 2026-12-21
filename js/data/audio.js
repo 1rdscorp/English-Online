@@ -1673,6 +1673,44 @@ window.EO = window.EO || {};
     ['It’s 555-0187. Again, that’s 555-0187. Thanks so much!', 'msg-10'],
   ]);
 
+  // Adults · Giving a Presentation — ElevenLabs voice "Roger" (Priya and Fiona in the dialogues: "Bella")
+  add('audio/adults/presentations/', [
+    ['Today I’m going to talk about…', 'talk-about'],
+    ['I’ve divided my talk into three parts.', 'three-parts'],
+    ['First,… Next,… Finally,…', 'first-next-finally'],
+    ['Let’s move on to…', 'move-on-to'],
+    ['As you can see on this slide,…', 'on-this-slide'],
+    ['The chart shows a sharp increase.', 'sharp-increase'],
+    ['Sales dropped slightly.', 'dropped-slightly'],
+    ['Are there any questions?', 'any-questions'],
+    ['That’s a great question.', 'great-question'],
+    ['Good morning! Today I’m going to talk about our sales this quarter.', 'qtr-1-priya'],
+    ['As you can see on this slide, sales rose sharply in March, by about fifteen percent.', 'qtr-2-priya'],
+    ['Let’s move on to costs. Costs stayed the same, so our profit grew.', 'qtr-3-priya'],
+    ['In conclusion, it was a strong quarter. Are there any questions?', 'qtr-4-priya'],
+    ['Yes. Why did sales go up in March?', 'qtr-5'],
+    ['That’s a great question. Mostly because of our spring promotion.', 'qtr-6-priya'],
+    ['Which phrase starts a presentation?', 'q-starts'],
+    ['“Sales rose sharply” means sales…', 'q-rose-sharply'],
+    ['Costs ___ slightly in April, from $10,000 to $9,800.', 'q-costs'],
+    ['You don’t know the answer to a question. Say…', 'q-dont-know'],
+    ['up', 'up'],
+    ['down', 'down'],
+    ['no change', 'no-change'],
+    ['a lot', 'a-lot'],
+    ['Let’s move on to the next slide.', 'order-next-slide'],
+    ['Hi Colin! Are you ready for your presentation tomorrow?', 'practice-1-fiona'],
+    ['Almost. Can I practice the opening with you?', 'practice-2'],
+    ['Sure. Go ahead, I’m listening.', 'practice-3-fiona'],
+    ['Good morning, everyone. Today I’m going to talk about our new app. I’ve divided my talk into three parts.', 'practice-4'],
+    ['Great start! Clear and friendly. What’s on your first slide?', 'practice-5-fiona'],
+    ['A chart. It shows that downloads rose steadily from January to June.', 'practice-6'],
+    ['Nice. And what happened after June?', 'practice-7-fiona'],
+    ['Downloads leveled off in July, then dropped slightly in August.', 'practice-8'],
+    ['Good. Don’t forget to say “In conclusion” at the end and ask for questions.', 'practice-9-fiona'],
+    ['Thanks, Fiona! If I don’t know an answer, I’ll say, “Let me check and get back to you.”', 'practice-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

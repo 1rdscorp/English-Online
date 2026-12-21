@@ -2976,6 +2976,21 @@ EO.adultLessons = [
           { who: 'Mark',  text: 'Yes. Why did sales go up in March?' },
           { who: 'Priya', text: 'That’s a great question. Mostly because of our spring promotion.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Practicing the Talk',
+        lines: [
+          { who: 'Fiona', text: 'Hi Colin! Are you ready for your presentation tomorrow?' },
+          { who: 'Colin', text: 'Almost. Can I practice the opening with you?' },
+          { who: 'Fiona', text: 'Sure. Go ahead, I’m listening.' },
+          { who: 'Colin', text: 'Good morning, everyone. Today I’m going to talk about our new app. I’ve divided my talk into three parts.' },
+          { who: 'Fiona', text: 'Great start! Clear and friendly. What’s on your first slide?' },
+          { who: 'Colin', text: 'A chart. It shows that downloads rose steadily from January to June.' },
+          { who: 'Fiona', text: 'Nice. And what happened after June?' },
+          { who: 'Colin', text: 'Downloads leveled off in July, then dropped slightly in August.' },
+          { who: 'Fiona', text: 'Good. Don’t forget to say “In conclusion” at the end and ask for questions.' },
+          { who: 'Colin', text: 'Thanks, Fiona! If I don’t know an answer, I’ll say, “Let me check and get back to you.”' }
+        ]
       }
     ],
     exercises: [
