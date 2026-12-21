@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.34';
+const VERSION = 'eo-v9.35';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -317,6 +317,14 @@ const FILES = [
   'audio/adults/formal-informal/q-greeting-job.mp3', 'audio/adults/formal-informal/q-more-formal.mp3', 'audio/adults/formal-informal/q-postponed.mp3', 'audio/adults/formal-informal/q-we-apologize.mp3',
   'audio/adults/formal-informal/receive.mp3', 'audio/adults/formal-informal/require.mp3', 'audio/adults/formal-informal/sorry-apologize.mp3', 'audio/adults/formal-informal/thanks-thank-you.mp3',
   'audio/adults/formal-informal/wanna-would-like-to.mp3',
+  'audio/adults/emails/best-regards.mp3', 'audio/adults/emails/could-you-please.mp3', 'audio/adults/emails/followup-1-ivy.mp3', 'audio/adults/emails/followup-10.mp3',
+  'audio/adults/emails/followup-2.mp3', 'audio/adults/emails/followup-3-ivy.mp3', 'audio/adults/emails/followup-4.mp3', 'audio/adults/emails/followup-5-ivy.mp3',
+  'audio/adults/emails/followup-6.mp3', 'audio/adults/emails/followup-7-ivy.mp3', 'audio/adults/emails/followup-8.mp3', 'audio/adults/emails/followup-9-ivy.mp3',
+  'audio/adults/emails/i-am-writing-to.mp3', 'audio/adults/emails/i-hope-doing-well.mp3', 'audio/adults/emails/just-following-up.mp3', 'audio/adults/emails/let-me-know.mp3',
+  'audio/adults/emails/look-forward.mp3', 'audio/adults/emails/model-closing.mp3', 'audio/adults/emails/model-details.mp3', 'audio/adults/emails/model-ending.mp3',
+  'audio/adults/emails/model-greeting.mp3', 'audio/adults/emails/model-purpose.mp3', 'audio/adults/emails/model-request.mp3', 'audio/adults/emails/model-subject.mp3',
+  'audio/adults/emails/order-writing-job.mp3', 'audio/adults/emails/please-find-attached.mp3', 'audio/adults/emails/q-find-attached.mp3', 'audio/adults/emails/q-look-forward.mp3',
+  'audio/adults/emails/q-punctuation.mp3', 'audio/adults/emails/q-purpose.mp3', 'audio/adults/emails/q-subject-line.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

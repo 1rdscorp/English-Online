@@ -2496,6 +2496,21 @@ EO.adultLessons = [
         • Keep it short: 3–5 short paragraphs, one idea each, with a blank line between them.<br>
         • Dates: <b>March 5</b> or <b>3/5/2027</b> (month/day/year). Times: <b>2:30 p.m. ET</b>.<br>
         • Write the subject line last — make it specific: ✓ “Interview on Tuesday, 3/9” ✗ “Hello”.`
+      },
+      {
+        type: 'dialogue', title: 'A Follow-Up Email',
+        lines: [
+          { who: 'Ivy', text: 'Did you hear back from the company after your interview?' },
+          { who: 'Jonah', text: 'Not yet. It’s been a week. Should I just wait?' },
+          { who: 'Ivy', text: 'No, send a short follow-up email. It shows you’re still interested.' },
+          { who: 'Jonah', text: 'OK. What should the subject line say?' },
+          { who: 'Ivy', text: 'Be specific. Try “Following up: Marketing Assistant interview on May 12.”' },
+          { who: 'Jonah', text: 'Good. Then I’ll start with “Dear Ms. Rivera, I hope you are doing well.”' },
+          { who: 'Ivy', text: 'Perfect. Then say, “Just following up on my interview last Tuesday.”' },
+          { who: 'Jonah', text: 'Should I ask when they’ll decide?' },
+          { who: 'Ivy', text: 'Yes, politely: “Could you please let me know about the next steps?”' },
+          { who: 'Jonah', text: 'Great. I’ll end with “I look forward to hearing from you. Best regards.”' }
+        ]
       }
     ],
     exercises: [

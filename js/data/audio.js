@@ -1414,6 +1414,41 @@ window.EO = window.EO || {};
     ['Perfect. I’ll fix it before I hit send!', 'email-10'],
   ]);
 
+  // Adults · Writing Emails That Work — ElevenLabs voice "Roger" (Ivy in the dialogue: "Bella")
+  add('audio/adults/emails/', [
+    ['Subject: Question about my order #48213', 'model-subject'],
+    ['Hi Customer Service Team,', 'model-greeting'],
+    ['I am writing about my order #48213, which arrived yesterday.', 'model-purpose'],
+    ['Unfortunately, the jacket I received is a size large, but I ordered a medium. I have attached a photo of the label and my receipt.', 'model-details'],
+    ['Could you please send me a medium, or tell me how to return the large one? I would prefer an exchange.', 'model-request'],
+    ['Thank you for your help. I look forward to hearing from you.', 'model-ending'],
+    ['Best regards, Daniel Kim (555) 214-7788', 'model-closing'],
+    ['I am writing to…', 'i-am-writing-to'],
+    ['I hope you are doing well.', 'i-hope-doing-well'],
+    ['Please find attached…', 'please-find-attached'],
+    ['Could you please…?', 'could-you-please'],
+    ['Just following up on…', 'just-following-up'],
+    ['I look forward to hearing from you.', 'look-forward'],
+    ['Let me know if you have any questions.', 'let-me-know'],
+    ['Best regards, / Sincerely,', 'best-regards'],
+    ['Which subject line is best?', 'q-subject-line'],
+    ['Where should your purpose go?', 'q-purpose'],
+    ['Please find ___ my résumé.', 'q-find-attached'],
+    ['I look forward to ___ from you.', 'q-look-forward'],
+    ['American punctuation after a greeting:', 'q-punctuation'],
+    ['I am writing to ask about the job.', 'order-writing-job'],
+    ['Did you hear back from the company after your interview?', 'followup-1-ivy'],
+    ['Not yet. It’s been a week. Should I just wait?', 'followup-2'],
+    ['No, send a short follow-up email. It shows you’re still interested.', 'followup-3-ivy'],
+    ['OK. What should the subject line say?', 'followup-4'],
+    ['Be specific. Try “Following up: Marketing Assistant interview on May 12.”', 'followup-5-ivy'],
+    ['Good. Then I’ll start with “Dear Ms. Rivera, I hope you are doing well.”', 'followup-6'],
+    ['Perfect. Then say, “Just following up on my interview last Tuesday.”', 'followup-7-ivy'],
+    ['Should I ask when they’ll decide?', 'followup-8'],
+    ['Yes, politely: “Could you please let me know about the next steps?”', 'followup-9-ivy'],
+    ['Great. I’ll end with “I look forward to hearing from you. Best regards.”', 'followup-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
