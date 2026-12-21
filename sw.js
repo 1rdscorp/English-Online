@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.31';
+const VERSION = 'eo-v9.32';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -294,6 +294,13 @@ const FILES = [
   'audio/adults/relative-clauses/q-doctor-treated.mp3', 'audio/adults/relative-clauses/q-friend-sister.mp3', 'audio/adults/relative-clauses/q-leave-out-that.mp3', 'audio/adults/relative-clauses/q-town-grew.mp3',
   'audio/adults/relative-clauses/that.mp3', 'audio/adults/relative-clauses/when.mp3', 'audio/adults/relative-clauses/where.mp3', 'audio/adults/relative-clauses/which.mp3',
   'audio/adults/relative-clauses/who.mp3', 'audio/adults/relative-clauses/whose.mp3',
+  'audio/adults/linking-ideas/adding.mp3', 'audio/adults/linking-ideas/although.mp3', 'audio/adults/linking-ideas/because-of.mp3', 'audio/adults/linking-ideas/contrast.mp3',
+  'audio/adults/linking-ideas/despite.mp3', 'audio/adults/linking-ideas/home-1-hana.mp3', 'audio/adults/linking-ideas/home-10.mp3', 'audio/adults/linking-ideas/home-2.mp3',
+  'audio/adults/linking-ideas/home-3-hana.mp3', 'audio/adults/linking-ideas/home-4.mp3', 'audio/adults/linking-ideas/home-5-hana.mp3', 'audio/adults/linking-ideas/home-6.mp3',
+  'audio/adults/linking-ideas/home-7-hana.mp3', 'audio/adults/linking-ideas/home-8.mp3', 'audio/adults/linking-ideas/home-9-hana.mp3', 'audio/adults/linking-ideas/however.mp3',
+  'audio/adults/linking-ideas/in-addition.mp3', 'audio/adults/linking-ideas/purpose.mp3', 'audio/adults/linking-ideas/q-flight-snow.mp3', 'audio/adults/linking-ideas/q-late-working.mp3',
+  'audio/adults/linking-ideas/q-meeting-late.mp3', 'audio/adults/linking-ideas/q-saved-car.mp3', 'audio/adults/linking-ideas/q-traffic.mp3', 'audio/adults/linking-ideas/result.mp3',
+  'audio/adults/linking-ideas/so-that.mp3', 'audio/adults/linking-ideas/therefore.mp3', 'audio/adults/linking-ideas/unless.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',

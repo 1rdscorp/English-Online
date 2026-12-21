@@ -2297,6 +2297,21 @@ EO.adultLessons = [
         </table>
         ✗ Despite <s>it was cold</s> → ✓ Despite <b>the cold</b> / ✓ Despite <b>being</b> cold / ✓ Although <b>it was</b> cold.<br>
         Punctuation: put a comma after <b>However,</b> and <b>Therefore,</b> at the start of a sentence.`
+      },
+      {
+        type: 'dialogue', title: 'Working From Home',
+        lines: [
+          { who: 'Hana', text: 'Are you still working from home, Diego?' },
+          { who: 'Diego', text: 'Yes, although I go to the office on Fridays.' },
+          { who: 'Hana', text: 'Do you like it? I’d get lonely unless I had a pet.' },
+          { who: 'Diego', text: 'I have a cat, which helps. However, I miss my coworkers.' },
+          { who: 'Hana', text: 'Despite that, you seem much happier these days.' },
+          { who: 'Diego', text: 'I am. I don’t commute anymore, so I sleep an extra hour.' },
+          { who: 'Hana', text: 'Lucky you! My commute is getting longer because of the construction on Route 9.' },
+          { who: 'Diego', text: 'You should ask your boss about remote days. In addition, you could ask for a later start.' },
+          { who: 'Hana', text: 'Good idea. I’ll ask tomorrow so that I can plan next month.' },
+          { who: 'Diego', text: 'Let me know how it goes. Even though it’s scary, it’s worth asking!' }
+        ]
       }
     ],
     exercises: [

@@ -1317,6 +1317,37 @@ window.EO = window.EO || {};
     ['Wow, this is a building where everyone is helpful!', 'neighbor-10'],
   ]);
 
+  // Adults · Although, However, Despite (Linking Ideas) — ElevenLabs voice "Roger" (Hana in the dialogue: "Bella")
+  add('audio/adults/linking-ideas/', [
+    ['although', 'although'],
+    ['however', 'however'],
+    ['despite', 'despite'],
+    ['because of', 'because-of'],
+    ['so that', 'so-that'],
+    ['unless', 'unless'],
+    ['therefore', 'therefore'],
+    ['in addition', 'in-addition'],
+    ['___ it was late, she kept working.', 'q-late-working'],
+    ['___ the traffic, we arrived on time.', 'q-traffic'],
+    ['The flight was delayed ___ the snow.', 'q-flight-snow'],
+    ['I’ll be there at six ___ my meeting runs late.', 'q-meeting-late'],
+    ['She saved money ___ she could buy a car.', 'q-saved-car'],
+    ['contrast', 'contrast'],
+    ['result', 'result'],
+    ['adding', 'adding'],
+    ['purpose', 'purpose'],
+    ['Are you still working from home, Diego?', 'home-1-hana'],
+    ['Yes, although I go to the office on Fridays.', 'home-2'],
+    ['Do you like it? I’d get lonely unless I had a pet.', 'home-3-hana'],
+    ['I have a cat, which helps. However, I miss my coworkers.', 'home-4'],
+    ['Despite that, you seem much happier these days.', 'home-5-hana'],
+    ['I am. I don’t commute anymore, so I sleep an extra hour.', 'home-6'],
+    ['Lucky you! My commute is getting longer because of the construction on Route 9.', 'home-7-hana'],
+    ['You should ask your boss about remote days. In addition, you could ask for a later start.', 'home-8'],
+    ['Good idea. I’ll ask tomorrow so that I can plan next month.', 'home-9-hana'],
+    ['Let me know how it goes. Even though it’s scary, it’s worth asking!', 'home-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [
