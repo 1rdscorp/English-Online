@@ -1887,6 +1887,21 @@ EO.adultLessons = [
           { who: 'Mia',  text: 'OK. Did he tell you when he’d get here?' },
           { who: 'Noah', text: 'He told me not to wait. He said he’d be here by eight.' }
         ]
+      },
+      {
+        type: 'dialogue', title: 'Good News',
+        lines: [
+          { who: 'Brianna', text: 'I just got a call from the company I interviewed with!' },
+          { who: 'Caleb', text: 'Really? What did they say?' },
+          { who: 'Brianna', text: 'The manager said she was very impressed with my experience.' },
+          { who: 'Caleb', text: 'That’s great! Did she tell you when you could start?' },
+          { who: 'Brianna', text: 'She asked if I could start on Monday.' },
+          { who: 'Caleb', text: 'Wow, that’s fast. What did you tell her?' },
+          { who: 'Brianna', text: 'I told her I needed to give my old job two weeks’ notice.' },
+          { who: 'Caleb', text: 'Smart. Did she say that was OK?' },
+          { who: 'Brianna', text: 'Yes. She said they would send me an offer letter tomorrow.' },
+          { who: 'Caleb', text: 'Congratulations! I told you that you’d get it!' }
+        ]
       }
     ],
     exercises: [

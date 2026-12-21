@@ -1097,6 +1097,42 @@ window.EO = window.EO || {};
     ['Glad to hear it. Your keys can be picked up at the front desk.', 'repair-10'],
   ]);
 
+  // Adults · He Said That… (Reported Speech) — ElevenLabs voice "Roger" (Mia and Brianna in the dialogues: "Bella")
+  add('audio/adults/reported-speech/', [
+    ['She said she was tired.', 'said-tired'],
+    ['He said he worked in Boston.', 'said-boston'],
+    ['She said she was leaving.', 'said-leaving'],
+    ['He said he had seen it.', 'said-seen-it'],
+    ['She said she would call me.', 'said-call-me'],
+    ['He said he could help.', 'said-could-help'],
+    ['She asked if I was OK.', 'asked-if-ok'],
+    ['He asked where I lived.', 'asked-where-lived'],
+    ['She told me to sit down.', 'told-sit-down'],
+    ['“I’m hungry.” → She said she ___ hungry.', 'q-hungry'],
+    ['“I will help you.” → He said he ___ help me.', 'q-will-help'],
+    ['She ___ me that she was moving to Denver.', 'q-told-denver'],
+    ['He ___ that he liked the movie.', 'q-said-movie'],
+    ['“Where do you work?” → She asked me…', 'q-where-work'],
+    ['“Close the door.” → He told me…', 'q-close-door'],
+    ['“Do you like coffee?” → She asked ___ I liked coffee.', 'q-like-coffee'],
+    ['Did Jake call?', 'message-1-mia'],
+    ['Yes. He said he was running late.', 'message-2'],
+    ['Did he say why?', 'message-3-mia'],
+    ['He said there was a lot of traffic on the highway. He asked if we could start without him.', 'message-4'],
+    ['OK. Did he tell you when he’d get here?', 'message-5-mia'],
+    ['He told me not to wait. He said he’d be here by eight.', 'message-6'],
+    ['I just got a call from the company I interviewed with!', 'news-1-brianna'],
+    ['Really? What did they say?', 'news-2'],
+    ['The manager said she was very impressed with my experience.', 'news-3-brianna'],
+    ['That’s great! Did she tell you when you could start?', 'news-4'],
+    ['She asked if I could start on Monday.', 'news-5-brianna'],
+    ['Wow, that’s fast. What did you tell her?', 'news-6'],
+    ['I told her I needed to give my old job two weeks’ notice.', 'news-7-brianna'],
+    ['Smart. Did she say that was OK?', 'news-8'],
+    ['Yes. She said they would send me an offer letter tomorrow.', 'news-9-brianna'],
+    ['Congratulations! I told you that you’d get it!', 'news-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

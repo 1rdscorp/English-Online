@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.25';
+const VERSION = 'eo-v9.26';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -242,6 +242,14 @@ const FILES = [
   'audio/adults/passive/repair-2.mp3', 'audio/adults/passive/repair-3-holly.mp3', 'audio/adults/passive/repair-4.mp3', 'audio/adults/passive/repair-5-holly.mp3',
   'audio/adults/passive/repair-6.mp3', 'audio/adults/passive/repair-7-holly.mp3', 'audio/adults/passive/repair-8.mp3', 'audio/adults/passive/repair-9-holly.mp3',
   'audio/adults/passive/spoken-world.mp3', 'audio/adults/passive/tips-not-included.mp3',
+  'audio/adults/reported-speech/asked-if-ok.mp3', 'audio/adults/reported-speech/asked-where-lived.mp3', 'audio/adults/reported-speech/message-1-mia.mp3', 'audio/adults/reported-speech/message-2.mp3',
+  'audio/adults/reported-speech/message-3-mia.mp3', 'audio/adults/reported-speech/message-4.mp3', 'audio/adults/reported-speech/message-5-mia.mp3', 'audio/adults/reported-speech/message-6.mp3',
+  'audio/adults/reported-speech/news-1-brianna.mp3', 'audio/adults/reported-speech/news-10.mp3', 'audio/adults/reported-speech/news-2.mp3', 'audio/adults/reported-speech/news-3-brianna.mp3',
+  'audio/adults/reported-speech/news-4.mp3', 'audio/adults/reported-speech/news-5-brianna.mp3', 'audio/adults/reported-speech/news-6.mp3', 'audio/adults/reported-speech/news-7-brianna.mp3',
+  'audio/adults/reported-speech/news-8.mp3', 'audio/adults/reported-speech/news-9-brianna.mp3', 'audio/adults/reported-speech/q-close-door.mp3', 'audio/adults/reported-speech/q-hungry.mp3',
+  'audio/adults/reported-speech/q-like-coffee.mp3', 'audio/adults/reported-speech/q-said-movie.mp3', 'audio/adults/reported-speech/q-told-denver.mp3', 'audio/adults/reported-speech/q-where-work.mp3',
+  'audio/adults/reported-speech/q-will-help.mp3', 'audio/adults/reported-speech/said-boston.mp3', 'audio/adults/reported-speech/said-call-me.mp3', 'audio/adults/reported-speech/said-could-help.mp3',
+  'audio/adults/reported-speech/said-leaving.mp3', 'audio/adults/reported-speech/said-seen-it.mp3', 'audio/adults/reported-speech/said-tired.mp3', 'audio/adults/reported-speech/told-sit-down.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
