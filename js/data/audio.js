@@ -1483,6 +1483,37 @@ window.EO = window.EO || {};
     ['That sounds much easier now. Thanks for the help!', 'essay-10'],
   ]);
 
+  // Adults · Sounding American: Stress & Rhythm — ElevenLabs voice "Roger" (Nora in the dialogue: "Bella")
+  add('audio/adults/stress-rhythm/', [
+    ['banana', 'banana'],
+    ['photograph', 'photograph'],
+    ['photographer', 'photographer'],
+    ['hotel', 'hotel'],
+    ['record (noun)', 'record-noun'],
+    ['record (verb)', 'record-verb'],
+    ['Thanksgiving', 'thanksgiving'],
+    ['water', 'water'],
+    ['better', 'better'],
+    ['Where is the stress in “banana”?', 'q-banana'],
+    ['“Please re-CORD the meeting.” Here “record” is a…', 'q-record-meeting'],
+    ['Where is the stress in “information”?', 'q-information'],
+    ['fifteen', 'fifteen'],
+    ['forty', 'forty'],
+    ['In American English, the T in “water” often sounds like…', 'q-water-t'],
+    ['Which words are stressed in “I NEED to CALL my MOM”?', 'q-stressed-words'],
+    ['I want to go to the beach on Saturday.', 'say-beach'],
+    ['Hi! I’d like fifteen T-shirts for my team, please.', 'tshirts-1-nora'],
+    ['Sorry, did you say fifty? Five-zero?', 'tshirts-2'],
+    ['No, fif-TEEN — one-five. The stress is at the end.', 'tshirts-3-nora'],
+    ['Got it, fifteen. Can you pick them up on Thursday?', 'tshirts-4'],
+    ['I CAN’T come on Thursday, but I can come on Saturday.', 'tshirts-5-nora'],
+    ['Saturday is better for us, too. We’re open until noon.', 'tshirts-6'],
+    ['Great. Can I also get a water bottle with our logo?', 'tshirts-7-nora'],
+    ['Sure. Just send us a photo of the logo, and we’ll print it.', 'tshirts-8'],
+    ['Perfect. I’ll send it this afternoon. Thanks a lot!', 'tshirts-9-nora'],
+    ['You’re welcome. See you on Saturday!', 'tshirts-10'],
+  ]);
+
   /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
      <color>.mp3 is the word alone, cut from the same recording (practice games). */
   add('audio/kids/colors/', [

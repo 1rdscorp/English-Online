@@ -2623,6 +2623,21 @@ EO.adultLessons = [
         <b>Sentence rhythm:</b> stress the important words (nouns, main verbs, adjectives, negatives) and say small words quickly:<br>
         “I <b>WANT</b> to <b>GO</b> to the <b>BEACH</b> on <b>SAT</b>urday.”<br>
         🇺🇸 <b>can vs. can’t:</b> “I can SWIM” (can is weak: “k’n”) — “I CAN’T swim” (can’t is strong, with a clear vowel).`
+      },
+      {
+        type: 'dialogue', title: 'Fifteen or Fifty?',
+        lines: [
+          { who: 'Nora', text: 'Hi! I’d like fifteen T-shirts for my team, please.' },
+          { who: 'Hugo', text: 'Sorry, did you say fifty? Five-zero?' },
+          { who: 'Nora', text: 'No, fif-TEEN — one-five. The stress is at the end.' },
+          { who: 'Hugo', text: 'Got it, fifteen. Can you pick them up on Thursday?' },
+          { who: 'Nora', text: 'I CAN’T come on Thursday, but I can come on Saturday.' },
+          { who: 'Hugo', text: 'Saturday is better for us, too. We’re open until noon.' },
+          { who: 'Nora', text: 'Great. Can I also get a water bottle with our logo?' },
+          { who: 'Hugo', text: 'Sure. Just send us a photo of the logo, and we’ll print it.' },
+          { who: 'Nora', text: 'Perfect. I’ll send it this afternoon. Thanks a lot!' },
+          { who: 'Hugo', text: 'You’re welcome. See you on Saturday!' }
+        ]
       }
     ],
     exercises: [

@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.36';
+const VERSION = 'eo-v9.37';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -333,6 +333,13 @@ const FILES = [
   'audio/adults/paragraphs-essays/model-topic.mp3', 'audio/adults/paragraphs-essays/on-the-other-hand.mp3', 'audio/adults/paragraphs-essays/one-reason-details.mp3', 'audio/adults/paragraphs-essays/order-walk-to-work.mp3',
   'audio/adults/paragraphs-essays/q-bike-lanes.mp3', 'audio/adults/paragraphs-essays/q-not-belong.mp3', 'audio/adults/paragraphs-essays/q-thesis-where.mp3', 'audio/adults/paragraphs-essays/q-topic-sentence.mp3',
   'audio/adults/paragraphs-essays/restate-main-idea.mp3', 'audio/adults/paragraphs-essays/thesis.mp3',
+  'audio/adults/stress-rhythm/banana.mp3', 'audio/adults/stress-rhythm/better.mp3', 'audio/adults/stress-rhythm/fifteen.mp3', 'audio/adults/stress-rhythm/forty.mp3',
+  'audio/adults/stress-rhythm/hotel.mp3', 'audio/adults/stress-rhythm/photograph.mp3', 'audio/adults/stress-rhythm/photographer.mp3', 'audio/adults/stress-rhythm/q-banana.mp3',
+  'audio/adults/stress-rhythm/q-information.mp3', 'audio/adults/stress-rhythm/q-record-meeting.mp3', 'audio/adults/stress-rhythm/q-stressed-words.mp3', 'audio/adults/stress-rhythm/q-water-t.mp3',
+  'audio/adults/stress-rhythm/record-noun.mp3', 'audio/adults/stress-rhythm/record-verb.mp3', 'audio/adults/stress-rhythm/say-beach.mp3', 'audio/adults/stress-rhythm/thanksgiving.mp3',
+  'audio/adults/stress-rhythm/tshirts-1-nora.mp3', 'audio/adults/stress-rhythm/tshirts-10.mp3', 'audio/adults/stress-rhythm/tshirts-2.mp3', 'audio/adults/stress-rhythm/tshirts-3-nora.mp3',
+  'audio/adults/stress-rhythm/tshirts-4.mp3', 'audio/adults/stress-rhythm/tshirts-5-nora.mp3', 'audio/adults/stress-rhythm/tshirts-6.mp3', 'audio/adults/stress-rhythm/tshirts-7-nora.mp3',
+  'audio/adults/stress-rhythm/tshirts-8.mp3', 'audio/adults/stress-rhythm/tshirts-9-nora.mp3', 'audio/adults/stress-rhythm/water.mp3',
   // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
