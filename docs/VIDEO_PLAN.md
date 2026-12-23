@@ -48,7 +48,7 @@ That's it. The video replaces the placeholder automatically.
 | `kids/sight-words` | Max flashes sight words fast, then reads short sentences with them |
 | `kids/body` | ✅ **Added** — `videos/kids/body.mp4` (“My Body, My Body” song, 2:03; 2D sing-along made in code, source in `videos/source/body/`). Outline: Zara leads "Head, Shoulders, Knees and Toes" with actions; foot/feet, tooth/teeth |
 | `kids/clothes` | ✅ **Added** — `videos/kids/clothes.mp4` (“Clothes We Wear” song, 1:59; 2D sing-along made in code, source in `videos/source/clothes/`). Outline: Jelly Jo gets dressed for each season; pants and sneakers (American words) |
-| `kids/weather` | Rory's weather report for each season; "What's the weather like?"; °F |
+| `kids/weather` | ✅ **Added** — `videos/kids/weather.mp4` (weather and seasons song, 2:30; 2D sing-along made in code, source in `videos/source/weather/`). Outline: Rory's weather report for each season; "What's the weather like?"; °F |
 | `kids/feelings` | Faces game: Zara shows a feeling, kids copy it and say the word |
 | `kids/school` | Max empties his backpack; classroom phrases; eraser, recess, first grade |
 | `kids/numbers-100` | Max counts by tens with blocks; thirTEEN vs. THIRty listening game; "fifty states" map |
