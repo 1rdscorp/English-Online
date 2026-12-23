@@ -1823,6 +1823,70 @@ window.EO = window.EO || {};
     ['2 + 2 = ?', 'q-two-plus-two'],
   ]);
 
+  /* Kids · Animals — ElevenLabs kids voice "Emma". card-<animal> is the word card; <animal>.mp3 the word alone;
+     sound-<x>.mp3 the animal sounds in the match exercise. */
+  add('audio/kids/animals/', [
+    ['dog. A dog says “woof woof!”', 'card-dog'],
+    ['cat. A cat says “meow!”', 'card-cat'],
+    ['cow. A cow says “moo!”', 'card-cow'],
+    ['pig. A pig says “oink oink!”', 'card-pig'],
+    ['duck. A duck says “quack quack!”', 'card-duck'],
+    ['horse. A horse says “neigh!”', 'card-horse'],
+    ['frog. A frog says “ribbit!”', 'card-frog'],
+    ['lion. A lion says “roar!”', 'card-lion'],
+    ['monkey. A monkey says “ooh ooh ah ah!”', 'card-monkey'],
+    ['bird. A bird says “tweet tweet!”', 'card-bird'],
+    ['dog', 'dog'],
+    ['cat', 'cat'],
+    ['cow', 'cow'],
+    ['pig', 'pig'],
+    ['duck', 'duck'],
+    ['horse', 'horse'],
+    ['frog', 'frog'],
+    ['lion', 'lion'],
+    ['monkey', 'monkey'],
+    ['bird', 'bird'],
+    ['woof', 'sound-woof'],
+    ['meow', 'sound-meow'],
+    ['oink', 'sound-oink'],
+    ['ribbit', 'sound-ribbit'],
+    ['Which animal says “moo”?', 'q-moo'],
+    ['A duck says “___!”', 'q-duck-blank'],
+    ['Choose the right word: ___ elephant', 'q-elephant'],
+    ['I like dogs', 'order-i-like-dogs'],
+  ]);
+
+  /* Kids · Hello & Goodbye — ElevenLabs kids voice "Emma"; Max's lines in "Zara Meets Max" (meet-*-max): "Josh". */
+  add('audio/kids/hello/', [
+    ['hello. Hello! Hi!', 'card-hello'],
+    ['good morning. Good morning, Mom!', 'card-good-morning'],
+    ['good afternoon. Good afternoon, Mr. Smith!', 'card-good-afternoon'],
+    ['good night. Good night! Sleep tight!', 'card-good-night'],
+    ['goodbye. Goodbye! See you later!', 'card-goodbye'],
+    ['please. Can I have a cookie, please?', 'card-please'],
+    ['thank you. Thank you for the gift!', 'card-thank-you'],
+    ['sorry. I’m sorry!', 'card-sorry'],
+    ['hello', 'hello'],
+    ['good morning', 'good-morning'],
+    ['good afternoon', 'good-afternoon'],
+    ['good night', 'good-night'],
+    ['goodbye', 'goodbye'],
+    ['please', 'please'],
+    ['thank you', 'thank-you'],
+    ['sorry', 'sorry'],
+    ['Hi! I’m Zara. What’s your name?', 'meet-1-zara'],
+    ['Hi, Zara! My name is Max.', 'meet-2-max'],
+    ['Nice to meet you, Max! How are you?', 'meet-3-zara'],
+    ['I’m great, thanks! How are you?', 'meet-4-max'],
+    ['I’m good! See you later!', 'meet-5-zara'],
+    ['Bye, Zara!', 'meet-6-max'],
+    ['It is morning. What do you say?', 'q-morning'],
+    ['Your friend gives you a gift. You say…', 'q-gift'],
+    ['Nice to ___ you!', 'q-nice-to-blank'],
+    ['My name is Max', 'order-my-name'],
+    ['How are you?', 'order-how-are-you'],
+  ]);
+
   /* Kids · The Alphabet — ElevenLabs voice "Roger", words from the "A to Z" song video.
      <letter>.mp3 says "A! A is for apple."; letter-<letter>.mp3 is just the letter name
      (cut from the same recording). Used by the Alphabet page, the ABC games and Egg Catch. */

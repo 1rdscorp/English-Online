@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.45';
+const VERSION = 'eo-v9.46';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -426,6 +426,20 @@ const FILES = [
   'audio/kids/numbers/four.mp3', 'audio/kids/numbers/nine.mp3', 'audio/kids/numbers/one.mp3', 'audio/kids/numbers/q-how-many.mp3',
   'audio/kids/numbers/q-one-two-three.mp3', 'audio/kids/numbers/q-two-plus-two.mp3', 'audio/kids/numbers/seven.mp3', 'audio/kids/numbers/six.mp3',
   'audio/kids/numbers/ten.mp3', 'audio/kids/numbers/three.mp3', 'audio/kids/numbers/two.mp3',
+  'audio/kids/animals/bird.mp3', 'audio/kids/animals/card-bird.mp3', 'audio/kids/animals/card-cat.mp3', 'audio/kids/animals/card-cow.mp3',
+  'audio/kids/animals/card-dog.mp3', 'audio/kids/animals/card-duck.mp3', 'audio/kids/animals/card-frog.mp3', 'audio/kids/animals/card-horse.mp3',
+  'audio/kids/animals/card-lion.mp3', 'audio/kids/animals/card-monkey.mp3', 'audio/kids/animals/card-pig.mp3', 'audio/kids/animals/cat.mp3',
+  'audio/kids/animals/cow.mp3', 'audio/kids/animals/dog.mp3', 'audio/kids/animals/duck.mp3', 'audio/kids/animals/frog.mp3',
+  'audio/kids/animals/horse.mp3', 'audio/kids/animals/lion.mp3', 'audio/kids/animals/monkey.mp3', 'audio/kids/animals/order-i-like-dogs.mp3',
+  'audio/kids/animals/pig.mp3', 'audio/kids/animals/q-duck-blank.mp3', 'audio/kids/animals/q-elephant.mp3', 'audio/kids/animals/q-moo.mp3',
+  'audio/kids/animals/sound-meow.mp3', 'audio/kids/animals/sound-oink.mp3', 'audio/kids/animals/sound-ribbit.mp3', 'audio/kids/animals/sound-woof.mp3',
+  'audio/kids/hello/card-good-afternoon.mp3', 'audio/kids/hello/card-good-morning.mp3', 'audio/kids/hello/card-good-night.mp3', 'audio/kids/hello/card-goodbye.mp3',
+  'audio/kids/hello/card-hello.mp3', 'audio/kids/hello/card-please.mp3', 'audio/kids/hello/card-sorry.mp3', 'audio/kids/hello/card-thank-you.mp3',
+  'audio/kids/hello/good-afternoon.mp3', 'audio/kids/hello/good-morning.mp3', 'audio/kids/hello/good-night.mp3', 'audio/kids/hello/goodbye.mp3',
+  'audio/kids/hello/hello.mp3', 'audio/kids/hello/meet-1-zara.mp3', 'audio/kids/hello/meet-2-max.mp3', 'audio/kids/hello/meet-3-zara.mp3',
+  'audio/kids/hello/meet-4-max.mp3', 'audio/kids/hello/meet-5-zara.mp3', 'audio/kids/hello/meet-6-max.mp3', 'audio/kids/hello/order-how-are-you.mp3',
+  'audio/kids/hello/order-my-name.mp3', 'audio/kids/hello/please.mp3', 'audio/kids/hello/q-gift.mp3', 'audio/kids/hello/q-morning.mp3',
+  'audio/kids/hello/q-nice-to-blank.mp3', 'audio/kids/hello/sorry.mp3', 'audio/kids/hello/thank-you.mp3',
   'js/app.js'
 ];
 
