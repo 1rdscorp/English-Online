@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.49';
+const VERSION = 'eo-v9.50';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -499,6 +499,30 @@ const FILES = [
   'audio/kids/digraphs/q-umb.mp3', 'audio/kids/digraphs/shell.mp3', 'audio/kids/digraphs/ship.mp3', 'audio/kids/digraphs/thumb.mp3',
   'audio/kids/digraphs/train-1.mp3', 'audio/kids/digraphs/train-2.mp3', 'audio/kids/digraphs/train-3.mp3', 'audio/kids/digraphs/train-4.mp3',
   'audio/kids/digraphs/whale.mp3',
+  'audio/kids/vowel-teams/bee.mp3', 'audio/kids/vowel-teams/boat.mp3', 'audio/kids/vowel-teams/card-bee.mp3', 'audio/kids/vowel-teams/card-boat.mp3',
+  'audio/kids/vowel-teams/card-coat.mp3', 'audio/kids/vowel-teams/card-feet.mp3', 'audio/kids/vowel-teams/card-goat.mp3', 'audio/kids/vowel-teams/card-leaf.mp3',
+  'audio/kids/vowel-teams/card-peach.mp3', 'audio/kids/vowel-teams/card-rain.mp3', 'audio/kids/vowel-teams/card-sea.mp3', 'audio/kids/vowel-teams/card-sheep.mp3',
+  'audio/kids/vowel-teams/card-snail.mp3', 'audio/kids/vowel-teams/card-train.mp3', 'audio/kids/vowel-teams/coat.mp3', 'audio/kids/vowel-teams/feet.mp3',
+  'audio/kids/vowel-teams/goat.mp3', 'audio/kids/vowel-teams/leaf.mp3', 'audio/kids/vowel-teams/order-goat-boat.mp3', 'audio/kids/vowel-teams/peach.mp3',
+  'audio/kids/vowel-teams/q-b.mp3', 'audio/kids/vowel-teams/q-g-t.mp3', 'audio/kids/vowel-teams/q-l-f.mp3', 'audio/kids/vowel-teams/q-r-n.mp3',
+  'audio/kids/vowel-teams/rain.mp3', 'audio/kids/vowel-teams/sea.mp3', 'audio/kids/vowel-teams/sheep.mp3', 'audio/kids/vowel-teams/snail.mp3',
+  'audio/kids/vowel-teams/song-1.mp3', 'audio/kids/vowel-teams/song-2.mp3', 'audio/kids/vowel-teams/song-3.mp3', 'audio/kids/vowel-teams/song-4.mp3',
+  'audio/kids/vowel-teams/train.mp3',
+  'audio/kids/bossy-r/car.mp3', 'audio/kids/bossy-r/card-bird.mp3', 'audio/kids/bossy-r/card-car.mp3', 'audio/kids/bossy-r/card-corn.mp3',
+  'audio/kids/bossy-r/card-fork.mp3', 'audio/kids/bossy-r/card-girl.mp3', 'audio/kids/bossy-r/card-her.mp3', 'audio/kids/bossy-r/card-horse.mp3',
+  'audio/kids/bossy-r/card-purple.mp3', 'audio/kids/bossy-r/card-shark.mp3', 'audio/kids/bossy-r/card-star.mp3', 'audio/kids/bossy-r/card-tiger.mp3',
+  'audio/kids/bossy-r/card-turtle.mp3', 'audio/kids/bossy-r/corn.mp3', 'audio/kids/bossy-r/fork.mp3', 'audio/kids/bossy-r/girl.mp3',
+  'audio/kids/bossy-r/her.mp3', 'audio/kids/bossy-r/q-b-d.mp3', 'audio/kids/bossy-r/q-c-n.mp3', 'audio/kids/bossy-r/q-c.mp3',
+  'audio/kids/bossy-r/q-same-bird.mp3', 'audio/kids/bossy-r/shark.mp3', 'audio/kids/bossy-r/song-1.mp3', 'audio/kids/bossy-r/song-2.mp3',
+  'audio/kids/bossy-r/song-3.mp3', 'audio/kids/bossy-r/song-4.mp3', 'audio/kids/bossy-r/tiger.mp3', 'audio/kids/bossy-r/turtle.mp3',
+  'audio/kids/syllables/butterfly.mp3', 'audio/kids/syllables/card-banana.mp3', 'audio/kids/syllables/card-butterfly.mp3', 'audio/kids/syllables/card-cat.mp3',
+  'audio/kids/syllables/card-computer.mp3', 'audio/kids/syllables/card-dinosaur.mp3', 'audio/kids/syllables/card-elephant.mp3', 'audio/kids/syllables/card-pencil.mp3',
+  'audio/kids/syllables/card-picnic.mp3', 'audio/kids/syllables/card-popcorn.mp3', 'audio/kids/syllables/card-rabbit.mp3', 'audio/kids/syllables/card-sun.mp3',
+  'audio/kids/syllables/card-tomato.mp3', 'audio/kids/syllables/computer.mp3', 'audio/kids/syllables/dinosaur.mp3', 'audio/kids/syllables/elephant.mp3',
+  'audio/kids/syllables/pencil.mp3', 'audio/kids/syllables/picnic.mp3', 'audio/kids/syllables/popcorn.mp3', 'audio/kids/syllables/q-chop-picnic.mp3',
+  'audio/kids/syllables/q-claps-cat.mp3', 'audio/kids/syllables/q-claps-dinosaur.mp3', 'audio/kids/syllables/q-claps-rabbit.mp3', 'audio/kids/syllables/q-two-claps.mp3',
+  'audio/kids/syllables/rabbit.mp3', 'audio/kids/syllables/song-1.mp3', 'audio/kids/syllables/song-2.mp3', 'audio/kids/syllables/song-3.mp3',
+  'audio/kids/syllables/song-4.mp3', 'audio/kids/syllables/tomato.mp3',
   'js/app.js'
 ];
 
