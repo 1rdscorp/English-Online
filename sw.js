@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.44';
+const VERSION = 'eo-v9.45';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -420,6 +420,12 @@ const FILES = [
   'audio/kids/common/awesome.mp3', 'audio/kids/common/excellent.mp3', 'audio/kids/common/fantastic.mp3', 'audio/kids/common/great-job.mp3',
   'audio/kids/common/result-good-try.mp3', 'audio/kids/common/result-great.mp3', 'audio/kids/common/result-perfect.mp3', 'audio/kids/common/super.mp3',
   'audio/kids/common/way-to-go.mp3', 'audio/kids/common/you-got-it.mp3',
+  'audio/kids/numbers/card-eight.mp3', 'audio/kids/numbers/card-five.mp3', 'audio/kids/numbers/card-four.mp3', 'audio/kids/numbers/card-nine.mp3',
+  'audio/kids/numbers/card-one.mp3', 'audio/kids/numbers/card-seven.mp3', 'audio/kids/numbers/card-six.mp3', 'audio/kids/numbers/card-ten.mp3',
+  'audio/kids/numbers/card-three.mp3', 'audio/kids/numbers/card-two.mp3', 'audio/kids/numbers/eight.mp3', 'audio/kids/numbers/five.mp3',
+  'audio/kids/numbers/four.mp3', 'audio/kids/numbers/nine.mp3', 'audio/kids/numbers/one.mp3', 'audio/kids/numbers/q-how-many.mp3',
+  'audio/kids/numbers/q-one-two-three.mp3', 'audio/kids/numbers/q-two-plus-two.mp3', 'audio/kids/numbers/seven.mp3', 'audio/kids/numbers/six.mp3',
+  'audio/kids/numbers/ten.mp3', 'audio/kids/numbers/three.mp3', 'audio/kids/numbers/two.mp3',
   'js/app.js'
 ];
 

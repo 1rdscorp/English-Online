@@ -1795,6 +1795,34 @@ window.EO = window.EO || {};
     ['Colors, colors, shining bright!', 'song-4'],
   ]);
 
+  /* Kids · Numbers 1–10 — ElevenLabs kids voice "Emma". card-<n> is the word card ("one. One sun.");
+     <n>.mp3 is the number word alone (listening games, match). */
+  add('audio/kids/numbers/', [
+    ['one. One sun.', 'card-one'],
+    ['two. Two eyes.', 'card-two'],
+    ['three. Three apples.', 'card-three'],
+    ['four. Four ducks.', 'card-four'],
+    ['five. Five fingers.', 'card-five'],
+    ['six. Six stars.', 'card-six'],
+    ['seven. Seven days in a week.', 'card-seven'],
+    ['eight. Eight arms on an octopus.', 'card-eight'],
+    ['nine. Nine balloons.', 'card-nine'],
+    ['ten. Ten toes.', 'card-ten'],
+    ['one', 'one'],
+    ['two', 'two'],
+    ['three', 'three'],
+    ['four', 'four'],
+    ['five', 'five'],
+    ['six', 'six'],
+    ['seven', 'seven'],
+    ['eight', 'eight'],
+    ['nine', 'nine'],
+    ['ten', 'ten'],
+    ['How many?', 'q-how-many'],
+    ['one, two, three, ___', 'q-one-two-three'],
+    ['2 + 2 = ?', 'q-two-plus-two'],
+  ]);
+
   /* Kids · The Alphabet — ElevenLabs voice "Roger", words from the "A to Z" song video.
      <letter>.mp3 says "A! A is for apple."; letter-<letter>.mp3 is just the letter name
      (cut from the same recording). Used by the Alphabet page, the ABC games and Egg Catch. */
