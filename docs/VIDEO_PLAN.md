@@ -46,7 +46,7 @@ That's it. The video replaces the placeholder automatically.
 | `kids/digraphs` | Jelly Jo’s sound secrets with actions: “Shh!” finger on lips, “choo-choo” train, tongue out for th; American wh = w |
 | `kids/vowel-teams` | Two vowels walk together and the first one talks: bee, leaf, boat, rain; the vowel team song |
 | `kids/sight-words` | Max flashes sight words fast, then reads short sentences with them |
-| `kids/body` | Zara leads "Head, Shoulders, Knees and Toes" with actions; foot/feet, tooth/teeth |
+| `kids/body` | ✅ **Added** — `videos/kids/body.mp4` (“My Body, My Body” song, 2:03; 2D sing-along made in code, source in `videos/source/body/`). Outline: Zara leads "Head, Shoulders, Knees and Toes" with actions; foot/feet, tooth/teeth |
 | `kids/clothes` | Jelly Jo gets dressed for each season; pants and sneakers (American words) |
 | `kids/weather` | Rory's weather report for each season; "What's the weather like?"; °F |
 | `kids/feelings` | Faces game: Zara shows a feeling, kids copy it and say the word |

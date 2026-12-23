@@ -31,7 +31,7 @@ EO.videos = {
   'kids/bossy-r':       null,
   'kids/syllables':     null,
   'kids/sight-words':   null,
-  'kids/body':          null,
+  'kids/body':          'videos/kids/body.mp4',
   'kids/clothes':       null,
   'kids/weather':       null,
   'kids/feelings':      null,
