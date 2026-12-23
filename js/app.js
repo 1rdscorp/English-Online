@@ -103,7 +103,7 @@
       </section>`;
     app.querySelectorAll('.char-card').forEach(b => b.addEventListener('click', () => {
       const c = EO.characters[b.dataset.char];
-      EO.speech.say(`Hi! I'm ${c.name}! ${c.bio}`);
+      EO.speech.sayList([c.hi], i => b.classList.toggle('talking', i === 0));
       b.classList.add('jump-once'); setTimeout(() => b.classList.remove('jump-once'), 600);
     }));
   }
@@ -122,6 +122,7 @@
     setTheme('kids');
     app.innerHTML = `
       ${crumbs([['Home', '#/'], ['Kids', '']])}
+      <h1 class="sr-only">Kids Lessons</h1>
       ${EO.charSays('rory', '<b>Hi, kids!</b> Start with the alphabet, then pick any lesson. Finish the activity at the end to earn ⭐ stars!', 110)}
       <a class="feature-card" href="#/kids/alphabet">
         <span class="abc">A<span>b</span>C</span>
@@ -166,7 +167,7 @@
         <div class="lesson-grid">${ls.map(l => lessonCard('adults', l)).join('')}</div>`).join('')}
       <a class="feature-card verb-feature exam-feature" href="#/exams">
         <span class="abc">🎯</span>
-        <span><strong>Exam practice</strong><br><small>${EO.exams.length} timed practice exams with grammar, reading, listening and writing — and a score for each part.</small></span>
+        <span><strong>Exam practice</strong><br><small>${EO.exams.length} timed practice exams with grammar, reading, listening, writing and speaking — and a score for each part.</small></span>
       </a>
       <a class="feature-card verb-feature writing-feature" href="#/writing">
         <span class="abc">✍️</span>
@@ -276,7 +277,9 @@
       // Kids hear word + example; adults hear the phrase.
       EO.speech.say(aud === 'kids' && sent ? `${word}. ${sent.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '')}` : word);
     }));
-    app.querySelectorAll('.d-bubble').forEach(b => b.addEventListener('click', () => EO.speech.say(b.dataset.say)));
+    // one line at a time: the bubble lights up and the character's mouth moves while it plays
+    const readOne = b => b.addEventListener('click', () => EO.speech.sayList([b.dataset.say], i => b.classList.toggle('speaking', i === 0)));
+    app.querySelectorAll('.d-bubble, .story-page').forEach(readOne);
     app.querySelectorAll('.model-text').forEach(b => b.addEventListener('click', () => EO.speech.say(b.dataset.say)));
     app.querySelectorAll('.play-dialogue').forEach(btn => btn.addEventListener('click', () => {
       const bubbles = [...btn.parentElement.querySelectorAll('.d-bubble')];
@@ -284,14 +287,10 @@
         bubbles.forEach((b, j) => b.classList.toggle('speaking', j === i));
       }, 350);
     }));
-    app.querySelectorAll('.story-page').forEach(b => b.addEventListener('click', () => EO.speech.say(b.dataset.say)));
-    let stopStory = null;
     app.querySelectorAll('.read-story').forEach(btn => btn.addEventListener('click', () => {
-      if (stopStory) stopStory();
       const pages = [...btn.parentElement.querySelectorAll('.story-page')];
-      stopStory = EO.speech.sayList(pages.map(b => b.dataset.say), i => pages.forEach((b, j) => b.classList.toggle('speaking', j === i)), 500);
+      EO.speech.sayList(pages.map(b => b.dataset.say), i => pages.forEach((b, j) => b.classList.toggle('speaking', j === i)), 500);
     }));
-    cleanup = () => { if (stopStory) stopStory(); };
     app.querySelectorAll('.sing').forEach(btn => btn.addEventListener('click', () => {
       const ps = [...btn.parentElement.querySelectorAll('.song-lines p')];
       EO.speech.sayList(ps.map(p => p.textContent), i => ps.forEach((p, j) => p.classList.toggle('speaking', j === i)));
@@ -398,7 +397,6 @@
     }
 
     tiles.forEach(t => t.addEventListener('click', () => {
-      if (stopSong) { stopSong(); stopSong = null; }
       EO.sfx.pop(); showLetter(+t.dataset.i, true);
     }));
     app.querySelector('.case-toggle').addEventListener('click', e => {
@@ -407,10 +405,10 @@
       e.target.textContent = lower ? 'Aa Show big letters' : 'aA Show small letters';
     });
     app.querySelector('.sing-abc').addEventListener('click', e => {
-      if (stopSong) { stopSong(); stopSong = null; e.target.textContent = '🎵 Say all the letters'; return; }
+      if (stopSong) { stopSong(); return; }   // the list's onEach(-1) below resets the button
       e.target.textContent = '⏹ Stop';
       stopSong = EO.speech.sayList(EO.alphabet.map(a => ({ text: a.say, clip: EO.alphabetClip(a.L) })), i => {
-        if (i < 0) { stopSong = null; e.target.textContent = '🎵 Say all the letters'; tiles.forEach(t => t.classList.remove('active')); return; }
+        if (i < 0) { stopSong = null; e.target.textContent = '🎵 Say all the letters'; tiles.forEach((t, j) => t.classList.toggle('active', j === current)); return; }
         tiles.forEach((t, j) => t.classList.toggle('active', j === i));
       }, 60);
     });
@@ -495,6 +493,7 @@
         ${U.starsHTML(EO.progress.stars(q.id))}</a>`;
     app.innerHTML = `
       ${crumbs([['Home', '#/'], ['Quizzes', '']])}
+      <h1 class="sr-only">Quizzes &amp; Tests</h1>
       ${EO.charSays('zara', '<b>Quiz time!</b> Test what you learned. Questions change every time you play!', 100)}
       <h2 class="section-title">🧒 Kids Quizzes</h2>
       <div class="lesson-grid">${EO.quizzes.filter(q => q.audience === 'kids').map(card).join('')}</div>
@@ -572,6 +571,7 @@
     setTheme('games');
     app.innerHTML = `
       ${crumbs([['Home', '#/'], ['Games', '']])}
+      <h1 class="sr-only">Games</h1>
       ${EO.charSays('max', '<b>Let’s play!</b> Games help you practice English while having fun.', 100)}
       <div class="game-grid">
         ${EO.gameList.map(g => `
@@ -645,7 +645,7 @@
   }
 
   function notFound() {
-    app.innerHTML = `<div class="center">${EO.charSays('rory', 'Oops! I can’t find that page.', 100)}<a class="btn primary big" href="#/">Go home</a></div>`;
+    app.innerHTML = `<h1 class="sr-only">Page not found</h1><div class="center">${EO.charSays('rory', 'Oops! I can’t find that page.', 100)}<a class="btn primary big" href="#/">Go home</a></div>`;
   }
 
   /* ---------------- ROUTER ---------------- */

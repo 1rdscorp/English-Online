@@ -73,7 +73,7 @@ EO.exercises = (function () {
 
     function mascot(msg, mood) {
       if (!opts.character) return msg ? `<div class="feedback-line ${mood || ''}">${msg}</div>` : '';
-      return `<div class="ex-mascot ${mood || ''}">${EO.charSVG(opts.character, 64, mood === 'good' ? 'jump' : 'bob')}<div class="bubble small">${msg || 'You can do it!'}</div></div>`;
+      return `<div class="ex-mascot ${mood || ''}">${EO.charSVG(opts.character, 64, mood === 'good' ? 'jump' : mood === 'bad' ? 'oops' : 'bob')}<div class="bubble small">${msg || 'You can do it!'}</div></div>`;
     }
 
     /** Reading passage or listening recording shown above a question. */
@@ -153,13 +153,15 @@ EO.exercises = (function () {
       }));
     }
 
-    /** Called once per question with whether it was right. */
-    function answered(ok, correctText) {
+    /** Called once per question with whether it was right. `said` = a word or sentence to read aloud first. */
+    function answered(ok, correctText, said) {
       if (ok) { correct++; EO.sfx.good(); } else { EO.sfx.bad(); }
       if (opts.onAnswer) opts.onAnswer(questions[idx], ok);
-      const msg = ok ? U.sample(PRAISE, 1)[0] : `${U.sample(OOPS, 1)[0]}${correctText ? `<br><small>Answer: <b>${U.esc(correctText)}</b></small>` : ''}`;
+      const praise = U.sample(PRAISE, 1)[0];
+      const msg = ok ? praise : `${U.sample(OOPS, 1)[0]}${correctText ? `<br><small>Answer: <b>${U.esc(correctText)}</b></small>` : ''}`;
       el.querySelector('.ex-mascot-slot').innerHTML = mascot(msg, ok ? 'good' : 'bad');
-      if (ok && opts.kids) EO.speech.say(U.sample(PRAISE, 1)[0]);
+      const aloud = (said ? [said] : []).concat(ok && opts.kids ? [praise] : []);
+      if (aloud.length) EO.speech.sayList(aloud);
       const tr = el.querySelector('.ex-transcript');
       if (tr) tr.hidden = false;
       const actions = el.querySelector('.ex-actions');
@@ -172,7 +174,7 @@ EO.exercises = (function () {
     function optionButtons(options, answer, render) {
       options = U.shuffle(options); // never let the right answer sit in the same place
       const body = el.querySelector('.ex-options');
-      body.innerHTML = options.map((o, i) => `<button class="opt" data-i="${i}">${render ? render(o) : U.esc(o)}</button>`).join('');
+      body.innerHTML = options.map((o, i) => `<button class="opt" data-i="${i}"${typeof o === 'object' ? ` aria-label="Picture ${i + 1}"` : ''}>${render ? render(o) : U.esc(o)}</button>`).join('');
       body.querySelectorAll('.opt').forEach(btn => btn.addEventListener('click', () => {
         if (body.classList.contains('done')) return;
         body.classList.add('done');
@@ -198,13 +200,15 @@ EO.exercises = (function () {
           break;
         }
         case 'fill': {
-          const html = U.esc(q.sentence).replace('___', '<span class="blank">____</span>');
+          const html = U.esc(q.sentence).replace(/___/g, '<span class="blank">____</span>');
           shell(`<div class="ex-q">${q.pic ? `<div class="ex-pic">${q.pic}</div>` : ''}<p class="ex-label">Fill in the blank</p><h3>${html} ${speakBtn(q.sentence)}</h3></div><div class="ex-options"></div>`);
           optionButtons(q.options, q.answer);
           const optsEl = el.querySelector('.ex-options');
           optsEl.addEventListener('click', () => {
             if (!optsEl.classList.contains('done')) return;
-            const b = el.querySelector('.blank'); if (b) { b.textContent = q.answer; b.classList.add('filled'); }
+            // two blanks have an answer like "in … on"
+            const blanks = el.querySelectorAll('.blank'), parts = blanks.length > 1 ? q.answer.split(' … ') : [q.answer];
+            blanks.forEach((b, i) => { b.textContent = parts[i] || q.answer; b.classList.add('filled'); });
           });
           break;
         }
@@ -268,8 +272,7 @@ EO.exercises = (function () {
               const ok = made === target;
               line.classList.add(ok ? 'right' : 'wrong');
               line.querySelectorAll('.word').forEach(b => b.disabled = true);
-              EO.speech.say(target);
-              answered(ok, ok ? '' : target);
+              answered(ok, ok ? '' : target, target);
             });
           }
           draw();
@@ -344,8 +347,8 @@ EO.exercises = (function () {
               sel.classList.add('matched'); b.classList.add('matched');
               EO.sfx.good(); done++;
               const r = sel.dataset.side === 'R' ? sel : b;
-              EO.speech.say(speakable(r.textContent));
-              if (done === q.pairs.length) answered(mistakes <= 1);
+              const word = speakable(r.textContent);
+              if (done === q.pairs.length) answered(mistakes <= 1, '', word); else EO.speech.say(word);
             } else {
               mistakes++; EO.sfx.bad();
               const s = sel; s.classList.add('shake'); b.classList.add('shake');

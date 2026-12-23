@@ -51,7 +51,7 @@ EO.kidsLessons = [
   {
     id: 'colors', title: 'Colors', icon: '🎨', character: 'jelly', level: 'Starter',
     video: null,
-    intro: "Hi! I'm Jelly Jo! Let's learn colors. Tap a card to hear the word!",
+    intro: "Hi! I’m Jelly Jo! Let’s learn colors. Tap a card to hear the word!",
     sections: [
       {
         type: 'vocab', title: 'New Words',
@@ -89,7 +89,7 @@ EO.kidsLessons = [
   {
     id: 'numbers', title: 'Numbers 1–10', icon: '🔢', character: 'max', level: 'Starter',
     video: null,
-    intro: "Hey, I'm Max! Let's count from one to ten. Ready? Go!",
+    intro: "Hey, I’m Max! Let’s count from one to ten. Ready? Go!",
     sections: [
       {
         type: 'vocab', title: 'Count with Max',
@@ -125,7 +125,7 @@ EO.kidsLessons = [
   {
     id: 'animals', title: 'Animals', icon: '🐾', character: 'rory', level: 'Starter',
     video: null,
-    intro: "ROAR! I'm Rory the Dino! Let's meet my animal friends. What do they say?",
+    intro: "ROAR! I’m Rory the Dino! Let’s meet my animal friends. What do they say?",
     sections: [
       {
         type: 'vocab', title: 'Animal Friends',
@@ -161,7 +161,7 @@ EO.kidsLessons = [
   {
     id: 'hello', title: 'Hello & Goodbye', icon: '👋', character: 'zara', level: 'Starter',
     video: null,
-    intro: "Hi there! I'm Zara. Let's learn how to say hello and goodbye!",
+    intro: "Hi there! I’m Zara. Let’s learn how to say hello and goodbye!",
     sections: [
       {
         type: 'vocab', title: 'Friendly Words',
@@ -205,7 +205,7 @@ EO.kidsLessons = [
   {
     id: 'family', title: 'My Family', icon: '👨‍👩‍👧‍👦', character: 'jelly', level: 'Starter',
     video: null,
-    intro: "This is my family! Let's learn family words together!",
+    intro: "This is my family! Let’s learn family words together!",
     sections: [
       {
         type: 'vocab', title: 'Family Words',
@@ -238,7 +238,7 @@ EO.kidsLessons = [
   {
     id: 'food', title: 'Yummy Food', icon: '🍕', character: 'max', level: 'Starter',
     video: null,
-    intro: "I'm hungry! Let's learn food words. What do you like to eat?",
+    intro: "I’m hungry! Let’s learn food words. What do you like to eat?",
     sections: [
       {
         type: 'vocab', title: 'Food & Drinks',
@@ -273,7 +273,7 @@ EO.kidsLessons = [
   {
     id: 'shapes', title: 'Shapes', icon: '🔷', character: 'zara', level: 'Starter',
     video: null,
-    intro: "I build with shapes! Let's learn their names.",
+    intro: "I build with shapes! Let’s learn their names.",
     sections: [
       {
         type: 'vocab', title: 'Shapes',
@@ -301,7 +301,7 @@ EO.kidsLessons = [
   {
     id: 'opposites', title: 'Dino Opposites', icon: '🦕', character: 'rory', level: 'Starter',
     video: null,
-    intro: "Some dinosaurs are BIG and some are small! Let's learn opposites.",
+    intro: "Some dinosaurs are BIG and some are small! Let’s learn opposites.",
     sections: [
       {
         type: 'vocab', title: 'Opposites',
@@ -336,7 +336,7 @@ EO.kidsLessons = [
   {
     id: 'short-vowels', title: 'Phonics: Short Vowels', icon: '🔤', character: 'rory', level: 'Phonics',
     video: null,
-    intro: "The vowels are A, E, I, O and U. Let's listen to their short sounds!",
+    intro: "The vowels are A, E, I, O and U. Let’s listen to their short sounds!",
     sections: [
       {
         type: 'vocab', title: 'Short Vowel Sounds',
@@ -460,7 +460,7 @@ EO.kidsLessons = [
   {
     id: 'blends', title: 'Phonics: Blends (fr, st, cl…)', icon: '🧱', character: 'max', level: 'Phonics',
     video: null,
-    intro: "Two letters side by side, and you hear both sounds: f-r → fr, s-t → st. Let's blend!",
+    intro: "Two letters side by side, and you hear both sounds: f-r → fr, s-t → st. Let’s blend!",
     sections: [
       {
         type: 'vocab', title: 'R and L Blends',
@@ -617,7 +617,7 @@ EO.kidsLessons = [
   {
     id: 'bossy-r', title: 'Phonics: Bossy R (ar, or, er, ir, ur)', icon: '🦖', character: 'rory', level: 'Phonics',
     video: null,
-    intro: "When R comes after a vowel, it's the boss! It changes the vowel sound: c-ar, c-or-n, h-er.",
+    intro: "When R comes after a vowel, it’s the boss! It changes the vowel sound: c-ar, c-or-n, h-er.",
     sections: [
       {
         type: 'vocab', title: 'ar and or',
@@ -720,7 +720,7 @@ EO.kidsLessons = [
   {
     id: 'sight-words', title: 'Sight Words', icon: '👀', character: 'max', level: 'Reading',
     video: null, autoMode: 'text',
-    intro: "Sight words are words we see all the time. Let's learn to read them fast!",
+    intro: "Sight words are words we see all the time. Let’s learn to read them fast!",
     sections: [
       {
         type: 'vocab', title: 'My First Sight Words',
@@ -755,7 +755,7 @@ EO.kidsLessons = [
   {
     id: 'body', title: 'My Body', icon: '🧍', character: 'zara', level: 'Starter',
     video: null,
-    intro: "Let's learn the parts of the body. Touch your nose! Wiggle your toes!",
+    intro: "Let’s learn the parts of the body. Touch your nose! Wiggle your toes!",
     sections: [
       {
         type: 'vocab', title: 'Body Parts',
@@ -794,7 +794,7 @@ EO.kidsLessons = [
   {
     id: 'clothes', title: 'Clothes', icon: '👕', character: 'jelly', level: 'Starter',
     video: null,
-    intro: "What are you wearing today? Let's learn clothes words!",
+    intro: "What are you wearing today? Let’s learn clothes words!",
     sections: [
       {
         type: 'vocab', title: 'What I Wear',
@@ -830,7 +830,7 @@ EO.kidsLessons = [
   {
     id: 'weather', title: 'Weather & Seasons', icon: '🌦️', character: 'rory', level: 'Starter',
     video: null,
-    intro: "Is it sunny or rainy today? Let's talk about the weather and the four seasons!",
+    intro: "Is it sunny or rainy today? Let’s talk about the weather and the four seasons!",
     sections: [
       {
         type: 'vocab', title: 'The Weather',
@@ -872,7 +872,7 @@ EO.kidsLessons = [
   {
     id: 'feelings', title: 'Feelings', icon: '😊', character: 'zara', level: 'Starter',
     video: null,
-    intro: "How do you feel today? Happy? Sleepy? Let's learn feelings words!",
+    intro: "How do you feel today? Happy? Sleepy? Let’s learn feelings words!",
     sections: [
       {
         type: 'vocab', title: 'How Do You Feel?',
@@ -912,7 +912,7 @@ EO.kidsLessons = [
   {
     id: 'school', title: 'At School', icon: '🏫', character: 'max', level: 'Starter',
     video: null,
-    intro: "Time for school! Let's learn the things in our classroom.",
+    intro: "Time for school! Let’s learn the things in our classroom.",
     sections: [
       {
         type: 'vocab', title: 'In My Backpack',
@@ -952,7 +952,7 @@ EO.kidsLessons = [
   {
     id: 'numbers-100', title: 'Numbers 11–100', icon: '💯', character: 'max', level: 'Explorer',
     video: null,
-    intro: "You can count to ten. Now let's count all the way to one hundred!",
+    intro: "You can count to ten. Now let’s count all the way to one hundred!",
     sections: [
       {
         type: 'vocab', title: 'Eleven to Twenty',
@@ -1007,7 +1007,7 @@ EO.kidsLessons = [
   {
     id: 'toys', title: 'Toys & Play', icon: '🧸', character: 'zara', level: 'Explorer',
     video: null,
-    intro: "I love to build things! What do YOU like to play with? Let's learn toy words.",
+    intro: "I love to build things! What do YOU like to play with? Let’s learn toy words.",
     sections: [
       {
         type: 'vocab', title: 'My Toys',
@@ -1054,7 +1054,7 @@ EO.kidsLessons = [
   {
     id: 'house', title: 'My House', icon: '🏠', character: 'jelly', level: 'Explorer',
     video: null,
-    intro: "Welcome to my house! Let's walk through the rooms together.",
+    intro: "Welcome to my house! Let’s walk through the rooms together.",
     sections: [
       {
         type: 'vocab', title: 'Rooms and Places',
@@ -1094,7 +1094,7 @@ EO.kidsLessons = [
   {
     id: 'actions', title: 'I Can Move! (Action Words)', icon: '🏃', character: 'rory', level: 'Explorer',
     video: null,
-    intro: "ROAR! I can run and I can jump! What can you do? Let's learn action words.",
+    intro: "ROAR! I can run and I can jump! What can you do? Let’s learn action words.",
     sections: [
       {
         type: 'vocab', title: 'Action Words',
@@ -1113,7 +1113,7 @@ EO.kidsLessons = [
       },
       {
         type: 'tip', title: 'Can and Can’t',
-        html: '👍 <i>“I <b>can</b> swim.”</i> &nbsp; 👎 <i>“I <b>can’t</b> fly.”</i> (can’t = can not)<br>' +
+        html: '👍 <i>“I <b>can</b> swim.”</i> &nbsp; 👎 <i>“I <b>can’t</b> fly.”</i> (can’t = cannot)<br>' +
               '❓ <i>“<b>Can you</b> jump?”</i> — <i>“Yes, I can!”</i> / <i>“No, I can’t.”</i><br>' +
               'Rory says: <i>“I can run, but I can’t swim!”</i> 🦖'
       },
@@ -1142,7 +1142,7 @@ EO.kidsLessons = [
   {
     id: 'where-is-it', title: 'Where Is It? (in, on, under)', icon: '📦', character: 'max', level: 'Explorer',
     video: null,
-    intro: "Where is my red ball? Help me find it! Let's learn in, on, under and more.",
+    intro: "Where is my red ball? Help me find it! Let’s learn in, on, under and more.",
     sections: [
       {
         type: 'vocab', title: 'Where Is the Ball?',
@@ -1184,7 +1184,7 @@ EO.kidsLessons = [
   {
     id: 'calendar', title: 'Days, Months & Holidays', icon: '📅', character: 'jelly', level: 'Explorer',
     video: null, autoMode: 'text',
-    intro: "What day is it today? Let's learn the days, the months, and fun American holidays!",
+    intro: "What day is it today? Let’s learn the days, the months, and fun American holidays!",
     sections: [
       {
         type: 'vocab', title: 'Days of the Week',
@@ -1251,7 +1251,7 @@ EO.kidsLessons = [
   {
     id: 'stories', title: 'Story Time: Picture Stories', icon: '📚', character: 'rory', level: 'Reading',
     video: null,
-    intro: "Let's read short stories together! Tap a page to hear it, or press the button to hear the whole story.",
+    intro: "Let’s read short stories together! Tap a page to hear it, or press the button to hear the whole story.",
     sections: [
       {
         type: 'vocab', title: 'Story Words',
@@ -1445,7 +1445,7 @@ EO.kidsLessons = [
     ]
   },
   {
-    id: 'read-it-3', title: 'Read It Yourself! 3', icon: '📗', character: 'zara', level: 'Reading',
+    id: 'read-it-3', title: 'Read It Yourself! 3', icon: '📙', character: 'zara', level: 'Reading',
     video: null,
     intro: "Three stories with longer words! Chop each big word into parts (pic · nic, gar · den), read the parts, then read the whole word.",
     sections: [

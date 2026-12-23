@@ -39,7 +39,7 @@ EO.writing = (function () {
     [/\balot\b/gi, 'a lot', '“a lot” is two words'],
     [/\b(could|should|would|must|might) of\b/gi, m => m.replace(/ of$/i, ' have'), 'write “have”, not “of”'],
     [/(^|[\s"“(])i(?=[\s.,!?’']|$)/g, m => m.replace('i', 'I'), '“I” is always a capital letter'],
-    [/\b(\w+)\s+\1\b/gi, m => m.split(/\s+/)[0], 'the same word twice'],
+    [/\b(?!(?:had|that|very)\b)(\w+)\s+\1\b/gi, m => m.split(/\s+/)[0], 'the same word twice'],
     [/\bdefinately\b/gi, 'definitely', 'spelling'], [/\brecieve(d|s)?\b/gi, m => m.replace(/ie/i, 'ei'), 'spelling: i before e, except after c'],
     [/\bseperate(ly|d)?\b/gi, m => m.replace(/sepe/i, 'sepa'), 'spelling'], [/\buntill\b/gi, 'until', 'spelling'],
     [/\bthier\b/gi, 'their', 'spelling'], [/\bwich\b/gi, 'which', 'spelling'], [/\bbecuase\b/gi, 'because', 'spelling'],
@@ -48,7 +48,8 @@ EO.writing = (function () {
     [/\bgoverment\b/gi, 'government', 'spelling'], [/\benviroment\b/gi, 'environment', 'spelling'], [/\bbegining\b/gi, 'beginning', 'spelling'],
     [/\btruely\b/gi, 'truly', 'spelling'], [/\bfreind(s)?\b/gi, m => m.replace(/ei/i, 'ie'), 'spelling'], [/\bwensday\b/gi, 'Wednesday', 'spelling'],
     [/\b(he|she|it) don[’']t\b/gi, m => m.replace(/don/i, 'doesn'), 'he / she / it + doesn’t'],
-    [/\b(he|she|it) have\b/gi, m => m.replace(/have$/i, 'has'), 'he / she / it + has'],
+    // not after a helper verb: “Does she have…”, “Did he have…”, “Let it have…”
+    [/(?<!\b(?:do|does|did|will|would|can|could|should|may|might|must|let|make|made|\w+n[’']t)\s+)\b(he|she|it) have\b/gi, m => m.replace(/have$/i, 'has'), 'he / she / it + has'],
     [/\bI am agree\b/gi, 'I agree', '“agree” is a verb: I agree'],
     [/\bmore (better|worse|bigger|smaller|easier|faster|cheaper)\b/gi, m => m.split(' ')[1], 'don’t use “more” with -er'],
     [/\b(informations|advices|furnitures|homeworks|luggages|equipments|knowledges|feedbacks)\b/gi, m => m.replace(/s$/i, ''), 'this noun has no plural'],
@@ -56,7 +57,7 @@ EO.writing = (function () {
     [/\bdiscuss about\b/gi, 'discuss', 'discuss + object (no “about”)'],
     [/\bexplain me\b/gi, 'explain to me', 'explain something to someone'],
     [/\bdepends? of\b/gi, m => m.replace(/of$/i, 'on'), 'depend on'],
-    [/\bmarried with\b/gi, 'married to', 'married to someone'],
+    [/\bmarried with\b(?!\s+(?:\d+|one|two|three|four|five|a|an|no|kids|children)\b)/gi, 'married to', 'married to someone'],
     [/\birregardless\b/gi, 'regardless', 'use “regardless”'],
     [/\bsince (\d+|two|three|four|five|six|ten) (years|months|weeks|days|hours)\b/gi, m => 'for ' + m.slice(6), 'for + a length of time; since + a starting point']
   ];

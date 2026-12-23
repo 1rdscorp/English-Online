@@ -30,9 +30,15 @@ EO.speech = (function () {
     c.onended = c.onerror = null;
     try { c.pause(); } catch (e) {}
   }
-  function cancel() {
+  function halt() {
     stopClip();
     if (synth) synth.cancel();
+  }
+  // Only one list (dialogue, song, story) reads at a time. Any other speech, or leaving the page, ends it.
+  let endList = null;
+  function cancel() {
+    if (endList) endList();
+    halt();
   }
 
   function playClip(src, opts) {
@@ -49,13 +55,14 @@ EO.speech = (function () {
   }
 
   function synthSay(text, opts) {
-    if (!synth) return;
+    const skip = () => { if (opts.onend) setTimeout(opts.onend, 600); };   // nothing to say: keep a list moving
+    if (!synth) return skip();
     // read "Hey → Dear", "he / she / it" and syllables "rab · bit" with short pauses; drop emoji
     text = String(text).replace(/\s*→\s*/g, ', ').replace(/\s+\/\s+/g, ', ').replace(/\s*·\s*/g, ', ')
       .replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '')
       // phonics: "a_e" is read "a, consonant, e"; a blank "c _ t" / "__ip" is read "blank"
       .replace(/\b([aeiou])_e\b/g, '$1, consonant, e').replace(/_+/g, ' blank ').replace(/\s{2,}/g, ' ').trim();
-    if (!text) return;
+    if (!text) return skip();
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US';
@@ -69,25 +76,36 @@ EO.speech = (function () {
   function say(text, opts) {
     if (!text) return;
     opts = opts || {};
-    cancel();
+    if (opts.inList) halt(); else cancel();
     // opts.clip names a recording directly; otherwise look the phrase up in js/data/audio.js
     const src = opts.clip || (EO.audioClip && EO.audioClip(text));
     if (src && window.Audio) playClip(src, Object.assign({}, opts, { text }));
     else synthSay(text, opts);
   }
 
-  /** Speak a list of phrases one after another (strings, or { text, clip }). Returns a stop() function. */
+  /**
+   * Speak a list of phrases one after another (strings, or { text, clip }). Returns a stop() function.
+   * onEach(i) runs as phrase i starts, and onEach(-1) once at the end — also when something else interrupts the list.
+   */
   function sayList(list, onEach, gap) {
-    let i = 0, stopped = false;
-    function next() {
-      if (stopped || i >= list.length) { if (onEach) onEach(-1); return; }
-      if (onEach) onEach(i);
-      const item = list[i];
-      say(typeof item === 'string' ? item : item.text, { clip: item.clip, onend: () => setTimeout(next, gap || 250) });
-      i++;
+    cancel();
+    let i = 0, over = false, timer = 0;
+    function end() {
+      if (over) return;
+      over = true; clearTimeout(timer);
+      if (endList === end) endList = null;
+      if (onEach) onEach(-1);
     }
+    function next() {
+      if (over) return;
+      if (i >= list.length) return end();
+      if (onEach) onEach(i);
+      const item = list[i++];
+      say(typeof item === 'string' ? item : item.text, { clip: item.clip, inList: true, onend: () => { if (!over) timer = setTimeout(next, gap || 250); } });
+    }
+    endList = end;
     next();
-    return function stop() { stopped = true; cancel(); };
+    return function stop() { if (!over) { end(); halt(); } };
   }
 
   return { say, sayList, cancel, supported: !!synth };

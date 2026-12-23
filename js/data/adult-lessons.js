@@ -459,7 +459,7 @@ EO.adultLessons = [
     ],
     exercises: [
       { type: 'fill', sentence: 'She’s ___ engineer.', options: ['an', 'a', '—'], answer: 'an' },
-      { type: 'fill', sentence: 'I work ___ a hospital.', options: ['at', 'for', 'on'], answer: 'at' },
+      { type: 'fill', sentence: 'I work ___ a hospital.', options: ['at', 'to', 'on'], answer: 'at' },
       { type: 'choice', q: 'Who fixes cars?', options: ['a mechanic', 'a cashier', 'an accountant'], answer: 'a mechanic' },
       { type: 'choice', q: 'The American, gender-neutral word for “postman” is…', options: ['mail carrier', 'post officer', 'letter man'], answer: 'mail carrier' },
       { type: 'match', title: 'Match the job and the place', pairs: [['teacher', 'school'], ['nurse', 'hospital'], ['server', 'restaurant'], ['cashier', 'store']] },
@@ -1972,7 +1972,7 @@ EO.adultLessons = [
           { who: 'Vanessa', text: 'Around 5:30. Do you know who your team leader is?' },
           { who: 'Trevor', text: 'I think it’s Daniel, isn’t it?' },
           { who: 'Vanessa', text: 'That’s right. He’s really nice. Let me know if you need anything, OK?' },
-          { who: 'Trevor', text: 'I hope so! Thanks for all your help.' }
+          { who: 'Trevor', text: 'I will! Thanks for all your help.' }
         ]
       }
     ],
@@ -2352,7 +2352,8 @@ EO.adultLessons = [
           <tr><td>We left late and missed the train.</td><td>If we <b>had left</b> earlier, we <b>wouldn’t have missed</b> it.</td></tr>
         </table>
         🗣️ In speech: <b>should’ve</b>, <b>could’ve</b>, <b>would’ve</b> (sounds like “should-uv”). Never write ✗ <s>should of</s>.<br>
-        🇺🇸 In casual American speech you may hear “If I would have known…”. It’s common, but in writing and exams use <b>If I had known</b>.`
+        🇺🇸 In casual American speech you may hear “If I would have known…”. It’s common, but in writing and exams use <b>If I had known</b>.<br>
+        🇺🇸 For something impossible, Americans say <b>couldn’t have</b> more often than <b>can’t have</b>: “He couldn’t have finished already!”`
       },
       {
         type: 'dialogue', title: 'A Missed Interview',
@@ -2617,7 +2618,7 @@ EO.adultLessons = [
           <tr><th>Pattern</th><th>Stress</th><th>Examples</th></tr>
           <tr><td>Two-syllable nouns</td><td>usually 1st</td><td>TA-ble, PRES-ent, CON-tract</td></tr>
           <tr><td>Two-syllable verbs</td><td>usually 2nd</td><td>pre-SENT, con-TRACT, de-CIDE</td></tr>
-          <tr><td>-tion, -sion, -ic</td><td>just before the ending</td><td>in-for-MA-tion, de-CI-sion, e-CO-nom-ic</td></tr>
+          <tr><td>-tion, -sion, -ic</td><td>just before the ending</td><td>in-for-MA-tion, de-CI-sion, e-co-NOM-ic</td></tr>
           <tr><td>Numbers</td><td>-teen vs. -ty</td><td>thir-TEEN vs. THIR-ty</td></tr>
         </table>
         <b>Sentence rhythm:</b> stress the important words (nouns, main verbs, adjectives, negatives) and say small words quickly:<br>

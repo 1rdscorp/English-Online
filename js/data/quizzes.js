@@ -201,7 +201,7 @@ EO.quizzes = [
       { type: 'choice', q: 'You want to eat in the café. “For here or to go?”', options: ['For here, please.', 'To go, please.'], answer: 'For here, please.' },
       { type: 'choice', q: 'The paper that shows what you bought is a…', options: ['receipt', 'check', 'menu'], answer: 'receipt' },
       { type: 'fill', sentence: 'Go straight for two ___ and turn right.', options: ['blocks', 'boxes', 'bricks'], answer: 'blocks' },
-      { type: 'fill', sentence: 'Excuse me, how do I ___ to the airport?', options: ['get', 'go', 'arrive'], answer: 'get' },
+      { type: 'fill', sentence: 'Excuse me, how do I ___ to the airport?', options: ['get', 'reach', 'arrive'], answer: 'get' },
       { type: 'choice', q: 'The center of an American city is often called…', options: ['downtown', 'uptown street', 'city middle'], answer: 'downtown' },
       { type: 'choice', q: 'Why is the price at the register sometimes higher than the tag?', options: ['sales tax', 'tipping', 'a refill'], answer: 'sales tax' },
       { type: 'type', q: 'At a restaurant, ask for the bill: “Could we get the ___, please?”', answer: 'check' }
@@ -298,7 +298,7 @@ EO.quizzes = [
       { type: 'choice', q: '“Tell me about yourself.” Best first sentence:', options: ['I’m an accountant with six years of experience in small businesses.', 'I was born in a hospital.', 'I like pizza and movies.'], answer: 'I’m an accountant with six years of experience in small businesses.' },
       { type: 'choice', q: 'Which is NOT usually on an American résumé?', options: ['your photo and age', 'your work experience', 'your skills'], answer: 'your photo and age' },
       { type: 'choice', q: 'A task someone must do after a meeting is an…', options: ['action item', 'agenda', 'outcome'], answer: 'action item' },
-      { type: 'fill', sentence: 'Let’s ___ back to that question later.', options: ['circle', 'round', 'turn'], answer: 'circle' },
+      { type: 'fill', sentence: 'Let’s ___ back to that question later.', options: ['circle', 'round', 'square'], answer: 'circle' },
       { type: 'choice', q: 'Which small-talk topic is safest at work?', options: ['weekend plans', 'salary', 'politics'], answer: 'weekend plans' },
       { type: 'choice', q: 'On the phone, you say:', options: ['Hi, this is Ana from Brightline.', 'Hi, I am Ana from Brightline speaking.', 'Hello, here Ana.'], answer: 'Hi, this is Ana from Brightline.' },
       { type: 'choice', q: 'The video is freezing and the sound cuts out. You say:', options: ['Sorry, you’re breaking up.', 'Sorry, you’re on mute.', 'Sorry, you’re on hold.'], answer: 'Sorry, you’re breaking up.' },

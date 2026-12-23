@@ -126,6 +126,7 @@ EO.certs = (function () {
     };
     const n = certs.filter(c => status(c).earned).length;
     app.innerHTML = `${crumbs}
+      <h1 class="sr-only">Certificates</h1>
       ${EO.charSays('zara', `<b>Certificates!</b> Finish lessons to earn them, then print them out. You have <b>${n}</b> of <b>${certs.length}</b>.`, 100)}
       <div class="center">${nameBox()}</div>
       <h2 class="section-title">🧒 Kids</h2>

@@ -205,7 +205,7 @@ Whatever happens, the discussion has made many employers ask an important questi
           { type: 'fill', sentence: '___ I known about the traffic, I would have left earlier.', options: ['Had', 'If', 'Have'], answer: 'Had' },
           { type: 'fill', sentence: 'What I need right now ___ a long vacation.', options: ['is', 'are', 'being'], answer: 'is' },
           { type: 'choice', q: 'Which verb completes the phrase “to ___ a compromise”?', options: ['reach', 'do', 'take'], answer: 'reach' },
-          { type: 'fill', sentence: 'The new policy has been met ___ widespread criticism.', options: ['with', 'by', 'to'], answer: 'with' }
+          { type: 'fill', sentence: 'The new policy has been met ___ widespread criticism.', options: ['with', 'for', 'to'], answer: 'with' }
         ]
       },
       {

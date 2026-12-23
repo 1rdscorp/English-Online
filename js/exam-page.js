@@ -110,6 +110,7 @@ EO.examPage = (function () {
 
   function listPage(app, crumbsHTML) {
     app.innerHTML = `${crumbsHTML}
+      <h1 class="sr-only">Practice Exams</h1>
       ${EO.charSays('zara', '<b>Getting ready for an English test?</b> Each practice exam has grammar, reading, listening, writing and speaking — just like the real thing.', 100)}
       ${sectionHTML()}
       <div class="row center gap-top"><a class="btn big" href="#/tests">📋 Level tests</a><a class="btn big" href="#/writing">✍️ Writing Studio</a></div>`;

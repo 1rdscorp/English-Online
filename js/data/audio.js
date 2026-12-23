@@ -1173,7 +1173,7 @@ window.EO = window.EO || {};
     ['Around 5:30. Do you know who your team leader is?', 'work-7-vanessa'],
     ['I think it’s Daniel, isn’t it?', 'work-8'],
     ['That’s right. He’s really nice. Let me know if you need anything, OK?', 'work-9-vanessa'],
-    ['I hope so! Thanks for all your help.', 'work-10'],
+    ['I will! Thanks for all your help.', 'work-10'],
   ]);
 
   // Adults · Enjoy Doing / Want to Do (-ing or to?) — ElevenLabs voice "Roger" (Erin and Leah in the dialogues: "Bella")
@@ -2616,6 +2616,14 @@ window.EO = window.EO || {};
     ["behind", 'behind'],
     ["in front of", 'in-front-of'],
   ], { kids: true });
+
+  /* The characters say hello (home page; the `hi` text in js/characters.js). Rory and Max: "Josh". Jelly Jo and Zara: "Emma". */
+  add('audio/kids/characters/', [
+    ['Roar! Hi, I’m Rory! I’m a baby dinosaur, and I love big words!', 'hi-rory'],
+    ['Hi, I’m Jelly Jo! I live in Bubble Bay, and I love songs and colors!', 'hi-jelly'],
+    ['Hey, I’m Max! I explore Cube Town and collect new words like treasure!', 'hi-max'],
+    ['Hi, I’m Zara! I fly with my jetpack and build sentences, block by block!', 'hi-zara'],
+  ]);
 
   /* Kids · The Alphabet — ElevenLabs kids voice "Emma", words from the "A to Z" song video.
      <letter>.mp3 says "A! A is for apple."; letter-<letter>.mp3 is just the letter name

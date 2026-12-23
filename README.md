@@ -38,6 +38,8 @@ Each lesson has: a picture for every word (tap to hear it) → tips, dialogues o
 The mascots are **original SVG drawings**. They are inspired by popular *art styles* (blocky game worlds, undersea cartoons, dinosaur cartoons) but copy no existing character, name or logo:
 **Rory the Dino** 🦖 · **Jelly Jo** the jellyfish 🪼 · **Max** the block explorer 🧱 · **Zara** the jetpack builder 🚀
 
+They blink and wave, move their mouths while they talk, cheer after a right answer, and make an “oops” face after a wrong one. The drawings and the names of their moving parts are in `js/characters.js`; the movements are in `css/styles.css` (“characters”). Tap one on the home page to hear it say hello (`audio/kids/characters/`; Rory and Max are “Josh”, Jelly Jo and Zara are “Emma”).
+
 ## How to add content
 
 | I want to… | Edit |

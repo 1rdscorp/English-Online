@@ -34,8 +34,8 @@
         l: ['worked', 'played', 'studied', 'stopped', 'decided', 'traveled', 'planned', 'tried'],
         r: ['went', 'bought', 'taught', 'felt', 'left', 'chose', 'kept', 'understood'] },
       'a-us-uk': { title: '🇺🇸 American or 🇬🇧 British?', left: '🇺🇸 American', right: '🇬🇧 British',
-        l: ['apartment', 'elevator', 'truck', 'gas', 'cookie', 'vacation', 'sidewalk', 'fall'],
-        r: ['flat', 'lift', 'lorry', 'petrol', 'biscuit', 'holiday', 'pavement', 'autumn'] },
+        l: ['apartment', 'elevator', 'truck', 'gas', 'cookie', 'vacation', 'sidewalk', 'trash'],
+        r: ['flat', 'lift', 'lorry', 'petrol', 'biscuit', 'holiday', 'pavement', 'rubbish'] },
       'a-formal': { title: '🎩 Formal or casual?', left: '🎩 Formal', right: '👕 Casual',
         l: ['purchase', 'assist', 'regarding', 'request', 'sufficient', 'inform', 'however', 'receive'],
         r: ['buy', 'help out', 'about', 'ask for', 'enough', 'let … know', 'but', 'get'] }
