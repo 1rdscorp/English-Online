@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.53';
+const VERSION = 'eo-v9.54';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -561,6 +561,24 @@ const FILES = [
   'audio/kids/school/crayons.mp3', 'audio/kids/school/desk.mp3', 'audio/kids/school/eraser.mp3', 'audio/kids/school/notebook.mp3',
   'audio/kids/school/order-open-book.mp3', 'audio/kids/school/q-borrow.mp3', 'audio/kids/school/q-cut-paper.mp3', 'audio/kids/school/q-mistake.mp3',
   'audio/kids/school/ruler.mp3', 'audio/kids/school/scissors.mp3', 'audio/kids/school/teacher.mp3',
+  'audio/kids/numbers-100/card-eighteen.mp3', 'audio/kids/numbers-100/card-eighty.mp3', 'audio/kids/numbers-100/card-eleven.mp3', 'audio/kids/numbers-100/card-fifteen.mp3',
+  'audio/kids/numbers-100/card-fifty.mp3', 'audio/kids/numbers-100/card-forty.mp3', 'audio/kids/numbers-100/card-fourteen.mp3', 'audio/kids/numbers-100/card-nineteen.mp3',
+  'audio/kids/numbers-100/card-ninety.mp3', 'audio/kids/numbers-100/card-one-hundred.mp3', 'audio/kids/numbers-100/card-seventeen.mp3', 'audio/kids/numbers-100/card-seventy.mp3',
+  'audio/kids/numbers-100/card-sixteen.mp3', 'audio/kids/numbers-100/card-sixty.mp3', 'audio/kids/numbers-100/card-thirteen.mp3', 'audio/kids/numbers-100/card-thirty.mp3',
+  'audio/kids/numbers-100/card-twelve.mp3', 'audio/kids/numbers-100/card-twenty.mp3', 'audio/kids/numbers-100/eighteen.mp3', 'audio/kids/numbers-100/eighty.mp3',
+  'audio/kids/numbers-100/eleven.mp3', 'audio/kids/numbers-100/fifteen.mp3', 'audio/kids/numbers-100/fifty.mp3', 'audio/kids/numbers-100/forty.mp3',
+  'audio/kids/numbers-100/fourteen.mp3', 'audio/kids/numbers-100/nineteen.mp3', 'audio/kids/numbers-100/ninety.mp3', 'audio/kids/numbers-100/one-hundred.mp3',
+  'audio/kids/numbers-100/q-count-tens.mp3', 'audio/kids/numbers-100/q-ten-plus-five.mp3', 'audio/kids/numbers-100/seventeen.mp3', 'audio/kids/numbers-100/seventy.mp3',
+  'audio/kids/numbers-100/sixteen.mp3', 'audio/kids/numbers-100/sixty.mp3', 'audio/kids/numbers-100/song-1.mp3', 'audio/kids/numbers-100/song-2.mp3',
+  'audio/kids/numbers-100/song-3.mp3', 'audio/kids/numbers-100/song-4.mp3', 'audio/kids/numbers-100/thirteen.mp3', 'audio/kids/numbers-100/thirty.mp3',
+  'audio/kids/numbers-100/twelve.mp3', 'audio/kids/numbers-100/twenty.mp3',
+  'audio/kids/toys/ball.mp3', 'audio/kids/toys/blocks.mp3', 'audio/kids/toys/card-ball.mp3', 'audio/kids/toys/card-bike.mp3',
+  'audio/kids/toys/card-blocks.mp3', 'audio/kids/toys/card-kite.mp3', 'audio/kids/toys/card-puzzle.mp3', 'audio/kids/toys/card-robot.mp3',
+  'audio/kids/toys/card-teddy-bear.mp3', 'audio/kids/toys/card-toy-car.mp3', 'audio/kids/toys/card-video-game.mp3', 'audio/kids/toys/card-yo-yo.mp3',
+  'audio/kids/toys/order-want-play.mp3', 'audio/kids/toys/play-1-zara.mp3', 'audio/kids/toys/play-2-max.mp3', 'audio/kids/toys/play-3-zara.mp3',
+  'audio/kids/toys/play-4-max.mp3', 'audio/kids/toys/puzzle.mp3', 'audio/kids/toys/q-dont.mp3', 'audio/kids/toys/q-like-kites.mp3',
+  'audio/kids/toys/q-like.mp3', 'audio/kids/toys/robot.mp3', 'audio/kids/toys/teddy-bear.mp3', 'audio/kids/toys/toy-car.mp3',
+  'audio/kids/toys/video-game.mp3', 'audio/kids/toys/yo-yo.mp3',
   'js/app.js'
 ];
 

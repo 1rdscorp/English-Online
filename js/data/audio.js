@@ -2445,6 +2445,87 @@ window.EO = window.EO || {};
     ['Open your book, please', 'order-open-book'],
   ]);
 
+  /* Kids · Numbers 11–100 — ElevenLabs kids voice "Emma". Cards stress the ending ("Thirteen. Thir… TEEN!").
+     "fifteen" and "forty" are kids-only: the adult Stress & Rhythm lesson keeps Roger's clips. */
+  add('audio/kids/numbers-100/', [
+    ["eleven. Eleven players on a soccer team. ⚽", 'card-eleven'],
+    ["twelve. Twelve eggs in a carton. 🥚", 'card-twelve'],
+    ["thirteen. thir-TEEN", 'card-thirteen'],
+    ["fourteen. four-TEEN", 'card-fourteen'],
+    ["fifteen. fif-TEEN", 'card-fifteen'],
+    ["sixteen. six-TEEN", 'card-sixteen'],
+    ["seventeen. seven-TEEN", 'card-seventeen'],
+    ["eighteen. eigh-TEEN", 'card-eighteen'],
+    ["nineteen. nine-TEEN", 'card-nineteen'],
+    ["twenty. Twenty fingers and toes! 🖐️🖐️🦶🦶", 'card-twenty'],
+    ["thirty. THIR-ty", 'card-thirty'],
+    ["forty. No “u”! four → forty", 'card-forty'],
+    ["fifty. There are fifty states in the U.S.A. 🇺🇸", 'card-fifty'],
+    ["sixty. Sixty minutes in an hour. ⏰", 'card-sixty'],
+    ["seventy. SEV-en-ty", 'card-seventy'],
+    ["eighty. EIGH-ty", 'card-eighty'],
+    ["ninety. NINE-ty", 'card-ninety'],
+    ["one hundred. One hundred! 💯", 'card-one-hundred'],
+    ["eleven", 'eleven'],
+    ["twelve", 'twelve'],
+    ["thirteen", 'thirteen'],
+    ["fourteen", 'fourteen'],
+    ["sixteen", 'sixteen'],
+    ["seventeen", 'seventeen'],
+    ["eighteen", 'eighteen'],
+    ["nineteen", 'nineteen'],
+    ["twenty", 'twenty'],
+    ["thirty", 'thirty'],
+    ["fifty", 'fifty'],
+    ["sixty", 'sixty'],
+    ["seventy", 'seventy'],
+    ["eighty", 'eighty'],
+    ["ninety", 'ninety'],
+    ["one hundred", 'one-hundred'],
+    ["Ten, twenty, thirty, forty,", 'song-1'],
+    ["Count with me — it’s easy, shorty!", 'song-2'],
+    ["Fifty, sixty, seventy, eighty,", 'song-3'],
+    ["Ninety, one hundred — oh, we’re mighty!", 'song-4'],
+    ["10 + 5 = ?", 'q-ten-plus-five'],
+    ["ten, twenty, thirty, ___", 'q-count-tens'],
+  ]);
+  add('audio/kids/numbers-100/', [
+    ["fifteen", 'fifteen'],
+    ["forty", 'forty'],
+  ], { kids: true });
+
+  /* Kids · Toys & Play — ElevenLabs kids voice "Emma"; Max's lines in "Let’s Play!" (play-*-max): "Josh".
+     "kite" and "bike" reuse the Magic E clips. */
+  add('audio/kids/toys/', [
+    ["ball. Kick the ball!", 'card-ball'],
+    ["teddy bear. I hug my teddy bear.", 'card-teddy-bear'],
+    ["kite. My kite flies high.", 'card-kite'],
+    ["blocks. I build a tower with blocks.", 'card-blocks'],
+    ["robot. My robot can walk.", 'card-robot'],
+    ["yo-yo. Up and down goes the yo-yo.", 'card-yo-yo'],
+    ["puzzle. This puzzle is hard!", 'card-puzzle'],
+    ["toy car. Vroom! My toy car is fast.", 'card-toy-car'],
+    ["bike. I ride my bike to the park.", 'card-bike'],
+    ["video game. Let’s play a video game!", 'card-video-game'],
+    ["ball", 'ball'],
+    ["teddy bear", 'teddy-bear'],
+    ["blocks", 'blocks'],
+    ["robot", 'robot'],
+    ["yo-yo", 'yo-yo'],
+    ["puzzle", 'puzzle'],
+    ["toy car", 'toy-car'],
+    ["video game", 'video-game'],
+    // Let’s Play! (Zara: Emma, Max: Josh)
+    ["Hi, Max! Do you want to play?", 'play-1-zara'],
+    ["Sure! Do you like puzzles?", 'play-2-max'],
+    ["No, I don’t. I like blocks! I can build a castle.", 'play-3-zara'],
+    ["Cool! I like blocks too. Let’s build together!", 'play-4-max'],
+    ["Do you like kites? 👍", 'q-like-kites'],
+    ["I ___ like spiders.", 'q-dont'],
+    ["I ___ puzzles.", 'q-like'],
+    ["Do you want to play?", 'order-want-play'],
+  ]);
+
   /* Kids · The Alphabet — ElevenLabs voice "Roger", words from the "A to Z" song video.
      <letter>.mp3 says "A! A is for apple."; letter-<letter>.mp3 is just the letter name
      (cut from the same recording). Used by the Alphabet page, the ABC games and Egg Catch. */
