@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.55';
+const VERSION = 'eo-v9.56';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -395,7 +395,7 @@ const FILES = [
   'audio/adults/polite-negotiating/price-6-seller.mp3', 'audio/adults/polite-negotiating/q-mind-door.mp3', 'audio/adults/polite-negotiating/q-most-polite.mp3', 'audio/adults/polite-negotiating/q-not-at-all.mp3',
   'audio/adults/polite-negotiating/q-softest.mp3', 'audio/adults/polite-negotiating/see-your-point.mp3', 'audio/adults/polite-negotiating/we-agree.mp3', 'audio/adults/polite-negotiating/what-if-we.mp3',
   'audio/adults/polite-negotiating/win-win.mp3', 'audio/adults/polite-negotiating/wondering-if.mp3', 'audio/adults/polite-negotiating/would-you-mind.mp3',
-  // the alphabet in Roger's voice: "A! A is for apple." and the letter name alone
+  // the alphabet in Emma's voice: "A! A is for apple." and the letter name alone
   'audio/kids/alphabet/a.mp3', 'audio/kids/alphabet/letter-a.mp3', 'audio/kids/alphabet/b.mp3', 'audio/kids/alphabet/letter-b.mp3',
   'audio/kids/alphabet/c.mp3', 'audio/kids/alphabet/letter-c.mp3', 'audio/kids/alphabet/d.mp3', 'audio/kids/alphabet/letter-d.mp3',
   'audio/kids/alphabet/e.mp3', 'audio/kids/alphabet/letter-e.mp3', 'audio/kids/alphabet/f.mp3', 'audio/kids/alphabet/letter-f.mp3',

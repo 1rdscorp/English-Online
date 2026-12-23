@@ -2556,7 +2556,7 @@ window.EO = window.EO || {};
     ["Where’s the bathroom, please?", 'order-bathroom'],
   ]);
 
-  /* Kids · The Alphabet — ElevenLabs voice "Roger", words from the "A to Z" song video.
+  /* Kids · The Alphabet — ElevenLabs kids voice "Emma", words from the "A to Z" song video.
      <letter>.mp3 says "A! A is for apple."; letter-<letter>.mp3 is just the letter name
      (cut from the same recording). Used by the Alphabet page, the ABC games and Egg Catch. */
   const ABC = 'audio/kids/alphabet/';
