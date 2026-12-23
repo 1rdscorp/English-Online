@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.48';
+const VERSION = 'eo-v9.49';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -475,6 +475,30 @@ const FILES = [
   'audio/kids/word-families/fun.mp3', 'audio/kids/word-families/log.mp3', 'audio/kids/word-families/q-rhymes-cat.mp3', 'audio/kids/word-families/q-rhymes-dog.mp3',
   'audio/kids/word-families/q-rhymes-sun.mp3', 'audio/kids/word-families/rat.mp3', 'audio/kids/word-families/rhyme-1.mp3', 'audio/kids/word-families/rhyme-2.mp3',
   'audio/kids/word-families/rhyme-3.mp3', 'audio/kids/word-families/run.mp3', 'audio/kids/word-families/wig.mp3',
+  'audio/kids/magic-e/bike.mp3', 'audio/kids/magic-e/bone.mp3', 'audio/kids/magic-e/cake.mp3', 'audio/kids/magic-e/cap.mp3',
+  'audio/kids/magic-e/cape.mp3', 'audio/kids/magic-e/card-bike.mp3', 'audio/kids/magic-e/card-bone.mp3', 'audio/kids/magic-e/card-cake.mp3',
+  'audio/kids/magic-e/card-cube.mp3', 'audio/kids/magic-e/card-huge.mp3', 'audio/kids/magic-e/card-kite.mp3', 'audio/kids/magic-e/card-nose.mp3',
+  'audio/kids/magic-e/card-snake.mp3', 'audio/kids/magic-e/chant-1.mp3', 'audio/kids/magic-e/chant-2.mp3', 'audio/kids/magic-e/chant-3.mp3',
+  'audio/kids/magic-e/chant-4.mp3', 'audio/kids/magic-e/cube.mp3', 'audio/kids/magic-e/hope.mp3', 'audio/kids/magic-e/huge.mp3',
+  'audio/kids/magic-e/kite.mp3', 'audio/kids/magic-e/nose.mp3', 'audio/kids/magic-e/q-cap-e.mp3', 'audio/kids/magic-e/q-kit-e.mp3',
+  'audio/kids/magic-e/snake.mp3',
+  'audio/kids/blends/beat-1.mp3', 'audio/kids/blends/beat-2.mp3', 'audio/kids/blends/beat-3.mp3', 'audio/kids/blends/beat-4.mp3',
+  'audio/kids/blends/block.mp3', 'audio/kids/blends/card-block.mp3', 'audio/kids/blends/card-clock.mp3', 'audio/kids/blends/card-crab.mp3',
+  'audio/kids/blends/card-drum.mp3', 'audio/kids/blends/card-flag.mp3', 'audio/kids/blends/card-frog.mp3', 'audio/kids/blends/card-grapes.mp3',
+  'audio/kids/blends/card-plane.mp3', 'audio/kids/blends/card-sled.mp3', 'audio/kids/blends/card-smile.mp3', 'audio/kids/blends/card-spoon.mp3',
+  'audio/kids/blends/card-star.mp3', 'audio/kids/blends/card-swim.mp3', 'audio/kids/blends/card-tree.mp3', 'audio/kids/blends/clock.mp3',
+  'audio/kids/blends/crab.mp3', 'audio/kids/blends/drum.mp3', 'audio/kids/blends/flag.mp3', 'audio/kids/blends/grapes.mp3',
+  'audio/kids/blends/plane.mp3', 'audio/kids/blends/q-ag.mp3', 'audio/kids/blends/q-ar.mp3', 'audio/kids/blends/q-og.mp3',
+  'audio/kids/blends/q-um.mp3', 'audio/kids/blends/sled.mp3', 'audio/kids/blends/smile.mp3', 'audio/kids/blends/spoon.mp3',
+  'audio/kids/blends/swim.mp3', 'audio/kids/blends/tree.mp3',
+  'audio/kids/digraphs/bath.mp3', 'audio/kids/digraphs/card-bath.mp3', 'audio/kids/digraphs/card-chair.mp3', 'audio/kids/digraphs/card-cheese.mp3',
+  'audio/kids/digraphs/card-chick.mp3', 'audio/kids/digraphs/card-duck.mp3', 'audio/kids/digraphs/card-fish.mp3', 'audio/kids/digraphs/card-shell.mp3',
+  'audio/kids/digraphs/card-ship.mp3', 'audio/kids/digraphs/card-three.mp3', 'audio/kids/digraphs/card-thumb.mp3', 'audio/kids/digraphs/card-whale.mp3',
+  'audio/kids/digraphs/card-white.mp3', 'audio/kids/digraphs/chair.mp3', 'audio/kids/digraphs/cheese.mp3', 'audio/kids/digraphs/chick.mp3',
+  'audio/kids/digraphs/chip.mp3', 'audio/kids/digraphs/q-ale.mp3', 'audio/kids/digraphs/q-eese.mp3', 'audio/kids/digraphs/q-ip.mp3',
+  'audio/kids/digraphs/q-umb.mp3', 'audio/kids/digraphs/shell.mp3', 'audio/kids/digraphs/ship.mp3', 'audio/kids/digraphs/thumb.mp3',
+  'audio/kids/digraphs/train-1.mp3', 'audio/kids/digraphs/train-2.mp3', 'audio/kids/digraphs/train-3.mp3', 'audio/kids/digraphs/train-4.mp3',
+  'audio/kids/digraphs/whale.mp3',
   'js/app.js'
 ];
 
