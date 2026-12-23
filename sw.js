@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.47';
+const VERSION = 'eo-v9.48';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -456,6 +456,25 @@ const FILES = [
   'audio/kids/shapes/circle.mp3', 'audio/kids/shapes/diamond.mp3', 'audio/kids/shapes/heart.mp3', 'audio/kids/shapes/order-egg-oval.mp3',
   'audio/kids/shapes/oval.mp3', 'audio/kids/shapes/q-ball.mp3', 'audio/kids/shapes/q-door.mp3', 'audio/kids/shapes/q-pizza-slice.mp3',
   'audio/kids/shapes/rectangle.mp3', 'audio/kids/shapes/square.mp3', 'audio/kids/shapes/star.mp3', 'audio/kids/shapes/triangle.mp3',
+  'audio/kids/opposites/big.mp3', 'audio/kids/opposites/card-big.mp3', 'audio/kids/opposites/card-cold.mp3', 'audio/kids/opposites/card-fast.mp3',
+  'audio/kids/opposites/card-happy.mp3', 'audio/kids/opposites/card-hot.mp3', 'audio/kids/opposites/card-sad.mp3', 'audio/kids/opposites/card-short.mp3',
+  'audio/kids/opposites/card-slow.mp3', 'audio/kids/opposites/card-small.mp3', 'audio/kids/opposites/card-tall.mp3', 'audio/kids/opposites/cold.mp3',
+  'audio/kids/opposites/fast.mp3', 'audio/kids/opposites/happy.mp3', 'audio/kids/opposites/hot.mp3', 'audio/kids/opposites/order-dinosaur-big.mp3',
+  'audio/kids/opposites/q-opposite-tall.mp3', 'audio/kids/opposites/q-turtle-blank.mp3', 'audio/kids/opposites/sad.mp3', 'audio/kids/opposites/short.mp3',
+  'audio/kids/opposites/slow.mp3', 'audio/kids/opposites/small.mp3', 'audio/kids/opposites/tall.mp3',
+  'audio/kids/short-vowels/bed.mp3', 'audio/kids/short-vowels/box.mp3', 'audio/kids/short-vowels/bus.mp3', 'audio/kids/short-vowels/card-bed.mp3',
+  'audio/kids/short-vowels/card-box.mp3', 'audio/kids/short-vowels/card-bus.mp3', 'audio/kids/short-vowels/card-cat.mp3', 'audio/kids/short-vowels/card-dog.mp3',
+  'audio/kids/short-vowels/card-fish.mp3', 'audio/kids/short-vowels/card-hat.mp3', 'audio/kids/short-vowels/card-hen.mp3', 'audio/kids/short-vowels/card-pig.mp3',
+  'audio/kids/short-vowels/card-sun.mp3', 'audio/kids/short-vowels/chant-1.mp3', 'audio/kids/short-vowels/chant-2.mp3', 'audio/kids/short-vowels/chant-3.mp3',
+  'audio/kids/short-vowels/chant-4.mp3', 'audio/kids/short-vowels/chant-5.mp3', 'audio/kids/short-vowels/fish.mp3', 'audio/kids/short-vowels/hat.mp3',
+  'audio/kids/short-vowels/hen.mp3', 'audio/kids/short-vowels/q-c-t.mp3', 'audio/kids/short-vowels/q-p-g.mp3', 'audio/kids/short-vowels/q-s-n.mp3',
+  'audio/kids/short-vowels/sun.mp3',
+  'audio/kids/word-families/bat.mp3', 'audio/kids/word-families/bun.mp3', 'audio/kids/word-families/card-bat.mp3', 'audio/kids/word-families/card-bun.mp3',
+  'audio/kids/word-families/card-cat.mp3', 'audio/kids/word-families/card-dog.mp3', 'audio/kids/word-families/card-frog.mp3', 'audio/kids/word-families/card-hat.mp3',
+  'audio/kids/word-families/card-log.mp3', 'audio/kids/word-families/card-rat.mp3', 'audio/kids/word-families/card-run.mp3', 'audio/kids/word-families/card-sun.mp3',
+  'audio/kids/word-families/fun.mp3', 'audio/kids/word-families/log.mp3', 'audio/kids/word-families/q-rhymes-cat.mp3', 'audio/kids/word-families/q-rhymes-dog.mp3',
+  'audio/kids/word-families/q-rhymes-sun.mp3', 'audio/kids/word-families/rat.mp3', 'audio/kids/word-families/rhyme-1.mp3', 'audio/kids/word-families/rhyme-2.mp3',
+  'audio/kids/word-families/rhyme-3.mp3', 'audio/kids/word-families/run.mp3', 'audio/kids/word-families/wig.mp3',
   'js/app.js'
 ];
 

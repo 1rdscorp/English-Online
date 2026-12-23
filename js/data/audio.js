@@ -1973,6 +1973,92 @@ window.EO = window.EO || {};
     ['An egg is an oval', 'order-egg-oval'],
   ]);
 
+  /* Kids · Dino Opposites — ElevenLabs kids voice "Emma". */
+  add('audio/kids/opposites/', [
+    ['big. The dinosaur is big.', 'card-big'],
+    ['small. The chick is small.', 'card-small'],
+    ['tall. The giraffe is tall.', 'card-tall'],
+    ['short. The penguin is short.', 'card-short'],
+    ['fast. The cheetah is fast.', 'card-fast'],
+    ['slow. The turtle is slow.', 'card-slow'],
+    ['hot. The fire is hot.', 'card-hot'],
+    ['cold. The ice is cold.', 'card-cold'],
+    ['happy. I am happy!', 'card-happy'],
+    ['sad. He is sad.', 'card-sad'],
+    ['big', 'big'],
+    ['small', 'small'],
+    ['tall', 'tall'],
+    ['short', 'short'],
+    ['fast', 'fast'],
+    ['slow', 'slow'],
+    ['hot', 'hot'],
+    ['cold', 'cold'],
+    ['happy', 'happy'],
+    ['sad', 'sad'],
+    ['The opposite of tall is…', 'q-opposite-tall'],
+    ['The turtle is ___.', 'q-turtle-blank'],
+    ['The dinosaur is big', 'order-dinosaur-big'],
+  ]);
+
+  /* Kids · Phonics: Short Vowels — ElevenLabs kids voice "Emma". The cards are read
+     "Cat. Short A… as in cat."; the chant's vowel sounds were prompted as aa / eh / ih / ah / uh.
+     "cat", "pig" and "dog" reuse the Animals clips. */
+  add('audio/kids/short-vowels/', [
+    ['cat. short a — a as in cat', 'card-cat'],
+    ['hat. short a — a as in hat', 'card-hat'],
+    ['bed. short e — e as in bed', 'card-bed'],
+    ['hen. short e — e as in hen', 'card-hen'],
+    ['pig. short i — i as in pig', 'card-pig'],
+    ['fish. short i — i as in fish', 'card-fish'],
+    ['dog. short o — o as in dog', 'card-dog'],
+    ['box. short o — o as in box', 'card-box'],
+    ['sun. short u — u as in sun', 'card-sun'],
+    ['bus. short u — u as in bus', 'card-bus'],
+    ['hat', 'hat'],
+    ['bed', 'bed'],
+    ['hen', 'hen'],
+    ['fish', 'fish'],
+    ['box', 'box'],
+    ['sun', 'sun'],
+    ['bus', 'bus'],
+    ['c _ t — Which vowel is missing?', 'q-c-t'],
+    ['p _ g — Which vowel is missing?', 'q-p-g'],
+    ['s _ n — Which vowel is missing?', 'q-s-n'],
+    ['A is for cat, a, a, a!', 'chant-1'],
+    ['E is for bed, e, e, e!', 'chant-2'],
+    ['I is for pig, i, i, i!', 'chant-3'],
+    ['O is for dog, o, o, o!', 'chant-4'],
+    ['U is for sun, u, u, u!', 'chant-5'],
+  ]);
+
+  /* Kids · Phonics: Rhyming Words — ElevenLabs kids voice "Emma". Cards are read "Cat. C, plus at, makes cat.";
+     "cat", "dog", "frog" (Animals) and "hat", "sun" (Short Vowels) reuse earlier clips. */
+  add('audio/kids/word-families/', [
+    ['cat. c + at = cat', 'card-cat'],
+    ['hat. h + at = hat', 'card-hat'],
+    ['bat. b + at = bat', 'card-bat'],
+    ['rat. r + at = rat', 'card-rat'],
+    ['dog. d + og = dog', 'card-dog'],
+    ['frog. fr + og = frog', 'card-frog'],
+    ['log. l + og = log', 'card-log'],
+    ['sun. s + un = sun', 'card-sun'],
+    ['bun. b + un = bun', 'card-bun'],
+    ['run. r + un = run', 'card-run'],
+    ['bat', 'bat'],
+    ['rat', 'rat'],
+    ['log', 'log'],
+    ['bun', 'bun'],
+    ['run', 'run'],
+    ['fun', 'fun'],
+    ['wig', 'wig'],
+    ['Which word rhymes with cat?', 'q-rhymes-cat'],
+    ['Which word rhymes with dog?', 'q-rhymes-dog'],
+    ['Which word rhymes with sun?', 'q-rhymes-sun'],
+    ['The cat in the hat sat on a mat.', 'rhyme-1'],
+    ['The frog on the log saw a dog in the fog.', 'rhyme-2'],
+    ['Run in the sun, it is so much fun!', 'rhyme-3'],
+  ]);
+
   /* Kids · The Alphabet — ElevenLabs voice "Roger", words from the "A to Z" song video.
      <letter>.mp3 says "A! A is for apple."; letter-<letter>.mp3 is just the letter name
      (cut from the same recording). Used by the Alphabet page, the ABC games and Egg Catch. */
