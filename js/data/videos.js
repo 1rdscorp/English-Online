@@ -35,7 +35,7 @@ EO.videos = {
   'kids/body':          'videos/kids/body.mp4',
   'kids/clothes':       'videos/kids/clothes.mp4',
   'kids/weather':       'videos/kids/weather.mp4',
-  'kids/months':    null,
+  'kids/months':    'videos/kids/months.mp4',
   'kids/feelings':      null,
   'kids/school':        null,
   'kids/numbers-100':   null,
@@ -103,7 +103,8 @@ EO.videos = {
 
 /* Optional: a picture to show before a video plays (default: the video's first frame). */
 EO.videoPosters = {
-  'videos/kids/kitchen.mp4': 'images/kids/kitchen/poster.jpg'
+  'videos/kids/kitchen.mp4': 'images/kids/kitchen/poster.jpg',
+  'videos/kids/months.mp4': 'images/kids/months/poster.jpg'
 };
 
 /* Apply the table above to the lessons. */

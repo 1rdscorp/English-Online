@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.72';
+const VERSION = 'eo-v9.73';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -479,6 +479,8 @@ const FILES = [
   'images/kids/months/january.jpg', 'images/kids/months/february.jpg', 'images/kids/months/march.jpg', 'images/kids/months/april.jpg',
   'images/kids/months/may.jpg', 'images/kids/months/june.jpg', 'images/kids/months/july.jpg', 'images/kids/months/august.jpg',
   'images/kids/months/september.jpg', 'images/kids/months/october.jpg', 'images/kids/months/november.jpg', 'images/kids/months/december.jpg',
+  'images/kids/months/poster.jpg', 'audio/kids/months/song-1.mp3', 'audio/kids/months/song-2.mp3', 'audio/kids/months/song-3.mp3', 'audio/kids/months/song-4.mp3',
+  'audio/kids/months/song-5.mp3', 'audio/kids/months/song-6.mp3', 'audio/kids/months/song-7.mp3', 'audio/kids/months/song-8.mp3',
   'audio/kids/characters/hi-jelly.mp3', 'audio/kids/characters/hi-max.mp3', 'audio/kids/characters/hi-rory.mp3', 'audio/kids/characters/hi-zara.mp3',
   'audio/kids/numbers/card-eight.mp3', 'audio/kids/numbers/card-five.mp3', 'audio/kids/numbers/card-four.mp3', 'audio/kids/numbers/card-nine.mp3',
   'audio/kids/numbers/card-one.mp3', 'audio/kids/numbers/card-seven.mp3', 'audio/kids/numbers/card-six.mp3', 'audio/kids/numbers/card-ten.mp3',

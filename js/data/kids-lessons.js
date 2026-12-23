@@ -1074,8 +1074,17 @@ EO.kidsLessons = [
         ]
       },
       {
-        type: 'song', title: 'The Months Song',
-        lines: ['January, February, March — hooray!', 'April, May, and June — let’s play!', 'July, August, September — wow!', 'October, November, December — take a bow!', 'Twelve months in a year. Let’s sing them again!']
+        type: 'song', title: 'The Months Song', button: 'Sing it to me',
+        lines: [
+          'January, February, say them nice and slow,',
+          'March and April, springtime starts to show.',
+          'May comes next, then June is here,',
+          'July brings summer, August brings fun,',
+          'September starts school for everyone.',
+          'October, November, then December’s cheer,',
+          'That’s the end, then we start next year!',
+          'Twelve months in a year, and off we go!'
+        ]
       },
       {
         type: 'tip', title: 'In + a Month',

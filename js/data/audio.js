@@ -2870,6 +2870,18 @@ window.EO = window.EO || {};
     ['meal', 'meal'],
   ], { kids: true });
 
+  /* Kids · Twelve Months in a Year — song lines cut from the lesson's video. The month names and cards are the ones in audio/kids/calendar/. */
+  add('audio/kids/months/', [
+    ["January, February, say them nice and slow,", 'song-1'],
+    ["March and April, springtime starts to show.", 'song-2'],
+    ["May comes next, then June is here,", 'song-3'],
+    ["July brings summer, August brings fun,", 'song-4'],
+    ["September starts school for everyone.", 'song-5'],
+    ["October, November, then December’s cheer,", 'song-6'],
+    ["That’s the end, then we start next year!", 'song-7'],
+    ["Twelve months in a year, and off we go!", 'song-8'],
+  ], { kids: true });
+
   /* The characters say hello (home page; the `hi` text in js/characters.js). Rory and Max: "Josh". Jelly Jo and Zara: "Emma". */
   add('audio/kids/characters/', [
     ['Roar! Hi, I’m Rory! I’m a baby dinosaur, and I love big words!', 'hi-rory'],
