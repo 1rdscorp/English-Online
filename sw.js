@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.61';
+const VERSION = 'eo-v9.62';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -420,6 +420,30 @@ const FILES = [
   'audio/kids/common/awesome.mp3', 'audio/kids/common/excellent.mp3', 'audio/kids/common/fantastic.mp3', 'audio/kids/common/great-job.mp3',
   'audio/kids/common/result-good-try.mp3', 'audio/kids/common/result-great.mp3', 'audio/kids/common/result-perfect.mp3', 'audio/kids/common/super.mp3',
   'audio/kids/common/way-to-go.mp3', 'audio/kids/common/you-got-it.mp3',
+  'audio/kids/calendar/april.mp3', 'audio/kids/calendar/august.mp3', 'audio/kids/calendar/card-april.mp3', 'audio/kids/calendar/card-august.mp3',
+  'audio/kids/calendar/card-christmas.mp3', 'audio/kids/calendar/card-december.mp3', 'audio/kids/calendar/card-february.mp3', 'audio/kids/calendar/card-fourth-of-july.mp3',
+  'audio/kids/calendar/card-friday.mp3', 'audio/kids/calendar/card-halloween.mp3', 'audio/kids/calendar/card-january.mp3', 'audio/kids/calendar/card-july.mp3',
+  'audio/kids/calendar/card-june.mp3', 'audio/kids/calendar/card-march.mp3', 'audio/kids/calendar/card-may.mp3', 'audio/kids/calendar/card-monday.mp3',
+  'audio/kids/calendar/card-new-years-day.mp3', 'audio/kids/calendar/card-november.mp3', 'audio/kids/calendar/card-october.mp3', 'audio/kids/calendar/card-saturday.mp3',
+  'audio/kids/calendar/card-september.mp3', 'audio/kids/calendar/card-sunday.mp3', 'audio/kids/calendar/card-thanksgiving.mp3', 'audio/kids/calendar/card-thursday.mp3',
+  'audio/kids/calendar/card-tuesday.mp3', 'audio/kids/calendar/card-valentines-day.mp3', 'audio/kids/calendar/card-wednesday.mp3', 'audio/kids/calendar/christmas.mp3',
+  'audio/kids/calendar/december.mp3', 'audio/kids/calendar/february.mp3', 'audio/kids/calendar/fourth-of-july.mp3', 'audio/kids/calendar/friday.mp3',
+  'audio/kids/calendar/halloween.mp3', 'audio/kids/calendar/january.mp3', 'audio/kids/calendar/july.mp3', 'audio/kids/calendar/june.mp3',
+  'audio/kids/calendar/march.mp3', 'audio/kids/calendar/may.mp3', 'audio/kids/calendar/monday.mp3', 'audio/kids/calendar/new-years-day.mp3',
+  'audio/kids/calendar/november.mp3', 'audio/kids/calendar/october.mp3', 'audio/kids/calendar/order-what-day.mp3', 'audio/kids/calendar/q-after-monday.mp3',
+  'audio/kids/calendar/q-date.mp3', 'audio/kids/calendar/q-halloween.mp3', 'audio/kids/calendar/q-today.mp3', 'audio/kids/calendar/saturday.mp3',
+  'audio/kids/calendar/september.mp3', 'audio/kids/calendar/song-1.mp3', 'audio/kids/calendar/song-2.mp3', 'audio/kids/calendar/song-3.mp3',
+  'audio/kids/calendar/song-4.mp3', 'audio/kids/calendar/sunday.mp3', 'audio/kids/calendar/thanksgiving.mp3', 'audio/kids/calendar/thursday.mp3',
+  'audio/kids/calendar/tuesday.mp3', 'audio/kids/calendar/valentines-day.mp3', 'audio/kids/calendar/wednesday.mp3', 'audio/kids/stories/beach-1.mp3',
+  'audio/kids/stories/beach-2.mp3', 'audio/kids/stories/beach-3.mp3', 'audio/kids/stories/beach-4.mp3', 'audio/kids/stories/beach-5.mp3',
+  'audio/kids/stories/beach.mp3', 'audio/kids/stories/card-beach.mp3', 'audio/kids/stories/card-egg.mp3', 'audio/kids/stories/card-hammer.mp3',
+  'audio/kids/stories/card-nest.mp3', 'audio/kids/stories/card-park.mp3', 'audio/kids/stories/card-puppy.mp3', 'audio/kids/stories/card-shell.mp3',
+  'audio/kids/stories/card-wave.mp3', 'audio/kids/stories/egg-1.mp3', 'audio/kids/stories/egg-2.mp3', 'audio/kids/stories/egg-3.mp3',
+  'audio/kids/stories/egg-4.mp3', 'audio/kids/stories/egg-5.mp3', 'audio/kids/stories/egg.mp3', 'audio/kids/stories/hammer.mp3',
+  'audio/kids/stories/house-1.mp3', 'audio/kids/stories/house-2.mp3', 'audio/kids/stories/house-3.mp3', 'audio/kids/stories/house-4.mp3',
+  'audio/kids/stories/house-5.mp3', 'audio/kids/stories/nest.mp3', 'audio/kids/stories/park.mp3', 'audio/kids/stories/puppy.mp3',
+  'audio/kids/stories/q-egg-color.mp3', 'audio/kids/stories/q-egg-out.mp3', 'audio/kids/stories/q-sandcastle.mp3', 'audio/kids/stories/q-shell.mp3',
+  'audio/kids/stories/q-where-jelly.mp3', 'audio/kids/stories/q-who-comes.mp3', 'audio/kids/stories/wave.mp3',
   'audio/kids/characters/hi-jelly.mp3', 'audio/kids/characters/hi-max.mp3', 'audio/kids/characters/hi-rory.mp3', 'audio/kids/characters/hi-zara.mp3',
   'audio/kids/numbers/card-eight.mp3', 'audio/kids/numbers/card-five.mp3', 'audio/kids/numbers/card-four.mp3', 'audio/kids/numbers/card-nine.mp3',
   'audio/kids/numbers/card-one.mp3', 'audio/kids/numbers/card-seven.mp3', 'audio/kids/numbers/card-six.mp3', 'audio/kids/numbers/card-ten.mp3',
