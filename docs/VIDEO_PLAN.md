@@ -37,6 +37,7 @@ That's it. The video replaces the placeholder automatically.
 | `kids/hello` | ✅ **Added** — `videos/kids/hello.mp4` (“Hello, Hello!” song, 2:52; 2D sing-along made in code, source in `videos/source/hello/`). Outline: Zara meets Max (the lesson dialogue acted out); morning/afternoon/night greetings; please, thank you, sorry |
 | `kids/family` | ✅ **Added** — `videos/kids/family.mp4` (“My Family” song, 1:19; 2D sing-along made in code, source in `videos/source/family/`). Outline: Jelly Jo's family photo album; Mom, Dad, sister, brother, grandma, grandpa; he/she |
 | `kids/food` | ✅ **Added** — `videos/kids/food.mp4` (“Food and Drinks” song, 1:53; 2D sing-along made in code, source in `videos/source/food/`). Outline: Max's lunchbox; I like / I don't like; American food words (cookie, French fries, candy) |
+| `kids/kitchen` | ✅ **Added** — `videos/kids/kitchen.mp4` (“Kitchen Words” song, 2:02; supplied with the lesson). Spoon, fork, knife, plate, cup, pan, whisk, tongs and what we use them for |
 | `kids/shapes` | ✅ **Added** — `videos/kids/shapes.mp4` (“Shapes Are Fun” song, 2:18; 2D sing-along made in code, source in `videos/source/shapes/`). Outline: Zara builds things with shapes; find shapes around the house |
 | `kids/opposites` | ✅ **Added** — `videos/kids/opposites.mp4` (“Opposites!” song, 1:52; 2D sing-along made in code, source in `videos/source/opposites/`). Outline: Rory shows big/small, fast/slow, hot/cold with dinosaurs and animals |
 | `kids/short-vowels` | Rory says each short vowel slowly (c-a-t), mouth close-ups, the vowel chant |

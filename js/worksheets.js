@@ -49,7 +49,7 @@ EO.worksheets = (function () {
     const ex = l.exercises || [];
     return {
       choice: ex.filter(x => x.type === 'choice' || x.type === 'fill'),
-      order: ex.filter(x => x.type === 'order'),
+      order: U.sample(ex.filter(x => x.type === 'order'), 6), // a lesson can have many: six fit on the page
       match: ex.filter(x => x.type === 'match'),
       spell: ex.filter(x => x.type === 'spell'),
       type: ex.filter(x => x.type === 'type')

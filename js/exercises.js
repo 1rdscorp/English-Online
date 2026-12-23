@@ -2,7 +2,7 @@
  * Exercise & quiz engine.
  *
  * Question types:
- *   choice        { q, options[], answer, pic? }
+ *   choice        { q, options[], answer, pic?, answerSay? }        answerSay is read aloud after the answer
  *   fill          { sentence: 'I ___ happy.', options[], answer, pic? }
  *   listen        { say, answer, options: [{word, pic}] | [string] }   hear it → tap it
  *   picword       { item: {word, pic|svg|img}, options: [string] }      see picture → tap word
@@ -160,6 +160,7 @@ EO.exercises = (function () {
       const praise = U.sample(PRAISE, 1)[0];
       const msg = ok ? praise : `${U.sample(OOPS, 1)[0]}${correctText ? `<br><small>Answer: <b>${U.esc(correctText)}</b></small>` : ''}`;
       el.querySelector('.ex-mascot-slot').innerHTML = mascot(msg, ok ? 'good' : 'bad');
+      said = said || questions[idx].answerSay; // e.g. 'A spoon!' after "What do we use to scoop soup?"
       const aloud = (said ? [said] : []).concat(ok && opts.kids ? [praise] : []);
       if (aloud.length) EO.speech.sayList(aloud);
       const tr = el.querySelector('.ex-transcript');

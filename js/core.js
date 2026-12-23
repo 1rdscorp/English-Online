@@ -422,5 +422,5 @@ EO.videoHTML = function (video, title, charId) {
   if (m) {
     return `<div class="video-slot"><iframe src="https://player.vimeo.com/video/${m[1]}" title="${EO.util.esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
   }
-  return `<div class="video-slot"><video controls preload="metadata" src="${EO.util.esc(video)}"></video></div>`;
+  return `<div class="video-slot"><video controls playsinline preload="metadata"${EO.videoPosters && EO.videoPosters[video] ? ` poster="${EO.util.esc(EO.videoPosters[video])}"` : ''} src="${EO.util.esc(video)}"></video></div>`;
 };

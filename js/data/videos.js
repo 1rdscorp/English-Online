@@ -20,6 +20,7 @@ EO.videos = {
   'kids/hello':     'videos/kids/hello.mp4',
   'kids/family':    'videos/kids/family.mp4',
   'kids/food':      'videos/kids/food.mp4',
+  'kids/kitchen':   'videos/kids/kitchen.mp4',
   'kids/shapes':    'videos/kids/shapes.mp4',
   'kids/opposites': 'videos/kids/opposites.mp4',
   'kids/short-vowels':  null,
@@ -97,6 +98,11 @@ EO.videos = {
   'adults/work-calls': null,
   'adults/presentations': null,
   'adults/polite-negotiating': null,
+};
+
+/* Optional: a picture to show before a video plays (default: the video's first frame). */
+EO.videoPosters = {
+  'videos/kids/kitchen.mp4': 'images/kids/kitchen/poster.jpg'
 };
 
 /* Apply the table above to the lessons. */

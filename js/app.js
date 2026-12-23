@@ -198,7 +198,15 @@
       case 'song':
         return `<section class="l-section song"><h2>🎵 ${U.esc(s.title || 'Song')}</h2>
           <div class="song-lines">${s.lines.map(l => `<p>${U.esc(l)}</p>`).join('')}</div>
-          <button class="btn primary sing">🔊 Read it to me</button></section>`;
+          <button class="btn primary sing">🔊 ${U.esc(s.button || 'Read it to me')}</button></section>`;
+      case 'gallery': // big pictures with a sentence: tap one, or play them all
+        return `<section class="l-section story gallery"><h2>🖼️ ${U.esc(s.title || 'Pictures')}</h2>
+          <div class="story-pages">${s.items.map(it => `
+            <button class="story-page" data-say="${U.esc(it.text)}">
+              <img src="${U.esc(it.img)}" alt="" width="480" height="270" loading="lazy">
+              <p>${U.esc(it.text)}</p>
+            </button>`).join('')}</div>
+          <button class="btn primary read-story">▶ ${U.esc(s.button || 'Play them all')}</button></section>`;
       case 'dialogue':
         return `<section class="l-section"><h2>💬 ${U.esc(s.title || 'Dialogue')}</h2>
           <div class="dialogue">${s.lines.map((ln, i) => {
@@ -297,13 +305,20 @@
     }));
   }
 
+  /** The lesson's own exercises; `practice: { order: 4 }` picks 4 of that type at random each time. */
+  function practiceSet(l) {
+    const all = l.exercises || [], pick = l.practice || {};
+    const chosen = new Set(Object.keys(pick).flatMap(t => U.sample(all.filter(x => x.type === t), pick[t])));
+    return all.filter(x => !(x.type in pick) || chosen.has(x));
+  }
+
   function lessonPractice(aud, id) {
     const l = lessonsFor(aud).find(x => x.id === id);
     if (!l) return notFound();
     setTheme(aud);
-    const vocab = l.sections.filter(s => s.type === 'vocab').flatMap(s => s.items);
+    const vocab = l.sections.filter(s => s.type === 'vocab' && !s.extra).flatMap(s => s.items);
     const nAuto = l.autoExercises != null ? l.autoExercises : (aud === 'kids' ? 4 : 2);
-    const qs = EO.exercises.autoFromVocab(vocab, nAuto, aud === 'adults' || l.autoMode === 'text').concat(l.exercises || []);
+    const qs = EO.exercises.autoFromVocab(vocab, nAuto, aud === 'adults' || l.autoMode === 'text').concat(practiceSet(l));
     app.innerHTML = `${crumbs([['Home', '#/'], [aud === 'kids' ? 'Kids' : 'Adults', `#/${aud}`], [l.title, `#/${aud}/lesson/${l.id}`], ['Practice', '']])}
       <h1 class="center">${l.icon} ${U.esc(l.title)} — Practice</h1><div class="ex-host"></div>`;
     EO.exercises.run(app.querySelector('.ex-host'), qs, {

@@ -5,9 +5,11 @@
  *   id         unique, used in the URL (#/kids/lesson/<id>) and video file name
  *   character  rory | jelly | max | zara
  *   video      null for now → later 'videos/kids/<id>.mp4' or a YouTube link
- *   sections   vocab | tip | dialogue | song
+ *   sections   vocab | tip | dialogue | song | story | gallery (big pictures with a sentence)
+ *              a vocab section with extra: true gives extra words that the auto questions skip
  *   autoMode   'text' → auto questions show words instead of pictures (good for sight words)
  *   exercises  the interactive exercise at the end (see js/exercises.js for types)
+ *   practice   { choice: 4, order: 4 } → each practice picks that many of those types at random (default: all)
  *   autoExercises  how many "listen & tap" / "picture → word" questions to
  *                  generate automatically from the vocab (default 4)
  *
@@ -44,6 +46,29 @@ EO.whereSVG = {
   behind:     S(`${BALL(70, 50, 16)}${BOX(16, 42, 52, 48)}`),
   'in front of': S(`${BOX(22, 30, 52, 46)}${BALL(46, 76, 16)}`)
 };
+/* Kitchen Utensils pictures: the tools from the "Kitchen Words" video, with their little faces, and the foods in the song. */
+EO.kitchenSVG = (() => {
+  const face = (x, y, s, mouth) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="-7" cy="0" rx="4.6" ry="5.4" fill="#fff"/><ellipse cx="7" cy="0" rx="4.6" ry="5.4" fill="#fff"/><circle cx="-6.4" cy=".6" r="3.3" fill="#17333A"/><circle cx="6.4" cy=".6" r="3.3" fill="#17333A"/><circle cx="-5.2" cy="-.8" r="1.1" fill="#fff"/><circle cx="7.6" cy="-.8" r="1.1" fill="#fff"/><ellipse cx="-12.5" cy="6" rx="3" ry="2" fill="#FF8FA3" opacity=".8"/><ellipse cx="12.5" cy="6" rx="3" ry="2" fill="#FF8FA3" opacity=".8"/><path d="${mouth || 'M-3.4 6.5q3.4 4 6.8 0'}" fill="none" stroke="#17333A" stroke-width="1.7" stroke-linecap="round"/></g>`;
+  const tilt = (g, a, k = 1, x = 0, y = 0) => S(`<g transform="translate(${50 + x} ${50 + y}) rotate(${a}) scale(${k}) translate(-50 -50)">${g}</g>`);
+  const handle = (c, d, y, h) => `<rect x="45" y="${y}" width="10" height="${h}" rx="5" fill="${c}"/><rect x="50.5" y="${y}" width="4.5" height="${h}" rx="2.2" fill="${d}" opacity=".55"/><circle cx="50" cy="${y + h - 5}" r="1.8" fill="#fff" opacity=".85"/>`;
+  const bowl = (c, d) => `<path d="M10 46h80q0 34-27 38H37Q10 80 10 46z" fill="${c}"/><path d="M12.5 58h75q-2 7-5 11h-65q-3-4-5-11z" fill="#fff" opacity=".9"/><rect x="36" y="82" width="28" height="7" rx="3" fill="${d}"/>`;
+  return {
+    spoon: tilt(`<rect x="47.5" y="42" width="5" height="18" fill="#9FB0BA"/>${handle('#E5413A', '#B92C27', 56, 42)}<ellipse cx="50" cy="25" rx="18" ry="24" fill="#C9D5DC"/><ellipse cx="48" cy="24" rx="14" ry="19.5" fill="#E6EEF2"/>${face(49, 23, .82)}`, 40, 1.14, -5, 6),
+    fork: tilt(`<rect x="47.5" y="42" width="5" height="18" fill="#9FB0BA"/>${handle('#27A556', '#1B7D40', 56, 42)}<path d="M32 4q3.5-3 7 0v16h3V4q3.2-3 6.5 0v16h3V4q3.2-3 6.5 0v16h3V4q3.5-3 7 0v28q0 14-18 14T32 32z" fill="#C9D5DC"/><path d="M32 22h36v10q0 14-18 14T32 32z" fill="#DCE6EB"/>${face(50, 29, .78)}`, 40, 1.1, -5, 6),
+    knife: tilt(`${handle('#2E7BD6', '#1F5CA6', 58, 40)}<path d="M41 58V20Q41 4 56 1q5 14 5 30v27z" fill="#DCE6EB"/><path d="M54 58V3l2-2q5 14 5 30v27z" fill="#C2CFD7"/><rect x="38" y="55" width="26" height="6" rx="3" fill="#8FA1AC"/>${face(51, 34, .66)}`, 40, 1.14, -3, 4),
+    plate: S(`<circle cx="50" cy="50" r="46" fill="#8A5BD1"/><circle cx="50" cy="50" r="43" fill="#FFF9EC"/>${[...Array(16)].map((_, i) => `<circle cx="${(50 + 37 * Math.cos(i * Math.PI / 8)).toFixed(1)}" cy="${(50 + 37 * Math.sin(i * Math.PI / 8)).toFixed(1)}" r="2.2" fill="#B79BE6"/>`).join('')}<circle cx="50" cy="50" r="29.5" fill="#EFE3CF"/><circle cx="50" cy="50" r="28" fill="#fff"/>${face(50, 48, 1.15)}`),
+    cup: S(`<path d="M70 34h10q14 0 14 17T78 70h-9" fill="none" stroke="#E39A00" stroke-width="8"/><path d="M12 16h62l-5 70q-.5 7-8 7H25q-7.5 0-8-7z" fill="#FFB91F"/><path d="M58 16h16l-5 70q-.5 7-8 7h-8z" fill="#F0A300"/><path d="M13 34h60l-.8 11H13.8z" fill="#fff"/><ellipse cx="43" cy="16" rx="31" ry="8" fill="#FFD56B"/><ellipse cx="43" cy="16.5" rx="26" ry="5.6" fill="#6DBFE8"/>${face(43, 63, 1.2)}`),
+    pan: tilt(`<rect x="44" y="68" width="12" height="31" rx="6" fill="#E5413A"/><circle cx="50" cy="93" r="2" fill="#fff" opacity=".85"/><circle cx="50" cy="39" r="37" fill="#33424C"/><circle cx="50" cy="39" r="31" fill="#4B5D69"/><path d="M27 27q7-13 20-15" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".45"/>${face(50, 40, 1.15, 'M-3.4 6.5q3.4 4 6.8 0')}`, 40, 1.02, -3, 4),
+    whisk: tilt(`<g fill="none" stroke="#9FB0BA" stroke-width="3.2"><path d="M46 60Q22 40 28 18 34 1 50 1T72 18Q78 40 54 60"/><path d="M48 60Q34 38 38 18 42 3 50 1q8 2 12 17 4 20-10 42"/><path d="M50 60V2"/></g><rect x="43" y="56" width="14" height="42" rx="7" fill="#E0528F"/><rect x="51" y="56" width="6" height="42" rx="3" fill="#B93A72" opacity=".5"/>${face(50, 69, .5)}`, 40, 1.06, -6, 8),
+    tongs: tilt(`<path d="M50 90 30 30" stroke="#C2CFD7" stroke-width="7" stroke-linecap="round"/><path d="M50 90 70 30" stroke="#9FB0BA" stroke-width="7" stroke-linecap="round"/><path d="M34 35 22 14q-2-12 7-10 8 3 11 28z" fill="#1F8F92"/><path d="M66 35 78 14q2-12-7-10-8 3-11 28z" fill="#17777A"/><circle cx="50" cy="86" r="11" fill="#1F8F92"/>${face(50, 85, .58)}`, 0, 1.06, 0, -2),
+    soup: S(`${bowl('#4C97C9', '#2F6F9C')}<ellipse cx="50" cy="46" rx="40" ry="11" fill="#FFF3DC"/><ellipse cx="50" cy="46.5" rx="35" ry="8" fill="#EB6A3B"/><circle cx="38" cy="45" r="3" fill="#FFC21A"/><circle cx="55" cy="49" r="3" fill="#5DB85A"/><circle cx="66" cy="45" r="2.6" fill="#FFC21A"/><g fill="none" stroke="#B9C7D2" stroke-width="3.5" stroke-linecap="round"><path d="M38 30q-5-6 0-12t0-11"/><path d="M56 30q-5-6 0-12t0-11"/></g>`),
+    bowl: S(`${bowl('#2A9D8F', '#1C6F66')}<ellipse cx="50" cy="46" rx="40" ry="12" fill="#DDF3EE"/><ellipse cx="50" cy="48" rx="34" ry="8" fill="#A9DBD2"/>`),
+    peas: S(`<path d="M6 62Q30 96 70 78 92 66 95 34 78 44 54 46 20 48 6 62z" fill="#4FA84A"/><path d="M12 62q22-10 44-11 22-2 34-10-6 22-24 31-32 14-54-10z" fill="#2F7E33"/><circle cx="29" cy="63" r="9" fill="#8FD46A"/><circle cx="47" cy="63" r="10.5" fill="#8FD46A"/><circle cx="66" cy="58" r="9.5" fill="#8FD46A"/><circle cx="80" cy="49" r="6.5" fill="#8FD46A"/><g fill="#fff" opacity=".55"><circle cx="26" cy="60" r="2.4"/><circle cx="44" cy="59" r="2.8"/><circle cx="63" cy="54" r="2.6"/></g>`),
+    water: S(`<path d="M22 8h56l-7 78q-.8 8-8 8H37q-7.2 0-8-8z" fill="#E3F3FC" stroke="#A9CFE4" stroke-width="2.5"/><path d="M25.5 32h49l-4.5 52q-.7 6-6 6H36q-5.300 0-6-6z" fill="#5DB4E8"/><ellipse cx="50" cy="32" rx="24.5" ry="5" fill="#A5DAF6"/><path d="M34 44l3 34" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>`),
+    toast: S(`<path d="M14 34q-6-24 18-24h36q24 0 18 24-2 5-6 7v43q0 8-8 8H28q-8 0-8-8V41q-4-2-6-7z" fill="#C9803A"/><path d="M21 33q-4-16 13-16h32q17 0 13 16-1 4-6 6v41q0 5-5 5H32q-5 0-5-5V39q-5-2-6-6z" fill="#F4C987"/><path d="M39 44h22q4 0 4 4v14q0 4-4 4H39q-4 0-4-4V48q0-4 4-4z" fill="#FFE27A"/>`),
+    meal: S(`<ellipse cx="50" cy="58" rx="47" ry="28" fill="#C9D5DC"/><ellipse cx="50" cy="55" rx="47" ry="28" fill="#fff"/><ellipse cx="50" cy="55" rx="36" ry="20" fill="#EEF3F6"/><path d="M26 52q-6-20 12-25 18-3 19 11 0 14-14 17-11 3-17-3z" fill="#D9843B"/><path d="M57 36l12-10" stroke="#FFF3DC" stroke-width="6" stroke-linecap="round"/><circle cx="71" cy="23" r="4.5" fill="#FFF3DC"/><circle cx="68" cy="29" r="4.5" fill="#FFF3DC"/><g fill="#6CC04A"><circle cx="58" cy="60" r="5"/><circle cx="67" cy="57" r="5"/><circle cx="66" cy="66" r="5"/><circle cx="75" cy="62" r="5"/></g><g fill="#F0861A"><rect x="27" y="61" width="20" height="5" rx="2.5"/><rect x="31" y="68" width="20" height="5" rx="2.5"/></g>`)
+  };
+})();
 EO.svgPic = svg => `<span class="pic svgpic">${svg}</span>`;
 
 EO.kidsLessons = [
@@ -266,6 +291,114 @@ EO.kidsLessons = [
       { type: 'choice', q: 'In American English, 🍟 are…', options: ['chips', 'French fries'], answer: 'French fries' },
       { type: 'fill', pic: '👍🍕', sentence: 'I ___ pizza.', options: ['like', 'likes'], answer: 'like' },
       { type: 'order', title: 'Build the sentence', words: ['Can', 'I', 'have', 'milk,', 'please?'] }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'kitchen', title: 'Kitchen Utensils', icon: '🍴', character: 'zara', level: 'Starter',
+    video: null,
+    intro: "I love tools! Let’s learn the tools in the kitchen. Tap a card to hear what we use it for!",
+    sections: [
+      {
+        type: 'vocab', title: '8 Kitchen Tools',
+        items: [
+          { word: 'spoon',  svg: EO.kitchenSVG.spoon,  sentence: 'We use a spoon to scoop soup.' },
+          { word: 'fork',   svg: EO.kitchenSVG.fork,   sentence: 'We use a fork to pick up peas.' },
+          { word: 'knife',  svg: EO.kitchenSVG.knife,  sentence: 'We use a knife to slice a pear.' },
+          { word: 'plate',  svg: EO.kitchenSVG.plate,  sentence: 'A plate holds our meal.' },
+          { word: 'cup',    svg: EO.kitchenSVG.cup,    sentence: 'We use a cup to sip water.' },
+          { word: 'pan',    svg: EO.kitchenSVG.pan,    sentence: 'We use a pan to cook.' },
+          { word: 'whisk',  svg: EO.kitchenSVG.whisk,  sentence: 'We use a whisk to mix eggs.' },
+          { word: 'tongs',  svg: EO.kitchenSVG.tongs,  sentence: 'We use tongs to pick up toast.' }
+        ]
+      },
+      {
+        type: 'gallery', title: 'In the Kitchen', button: 'Play them all',
+        items: [
+          { img: 'images/kids/kitchen/spoon.jpg',  text: 'This is a spoon. We use a spoon to scoop soup.' },
+          { img: 'images/kids/kitchen/fork.jpg',   text: 'This is a fork. We use a fork to pick up peas.' },
+          { img: 'images/kids/kitchen/knife.jpg',  text: 'This is a knife. We use a knife to slice a pear.' },
+          { img: 'images/kids/kitchen/plate.jpg',  text: 'This is a plate. A plate holds our meal.' },
+          { img: 'images/kids/kitchen/cup.jpg',    text: 'This is a cup. We use a cup to sip water.' },
+          { img: 'images/kids/kitchen/pan.jpg',    text: 'This is a pan. We use a pan to cook.' },
+          { img: 'images/kids/kitchen/whisk.jpg',  text: 'This is a whisk. We use a whisk to mix eggs.' },
+          { img: 'images/kids/kitchen/tongs.jpg',  text: 'These are tongs. We use tongs to pick up toast.' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'More Words in the Song', extra: true,
+        items: [
+          { word: 'soup',   svg: EO.kitchenSVG.soup },
+          { word: 'bowl',   svg: EO.kitchenSVG.bowl },
+          { word: 'peas',   svg: EO.kitchenSVG.peas },
+          { word: 'pear',   pic: '🍐' },
+          { word: 'water',  svg: EO.kitchenSVG.water },
+          { word: 'eggs',   pic: '🥚' },
+          { word: 'toast',  svg: EO.kitchenSVG.toast },
+          { word: 'meal',   svg: EO.kitchenSVG.meal }
+        ]
+      },
+      {
+        type: 'song', title: 'Kitchen Words', button: 'Sing it to me',
+        lines: [
+          'Spoon, spoon, scoop the soup,',
+          'Fork, fork, pick up peas.',
+          'Knife, knife, slice a pear,',
+          'Plate, plate, hold our meal.',
+          'Cup, cup, sip some water,',
+          'Pan, pan, cook with a grown-up.',
+          'Whisk, whisk, mix the eggs,',
+          'Tongs pick up the toast with care.',
+          'Kitchen words, let’s say them again!'
+        ]
+      },
+      {
+        type: 'tip', title: 'We Use a … to …',
+        html: 'Say what a tool is for: <i>“We use a <b>spoon</b> to <b>scoop</b>.”</i> <i>“We use a <b>cup</b> to <b>sip</b>.”</i><br>' +
+              'One spoon: <i>“<b>This is</b> a spoon.”</i> But <b>tongs</b> is always plural: <i>“<b>These are</b> tongs.”</i> <i>“We use tongs.”</i> (no <i>a</i>)<br>' +
+              '⚠️ A <b>knife</b> is sharp and a <b>pan</b> gets hot. Use them only with a <b>grown-up</b>!'
+      },
+      {
+        type: 'tip', title: 'American English Words',
+        html: 'In America, spoons, forks and knives are called <b>silverware</b> (not cutlery).<br>' +
+              'A frying pan is also called a <b>skillet</b>, and we cook on a <b>stove</b> (not a cooker).<br>' +
+              'In American recipes, a <b>cup</b> is also a size: <i>“Add 1 cup of water.”</i>'
+      }
+    ],
+    /* every practice picks this many at random, so each time is a little different */
+    practice: { choice: 4, order: 4 },
+    exercises: [
+      { type: 'choice', q: 'What do we use to scoop soup?', options: ['a spoon', 'a fork', 'a plate'], answer: 'a spoon', answerSay: 'A spoon!' },
+      { type: 'choice', q: 'What do we use to pick up peas?', options: ['a fork', 'a cup', 'a pan'], answer: 'a fork', answerSay: 'A fork!' },
+      { type: 'choice', q: 'What do we use to slice a pear?', options: ['a knife', 'a spoon', 'a whisk'], answer: 'a knife', answerSay: 'A knife!' },
+      { type: 'choice', q: 'What holds our meal?', options: ['a plate', 'a knife', 'a fork'], answer: 'a plate', answerSay: 'A plate!' },
+      { type: 'choice', q: 'What do we use to sip water?', options: ['a cup', 'a pan', 'a fork'], answer: 'a cup', answerSay: 'A cup!' },
+      { type: 'choice', q: 'What do we use to cook?', options: ['a pan', 'a plate', 'a cup'], answer: 'a pan', answerSay: 'A pan!' },
+      { type: 'choice', q: 'What can mix and stir?', options: ['a whisk', 'a plate', 'a knife'], answer: 'a whisk', answerSay: 'A whisk!' },
+      { type: 'choice', q: 'What picks up the toast?', options: ['tongs', 'a cup', 'a whisk'], answer: 'tongs', answerSay: 'Tongs!' },
+      { type: 'order', words: ['Spoon,', 'spoon,', 'scoop', 'the', 'soup.'] },
+      { type: 'order', words: ['Fork,', 'fork,', 'pick', 'up', 'peas.'] },
+      { type: 'order', words: ['Knife,', 'knife,', 'slice', 'a', 'pear.'] },
+      { type: 'order', words: ['Plate,', 'plate,', 'hold', 'our', 'meal.'] },
+      { type: 'order', words: ['Cup,', 'cup,', 'sip', 'some', 'water.'] },
+      { type: 'order', words: ['Whisk,', 'whisk,', 'mix', 'the', 'eggs.'] },
+      { type: 'order', words: ['Let’s', 'learn', 'our', 'tools', 'today!'] },
+      { type: 'order', words: ['Tines', 'help', 'food', 'stay', 'in', 'place.'] },
+      { type: 'order', words: ['Kitchen', 'words,', 'let’s', 'say', 'them', 'again!'] },
+      { type: 'order', words: ['Grown-ups', 'help', 'us', 'use', 'it', 'with', 'care.'] },
+      { type: 'order', words: ['Set', 'it', 'gently,', 'that’s', 'the', 'deal.'] },
+      { type: 'order', words: ['Pan,', 'pan,', 'cook', 'with', 'a', 'grown-up.'] },
+      { type: 'order', words: ['Tongs', 'pick', 'up', 'the', 'toast', 'with', 'care.'] },
+      { type: 'order', words: ['Now', 'say', 'the', 'words,', 'nice', 'and', 'clear!'] },
+      { type: 'order', words: ['We', 'use', 'a', 'spoon', 'to', 'eat', 'soup.'] },
+      { type: 'order', words: ['The', 'fork', 'is', 'next', 'to', 'the', 'plate.'] },
+      { type: 'order', words: ['I', 'drink', 'water', 'from', 'a', 'cup.'] },
+      { type: 'order', words: ['Dad', 'cooks', 'eggs', 'in', 'a', 'pan.'] },
+      { type: 'order', words: ['Please', 'pass', 'me', 'the', 'tongs.'] },
+      { type: 'order', words: ['Can', 'you', 'mix', 'the', 'eggs', 'with', 'a', 'whisk?'] },
+      { type: 'order', words: ['Ask', 'a', 'grown-up', 'to', 'use', 'the', 'knife.'] },
+      { type: 'order', words: ['Put', 'the', 'plate', 'on', 'the', 'table.'] }
     ]
   },
 

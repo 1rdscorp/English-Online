@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.70';
+const VERSION = 'eo-v9.71';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -461,6 +461,21 @@ const FILES = [
   'audio/kids/read-it-2/q-lunch.mp3', 'audio/kids/read-it-2/q-mud.mp3', 'audio/kids/read-it-2/q-plate.mp3', 'audio/kids/read-it-2/storm-1.mp3',
   'audio/kids/read-it-2/storm-2.mp3', 'audio/kids/read-it-2/storm-3.mp3', 'audio/kids/read-it-2/storm-4.mp3', 'audio/kids/read-it-2/storm-5.mp3',
   'audio/kids/read-it-2/storm.mp3',
+  'audio/kids/kitchen/a-cup.mp3', 'audio/kids/kitchen/a-fork.mp3', 'audio/kids/kitchen/a-knife.mp3', 'audio/kids/kitchen/a-pan.mp3',
+  'audio/kids/kitchen/a-plate.mp3', 'audio/kids/kitchen/a-spoon.mp3', 'audio/kids/kitchen/a-whisk.mp3', 'audio/kids/kitchen/bowl.mp3',
+  'audio/kids/kitchen/card-cup.mp3', 'audio/kids/kitchen/card-fork.mp3', 'audio/kids/kitchen/card-knife.mp3', 'audio/kids/kitchen/card-pan.mp3',
+  'audio/kids/kitchen/card-plate.mp3', 'audio/kids/kitchen/card-spoon.mp3', 'audio/kids/kitchen/card-tongs.mp3', 'audio/kids/kitchen/card-whisk.mp3',
+  'audio/kids/kitchen/cup.mp3', 'audio/kids/kitchen/eggs.mp3', 'audio/kids/kitchen/knife.mp3', 'audio/kids/kitchen/meal.mp3',
+  'audio/kids/kitchen/order-1.mp3', 'audio/kids/kitchen/order-2.mp3', 'audio/kids/kitchen/order-3.mp3', 'audio/kids/kitchen/order-4.mp3',
+  'audio/kids/kitchen/order-5.mp3', 'audio/kids/kitchen/order-6.mp3', 'audio/kids/kitchen/order-7.mp3', 'audio/kids/kitchen/order-8.mp3',
+  'audio/kids/kitchen/pan.mp3', 'audio/kids/kitchen/pear.mp3', 'audio/kids/kitchen/peas.mp3', 'audio/kids/kitchen/song-again.mp3',
+  'audio/kids/kitchen/song-clear.mp3', 'audio/kids/kitchen/song-cup.mp3', 'audio/kids/kitchen/song-fork.mp3', 'audio/kids/kitchen/song-gently.mp3',
+  'audio/kids/kitchen/song-grown-ups.mp3', 'audio/kids/kitchen/song-knife.mp3', 'audio/kids/kitchen/song-pan.mp3', 'audio/kids/kitchen/song-plate.mp3',
+  'audio/kids/kitchen/song-spoon.mp3', 'audio/kids/kitchen/song-tines.mp3', 'audio/kids/kitchen/song-tongs.mp3', 'audio/kids/kitchen/song-tools-today.mp3',
+  'audio/kids/kitchen/song-whisk.mp3', 'audio/kids/kitchen/soup.mp3', 'audio/kids/kitchen/toast.mp3', 'audio/kids/kitchen/tongs.mp3',
+  'audio/kids/kitchen/water.mp3', 'audio/kids/kitchen/whisk.mp3', 'images/kids/kitchen/cup.jpg', 'images/kids/kitchen/fork.jpg',
+  'images/kids/kitchen/knife.jpg', 'images/kids/kitchen/pan.jpg', 'images/kids/kitchen/plate.jpg', 'images/kids/kitchen/poster.jpg', 'images/kids/kitchen/spoon.jpg',
+  'images/kids/kitchen/tongs.jpg', 'images/kids/kitchen/whisk.jpg',
   'audio/kids/characters/hi-jelly.mp3', 'audio/kids/characters/hi-max.mp3', 'audio/kids/characters/hi-rory.mp3', 'audio/kids/characters/hi-zara.mp3',
   'audio/kids/numbers/card-eight.mp3', 'audio/kids/numbers/card-five.mp3', 'audio/kids/numbers/card-four.mp3', 'audio/kids/numbers/card-nine.mp3',
   'audio/kids/numbers/card-one.mp3', 'audio/kids/numbers/card-seven.mp3', 'audio/kids/numbers/card-six.mp3', 'audio/kids/numbers/card-ten.mp3',
