@@ -248,9 +248,9 @@ EO.exercises = (function () {
             ? U.sample('abcdefghijklmnopqrstuvwxyz'.split('').filter(c => !words.includes(c)), q.extra != null ? q.extra : 2)
             : (q.extra || []);
           let picked = [];
-          const pool = U.shuffle(words.concat(extra).map((w, i) => ({ w, i })));
+          const pool = U.mixUp(words.concat(extra).map((w, i) => ({ w, i })));
           const head = spelling
-            ? `<div class="ex-q"><p class="ex-label">${U.esc(q.title || 'Spell the word')}</p>${q.pic ? `<div class="ex-pic big">${U.picHTML(q)}</div>` : ''}<button class="btn-speak" data-say="${U.esc(q.word)}" aria-label="Listen">🔊</button></div>`
+            ? `<div class="ex-q"><p class="ex-label">${U.esc(q.title || 'Spell the word')}</p>${q.pic || q.svg || q.img ? `<div class="ex-pic big">${U.picHTML(q)}</div>` : ''}<button class="btn-speak" data-say="${U.esc(q.word)}" aria-label="Listen">🔊</button></div>`
             : `<div class="ex-q"><p class="ex-label">${U.esc(q.title || 'Put the words in order')}</p></div>`;
           shell(`${head}
             <div class="order-line ${spelling ? 'letters' : ''}" aria-label="Your answer"></div>

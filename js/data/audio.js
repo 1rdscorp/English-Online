@@ -2804,7 +2804,7 @@ window.EO = window.EO || {};
     ["storm", 'storm'],
   ], { kids: true });
 
-  /* Kids · Kitchen Utensils — recordings supplied with the lesson: ElevenLabs voice "Bella".
+  /* Kids · Kitchen Words — recordings supplied with the lesson: ElevenLabs voice "Bella".
      card-<tool> says "This is a spoon. We use a spoon to scoop soup."; a-<tool> says "A spoon!" (single words are cut from it);
      song-… lines are cut from the "Kitchen Words" video. The words spoon, fork and plate reuse earlier lessons' clips. */
   add('audio/kids/kitchen/', [

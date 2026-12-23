@@ -40,7 +40,8 @@ the books, because they are copyrighted. Keep the books out of the repository.
 | K4 | Hello & Goodbye | ✅ Stage 1 |
 | K5 | My Family (he/she) | ✅ Stage 1 |
 | K6 | Yummy Food (US food words) | ✅ Stage 1 |
-| K6b | Kitchen Utensils (we use a … to …; this is / these are; silverware, skillet, stove) | ✅ Added December 2026 |
+| K6b | Kitchen Words (we use a … to …; this is / these are; silverware, skillet, stove) | ✅ Added December 2026 |
+| K6c | Twelve Months in a Year (in + month; first, last, before, after; months and seasons) | ✅ Added December 2026 |
 | K7 | Shapes | ✅ Stage 1 |
 | K8 | Dino Opposites | ✅ Stage 1 |
 | K9 | Phonics 1: short vowel sounds | ✅ Stage 2 |

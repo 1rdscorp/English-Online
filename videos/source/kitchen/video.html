@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../js/characters.js"></script>
+<script src="../../../js/data/kids-lessons.js"></script>
+<script src="cues.js"></script>
+<script src="../lib.js"></script>
+<script src="../animals/animals.js"></script>
+<script src="../family/people.js"></script>
+<script src="tools.js"></script>
+<script>
+/* "Kitchen Words" — 2D sing-along for English Online (kids · Kitchen Words), in Zara's kitchen.
+   renderAt(t) draws the frame at t seconds; everything is drawn in code. */
+const norm = w => w.toLowerCase().replace(/[^a-z]/g, '');
+const wt = (i, word, k = 0) => CUES[i].filter(w => norm(w[0]) === word)[k][1];
+const start = i => CUES[i][0][1], end = i => CUES[i][CUES[i].length - 1][2];
+const singing = t => CUES.some(L => L.some(w => t >= w[1] && t < w[2]));
+const beatAt = t => (t - BEAT.offset) / BEAT.period;
+const hop = (t, ph = 0) => Math.abs(Math.sin(Math.PI * (beatAt(t) + ph)));
+const mix = (a, b, p) => a + (b - a) * p, go = (t, t0, d = 0.4) => easeOut((t - t0) / d);
+const RAINBOW = ['#EF3B36', '#FF8F1F', '#F5B400', '#35B44A', '#2E86FF', '#9B4DDB', '#FF5FA2'];
+const wall = (t, a = '#FFF1C9', b = '#FFD9E3') => { bg(a, b); dots(t, '#FFFFFF', 0.65); };
+const title = (str, c, x, y, size, t, t0) => text(str, x, y, size, '#FFFFFF', c, pop(t, t0, 0.4), Math.sin(t * 3) * 0.02);
+function label(k, x, y, size, t, times) { let s = pop(t, times[0] - 0.05, 0.4); times.slice(1).forEach(a => s += 0.18 * pulse(t, a, 0.4)); text(k, x, y, size, '#FFFFFF', TC[k], s, Math.sin(t * 2.4) * 0.018); }
+const twice = (i, w) => [wt(i, w), wt(i, w, 1)];
+const sparks = (t, t0, x, y, w, n = 7, c = '#FFFFFF') => { if (t > t0) floatUp(n, t, t0, x, y, w, (a, b, i) => i % 2 ? star(a, b, 24, '#FFD21F', t * 2) : sparkle(a, b, 30, c), 1.6); };
+const peek = (k, x, y, s, t, o = {}) => char(k, x, y - hop(t, o.ph || 0) * 16, s, t, o.ph || 0, Object.assign({ sing: singing(t) }, o));
+const dad = (X, t, hands, o = {}) => person('dad', X, 1080, 150, t, Object.assign({ apron: true, noShadow: true, hands: hands.map(h => h && handTo('dad', X, 1080, 150, h[0], h[1])), m: singing(t) ? 0.5 : 0.15, eye: o.happy ? 'happy' : 'open' }, o));
+const hand = (x, y, r = 25) => { circle(x, y, r, SKIN); };
+function confetti(t, t0, n = 90) { const R = rng(77); for (let i = 0; i < n; i++) { const x = R() * W, v = 120 + R() * 200, y = ((t - t0) * v + R() * 1200) % 1200 - 80; at(x + Math.sin(t * 2 + i) * 20, y, 1, t * 3 + i, () => { ctx.fillStyle = RAINBOW[i % 7]; ctx.fillRect(-9, -6, 18, 11); }); } }
+function grownSign(x, y, t, t0) { at(x, y, pop(t, t0, 0.4), Math.sin(t * 2.4) * 0.025, () => { rrect(-255, -92, 510, 184, 40); ctx.fillStyle = '#FFFFFF'; ctx.fill(); rrect(-243, -80, 486, 160, 32); ctx.fillStyle = '#FFC93C'; ctx.fill(); text('Only with', 0, -32, 56, INK, null); text('a grown-up!', 0, 34, 70, '#C9302A', null); }); }
+
+/* ---------- opening ---------- */
+function sceneTitle(t) {
+  wall(t, '#E9E1FF', '#FFD9E8'); const str = 'Kitchen Words', cols = TOOLS.map(k => TC[k]); ctx.font = FONT(210); const ws = [...str].map(c => ctx.measureText(c).width); let x = W / 2 - ws.reduce((a, b) => a + b, 0) / 2, n = 0;
+  [...str].forEach((c, i) => { if (c !== ' ') text(c, x + ws[i] / 2, 235 - hop(t, i * 0.12) * 16, 210, cols[n++ % 8], '#FFFFFF', pop(t, 0.1 + i * 0.05), Math.sin(t * 2 + i) * 0.05); x += ws[i]; });
+  text('Sing along with Zara!', W / 2, 410, 66, '#7C3FC4', '#FFFFFF', pop(t, 0.9));
+  char('zara', 960, 745 - hop(t) * 20, 500, t, 0, { wave: true, scale: pop(t, 0.3) });
+  ['spoon', 'fork', 'knife', 'plate', 'cup', 'pan', 'whisk', 'tongs'].forEach((k, i) => { const X = [125, 280, 430, 610, 1300, 1480, 1650, 1805][i]; tool(k, X, 740 - hop(t, i * 0.5) * 44 + (i % 2) * 40, k === 'plate' || k === 'cup' ? 205 : k === 'pan' ? 270 : 320, t, { scale: pop(t, 0.35 + i * 0.12), rot: Math.sin(t * 4 + i) * 0.08 }); });
+}
+function onCounter(t, t0, step = 0.14, o = {}) { TOOLS.forEach((k, i) => { const X = i < 4 ? 170 + i * 180 : 1210 + (i - 4) * 180, S = k === 'plate' || k === 'cup' ? 190 : 285; tool(k, X, TOP + 20 - S * 0.46 - hop(t, i * 0.5) * (o.hop || 14), S, t, { scale: pop(t, t0 + i * step, 0.35), rot: Math.sin(t * 4 + i) * 0.06, sing: singing(t), joy: o.joy && (i + Math.floor(beatAt(t))) % 2 === 0 }); }); }
+function comeIn(t) { room(t, { win: 1600, shelf: 330 }); peek('zara', 960, 560, 560, t, { wave: true, scale: pop(t, 3.1), joy: t > 5.8 && t < 7 }); counter(); onCounter(t, 4.0, 0.2); if (t > 5.9) title('Kitchen words!', '#7C3FC4', 960, 130, 130, t, 5.95); }
+/** 8 tools, one after another, on big buttons */
+function today(t) {
+  wall(t, '#FFF1C9', '#CDEBFF'); const t0 = start(1);
+  TOOLS.forEach((k, i) => { const x = 270 + (i % 4) * 460, y = i < 4 ? 268 : 695, T = t0 + i * 0.44, on = pop(t, T, 0.4), late = t > 12.7 ? hop(t, i * 0.5) * 34 : 0; at(x, y - late, on, 0, () => { circle(0, 6, 178, 'rgba(60,40,100,0.14)'); circle(0, 0, 178, '#FFFFFF'); circle(0, 0, 162, TC[k] + '33'); }); tool(k, x, y - 8 - late, k === 'plate' || k === 'cup' ? 215 : 295, t, { scale: on, rot: Math.sin(t * 3.4 + i) * 0.07, sing: singing(t), joy: t > 12.7 && (i + Math.floor(beatAt(t))) % 2 === 0 }); const c = pop(t, T + 0.05, 0.3); at(x + 140, y - 128 - late, c, 0, () => { circle(0, 0, 42, TC[k]); text(String(i + 1), 0, 3, 54, '#FFFFFF', null); }); });
+}
+
+/* ---------- verse 1 ---------- */
+function spoonScene(t) {
+  const a = 2, k = twice(a, 'spoon'), sc = wt(a, 'scoop'), so = wt(a, 'soup'), up = t < sc - 0.1 ? 0 : 1; room(t, { win: 1600, shelf: 0 }); counter();
+  const d = p => clamp((t - p) / 0.32), dip = t < sc - 0.15 ? 0 : t < so - 0.25 ? Math.sin(Math.PI * clamp((t - sc + 0.15) / 0.62)) : t < so + 0.12 ? easeOut((t - so + 0.25) / 0.25) : 1 - easeOut((t - so - 0.12) / 0.45);
+  const x = 830, y = 600, hx = mix(760, 700 + 200 * d(sc), dip) + (t > so + 0.12 ? 40 : 0), hy = mix(390 - hop(t) * 14, 640, dip), full = t > sc + 0.3;
+  char('rory', 1530, 560 - hop(t) * 18, 480, t, 1, { flip: true, wave: true, joy: t > so + 0.35, scale: pop(t, k[1]) }); counter(); ctx.save(); ellipse(x, TOP + 70, 250, 26, 'rgba(120,70,20,0.2)'); bowlBack(x, y, 370, BOWL.blue, '#EB6A3B'); [[-190, 12], [-90, -30], [60, 34], [170, -10], [230, 20]].forEach(([p, q], i) => { circle(x + p, y + q + Math.sin(t * 3 + i) * 4, 17, i % 2 ? '#5DB85A' : '#FFC21A'); });
+  toolAt('spoon', TIP.spoon, hx, hy, 560, t, { rot: Math.PI + 0.5, scale: pop(t, k[0] - 0.25), sing: singing(t), joy: t > so + 0.4, over: full ? () => { ctx.globalAlpha *= 1 - dip * 0.2; ctx.save(); ctx.beginPath(); ctx.ellipse(-2, -26, 14, 19.5, 0, 0, 7); ctx.clip(); ellipse(-2, -46, 16, 12, '#EB6A3B'); ctx.restore(); circle(-5, -39, 2, '#FFC21A'); circle(4, -38, 2, '#5DB85A'); } : null });
+  bowlFront(x, y, 370, BOWL.blue); ctx.restore(); steam(x - 200, 500, t, 3, 90); label('spoon', 480, 180, 175, t, k); if (t > sc) title('scoop!', '#EB6A3B', 1130, 260, 120, t, sc);
+}
+function shinyScene(t) {
+  const a = 3, r = wt(a, 'round'), sh = wt(a, 'shiny'), n = wt(a, 'in'), b = wt(a, 'bowl'), q = go(t, n, 0.55); wall(t, '#FFE1DF', '#FFF3CF');
+  const X = mix(640, 1330, q), Y = mix(560, 415, q) - Math.sin(Math.PI * q) * 60, S = mix(860, 600, q); const bs = pop(t, sh + 0.35, 0.4); at(1330, 620, bs, 0, () => { bowlBack(0, 0, 330, BOWL.green); });
+  toolAt('spoon', TIP.spoon, X, Y - mix(170, 60, q) , S, t, { rot: mix(0, 0.22, q) + Math.sin(t * 3) * 0.02, scale: pop(t, start(a) - 0.3), sing: singing(t), joy: t > b + 0.3 }); at(1330, 620, bs, 0, () => bowlFront(0, 0, 330, BOWL.green));
+  if (t < n) { const g = clamp((t - r) / 0.5); ctx.setLineDash([]); if (g > 0) { ctx.strokeStyle = '#E5413A'; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(640, 365, 205, 250, 0, -Math.PI / 2, -Math.PI / 2 + g * Math.PI * 2); ctx.stroke(); } if (t > sh) [[470, 190, 46], [830, 260, 60], [520, 520, 38], [800, 500, 44]].forEach(([p, s, z], i) => sparkle(p, s, z * pop(t, sh + i * 0.1) * (0.8 + 0.2 * Math.sin(t * 6 + i)), '#FFFFFF')); }
+  if (t < n - 0.08) { title('round', '#E5413A', 1070, 240, 150, t, r); title('shiny', '#D89400', 1590, 240, 150, t, sh); } else title('in the bowl', '#17877A', 700, 400, 150, t, n + 0.1);
+}
+function forkScene(t) {
+  const a = 4, k = twice(a, 'fork'), p = wt(a, 'pick'), u = wt(a, 'up'), e = wt(a, 'peas'); room(t, { win: 0, shelf: 0 }); char('jelly', 1540, 590 - hop(t) * 18, 440, t, 1, { wave: true, joy: t > e, scale: pop(t, k[1]) }); counter();
+  const x = 800, y = 800, dip = t < p ? go(t, p - 0.28, 0.28) : 1 - go(t, u, 0.4), got = t > p + 0.05, hx = x + 20, hy = mix(470 - hop(t) * 12, 715, dip); ellipse(x, y + 12, 390, 46, 'rgba(120,70,20,0.2)'); ellipse(x, y, 390, 52, '#8A5BD1'); ellipse(x, y - 5, 375, 46, '#FFFFFF'); ellipse(x, y - 4, 280, 30, '#EFEAF7');
+  [[-150, 0], [-100, 6], [-50, 0], [0, 8], [50, 0], [100, 6], [150, 0], [-122, -34], [-72, -34], [-24, -34], [26, -34], [76, -34], [126, -34], [-90, -68], [-44, -68], [4, -68], [54, -68], [100, -68], [-20, -100], [30, -100]].forEach(([q, w], i) => { if (got && (i === 15 || i > 17)) return; pea(x + q, y - 22 + w, 27); });
+  toolAt('fork', TIP.fork, hx, hy, 560, t, { rot: Math.PI + 0.42, scale: pop(t, k[0] - 0.25), sing: singing(t), joy: t > e + 0.2, over: got ? () => { [[-14.5, -43], [-4.8, -44], [5, -43], [14.3, -44]].forEach(([q, w]) => { pea(q, w, 5.2); }); } : null }); if (got && t < p + 0.6) sparks(t, p, x, 700, 200, 5, '#D9F7C4');
+  label('fork', 480, 200, 185, t, k); if (t > p) title('pick up!', '#4B9A2E', 1290, 200, 120, t, p);
+}
+function tinesScene(t) {
+  const a = 5, n = wt(a, 'tines'), f = wt(a, 'food'), s = wt(a, 'stay'), p = wt(a, 'place'); wall(t, '#DDF6E0', '#FFF3CF'); const X = 720, sh = t > s ? Math.sin((t - s) * 26) * 0.05 * (1 - clamp((t - s) / 1.0)) : 0;
+  tool('fork', X, 640, 860, t, { rot: sh, scale: pop(t, start(a) - 0.3), sing: singing(t), joy: t > p, over: () => { [-14.5, -4.8, 4.8, 14.3].forEach((q, i) => { const g = clamp((t - f + 0.15 - i * 0.07) / 0.28); if (g > 0) pea(q, mix(-75, -42, g * g), 5.3); }); } });
+  if (t > n) { [-14.5, -4.8, 4.8, 14.3].forEach((q, i) => { const g = pop(t, n + i * 0.08, 0.3), b = Math.sin(t * 8) * 6; if (t < f - 0.1) at(X + q * 8.6, 168 + b, g, 0, () => { line('#1F9A4E', 13, () => { ctx.moveTo(0, -46); ctx.lineTo(0, 10); ctx.moveTo(-17, -8); ctx.lineTo(0, 12); ctx.lineTo(17, -8); }); }); }); title('tines', '#1F9A4E', 1130, 190, 170, t, n); }
+  char('zara', 1500, 640 - hop(t) * 18, 500, t, 1, { wave: t > p, sing: singing(t), joy: t > p + 0.1, scale: pop(t, f) }); if (t > p) say('It stays!', 1590, 320, t, p, '#1F9A4E', 1, 84);
+}
+
+/* ---------- choruses ---------- */
+function duo(i, j, o = {}) {   // two tools side by side
+  return t => { const T = { spoon: [wt(i, 'spoon'), wt(j, 'spoon')], fork: [wt(i, 'fork'), wt(j, 'fork')] }, w = wt(i, 'words'), y = wt(j, 'know'); ['spoon', 'fork'].forEach((k, n) => { ctx.fillStyle = o.cols ? o.cols[n] : ['#FFDAD6', '#D3F2DB'][n]; ctx.fillRect(n * 960, 0, 960, H); }); dots(t, '#FFFFFF', 0.55); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(951, 0, 18, H);
+    ['spoon', 'fork'].forEach((k, n) => { const X = n ? 1500 : 420, b = pulse(t, T[k][1], 0.45); tool(k, X, 575 - b * 40 - hop(t, n * 0.5) * 14, 640, t, { rot: (n ? 1 : -1) * 0.1 + Math.sin(t * 3 + n) * 0.05, scale: pop(t, T[k][0] - 0.12) * (1 + 0.08 * b), sing: singing(t), joy: t > y }); label(k, X, 165, 185, t, T[k]); });
+    peek(o.who || 'zara', 960, 700, 430, t, { wave: true, joy: t > y - 0.05, scale: pop(t, start(i) - 0.25) }); if (t > w && t < start(j) - 0.1) say(o.a || 'Say the words!', 960, 380, t, w, '#7C3FC4', 0.5, 64); if (t > wt(j, 'now')) say(o.b || 'Now you know!', 960, 380, t, wt(j, 'now'), '#7C3FC4', 0.5, 64); sparks(t, y, 960, 640, 700, 8); };
+}
+function talk(i, j) {   // the same words, but the tools say them
+  return t => { room(t, { win: 960, shelf: 0 }); const T = { spoon: [wt(i, 'spoon'), wt(j, 'spoon')], fork: [wt(i, 'fork'), wt(j, 'fork')] }, y = wt(j, 'know'); peek('max', 960, 600, 440, t, { wave: t > y - 0.1, joy: t > y }); counter();
+    ['spoon', 'fork'].forEach((k, n) => { const X = n ? 1420 : 500; tool(k, X, 560 - hop(t, n * 0.5) * 22, 520, t, { rot: (n ? -1 : 1) * 0.08, scale: pop(t, start(i) - 0.3 + n * 0.1), sing: (t > T[k][0] && t < T[k][0] + 0.55) || (t > T[k][1] && t < T[k][1] + 0.55), joy: t > y }); const w = t > start(j) - 0.12 ? 1 : 0; if (t > T[k][w] - 0.02) say(k + '!', n ? 1680 : 235, 190, t, T[k][w], TC[k], n ? 1 : 1, 104); }); };
+}
+function cards(i, kinds, o = {}) {
+  return t => { wall(t, o.a || '#E1F4FF', o.b || '#FFEBD6'); const gap = W / kinds.length; kinds.forEach((k, n) => { const t0 = wt(i, k), x = gap * (n + 0.5), p = pulse(t, t0, 0.45); at(x, 480 - p * 30 - hop(t, n * 0.5) * 8, pop(t, t0 - 0.05, 0.4) * (1 + 0.07 * p), Math.sin(t * 2 + n) * 0.02, () => { ctx.save(); ctx.shadowColor = 'rgba(80,50,90,0.22)'; ctx.shadowBlur = 24; rrect(-205, -340, 410, 700, 54); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore(); rrect(-205, -340, 410, 520, [54, 54, 0, 0]); ctx.fillStyle = TC[k] + '2B'; ctx.fill(); tool(k, 0, -80, k === 'plate' || k === 'cup' ? 330 : 470, t, { rot: Math.sin(t * 4 + n) * 0.05, sing: singing(t) }); text(k, 0, 270, 124, TC[k], null); }); }); };
+}
+function rack(i) {   // hanging from hooks
+  return t => { room(t, { win: 0, shelf: 0 }); ctx.fillStyle = '#C98B52'; rrect(150, 150, 1620, 30, 15); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.35)'; rrect(150, 150, 1620, 11, 6); ctx.fill(); counter();
+    ['knife', 'plate', 'cup', 'pan'].forEach((k, n) => { const x = 330 + n * 420, t0 = wt(i, k), g = pop(t, t0 - 0.08, 0.35), sw = Math.sin((t - t0) * 5) * 0.22 * Math.exp(-(t - t0) * 0.9) * (t > t0 ? 1 : 0) + Math.sin(t * 2 + n) * 0.02; line('#8A90A6', 12, () => { ctx.moveTo(x, 176); ctx.lineTo(x, 205); ctx.arc(x - 13, 205, 13, 0, Math.PI * 0.9); }); at(x, 205, g, sw, () => { line('#8A6A4F', 7, () => { ctx.moveTo(0, 0); ctx.lineTo(0, 55); }); if (k === 'plate' || k === 'cup') tool(k, 0, 210, 320, t, { sing: singing(t) }); else tool(k, 0, 235, 400, t, { sing: singing(t) }); }); text(k, x, 700, 116, '#FFFFFF', TC[k], pop(t, t0, 0.35) + 0.12 * pulse(t, t0 + 0.05, 0.4)); }); };
+}
+function crowd(i, o = {}) {   // everyone sings in the kitchen
+  return t => { room(t, { win: 960, shelf: 0 }); [['rory', 250], ['zara', 690], ['jelly', 1230], ['max', 1670]].forEach(([k, x], n) => char(k, x, 480 - hop(t, n * 0.5) * 30, 420, t, n, { wave: true, sing: singing(t), joy: (n + Math.floor(beatAt(t))) % 2 === 0 })); counter(); TOOLS.forEach((k, n) => { const S = k === 'plate' || k === 'cup' ? 165 : 250; tool(k, 150 + n * 232, 790 - S * 0.46 - hop(t, n * 0.5) * (t > end(i) ? 60 : 24), S, t, { rot: Math.sin(Math.PI * beatAt(t) + n) * 0.12, sing: singing(t), joy: t > end(i) }); }); title(t > end(i) + 0.2 ? o.b : 'Kitchen words!', t > end(i) + 0.2 ? '#17877A' : '#C2397A', 960, 150, 130, t, t > end(i) + 0.2 ? end(i) + 0.2 : start(i)); };
+}
+
+/* ---------- verse 2: with a grown-up ---------- */
+function knifeScene(t) {
+  const a = 10, k = twice(a, 'knife'), s = wt(a, 'slice'), e = wt(a, 'pear'); room(t, { win: 1610, shelf: 0 }); const x = 860, chops = [s, s + 0.36, e], c = chops.reduce((m, q) => Math.max(m, Math.sin(Math.PI * clamp((t - q + 0.14) / 0.3))), 0), n = chops.filter(q => t > q).length, cut = n === 0 ? 0 : n === 1 ? 0.22 : n === 2 ? 0.5 : 0.85;
+  const kx = [45, 5, 150].reduce((v, q, j) => mix(v, x + q, go(t, chops[j] + 0.06, 0.2)), x - 40), ky = mix(560, 740, c), hx = kx + 4, hy = ky - 330; dad(1250, t, [[hx, hy], [1440, 725]], { happy: t > e + 0.3, scale: pop(t, start(a) - 0.4) }); char('jelly', 420, 610 - hop(t) * 16, 380, t, 1, { sing: singing(t), joy: t > e + 0.1, scale: pop(t, k[1]) }); counter(); board2(x, 800, 330); pear(x, 700, 105, cut);
+  toolAt('knife', TIP.knife, kx, ky, 420, t, { rot: Math.PI, scale: pop(t, k[0] - 0.25), sing: singing(t), joy: t > e + 0.2 }); if (t > k[0]) hand(hx, hy + 6, 30); label('knife', 590, 190, 180, t, k); if (t > s) title('slice!', '#6E9A1E', 340, 370, 120, t, s);
+}
+function grownScene(t) {
+  const a = 11, u = CUES[a].find(w => norm(w[0]) === 'us')[1], c = wt(a, 'care'); room(t, { win: 0, shelf: 330 }); const kx = 915, ky = 745 - Math.abs(Math.sin((t - start(a)) * 5)) * 60 * (t < c + 0.2 ? 1 : 0), hy = ky - 255; dad(1180, t, [[kx, hy], [1370, 725]], { happy: t > c, nod: Math.sin(t * 4) * 0.03 }); char('zara', 480, 600 - hop(t) * 16, 460, t, 1, { sing: singing(t), joy: t > c, wave: t > c }); counter(); board2(800, 800, 300); toolAt('knife', TIP.knife, kx, ky, 330, t, { rot: Math.PI, sing: singing(t), joy: t > c }); hand(kx, hy + 6, 30); [[620], [700], [780], [860]].forEach(([x], i) => { ellipse(x + 10, 782, 44, 24, '#A8CF3A'); ellipse(x + 10, 779, 36, 18, '#FFF6D8'); }); grownSign(1600, 330, t, u - 0.4); if (t > c) floatUp(5, t, c, 840, 330, 300, (p, q) => heart(p, q, 30, '#FF5F8D'), 1.8);
+}
+function cloth(t, a = '#F9C6D6', b = '#FFF3F7') { ctx.fillStyle = b; ctx.fillRect(0, 0, W, H); ctx.fillStyle = a; ctx.globalAlpha = 0.75; for (let i = 0; i < 10; i++) ctx.fillRect(i * 210, 0, 105, H); for (let j = 0; j < 6; j++) ctx.fillRect(0, j * 210, W, 105); ctx.globalAlpha = 1; }
+function plateScene(t) {
+  const a = 12, k = twice(a, 'plate'), h = wt(a, 'hold'), m = wt(a, 'meal'); cloth(t, '#CDB9F2', '#FBF8FF'); tool('plate', 540, 575 - hop(t) * 14, 560, t, { scale: pop(t, k[0] - 0.25) + 0.05 * pulse(t, k[1], 0.35), sing: singing(t), joy: t > m, rot: Math.sin(t * 3) * 0.03 });
+  const s = 620, y = 560; at(1330, y, pop(t, k[1] - 0.1, 0.4), 0, () => { circle(0, 14, 290, 'rgba(80,50,120,0.16)'); circle(0, 0, 290, '#8A5BD1'); circle(0, 0, 272, '#FFF9EC'); circle(0, 0, 190, '#FFFFFF'); }); const dr = (t0, f) => { const g = clamp((t - t0) / 0.3); if (g > 0) { ctx.save(); ctx.translate(0, -(1 - g * g) * 700); f(); ctx.restore(); } };
+  at(1330, y, 1, 0, () => { dr(h - 0.1, () => { at(-60, -30, 1.35, 0, () => { line('#FFF3DC', 26, () => { ctx.moveTo(52, -36); ctx.lineTo(98, -76); }); circle(94, -90, 17, '#FFF3DC'); circle(110, -72, 17, '#FFF3DC'); ellipse(0, 4, 88, 64, '#D9843B', -0.45); ellipse(-20, -14, 34, 16, 'rgba(255,255,255,0.35)', -0.5); }); }); dr(h + 0.18, () => { for (let i = 0; i < 4; i++) at(-60 + i * 40, 100 + (i % 2) * 12, 1, 0.5, () => { fillp('#F0861A', () => { ctx.moveTo(-13, -40); ctx.quadraticCurveTo(0, -52, 13, -40); ctx.lineTo(3, 42); ctx.lineTo(-3, 42); }); }); }); dr(m - 0.1, () => [[90, 30], [126, 14], [112, 54], [148, 46], [84, 70], [130, 86]].forEach(([p, q]) => pea(p, q, 20))); });
+  label('plate', 540, 160, 185, t, k); if (t > m) title('meal', '#C46A1E', 1330, 160, 170, t, m);
+}
+function gentleScene(t) {
+  const a = 13, s = wt(a, 'set'), g = wt(a, 'gently'), d = wt(a, 'deal'), q = clamp((t - s + 0.1) / 1.5), low = q * q * (3 - 2 * q); cloth(t, '#BFE3F7', '#F5FBFF'); rrect(400, 170, 1130, 730, 60); ctx.fillStyle = '#FFE2A8'; ctx.fill(); rrect(425, 195, 1080, 680, 46); ctx.strokeStyle = '#F5B84A'; ctx.lineWidth = 8; ctx.setLineDash([22, 18]); ctx.stroke(); ctx.setLineDash([]);
+  tool('fork', 580, 560, 450, t, { scale: pop(t, start(a) - 0.3), joy: t > d, sing: singing(t) }); tool('knife', 1236, 560, 450, t, { scale: pop(t, start(a) - 0.2), joy: t > d, sing: singing(t) }); tool('spoon', 1400, 560, 450, t, { scale: pop(t, start(a) - 0.1), joy: t > d, sing: singing(t) });
+  const y = mix(180, 560, low), z = mix(1.12, 1, low); ellipse(930 + (1 - low) * 60, 575, 235 * mix(0.8, 1, low), 235 * mix(0.8, 1, low), `rgba(90,60,20,${0.2})`); tool('plate', 930, y + 0, 500 * z, t, { sing: singing(t), joy: t > d }); tool('cup', 1700, 330, 280, t, { scale: pop(t, g + 0.2), joy: t > d, sing: singing(t) }); if (t > g - 0.05) title('gently…', '#2E7BD6', 960, 90, 118, t, g); if (t > d) { sparks(t, d, 960, 760, 1000, 8); } peek('zara', 205, 700, 350, t, { joy: t > d, wave: t > d });
+}
+
+/* ---------- verse 3 ---------- */
+function cupScene(t) {
+  const a = 18, k = twice(a, 'cup'), s = wt(a, 'sip'), w = wt(a, 'water'); wall(t, '#FFEFC4', '#D3EEFF'); tool('cup', 700, 610 - hop(t) * 8, 560, t, { scale: pop(t, k[0] - 0.3) + 0.04 * pulse(t, k[1], 0.3), sing: singing(t), joy: t > w }); char('rory', 1400, 600 - hop(t, 0.5) * 6, 540, t, 1, { flip: true, joy: t > w, scale: pop(t, k[1] - 0.2) });
+  if (t > s - 0.25) { const g = go(t, s - 0.25, 0.25), P = [[665, 470], [690, 250], [1010, 420], [1262, 634]], Bz = u => [0, 1].map(i => (1 - u) ** 3 * P[0][i] + 3 * u * (1 - u) ** 2 * P[1][i] + 3 * u * u * (1 - u) * P[2][i] + u ** 3 * P[3][i]); const draw = (c, lw, n) => line(c, lw, () => { for (let i = 0; i <= 40 * n; i++) { const [x, y] = Bz(i / 40); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } }); draw('#FFFFFF', 34, g); draw('#FF9DBF', 24, g); if (t > s) for (let i = 0; i < 7; i++) { const u = ((t - s) * 1.3 + i / 7) % 1; if (u < (t - s) * 2.4) circle(...Bz(u), 10, '#3FA2F5'); } }
+  label('cup', 700, 180, 190, t, k); if (t > s) title('sip, sip!', '#E0528F', 1120, 200, 118, t, s); if (t > w) title('water', '#2479E0', 1560, 190, 130, t, w);
+}
+function stove(x, y, w, t) { rrect(x - w, y - 12, w * 2, 26, 12); ctx.fillStyle = '#4A5568'; ctx.fill(); for (let i = -2; i < 3; i++) { ctx.fillStyle = '#2F3746'; ctx.fillRect(x + i * w * 0.4 - 7, y - 24, 14, 18); } rrect(x - w - 30, y + 14, w * 2 + 60, 56, 14); ctx.fillStyle = '#E6EAF2'; ctx.fill(); for (let i = -2; i < 3; i++) circle(x + i * w * 0.35, y + 42, 15, '#8A90A6'); }
+function panScene(t) {
+  const a = 19, k = twice(a, 'pan'), c = wt(a, 'cook'), g = wt(a, 'grownup'); room(t, { win: 0, shelf: 0 }); const x = 800, y = 640, sh = Math.sin(t * 9) * 5 * (t > c ? 1 : 0), hx = x + 330 + sh, hy = y - 16; dad(1300, t, [[hx, hy], [1500, 700]], { happy: t > g }); counter(); stove(x, 772, 200, t); flames(x, 756, 130, t);
+  at(0, 0, pop(t, start(a) - 0.4), 0, () => panSide(x + sh, y + 5, 205, t, { sing: singing(t), joy: t > g + 0.1, fill: () => { if (t > c - 0.1) { const e = pop(t, c - 0.1, 0.3); at(0, -0.1, e, 0, () => { ellipse(0, 0, 0.62, 0.11, '#FFFFFF'); ellipse(0.05, -0.03, 0.2, 0.075, '#FFC21A'); }); } } })); hand(hx, hy, 32); if (t > c) steam(x, 560, t, 3, 90); label('pan', 700, 190, 190, t, k); if (t > c) title('cook!', '#E5413A', 1040, 340, 105, t, c); grownSign(1610, 250, t, wt(a, 'with') - 0.05); char('jelly', 260, 640 - hop(t) * 14, 330, t, 2, { joy: t > g, sing: singing(t) });
+}
+function whiskScene(t) {
+  const a = 20, k = twice(a, 'whisk'), m = wt(a, 'mix'), e = wt(a, 'eggs'); room(t, { win: 0, shelf: 0 }); char('zara', 1420, 580 - hop(t) * 16, 460, t, 1, { sing: singing(t), joy: t > e, wave: true, scale: pop(t, start(a) - 0.3) }); counter(); const x = 830, y = 600, on = t > m - 0.15, w = clamp((t - m) / 0.9), an = on ? (t - m) * 11 : 0, hx = x + (on ? Math.cos(an) * 130 : 0), hy = on ? 625 + Math.sin(an) * 26 : 440 - hop(t) * 16;
+  ellipse(x, TOP + 70, 250, 26, 'rgba(120,70,20,0.2)'); bowlBack(x, y, 370, BOWL.green, w > 0.02 ? '#FFDF7A' : '#FFF6DC'); if (w < 1) { ctx.globalAlpha = 1 - w; [[-120, -8], [20, 26], [150, -12]].forEach(([p, q], i) => { const c = Math.cos(an * 0.5) * 40 * w; ellipse(x + p + c, y + q, 62, 30, '#FFB81F'); ellipse(x + p + c - 16, y + q - 8, 18, 8, 'rgba(255,255,255,0.65)'); }); ctx.globalAlpha = 1; } if (w > 0) for (let i = 0; i < 3; i++) { ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(x, y + 8, 110 + i * 80, 22 + i * 16, 0, an * 0.7 + i, an * 0.7 + i + 2.4); ctx.stroke(); }
+  toolAt('whisk', [50, 8], hx, hy + 30, 520, t, { rot: Math.PI + 0.16 + (on ? Math.cos(an) * 0.12 : 0), scale: pop(t, k[0] - 0.3), sing: singing(t), joy: t > e }); bowlFront(x, y, 370, BOWL.green); [[330, 0.2], [400, -0.25]].forEach(([p, r], i) => egg(p, 800, 40, r)); label('whisk', 440, 220, 175, t, k); if (t > m) title('mix!', '#D99A00', 1240, 200, 130, t, m);
+}
+function tongsScene(t) {
+  const a = 21, k = wt(a, 'tongs'), p = wt(a, 'pick'), u = wt(a, 'up'), to = wt(a, 'toast'), c = wt(a, 'care'); room(t, { win: 0, shelf: 0 }); char('max', 250, 610 - hop(t) * 16, 390, t, 1, { sing: singing(t), joy: t > c }); counter(); const x = 760, l = easeOut((t - u) / 0.5), m = clamp((t - to) / 0.75), mv = m * m * (3 - 2 * m), dn = easeOut((t - c + 0.05) / 0.4), px = mix(x, 1390, mv), py = mix(mix(mix(700, 590, clamp((t - p + 0.1) / 0.2)), 490, l), 690, dn), grab = t > p + 0.05, down = grab ? 1 : easeOut((t - p + 0.35) / 0.35);
+  ellipse(1390, 812, 270, 34, 'rgba(120,70,20,0.2)'); ellipse(1390, 803, 270, 36, '#8A5BD1'); ellipse(1390, 799, 258, 31, '#FFFFFF'); toaster(x, 740, 190, false); const toast = () => pic('toast', px, py, 235, t > p - 0.12 || t < p ? 1 : 1); const over = t < u + 0.15; if (over) { toast(); toaster(x, 740, 190, true); }
+  const ty = grab ? py - 30 : mix(330 - hop(t) * 10, 560, down); if (!over) { toast(); toaster(x, 740, 190, true); } const rel = t > c + 0.45 ? easeOut((t - c - 0.45) / 0.4) * 130 : 0; toolAt('tongs', [50, 14], px, ty - rel, 480, t, { rot: Math.PI, scale: pop(t, k - 0.25), sing: singing(t), joy: t > c }); label('tongs', 440, 170, 170, t, [k]); if (t > p && t < c - 0.05) title('pick up!', '#C46A1E', 1190, 190, 120, t, p); if (t > c - 0.05) title('with care', '#C46A1E', 980, 220, 120, t, c - 0.05);
+}
+
+/* ---------- questions ---------- */
+function quiz(i, q, ans, kinds, who, clue, cols) {
+  return t => { const t0 = start(i), A = CUES[i].find((w, n) => n && norm(w[0]) === 'a')[1], W1 = wt(i, ans); wall(t, ...cols); at(960, 150, pop(t, t0 - 0.2, 0.4), 0, () => { ctx.save(); ctx.shadowColor = 'rgba(70,40,110,0.2)'; ctx.shadowBlur = 20; ctx.font = FONT(96); const w = ctx.measureText(q).width; rrect(-w / 2 - 60, -80, w + 120, 160, 70); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore(); text(q, 0, 4, 96, '#7C3FC4', null); });
+    char(who, 260, 720 - hop(t) * 16, 400, t, 1, { sing: t < A && singing(t), wave: true, joy: t > W1 }); at(260, 385, pop(t, t0 + 0.4), Math.sin(t * 3) * 0.05, () => clue(t));
+    kinds.forEach((k, n) => { const x = 700 + n * 440, r = k === ans, p = t > A ? 1 : 0, g = go(t, A, 0.35), z = r ? 1 + 0.16 * g : 1 - 0.18 * g; ctx.save(); ctx.globalAlpha = r ? 1 : 1 - 0.6 * g; at(x, 590 - (r ? hop(t) * 20 * g : 0), pop(t, t0 + 0.25 + n * 0.15, 0.4) * z, 0, () => { circle(0, 10, 205, 'rgba(70,40,110,0.14)'); circle(0, 0, 205, r && p ? TC[k] : '#FFFFFF'); circle(0, 0, 182, '#FFFFFF'); circle(0, 0, 182, TC[k] + '2B'); tool(k, 0, 0, k === 'plate' || k === 'cup' ? 235 : 330, t, { rot: Math.sin(t * 4 + n) * 0.05, joy: r && t > W1, sing: r && t > A && t < W1 + 0.6 }); }); ctx.restore(); if (r && t > W1 - 0.05) { text((k === 'tongs' ? '' : 'a ') + k + '!', x, 868, 112, '#FFFFFF', TC[k], pop(t, W1 - 0.05, 0.35)); at(x + 175, 420, pop(t, W1 + 0.1), 0, () => { circle(0, 0, 58, '#FFFFFF'); circle(0, 0, 50, '#2FB457'); line('#FFFFFF', 13, () => { ctx.moveTo(-22, 2); ctx.lineTo(-6, 19); ctx.lineTo(24, -17); }); }); } }); };
+}
+const clue = { soup: () => pic('soup', 0, 0, 290), meal: () => pic('meal', 0, 0, 310), mix: t => { bowlBack(0, 0, 140, BOWL.green, '#FFDF7A'); for (let i = 0; i < 2; i++) { ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(0, 3, 55 + i * 45, 12 + i * 10, 0, t * 6 + i, t * 6 + i + 2.6); ctx.stroke(); } bowlFront(0, 0, 140, BOWL.green); } };
+
+/* ---------- ending ---------- */
+function sayIt(t) {
+  const a = 25, s = wt(a, 'say'), n = wt(a, 'nice'), c = wt(a, 'clear'); bg('#5B3AA8', '#8E5BD6'); for (let i = 0; i < 26; i++) { const R = rng(i + 5); star(R() * W, R() * 700, 8 + R() * 14, `rgba(255,240,170,${0.45 + 0.3 * Math.sin(t * 3 + i)})`, i); } [[330, -0.16], [960, 0], [1590, 0.16]].forEach(([x, r], i) => { ctx.save(); ctx.globalAlpha = 0.16; fillp('#FFF3B0', () => { ctx.moveTo(x - 30, -20); ctx.lineTo(x + 30, -20); ctx.lineTo(x + 230 - r * 900, 900); ctx.lineTo(x - 230 - r * 900, 900); }); ctx.restore(); }); ellipse(960, 960, 1050, 150, '#FFB5D0'); ellipse(960, 945, 1050, 140, '#FFD3E2');
+  [['rory', 330], ['zara', 750], ['jelly', 1170], ['max', 1590]].forEach(([k, x], i) => { char(k, x, 660 - hop(t, i * 0.5) * 24, 430, t, i, { sing: singing(t), wave: t > n, joy: t > c + 0.3 }); at(x - 95, 760 - hop(t, i * 0.5) * 24, 1, 0.35, () => { rrect(-11, 0, 22, 100, 9); ctx.fillStyle = '#3A3550'; ctx.fill(); circle(0, -12, 32, '#C9CEDB'); circle(-9, -21, 8, '#FFFFFF'); }); });
+  if (t < n - 0.05) title('Now you say the words!', '#C2397A', 960, 250, 130, t, start(a)); else { title('nice', '#E07A00', 520, 250, 170, t, n); title('and clear!', '#1F9A4E', 1170, 250, 170, t, c - 0.05); }
+}
+function boardAll(t) {
+  const T = { spoon: [wt(26, 'spoon'), wt(27, 'spoon')], fork: [wt(26, 'fork'), wt(27, 'fork')], knife: [wt(28, 'knife')], plate: [wt(28, 'plate')], cup: [wt(28, 'cup')], pan: [wt(28, 'pan')], whisk: [wt(29, 'whisk')], tongs: [wt(29, 'tongs')] }, nm = wt(29, 'name'), kw = start(30); wall(t, '#FFF1C9', '#CDEBFF');
+  TOOLS.forEach((k, i) => { const x = 270 + (i % 4) * 460, y = i < 4 ? 240 : 690, on = t >= T[k][0] - 0.04, p = T[k].reduce((m, q) => Math.max(m, pulse(t, q, 0.4)), 0) + pulse(t, nm + i * 0.07, 0.35) + (t > kw ? hop(t, i * 0.5) * 0.35 : 0); at(x, y - p * 14, 1 + 0.07 * p, 0, () => { ctx.save(); ctx.shadowColor = 'rgba(60,40,100,0.2)'; ctx.shadowBlur = 18; rrect(-205, -212, 410, 424, 46); ctx.fillStyle = on ? TC[k] : '#FFFFFF'; ctx.fill(); ctx.restore(); circle(0, -50, 145, on ? '#FFFFFF' : '#EFEAF7'); if (on) { tool(k, 0, -50, k === 'plate' || k === 'cup' ? 190 : 262, t, { scale: pop(t, T[k][0] - 0.04, 0.35), rot: Math.sin(t * 4 + i) * 0.05, sing: singing(t), joy: t > kw && (i + Math.floor(beatAt(t))) % 2 === 0 }); text(k, 0, 152, 92, '#FFFFFF', null, pop(t, T[k][0], 0.25)); } else text('?', 0, -44, 140, '#CFC7E0', null); }); });
+}
+function dance(t0) { return t => { const off = (t - t0) * 160; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); at(W / 2, H / 2, 1, -0.35, () => { ctx.globalAlpha = 0.5; for (let i = -14; i < 14; i++) { ctx.fillStyle = RAINBOW[((i % 7) + 7) % 7]; ctx.fillRect(i * 170 + (off % 1190) - 595, -1400, 170, 2800); } }); ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fillRect(0, 0, W, H); circle(960, 540, 300, 'rgba(255,255,255,0.7)'); char('zara', 960, 545 - hop(t) * 40, 500, t, 0, { wave: true, joy: Math.floor(beatAt(t) / 2) % 2 === 0, rot: Math.sin(Math.PI * beatAt(t)) * 0.08 }); TOOLS.map((k, i) => { const an = i * Math.PI / 4 + (t - t0) * 0.55; return [k, i, 960 + Math.cos(an) * 690, 545 + Math.sin(an) * 385]; }).sort((a, b) => a[3] - b[3]).forEach(([k, i, x, y]) => tool(k, x, y - hop(t, i * 0.5) * 46, k === 'plate' || k === 'cup' ? 205 : k === 'pan' ? 240 : 280, t, { rot: Math.sin(Math.PI * beatAt(t) + i) * 0.2, joy: (i + Math.floor(beatAt(t))) % 2 === 0 })); }; }
+function finale(t) {
+  const b = 32, last = end(b) + 0.35, fin = t > last; room(t, { win: 960, shelf: 0 }); [['rory', 250], ['max', 690], ['zara', 1230], ['jelly', 1670]].forEach(([k, x], n) => char(k, x, 455 - hop(t, n * 0.5) * 30, 380, t, n, { wave: true, sing: singing(t), joy: (n + Math.floor(beatAt(t))) % 2 === 0 })); counter(); confetti(t, 113);
+  TOOLS.forEach((k, n) => { const T = n < 6 ? wt(b, k) : last + (n - 6) * 0.15, on = t > T - 0.05, S = k === 'plate' || k === 'cup' ? 185 : 275, x = 150 + n * 232; if (on || n < 6) tool(k, x, 805 - S * 0.46 - hop(t, n * 0.5) * (t > T ? 30 : 8) - pulse(t, T, 0.4) * 60, S, t, { scale: n < 6 ? (t < start(b) - 0.3 ? pop(t, 113.4 + n * 0.1) : 0.85 + 0.3 * clamp((t - T) / 0.2) ) : pop(t, T), sing: t > T && t < T + 0.6, joy: fin, rot: Math.sin(t * 4 + n) * 0.06 }); });
+  if (t < start(b) - 0.3) title('Great job, everyone!', '#C2397A', 960, 145, 140, t, start(31)); else if (!fin) TOOLS.slice(0, 6).forEach((k, n) => { const T = wt(b, k), nx = n < 5 ? wt(b, TOOLS[n + 1]) : last; if (t > T - 0.05 && t < nx - 0.05) text(k + (n === 5 ? '!' : ''), 960, 150, 190, '#FFFFFF', TC[k], pop(t, T - 0.05, 0.3)); }); else { title('Kitchen Words', '#7C3FC4', 960, 150, 160, t, last); text('English Online', 960, 985, 84, '#5B2C8F', '#FFFFFF', pop(t, last + 0.4)); }
+}
+
+/* ---------- timeline ---------- */
+const s0 = i => start(i) - 0.3, TITLE = sceneTitle;
+play([
+  [0, TITLE], [3.0, comeIn], [s0(1), today], [s0(2) - 0.1, spoonScene], [s0(3), shinyScene], [s0(4), forkScene], [s0(5), tinesScene],
+  [s0(6), duo(6, 7)], [s0(8), cards(8, ['knife', 'plate', 'cup', 'pan'])], [s0(9), crowd(9, { b: 'Dance with us!' })],
+  [s0(10) - 0.1, knifeScene], [s0(11), grownScene], [s0(12), plateScene], [s0(13), gentleScene],
+  [s0(14), talk(14, 15)], [s0(16), rack(16)], [s0(17), crowd(17, { b: 'You are doing great!' })],
+  [s0(18), cupScene], [s0(19) + 0.1, panScene], [s0(20) + 0.1, whiskScene], [s0(21), tongsScene],
+  [s0(22), quiz(22, 'What do we use to scoop?', 'spoon', ['fork', 'spoon', 'plate'], 'zara', clue.soup, ['#FFE1DF', '#FFF3CF'])],
+  [s0(23), quiz(23, 'What holds our meal?', 'plate', ['plate', 'knife', 'whisk'], 'rory', clue.meal, ['#E6DEFF', '#D9F2FF'])],
+  [s0(24), quiz(24, 'What can mix and stir?', 'whisk', ['cup', 'tongs', 'whisk'], 'jelly', clue.mix, ['#FFE0EC', '#E3F7EA'])],
+  [s0(25), sayIt], [s0(26), Object.assign(boardAll, { noMark: true })], [106.95, dance(106.95)], [s0(31), finale],
+], (t, draw) => { if (draw === TITLE) return; lyricBar(t, w => TC[norm(w)] || null); }, 0.25);
+</script>
+</body></html>

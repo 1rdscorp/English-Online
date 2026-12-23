@@ -46,9 +46,32 @@ EO.whereSVG = {
   behind:     S(`${BALL(70, 50, 16)}${BOX(16, 42, 52, 48)}`),
   'in front of': S(`${BOX(22, 30, 52, 46)}${BALL(46, 76, 16)}`)
 };
-/* Kitchen Utensils pictures: the tools from the "Kitchen Words" video, with their little faces, and the foods in the song. */
+/* A calendar page for each month (1–12): its number on top and what we think of in that month. */
+EO.monthSVG = (() => {
+  const leaf = (x, y, r, c) => `<path transform="translate(${x} ${y}) rotate(${r})" d="M-7 0Q-1-7 8 0-1 7-7 0z" fill="${c}"/>`;
+  const drop = (x, y) => `<path d="M${x} ${y - 5}q4.5 6 0 8-4.5-2 0-8z" fill="#3FA2F5"/>`;
+  const tulip = (x, y, c, h) => `<path d="M${x} ${y}v${h}" stroke="#3FA855" stroke-width="3"/><path d="M${x} ${y + h - 3}q-10-1-11-11 9 1 11 11zm0 0q10-1 11-11-9 1-11 11z" fill="#4FB865"/><path d="M${x - 9} ${y - 12}l5 4.5 4-7.5 4 7.5 5-4.5v9q0 8-9 8t-9-8z" fill="${c}"/>`;
+  const boom = (x, y, r, c) => [...Array(10)].map((_, i) => { const a = i * Math.PI / 5; return `<path d="M${(x + Math.cos(a) * r * .35).toFixed(1)} ${(y + Math.sin(a) * r * .35).toFixed(1)}L${(x + Math.cos(a) * r).toFixed(1)} ${(y + Math.sin(a) * r).toFixed(1)}" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`; }).join('') + `<circle cx="${x}" cy="${y}" r="2.2" fill="#fff"/>`;
+  const eyes = (x, y, d) => `<circle cx="${x - d}" cy="${y}" r="1.8" fill="#3A2A55"/><circle cx="${x + d}" cy="${y}" r="1.8" fill="#3A2A55"/>`;
+  const ART = [
+    ['#3D8FE0', `<path d="M12 88q38-9 76 0v4H12z" fill="#D6EBFA"/><circle cx="50" cy="77" r="14" fill="#fff" stroke="#BFD9EC" stroke-width="2"/><circle cx="50" cy="56" r="10.5" fill="#fff" stroke="#BFD9EC" stroke-width="2"/><path d="M40 63q10 5 20 0v5q-10 4-20 0z" fill="#E5413A"/><path d="M57 66l4 11h-6l-2-9z" fill="#C9302A"/><rect x="42.5" y="37" width="15" height="10" rx="2" fill="#3A3550"/><rect x="38" y="45.5" width="24" height="3.5" rx="1.7" fill="#3A3550"/>${eyes(50, 54, 3.8)}<path d="M50 57l9 2.5-9 1.5z" fill="#F0861A"/><path d="M37 74l-13-8M63 74l13-8" stroke="#8A5A33" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="75" r="1.5" fill="#3A2A55"/><circle cx="50" cy="81" r="1.5" fill="#3A2A55"/><circle cx="22" cy="48" r="2.2" fill="#9CCBEA"/><circle cx="78" cy="44" r="2.2" fill="#9CCBEA"/><circle cx="72" cy="56" r="1.7" fill="#9CCBEA"/>`],
+    ['#E0407F', `<rect x="20" y="52" width="60" height="38" rx="5" fill="#FFD3E0"/><path d="M20 57l30 20 30-20v-1q0-4-5-4H25q-5 0-5 4z" fill="#FFB4CB"/><path d="M50 79C27 64 31 41 43 41q5 0 7 5 2-5 7-5c12 0 16 23-7 38z" fill="#E5304F"/><path d="M38 50q1-4 5-4" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M76 45c-6-4-5-9-2-9q1.5 0 2 1.5 .5-1.5 2-1.5c3 0 4 5-2 9z" fill="#FF7FAE"/>`],
+    ['#2E9E57', `<path d="M58 36l17 17-25 25-9-33z" fill="#FF8F1F"/><path d="M58 36l-17 9 9 33z" fill="#FFC21A"/><path d="M58 36L50 78M41 45l34 8" stroke="#fff" stroke-width="1.8"/><path d="M50 78q-9 1-11 6t-13 5" stroke="#7A5CC4" stroke-width="2.2" fill="none"/><path d="M42 78l-3 7 6-1zM31 84l-2 6 6-1z" fill="#E0407F"/><g fill="none" stroke="#8CC6E8" stroke-width="2.8" stroke-linecap="round"><path d="M14 46h14q5 0 5-4t-4-4"/><path d="M12 56h18"/><path d="M16 66h16q4 0 4 3.5t-4 3.5"/></g>`],
+    ['#3F7FD9', `<path d="M22 66q0-24 28-26 28 2 28 26-5-5-9.3 0-4.7-5-9.3 0-4.7-5-9.4 0-4.7-5-9.3 0-4.7-5-9.4 0-4.3-5-9.3 0z" fill="#8A5BD1"/><path d="M40.7 66q0-22 9.3-26 9.3 4 9.3 26-4.7-5-9.3 0-4.7-5-9.3 0z" fill="#B690EE"/><path d="M50 64v20q0 5-5 5t-5-4" stroke="#6B4A2F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 40v-3" stroke="#6B4A2F" stroke-width="3" stroke-linecap="round"/>${drop(18, 46)}${drop(82, 48)}${drop(27, 80)}${drop(73, 82)}${drop(62, 78)}${drop(17, 70)}${drop(85, 70)}`],
+    ['#D9559C', `${tulip(28, 62, '#FF7FB0', 26)}${tulip(50, 54, '#F5304F', 34)}${tulip(72, 62, '#FFB81F', 26)}<path d="M12 88q38-5 76 0v4H12z" fill="#8FDB86"/><g transform="translate(76 42)"><ellipse cx="-3" cy="-4" rx="4" ry="5.5" fill="#CFE9FA" transform="rotate(-25)"/><ellipse cx="3" cy="-4" rx="4" ry="5.5" fill="#CFE9FA" transform="rotate(20)"/><ellipse rx="7" ry="4.8" fill="#FFC93C"/><path d="M-1.5-4.7v9.4M2-4.5v9" stroke="#3A2A55" stroke-width="2"/></g>`],
+    ['#F08A00', `${[...Array(12)].map((_, i) => `<path transform="rotate(${i * 30} 50 64)" d="M46.5 45L50 36l3.5 9z" fill="#FFB21F" stroke="#FFB21F" stroke-width="1.5" stroke-linejoin="round"/>`).join('')}<circle cx="50" cy="64" r="17" fill="#FFD12E"/><path d="M34 59h32v3q-1 8-7.5 8T51 62h-2q-1 8-7.5 8T34 62z" fill="#3A3550"/><path d="M38 61.5l4-1M54 61.5l4-1" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M44 73.5q6 4.5 12 0" stroke="#B5541E" stroke-width="2.2" stroke-linecap="round" fill="none"/>`],
+    ['#D6332F', `<rect x="15" y="38" width="70" height="52" rx="7" fill="#2B2F6B"/>${boom(37, 56, 14, '#FF6B6B')}${boom(65, 53, 11, '#FFFFFF')}${boom(60, 75, 11, '#6DB8FF')}<circle cx="24" cy="80" r="1.5" fill="#FFE9A8"/><circle cx="78" cy="68" r="1.5" fill="#FFE9A8"/><circle cx="40" cy="80" r="1.5" fill="#FFE9A8"/>`],
+    ['#0F9AA8', `<path d="M12 84q38-8 76 0v8H12z" fill="#F7D88F"/><circle cx="36" cy="69" r="17" fill="#fff"/><path d="M36 52q-8 7-8 17t8 17q-17 0-17-17t17-17z" fill="#F5304F"/><path d="M36 52q14 5 17 17H36z" fill="#2E86FF"/><path d="M53 69q-2 14-17 17V69z" fill="#FFC21A"/><circle cx="36" cy="69" r="3.5" fill="#fff"/><path d="M60 62h22l-3.5 22h-15z" fill="#E0528F"/><ellipse cx="71" cy="62" rx="11" ry="3.2" fill="#F7D88F"/><path d="M61 61q10-20 20 0" stroke="#B93A72" stroke-width="2.2" fill="none"/>`],
+    ['#E3A300', `<rect x="14" y="48" width="70" height="31" rx="7" fill="#FFC21A"/><path d="M80 60h7q4 0 4 5v9q0 5-5 5h-6z" fill="#F5A800"/><rect x="19" y="53" width="12" height="10" rx="2" fill="#CDEBFF"/><rect x="34" y="53" width="12" height="10" rx="2" fill="#CDEBFF"/><rect x="49" y="53" width="12" height="10" rx="2" fill="#CDEBFF"/><path d="M65 53h12q3 0 3 3v14H65z" fill="#CDEBFF"/><path d="M14 68h51M14 72h51" stroke="#3A3550" stroke-width="1.8"/><circle cx="30" cy="80" r="7.5" fill="#3A3550"/><circle cx="30" cy="80" r="3" fill="#C9CEDB"/><circle cx="72" cy="80" r="7.5" fill="#3A3550"/><circle cx="72" cy="80" r="3" fill="#C9CEDB"/><rect x="42" y="44" width="14" height="5" rx="2" fill="#E5413A"/>`],
+    ['#E8701A', `<ellipse cx="33" cy="70" rx="15" ry="18" fill="#E8701A"/><ellipse cx="67" cy="70" rx="15" ry="18" fill="#E8701A"/><ellipse cx="42" cy="70" rx="14" ry="19.5" fill="#F58A2C"/><ellipse cx="58" cy="70" rx="14" ry="19.5" fill="#F58A2C"/><ellipse cx="50" cy="70" rx="11" ry="20" fill="#FF9E43"/><path d="M48 52q-1-9 6-13l4 3q-5 3-4 10z" fill="#4C8A3A"/><path d="M37 65l5-7 5 7zM53 65l5-7 5 7z" fill="#4A2512"/><path d="M34 73q16 5 32 0-3 12-16 12T34 73z" fill="#4A2512"/><path d="M42 75h5v4h-5zM54 74.5h5v4h-5z" fill="#FF9E43"/>`],
+    ['#A8562A', `${[-72, -48, -24, 0, 24, 48, 72].map((a, i) => `<ellipse cx="50" cy="48" rx="7.5" ry="13" transform="rotate(${a} 50 74)" fill="${['#E5413A', '#F58A00', '#FFC21A', '#4FA84A', '#FFC21A', '#F58A00', '#E5413A'][i]}"/>`).join('')}<ellipse cx="50" cy="77" rx="15" ry="13.5" fill="#A8622F"/><circle cx="50" cy="62" r="9.5" fill="#BD7A42"/>${eyes(50, 60, 3.6)}<path d="M46.5 63.5h7L50 69z" fill="#FFB21F"/><path d="M53 66q3 3 .5 6-3-1-2-5z" fill="#E5304F"/><path d="M45 90v2.5M55 90v2.5" stroke="#F58A00" stroke-width="3" stroke-linecap="round"/>`],
+    ['#1F8A5B', `<rect x="46" y="82" width="8" height="9" fill="#8A5A33"/><path d="M50 60l22 23H28z" fill="#2B9A5C"/><path d="M50 50l18 20H32z" fill="#35AE6A"/><path d="M50 40l13 17H37z" fill="#42C07A"/><path d="M50 34l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#FFC93C"/><g><circle cx="44" cy="54" r="2.4" fill="#F5304F"/><circle cx="56" cy="64" r="2.4" fill="#FFC21A"/><circle cx="42" cy="68" r="2.4" fill="#6DB8FF"/><circle cx="37" cy="79" r="2.4" fill="#FFC21A"/><circle cx="51" cy="78" r="2.4" fill="#F5304F"/><circle cx="63" cy="79" r="2.4" fill="#6DB8FF"/></g><rect x="70" y="76" width="16" height="14" rx="2" fill="#E0407F"/><path d="M78 76v14M70 82h16" stroke="#FFE27A" stroke-width="2.5"/><path d="M78 76q-7-7-7-1zm0 0q7-7 7-1z" fill="#FFE27A"/>`]
+  ];
+  return n => { const [c, art] = ART[n - 1]; return S(`<rect x="6" y="8" width="88" height="88" rx="12" fill="#fff" stroke="#DFE6EE" stroke-width="2.5"/><path d="M6 33V20Q6 8 18 8h64q12 0 12 12v13z" fill="${c}"/><rect x="26" y="3" width="5" height="12" rx="2.5" fill="#8A93A6"/><rect x="69" y="3" width="5" height="12" rx="2.5" fill="#8A93A6"/><text x="50" y="28" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-weight="700" font-size="20" fill="#fff">${n}</text>${art}`); };
+})();
+/* Kitchen Words pictures: the tools from the "Kitchen Words" video, with their little faces, and the foods in the song. */
 EO.kitchenSVG = (() => {
-  const face = (x, y, s, mouth) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="-7" cy="0" rx="4.6" ry="5.4" fill="#fff"/><ellipse cx="7" cy="0" rx="4.6" ry="5.4" fill="#fff"/><circle cx="-6.4" cy=".6" r="3.3" fill="#17333A"/><circle cx="6.4" cy=".6" r="3.3" fill="#17333A"/><circle cx="-5.2" cy="-.8" r="1.1" fill="#fff"/><circle cx="7.6" cy="-.8" r="1.1" fill="#fff"/><ellipse cx="-12.5" cy="6" rx="3" ry="2" fill="#FF8FA3" opacity=".8"/><ellipse cx="12.5" cy="6" rx="3" ry="2" fill="#FF8FA3" opacity=".8"/><path d="${mouth || 'M-3.4 6.5q3.4 4 6.8 0'}" fill="none" stroke="#17333A" stroke-width="1.7" stroke-linecap="round"/></g>`;
+  const face = (x, y, s, mouth) => `<g class="k-face" transform="translate(${x} ${y}) scale(${s})"><ellipse cx="-7" cy="0" rx="4.6" ry="5.4" fill="#fff"/><ellipse cx="7" cy="0" rx="4.6" ry="5.4" fill="#fff"/><circle cx="-6.4" cy=".6" r="3.3" fill="#17333A"/><circle cx="6.4" cy=".6" r="3.3" fill="#17333A"/><circle cx="-5.2" cy="-.8" r="1.1" fill="#fff"/><circle cx="7.6" cy="-.8" r="1.1" fill="#fff"/><ellipse cx="-12.5" cy="6" rx="3" ry="2" fill="#FF8FA3" opacity=".8"/><ellipse cx="12.5" cy="6" rx="3" ry="2" fill="#FF8FA3" opacity=".8"/><path d="${mouth || 'M-3.4 6.5q3.4 4 6.8 0'}" fill="none" stroke="#17333A" stroke-width="1.7" stroke-linecap="round"/></g>`;
   const tilt = (g, a, k = 1, x = 0, y = 0) => S(`<g transform="translate(${50 + x} ${50 + y}) rotate(${a}) scale(${k}) translate(-50 -50)">${g}</g>`);
   const handle = (c, d, y, h) => `<rect x="45" y="${y}" width="10" height="${h}" rx="5" fill="${c}"/><rect x="50.5" y="${y}" width="4.5" height="${h}" rx="2.2" fill="${d}" opacity=".55"/><circle cx="50" cy="${y + h - 5}" r="1.8" fill="#fff" opacity=".85"/>`;
   const bowl = (c, d) => `<path d="M10 46h80q0 34-27 38H37Q10 80 10 46z" fill="${c}"/><path d="M12.5 58h75q-2 7-5 11h-65q-3-4-5-11z" fill="#fff" opacity=".9"/><rect x="36" y="82" width="28" height="7" rx="3" fill="${d}"/>`;
@@ -296,7 +319,7 @@ EO.kidsLessons = [
 
   /* ------------------------------------------------------------------ */
   {
-    id: 'kitchen', title: 'Kitchen Utensils', icon: '🍴', character: 'zara', level: 'Starter',
+    id: 'kitchen', title: 'Kitchen Words', icon: '🍴', character: 'zara', level: 'Starter',
     video: null,
     intro: "I love tools! Let’s learn the tools in the kitchen. Tap a card to hear what we use it for!",
     sections: [
@@ -340,7 +363,7 @@ EO.kidsLessons = [
         ]
       },
       {
-        type: 'song', title: 'Kitchen Words', button: 'Sing it to me',
+        type: 'song', title: 'The Kitchen Song', button: 'Sing it to me',
         lines: [
           'Spoon, spoon, scoop the soup,',
           'Fork, fork, pick up peas.',
@@ -998,6 +1021,101 @@ EO.kidsLessons = [
       { type: 'choice', q: 'When do we make a snowman? ⛄', options: ['winter', 'summer', 'spring'], answer: 'winter' },
       { type: 'match', title: 'Match the season', pairs: [['🌷', 'spring'], ['🏖️', 'summer'], ['🍂', 'fall'], ['⛄', 'winter']] },
       { type: 'order', title: 'Build the question', words: ['What’s', 'the', 'weather', 'like?'] }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 'months', title: 'Twelve Months in a Year', icon: '🗓️', character: 'max', level: 'Starter',
+    video: null,
+    intro: "A year has twelve months. Let’s build the whole year, one month at a time!",
+    sections: [
+      {
+        type: 'vocab', title: 'The 12 Months',
+        items: [
+          { word: 'January',   svg: EO.monthSVG(1),  sentence: 'A new year begins!' },
+          { word: 'February',  svg: EO.monthSVG(2),  sentence: 'The shortest month.' },
+          { word: 'March',     svg: EO.monthSVG(3),  sentence: 'Spring starts in March.' },
+          { word: 'April',     svg: EO.monthSVG(4),  sentence: 'April showers bring May flowers.' },
+          { word: 'May',       svg: EO.monthSVG(5),  sentence: 'Flowers grow in May.' },
+          { word: 'June',      svg: EO.monthSVG(6),  sentence: 'School is out! Summer vacation!' },
+          { word: 'July',      svg: EO.monthSVG(7),  sentence: 'Fireworks on July 4th!' },
+          { word: 'August',    svg: EO.monthSVG(8),  sentence: 'A hot month for the beach.' },
+          { word: 'September', svg: EO.monthSVG(9),  sentence: 'Back to school!' },
+          { word: 'October',   svg: EO.monthSVG(10), sentence: 'Pumpkins and Halloween!' },
+          { word: 'November',  svg: EO.monthSVG(11), sentence: 'Thanksgiving dinner!' },
+          { word: 'December',  svg: EO.monthSVG(12), sentence: 'Winter holidays!' }
+        ]
+      },
+      {
+        type: 'gallery', title: 'What Do We Do in Each Month?', button: 'Play the whole year',
+        items: [
+          { img: 'images/kids/months/january.jpg',   text: 'In January, we build a snowman.' },
+          { img: 'images/kids/months/february.jpg',  text: 'In February, we give valentine cards.' },
+          { img: 'images/kids/months/march.jpg',     text: 'In March, we fly a kite.' },
+          { img: 'images/kids/months/april.jpg',     text: 'In April, we jump in puddles.' },
+          { img: 'images/kids/months/may.jpg',       text: 'In May, we water the flowers.' },
+          { img: 'images/kids/months/june.jpg',      text: 'In June, we swim in the pool.' },
+          { img: 'images/kids/months/july.jpg',      text: 'In July, we watch the fireworks.' },
+          { img: 'images/kids/months/august.jpg',    text: 'In August, we build a sandcastle.' },
+          { img: 'images/kids/months/september.jpg', text: 'In September, we go back to school.' },
+          { img: 'images/kids/months/october.jpg',   text: 'In October, we pick pumpkins.' },
+          { img: 'images/kids/months/november.jpg',  text: 'In November, we eat Thanksgiving dinner.' },
+          { img: 'images/kids/months/december.jpg',  text: 'In December, we decorate the tree.' }
+        ]
+      },
+      {
+        type: 'vocab', title: 'Months and Seasons', extra: true,
+        items: [
+          { word: 'winter', pic: '❄️', sentence: 'December, January, February' },
+          { word: 'spring', pic: '🌷', sentence: 'March, April, May' },
+          { word: 'summer', pic: '🏖️', sentence: 'June, July, August' },
+          { word: 'fall',   pic: '🍂', sentence: 'September, October, November' }
+        ]
+      },
+      {
+        type: 'song', title: 'The Months Song',
+        lines: ['January, February, March — hooray!', 'April, May, and June — let’s play!', 'July, August, September — wow!', 'October, November, December — take a bow!', 'Twelve months in a year. Let’s sing them again!']
+      },
+      {
+        type: 'tip', title: 'In + a Month',
+        html: 'Use <b>in</b> with a month: <i>“<b>In</b> July, it’s hot.”</i> <i>“School starts <b>in</b> September.”</i><br>' +
+              '🎂 <i>“When is your birthday?”</i> — <i>“It’s <b>in May</b>.”</i><br>' +
+              'January is the <b>first</b> month. December is the <b>last</b> month.<br>' +
+              'February comes <b>after</b> January. June comes <b>before</b> July.'
+      },
+      {
+        type: 'tip', title: 'American English Tip',
+        html: 'Months always start with a <b>BIG letter</b>: <b>M</b>arch, <b>O</b>ctober.<br>' +
+              'Short names on a calendar: <b>Jan., Feb., Aug., Sept., Oct., Nov., Dec.</b><br>' +
+              '🇺🇸 Americans write the <b>month first</b>: <b>5/9</b> is <b>May 9</b>, and we say <i>“May ninth.”</i>'
+      }
+    ],
+    /* every practice picks this many at random, so each time is a little different */
+    practice: { choice: 4, fill: 1, order: 2, spell: 1 },
+    exercises: [
+      { type: 'choice', q: 'How many months are in a year?', options: ['twelve', 'ten', 'seven'], answer: 'twelve' },
+      { type: 'choice', q: 'What is the first month of the year?', options: ['January', 'December', 'May'], answer: 'January', answerSay: 'January' },
+      { type: 'choice', q: 'What is the last month of the year?', options: ['December', 'October', 'January'], answer: 'December', answerSay: 'December' },
+      { type: 'choice', q: 'What month comes after March?', options: ['April', 'February', 'August'], answer: 'April', answerSay: 'April' },
+      { type: 'choice', q: 'What month comes after July?', options: ['August', 'June', 'October'], answer: 'August', answerSay: 'August' },
+      { type: 'choice', q: 'What month comes before June?', options: ['May', 'July', 'March'], answer: 'May', answerSay: 'May' },
+      { type: 'choice', q: 'What month comes before October?', options: ['September', 'November', 'April'], answer: 'September', answerSay: 'September' },
+      { type: 'choice', q: 'What month is between January and March?', options: ['February', 'April', 'December'], answer: 'February', answerSay: 'February' },
+      { type: 'choice', q: 'Which month is in summer?', options: ['July', 'January', 'November'], answer: 'July', answerSay: 'July' },
+      { type: 'choice', q: 'Which month is in winter?', options: ['January', 'June', 'May'], answer: 'January', answerSay: 'January' },
+      { type: 'fill', pic: '🎂', sentence: 'My birthday is ___ May.', options: ['in', 'on', 'at'], answer: 'in' },
+      { type: 'fill', pic: '🎒', sentence: 'We go back to school ___ September.', options: ['in', 'on', 'to'], answer: 'in' },
+      { type: 'order', title: 'Put the months in order', words: ['January', 'February', 'March', 'April'] },
+      { type: 'order', title: 'Put the months in order', words: ['May', 'June', 'July', 'August'] },
+      { type: 'order', title: 'Put the months in order', words: ['September', 'October', 'November', 'December'] },
+      { type: 'order', words: ['January', 'is', 'the', 'first', 'month.'] },
+      { type: 'order', words: ['When', 'is', 'your', 'birthday?'] },
+      { type: 'order', words: ['A', 'year', 'has', 'twelve', 'months.'] },
+      { type: 'spell', word: 'May', svg: EO.monthSVG(5), extra: 2 },
+      { type: 'spell', word: 'June', svg: EO.monthSVG(6), extra: 1 },
+      { type: 'spell', word: 'July', svg: EO.monthSVG(7), extra: 1 },
+      { type: 'match', title: 'Match the month to its season', pairs: [['January', 'winter ❄️'], ['April', 'spring 🌷'], ['July', 'summer 🏖️'], ['October', 'fall 🍂']] }
     ]
   },
 

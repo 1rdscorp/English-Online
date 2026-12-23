@@ -368,6 +368,12 @@ EO.util = {
     }
     return a;
   },
+  /** shuffle, but never leave the answer already in the right order */
+  mixUp(arr) {
+    let out = arr;
+    for (let i = 0; i < 20 && out.every((x, k) => x === arr[k]); i++) out = EO.util.shuffle(arr);
+    return out;
+  },
   sample(arr, n) { return EO.util.shuffle(arr).slice(0, n); },
   esc(s) {
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

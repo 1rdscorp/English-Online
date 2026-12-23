@@ -115,7 +115,7 @@ EO.worksheets = (function () {
     // 5. Put the words in order
     if (ex.order.length) {
       html += sec('Put the words in order. Write the sentence.', `<ol class="ws-list">${ex.order.map(x => `
-        <li><div class="ws-chips">${U.shuffle(x.words).map(w => `<span class="ws-chip">${U.esc(w)}</span>`).join('')}</div>${line('full')}</li>`).join('')}</ol>`);
+        <li><div class="ws-chips">${U.mixUp(x.words).map(w => `<span class="ws-chip">${U.esc(w)}</span>`).join('')}</div>${line('full')}</li>`).join('')}</ol>`);
       key.push(['Put the words in order', ex.order.map((x, i) => `${i + 1}. ${x.words.join(' ')}`).join(' · ')]);
     }
 
@@ -170,7 +170,7 @@ EO.worksheets = (function () {
 
     if (ex.order.length) {
       html += sec('Put the words in order.', `<ol class="ws-list">${ex.order.map(x => `
-        <li><div class="ws-chips">${U.shuffle(x.words).map(w => `<span class="ws-chip">${U.esc(w)}</span>`).join('')}</div>${line('full')}</li>`).join('')}</ol>`);
+        <li><div class="ws-chips">${U.mixUp(x.words).map(w => `<span class="ws-chip">${U.esc(w)}</span>`).join('')}</div>${line('full')}</li>`).join('')}</ol>`);
       key.push(['Put the words in order', ex.order.map((x, i) => `${i + 1}. ${x.words.join(' ')}`).join(' · ')]);
     }
 

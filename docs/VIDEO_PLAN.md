@@ -37,7 +37,7 @@ That's it. The video replaces the placeholder automatically.
 | `kids/hello` | ✅ **Added** — `videos/kids/hello.mp4` (“Hello, Hello!” song, 2:52; 2D sing-along made in code, source in `videos/source/hello/`). Outline: Zara meets Max (the lesson dialogue acted out); morning/afternoon/night greetings; please, thank you, sorry |
 | `kids/family` | ✅ **Added** — `videos/kids/family.mp4` (“My Family” song, 1:19; 2D sing-along made in code, source in `videos/source/family/`). Outline: Jelly Jo's family photo album; Mom, Dad, sister, brother, grandma, grandpa; he/she |
 | `kids/food` | ✅ **Added** — `videos/kids/food.mp4` (“Food and Drinks” song, 1:53; 2D sing-along made in code, source in `videos/source/food/`). Outline: Max's lunchbox; I like / I don't like; American food words (cookie, French fries, candy) |
-| `kids/kitchen` | ✅ **Added** — `videos/kids/kitchen.mp4` (“Kitchen Words” song, 2:02; supplied with the lesson). Spoon, fork, knife, plate, cup, pan, whisk, tongs and what we use them for |
+| `kids/kitchen` | ✅ **Added** — `videos/kids/kitchen.mp4` (“Kitchen Words” song, 2:02; source: `videos/source/kitchen/`). Spoon, fork, knife, plate, cup, pan, whisk, tongs and what we use them for |
 | `kids/shapes` | ✅ **Added** — `videos/kids/shapes.mp4` (“Shapes Are Fun” song, 2:18; 2D sing-along made in code, source in `videos/source/shapes/`). Outline: Zara builds things with shapes; find shapes around the house |
 | `kids/opposites` | ✅ **Added** — `videos/kids/opposites.mp4` (“Opposites!” song, 1:52; 2D sing-along made in code, source in `videos/source/opposites/`). Outline: Rory shows big/small, fast/slow, hot/cold with dinosaurs and animals |
 | `kids/short-vowels` | Rory says each short vowel slowly (c-a-t), mouth close-ups, the vowel chant |
@@ -50,6 +50,7 @@ That's it. The video replaces the placeholder automatically.
 | `kids/body` | ✅ **Added** — `videos/kids/body.mp4` (“My Body, My Body” song, 2:03; 2D sing-along made in code, source in `videos/source/body/`). Outline: Zara leads "Head, Shoulders, Knees and Toes" with actions; foot/feet, tooth/teeth |
 | `kids/clothes` | ✅ **Added** — `videos/kids/clothes.mp4` (“Clothes We Wear” song, 1:59; 2D sing-along made in code, source in `videos/source/clothes/`). Outline: Jelly Jo gets dressed for each season; pants and sneakers (American words) |
 | `kids/weather` | ✅ **Added** — `videos/kids/weather.mp4` (weather and seasons song, 2:30; 2D sing-along made in code, source in `videos/source/weather/`). Outline: Rory's weather report for each season; "What's the weather like?"; °F |
+| `kids/months` | Max flips a giant calendar, one month at a time: the month’s name, its number and what Mia and Leo do (snowman, kite, pool, pumpkins…). Then the four seasons, and “When is your birthday?” |
 | `kids/feelings` | Faces game: Zara shows a feeling, kids copy it and say the word |
 | `kids/school` | Max empties his backpack; classroom phrases; eraser, recess, first grade |
 | `kids/numbers-100` | Max counts by tens with blocks; thirTEEN vs. THIRty listening game; "fifty states" map |
