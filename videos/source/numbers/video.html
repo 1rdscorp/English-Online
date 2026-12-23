@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../js/characters.js"></script>
+<script src="cues.js"></script>
+<script src="../lib.js"></script>
+<script>
+/* "Count With Me" — 2D counting video for English Online (kids · Numbers 1–10).
+   renderAt(t) draws the frame at t seconds; everything is drawn in code. */
+const WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const NC = ['', '#EF3B36', '#FF8F1F', '#F5B400', '#35B44A', '#12B0A2', '#2E86FF', '#9B4DDB', '#FF5FA2', '#5E6AD2', '#E0356B'];
+const ALL = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const norm = w => w.toLowerCase().replace(/[^a-z]/g, '');
+const wt = (i, word) => CUES[i].find(w => norm(w[0]) === word)[1];
+const start = i => CUES[i][0][1], end = i => CUES[i][CUES[i].length - 1][2];
+const numTimes = (...lines) => { const T = {}; lines.forEach(i => CUES[i].forEach(w => { const n = WORDS.indexOf(norm(w[0])); if (n > 0 && T[n] === undefined) T[n] = w[1]; })); return T; };
+const singing = t => CUES.some(L => L.some(w => t >= w[1] && t < w[2]));
+const beatAt = t => (t - BEAT.offset) / BEAT.period;
+const hop = (t, ph = 0) => Math.abs(Math.sin(Math.PI * (beatAt(t) + ph)));   // touches the ground on every beat
+const shade = (hex, k) => '#' + [1, 3, 5].map(i => clamp(Math.round(parseInt(hex.slice(i, i + 2), 16) * k), 0, 255).toString(16).padStart(2, '0')).join('');
+
+/* ---------- things to count (original drawings) ---------- */
+function sun(x, y, r, t) {
+  at(x, y, 1, t * 0.4, () => { for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); ctx.beginPath(); ctx.moveTo(-r * 0.2, -r * 1.12); ctx.lineTo(0, -r * 1.55); ctx.lineTo(r * 0.2, -r * 1.12); ctx.fillStyle = '#FFB300'; ctx.fill(); } });
+  const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r); g.addColorStop(0, '#FFF27A'); g.addColorStop(1, '#FFC400');
+  circle(x, y, r, g); face(x, y, r * 0.9, t, 4);
+}
+function shoe(x, y, s, c, dir = 1, tap = 0) {
+  at(x, y, 1, 0, () => { ctx.scale(dir, 1); ctx.translate(-s * 0.7, s * 0.5); ctx.rotate(-tap * 0.3); ctx.translate(s * 0.7, -s * 0.5);
+    ctx.beginPath(); ctx.moveTo(-s * 0.75, -s * 0.55); ctx.quadraticCurveTo(-s * 0.45, -s * 0.4, -s * 0.1, -s * 0.6); ctx.quadraticCurveTo(s * 0.15, -s * 0.15, s * 0.65, -s * 0.05); ctx.quadraticCurveTo(s * 1.05, s * 0.05, s * 1.0, s * 0.42); ctx.lineTo(-s * 0.8, s * 0.42); ctx.quadraticCurveTo(-s * 0.85, 0, -s * 0.75, -s * 0.55); ctx.fillStyle = c; ctx.fill();
+    ctx.beginPath(); ctx.arc(s * 0.78, s * 0.3, s * 0.3, -Math.PI * 0.75, Math.PI * 0.15); ctx.lineTo(s * 0.55, s * 0.42); ctx.fillStyle = '#fff'; ctx.fill();
+    rrect(-s * 0.88, s * 0.36, s * 1.98, s * 0.22, s * 0.1); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = s * 0.03; ctx.strokeStyle = '#D9D3E3'; ctx.stroke();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = s * 0.08; ctx.lineCap = 'round'; [[-0.02, -0.38], [0.14, -0.22], [0.32, -0.1]].forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo((a - 0.14) * s, (b + 0.12) * s); ctx.lineTo((a + 0.1) * s, (b - 0.02) * s); ctx.stroke(); });
+    face(-s * 0.38, s * 0.02, s * 0.42, 1); });
+}
+function bird(x, y, s, t, c, seed = 0) {
+  const wing = Math.sin(t * 9 + seed) * 0.35;
+  ctx.strokeStyle = '#E08A00'; ctx.lineWidth = s * 0.08; ctx.lineCap = 'round'; [-0.15, 0.15].forEach(d => { ctx.beginPath(); ctx.moveTo(x + d * s, y + s * 0.6); ctx.lineTo(x + d * s, y + s * 0.95); ctx.stroke(); });
+  ctx.fillStyle = shade(c, 0.8); ctx.beginPath(); ctx.moveTo(x - s * 0.55, y + s * 0.1); ctx.lineTo(x - s * 1.25, y - s * 0.2); ctx.lineTo(x - s * 1.1, y + s * 0.35); ctx.fill();
+  circle(x, y, s * 0.75, c); ellipse(x + s * 0.12, y + s * 0.3, s * 0.42, s * 0.36, 'rgba(255,255,255,0.45)');
+  at(x - s * 0.35, y + s * 0.1, 1, wing, () => ellipse(-s * 0.12, s * 0.1, s * 0.36, s * 0.22, shade(c, 0.8), 0.5));
+  [-0.12, 0.02, 0.16].forEach((d, i) => ellipse(x + d * s, y - s * 0.8, s * 0.06, s * 0.2, shade(c, 0.8), (i - 1) * 0.4));
+  ctx.fillStyle = '#FFB300'; ctx.beginPath(); ctx.moveTo(x + s * 0.28, y - s * 0.02); ctx.lineTo(x + s * 0.52, y - s * 0.16); ctx.lineTo(x + s * 0.52, y + s * 0.14); ctx.moveTo(x + s * 0.42, y - s * 0.14); ctx.lineTo(x + s * 0.95, y); ctx.lineTo(x + s * 0.42, y + s * 0.14); ctx.fill();
+  [0.08, 0.48].forEach(d => { circle(x + d * s, y - s * 0.3, s * 0.16, '#fff'); circle(x + d * s + s * 0.04, y - s * 0.29, s * 0.08, INK); });
+}
+function cloudy(x, y, s, t, i = 0) { ctx.save(); ctx.shadowColor = 'rgba(60,110,170,0.35)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8; ctx.beginPath(); [[0, 0.05, 0.6], [0.62, 0.15, 0.42], [-0.62, 0.17, 0.4], [0.28, -0.28, 0.45], [-0.25, -0.22, 0.42]].forEach(([dx, dy, r]) => { ctx.moveTo(x + (dx + r) * s, y + dy * s); ctx.arc(x + dx * s, y + dy * s, r * s, 0, 7); }); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore(); face(x, y + s * 0.02, s * 0.75, t, i); }
+function cookie(x, y, s, t, i = 0) {
+  circle(x, y, s, '#B9772F'); circle(x, y - s * 0.03, s * 0.94, '#E0A458'); const R = rng(40 + i);
+  for (let k = 0; k < 9; k++) { const a = k * 0.7 + R() * 0.4, d = s * (k % 3 ? 0.72 : 0.6); if (Math.abs(Math.sin(a) * d) < s * 0.3 && Math.abs(Math.cos(a) * d) < s * 0.5) continue; ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d, s * 0.12, s * 0.1, '#5B3216', a); }
+  face(x, y, s * 0.85, t, i);
+}
+function footprint(x, y, s, c, rot = 0) { at(x, y, 1, rot, () => { ellipse(0, s * 0.2, s * 0.5, s * 0.62, c); [-0.42, 0, 0.42].forEach(d => ellipse(d * s, -s * (0.62 - Math.abs(d) * 0.35), s * 0.18, s * 0.28, c, d * 0.7)); ellipse(-s * 0.12, s * 0.05, s * 0.12, s * 0.2, 'rgba(255,255,255,0.35)', 0.3); }); }
+function duck(x, y, s, t, i = 0) {
+  const r = Math.sin(t * 5 + i) * 0.05;
+  at(x, y, 1, r, () => {
+    ctx.fillStyle = '#FFD21F'; ctx.beginPath(); ctx.moveTo(-s * 0.95, -s * 0.2); ctx.quadraticCurveTo(-s * 0.6, s * 0.05, -s * 0.2, -s * 0.05); ctx.lineTo(s * 0.7, 0); ctx.quadraticCurveTo(s * 0.8, s * 0.65, 0, s * 0.65); ctx.quadraticCurveTo(-s * 0.85, s * 0.65, -s * 0.95, -s * 0.2); ctx.fill();
+    circle(s * 0.38, -s * 0.42, s * 0.46, '#FFD21F'); ellipse(s * 0.32, -s * 0.9, s * 0.07, s * 0.16, '#FFD21F', -0.4);
+    ellipse(-s * 0.15, s * 0.2, s * 0.4, s * 0.24, '#F5B400', -0.15);
+    ellipse(s * 0.88, -s * 0.34, s * 0.24, s * 0.11, '#FF8F1F'); circle(s * 0.5, -s * 0.52, s * 0.11, INK); circle(s * 0.53, -s * 0.56, s * 0.04, '#fff'); circle(s * 0.3, -s * 0.28, s * 0.09, 'rgba(255,110,110,0.45)');
+  });
+}
+function leaf(x, y, s, t, ang = 0, seed = 0) {
+  at(x, y, 1, ang, () => { const g = ctx.createLinearGradient(-s, 0, s, 0); g.addColorStop(0, '#5FD36E'); g.addColorStop(1, '#2FA343');
+    ctx.beginPath(); ctx.moveTo(0, -s * 1.15); ctx.bezierCurveTo(s * 0.95, -s * 0.6, s * 0.85, s * 0.6, 0, s); ctx.bezierCurveTo(-s * 0.85, s * 0.6, -s * 0.95, -s * 0.6, 0, -s * 1.15); ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = 'rgba(30,110,40,0.5)'; ctx.lineWidth = s * 0.05; ctx.beginPath(); ctx.moveTo(0, -s * 0.9); ctx.lineTo(0, s * 0.95); ctx.stroke(); at(0, 0, 1, -ang, () => face(0, 0, s * 0.62, t, seed)); });
+}
+function bubble(x, y, s, t, i = 0) { const g = ctx.createRadialGradient(x - s * 0.3, y - s * 0.3, s * 0.1, x, y, s); g.addColorStop(0, 'rgba(255,255,255,0.75)'); g.addColorStop(0.7, 'rgba(190,230,255,0.45)'); g.addColorStop(1, 'rgba(235,200,255,0.75)'); circle(x, y, s, g); ctx.lineWidth = s * 0.05; ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.stroke(); ellipse(x - s * 0.42, y - s * 0.45, s * 0.13, s * 0.24, 'rgba(255,255,255,0.95)', 0.7); face(x, y + s * 0.05, s * 0.75, t, i); }
+const PALS = [['#F7A83B', 'cat'], ['#B9B3D9', 'bunny'], ['#A9713C', 'bear'], ['#6CC4F5', 'chick'], ['#FF9EC4', 'cat'], ['#7ED06F', 'frog']];
+function pal(x, y, s, t, i) {
+  const [c, kind] = PALS[i % PALS.length], d = shade(c, 0.85), w = Math.sin(t * 9 + i) * 0.45;
+  ellipse(x - s * 0.25, y + s * 0.98, s * 0.2, s * 0.11, d); ellipse(x + s * 0.25, y + s * 0.98, s * 0.2, s * 0.11, d);
+  at(x + s * 0.42, y + s * 0.4, 1, 0.5 + w, () => ellipse(0, -s * 0.34, s * 0.13, s * 0.4, d)); at(x - s * 0.42, y + s * 0.45, 1, 2.6, () => ellipse(0, -s * 0.2, s * 0.12, s * 0.28, d));
+  ellipse(x, y + s * 0.55, s * 0.46, s * 0.46, c); ellipse(x, y + s * 0.62, s * 0.28, s * 0.3, 'rgba(255,255,255,0.5)');
+  [-1, 1].forEach(k => {
+    if (kind === 'cat') { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x + k * s * 0.52, y - s * 0.35); ctx.lineTo(x + k * s * 0.5, y - s * 0.88); ctx.lineTo(x + k * s * 0.08, y - s * 0.6); ctx.fill(); }
+    if (kind === 'bunny') { ellipse(x + k * s * 0.22, y - s * 0.85, s * 0.13, s * 0.42, c, k * 0.15); ellipse(x + k * s * 0.22, y - s * 0.85, s * 0.06, s * 0.3, '#FFC2D6', k * 0.15); }
+    if (kind === 'bear') { circle(x + k * s * 0.42, y - s * 0.58, s * 0.2, c); circle(x + k * s * 0.42, y - s * 0.58, s * 0.1, '#E6C39A'); }
+    if (kind === 'frog') circle(x + k * s * 0.3, y - s * 0.6, s * 0.2, c);
+  });
+  if (kind === 'chick') [-0.12, 0, 0.12].forEach(q => ellipse(x + q * s, y - s * 0.72, s * 0.05, s * 0.16, d, q * 3));
+  circle(x, y - s * 0.12, s * 0.56, c); face(x, y - s * 0.12, s * 0.75, t, i);
+  if (kind === 'chick') { ctx.fillStyle = '#FFB300'; ctx.beginPath(); ctx.moveTo(x - s * 0.12, y - s * 0.02); ctx.lineTo(x + s * 0.12, y - s * 0.02); ctx.lineTo(x, y + s * 0.13); ctx.fill(); }
+}
+const BIRDC = ['#EF3B36', '#2E86FF', '#FF8F1F'];
+let TAP = [0, 0];   // how far each shoe's toe is up
+/** item i (0-based) of the group for number n, about 2·s wide */
+function thing(n, i, x, y, s, t) {
+  if (n === 1) sun(x, y, s * 0.68, t); if (n === 2) shoe(x, y, s * 0.92, '#EF3B36', 1, TAP[i]); if (n === 3) bird(x, y, s * 0.88, t, BIRDC[i], i); if (n === 4) cloudy(x + Math.sin(t * 1.4 + i * 2) * s * 0.07, y, s * 0.95, t, i);
+  if (n === 5) cookie(x, y, s * 0.85, t, i); if (n === 6) footprint(x, y, s * 0.9, i % 2 ? '#35B44A' : '#5CCB6E', i % 2 ? 0.12 : -0.12); if (n === 7) duck(x, y, s * 0.88, t, i); if (n === 8) leaf(x, y, s * 0.85, t, 0.75 * (i % 2 ? 1 : -1), i);
+  if (n === 9) bubble(x, y, s * 0.85, t, i); if (n === 10) { if (i < 4) char(['max', 'zara', 'rory', 'jelly'][i], x, y, s * 2.15, t, i, { wave: true }); else pal(x, y - s * 0.05, s * 0.88, t, i - 4); }
+}
+const ROWS = { 1: [1], 2: [2], 3: [2, 1], 4: [2, 2], 5: [3, 2], 6: [3, 3], 7: [4, 3], 8: [4, 4], 9: [3, 3, 3], 10: [5, 5] };
+function grid(n, cx, cy, dx, dy) { const P = []; ROWS[n].forEach((k, r) => { for (let i = 0; i < k; i++) P.push([cx + (i - (k - 1) / 2) * dx, cy + (r - (ROWS[n].length - 1) / 2) * dy]); }); return P; }
+
+/* ---------- numbers ---------- */
+const HOLES = { 6: [0.1], 8: [-0.19, 0.09], 9: [-0.19] };   // keeps the shadow from showing through the holes
+function numeral(n, x, y, size, sc = 1, rot = 0, fill = NC[n]) {
+  at(x, y, sc, rot, () => { ctx.font = FONT(size); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.lineWidth = size * 0.23; ctx.strokeStyle = 'rgba(58,42,85,0.25)'; ctx.strokeText(n, 0, size * 0.05); ctx.lineWidth = size * 0.22; ctx.strokeStyle = '#fff'; ctx.strokeText(n, 0, 0); (HOLES[n] || []).forEach(y => circle(0, y * size, size * 0.06, '#fff')); ctx.fillStyle = fill; ctx.fillText(n, 0, 0); });
+}
+/** a number with eyes, arms and shoes */
+function numPal(n, x, y, size, t, o = {}) {
+  const j = o.jump || 0, up = o.up || 0, w = n === 10 ? 0.52 : n === 1 ? 0.2 : 0.29;
+  at(x, y - j, o.scale === undefined ? 1 : o.scale, o.rot || 0, () => {
+    ctx.strokeStyle = INK; ctx.lineWidth = size * 0.05; ctx.lineCap = 'round';
+    [-1, 1].forEach(d => { ctx.beginPath(); ctx.moveTo(d * size * 0.12, size * 0.3); ctx.lineTo(d * size * 0.14, size * 0.58); ctx.stroke(); ellipse(d * size * 0.17, size * 0.6, size * 0.11, size * 0.06, NC[n % 10 + 1]);
+      const a = -0.1 - up * 0.2 + Math.sin(t * 7 + n + d) * 0.06; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(d * size * w, size * 0.05); ctx.quadraticCurveTo(d * size * (w + 0.1), size * 0.1, d * size * (w + 0.13), size * a); ctx.stroke(); circle(d * size * (w + 0.13), size * a, size * 0.05, INK); });
+    numeral(n, 0, 0, size);
+    const blink = ((t + n * 0.7) % 3.1) < 0.12, ey = -size * 0.13;
+    [-1, 1].forEach(d => { const ex = d * size * 0.1; if (blink) { ctx.strokeStyle = INK; ctx.lineWidth = size * 0.03; ctx.beginPath(); ctx.moveTo(ex - size * 0.06, ey); ctx.lineTo(ex + size * 0.06, ey); ctx.stroke(); } else { ellipse(ex, ey, size * 0.085, size * 0.1, '#fff'); ctx.lineWidth = size * 0.012; ctx.strokeStyle = INK; ctx.stroke(); circle(ex + size * 0.012, ey + size * 0.015, size * 0.05, INK); circle(ex + size * 0.03, ey - size * 0.01, size * 0.018, '#fff'); } });
+    ctx.strokeStyle = INK; ctx.lineWidth = size * 0.028; ctx.beginPath(); ctx.arc(0, size * 0.0, size * 0.07, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  });
+}
+function cube(x, y, s, n) {   // toy block, x/y = center of the front
+  const c = NC[n], d = s * 0.16;
+  ctx.fillStyle = shade(c, 0.72); ctx.beginPath(); ctx.moveTo(x + s / 2 - 4, y - s / 2 + 4); ctx.lineTo(x + s / 2 + d, y - s / 2 - d); ctx.lineTo(x + s / 2 + d, y + s / 2 - d - 4); ctx.lineTo(x + s / 2 - 4, y + s / 2 - 4); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillStyle = shade(c, 1.18); ctx.beginPath(); ctx.moveTo(x - s / 2 + 4, y - s / 2 + 4); ctx.lineTo(x - s / 2 + d, y - s / 2 - d); ctx.lineTo(x + s / 2 + d, y - s / 2 - d); ctx.lineTo(x + s / 2 - 4, y - s / 2 + 4); ctx.fill();
+  rrect(x - s / 2, y - s / 2, s, s, s * 0.12); ctx.fillStyle = c; ctx.fill(); rrect(x - s * 0.38, y - s * 0.38, s * 0.76, s * 0.76, s * 0.1); ctx.fillStyle = 'rgba(255,255,255,0.93)'; ctx.fill();
+  text(String(n), x, y + s * 0.03, s * (n === 10 ? 0.52 : 0.62), c, null);
+}
+function tag(i, x, y, c, sc) { at(x, y, sc, 0, () => { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 10; circle(0, 0, 34, '#fff'); ctx.restore(); ctx.lineWidth = 6; ctx.strokeStyle = c; ctx.stroke(); text(String(i), 0, 3, 42, c, null); }); }
+function speech(x, y, w, h, sc, tail = -1) { at(x, y, sc, 0, () => { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.15)'; ctx.shadowBlur = 16; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2.2); ctx.moveTo(tail * w * 0.22, h * 0.42); ctx.lineTo(tail * w * 0.46, h * 0.74); ctx.lineTo(tail * w * 0.02, h * 0.42); ctx.fill(); ctx.restore(); }); }
+
+/* ---------- places ---------- */
+function sky(t, c1 = '#A8DEFF', c2 = '#E8F7FF', clouds = true) { bg(c1, c2); if (clouds) [[30, 0, 150, 90], [18, 900, 250, 70], [24, 1500, 110, 60]].forEach(([v, o, y, s]) => cloud(((t * v + o) % (W + 600)) - 300, y, s, 0.9)); }
+function hills(c1 = '#7ED67A', c2 = '#5CC25A') {
+  ctx.fillStyle = c1; ctx.beginPath(); ctx.moveTo(0, 820); ctx.quadraticCurveTo(480, 700, 980, 800); ctx.quadraticCurveTo(1480, 900, 1920, 760); ctx.lineTo(1920, 1080); ctx.lineTo(0, 1080); ctx.fill();
+  ctx.fillStyle = c2; ctx.beginPath(); ctx.moveTo(0, 900); ctx.quadraticCurveTo(700, 820, 1300, 900); ctx.quadraticCurveTo(1650, 950, 1920, 880); ctx.lineTo(1920, 1080); ctx.lineTo(0, 1080); ctx.fill();
+}
+function dots(t, c, a = 0.5) { ctx.globalAlpha = a; for (let i = -1; i < 14; i++) for (let j = -1; j < 8; j++) circle(i * 150 + (j % 2) * 75 + (t * 20) % 150, j * 150 + (t * 20) % 150, 16, c); ctx.globalAlpha = 1; }
+function flowers(seed, n = 9) { const R = rng(seed); for (let i = 0; i < n; i++) { const x = 60 + R() * 1800, y = 960 + R() * 90, c = NC[1 + Math.floor(R() * 10)]; for (let k = 0; k < 5; k++) circle(x + Math.cos(k * 1.257) * 12, y + Math.sin(k * 1.257) * 12, 9, c); circle(x, y, 7, '#FFF3B0'); } }
+
+/* ---------- scenes ---------- */
+function sceneTitle(t) {
+  bg('#FFF1C9', '#CDEBFF'); dots(t, '#FFFFFF', 0.55);
+  const title = 'Count With Me!'; ctx.font = FONT(190); const ws = [...title].map(c => ctx.measureText(c).width), tot = ws.reduce((a, b) => a + b, 0); let x = W / 2 - tot / 2, k = 0;
+  [...title].forEach((c, i) => { if (c !== ' ') { k++; text(c, x + ws[i] / 2, 290 - hop(t, i * 0.12) * 16, 190, NC[(k - 1) % 10 + 1], '#FFFFFF', pop(t, 0.2 + i * 0.06), Math.sin(t * 2 + i) * 0.05); } x += ws[i]; });
+  text('Numbers 1 to 10 with Max', W / 2, 455, 66, '#5B2C8F', '#FFFFFF', pop(t, 1.3));
+  ALL.forEach(n => { const s = pop(t, 1.8 + n * 0.13, 0.4), px = 525 + ((n - 1) % 5) * 218, py = n < 6 ? 645 : 850; at(px, py - (1 - Math.min(1, s)) * 200, s, Math.sin(t * 2 + n) * 0.03, () => cube(0, 0, 150, n)); });
+  char('max', 240, 750, 440, t, 0, { scale: pop(t, 0.7), wave: true }); char('rory', 1690, 760, 420, t, 1.5, { scale: pop(t, 1.0), wave: true, flip: true });
+}
+function sceneTrain(t0, t1) {
+  return t => {
+    sky(t, '#9BDCFF', '#EAF8FF'); hills('#8FDB86', '#66C763');
+    const p = (t - t0) / (t1 - t0), front = 420 + p * 3130, y = 770;
+    ctx.fillStyle = '#B98A5A'; for (let x = -40; x < W + 40; x += 70) rrect(x, y + 98, 40, 26, 6), ctx.fill(); ctx.fillStyle = '#8A93A6'; ctx.fillRect(0, y + 88, W, 12);
+    const wheel = (x, r) => { circle(x, y + 88 - r, r, '#3B3F52'); circle(x, y + 88 - r, r * 0.62, '#FFD21F'); at(x, y + 88 - r, 1, front / r, () => { ctx.fillStyle = '#3B3F52'; ctx.fillRect(-r * 0.6, -3, r * 1.2, 6); ctx.fillRect(-3, -r * 0.6, 6, r * 1.2); }); };
+    const b = n => Math.sin(t * 14 + n) * 3;
+    ALL.forEach(n => { const x = front - 430 - (n - 1) * 262; if (x < -160 || x > W + 160) return; ctx.fillStyle = '#5A6077'; ctx.fillRect(x + 100, y + 30, 70, 12); rrect(x - 112, y - 120 + b(n), 224, 175, 26); ctx.fillStyle = NC[n]; ctx.fill(); rrect(x - 124, y - 132 + b(n), 248, 34, 14); ctx.fillStyle = shade(NC[n], 0.78); ctx.fill(); wheel(x - 62, 34); wheel(x + 62, 34); numPal(n, x, y - 210 + b(n) - hop(t, n * 0.5) * 14, 210, t, { up: 1 }); });
+    const x = front - 130, by = b(0); // engine
+    for (let i = 0; i < 6; i++) { const a = ((t * 0.9 + i / 6) % 1); ctx.globalAlpha = 0.85 * (1 - a); circle(x + 108 - a * 260, y - 260 - a * 190, 24 + a * 52, '#fff'); } ctx.globalAlpha = 1;
+    ctx.fillStyle = '#C22B27'; rrect(x + 84, y - 225 + by, 50, 110, 8); ctx.fill(); rrect(x + 70, y - 245 + by, 78, 34, 12); ctx.fillStyle = '#FFD21F'; ctx.fill();
+    rrect(x - 40, y - 130 + by, 230, 180, [30, 90, 40, 20]); ctx.fillStyle = '#EF3B36'; ctx.fill(); circle(x + 176, y - 40 + by, 26, '#FFF3B0');
+    rrect(x - 180, y - 330 + by, 170, 380, 22); ctx.fillStyle = '#C22B27'; ctx.fill(); rrect(x - 158, y - 290 + by, 128, 175, 20); ctx.fillStyle = '#BFE8FF'; ctx.fill();
+    ctx.save(); rrect(x - 158, y - 290 + by, 128, 175, 20); ctx.clip(); char('max', x - 92, y - 150 + by, 300, t, 0, { joy: hop(t) > 0.7 }); ctx.restore();
+    rrect(x - 205, y - 352 + by, 220, 40, 18); ctx.fillStyle = '#FFD21F'; ctx.fill(); wheel(x - 110, 52); wheel(x + 20, 40); wheel(x + 116, 40); flowers(4);
+  };
+}
+function sceneCome(t) {
+  sky(t); hills(); flowers(9); const t0 = start(0), me = wt(0, 'me'), J = hop(t) * 34;
+  char('max', 960, 520 - J, 620, t, 0, { wave: true, sing: singing(t), scale: pop(t, t0 - 0.35, 0.5) });
+  [['rory', 420, 640, 'count'], ['zara', 1500, 640, 'along'], ['jelly', 1770, 420, 'me']].forEach(([k, x, y, w], i) => char(k, x, y - hop(t, 0.5) * 24, 400, t, i, { wave: true, sing: singing(t), scale: pop(t, wt(0, w) - 0.1), flip: x > 960 && k !== 'jelly' }));
+  [1, 2, 3].forEach((n, i) => numeral(n, 200 + i * 130, 240 - Math.abs(i - 1) * -30 + Math.sin(t * 3 + i) * 12, 150, pop(t, wt(0, 'count') + i * 0.18)));
+}
+function sceneTeam(t) {
+  bg('#FFE3F0', '#FFF6D8'); dots(t, '#FFFFFF', 0.7); const t0 = start(1), h = wt(1, 'happy'), tm = wt(1, 'team');
+  ctx.fillStyle = '#FFC46B'; ctx.beginPath(); ctx.moveTo(0, 800); ctx.quadraticCurveTo(960, 720, 1920, 800); ctx.lineTo(1920, H); ctx.lineTo(0, H); ctx.fill();
+  ALL.forEach(n => { const i = n - 1, wave = Math.max(0, Math.sin((t - h) * 6 - i * 0.55)) * (t > h ? 70 : 0); numPal(n, 165 + i * 176, 655 - 26 * Math.sin(Math.PI * i / 9), 215, t, { scale: pop(t, t0 - 0.2 + i * 0.09, 0.4), jump: wave + hop(t) * 12, up: t > h ? 1 : 0 }); });
+  text('Hooray for numbers!', W / 2, 250, 120, '#FFFFFF', '#E0356B', pop(t, tm), Math.sin(t * 3) * 0.03);
+}
+/* verses: the big number on the left, its things on the right, counted one by one */
+const V = [[], [2], [3], [4], [5], [10], [11], [12], [13], [18], [19]].map(a => a[0]);
+function verse(n, back, items, extra) {
+  const L = V[n], t0 = wt(L, WORDS[n]), last = end(L), step = Math.min(0.36, (last - t0 - 0.55) / n), when = i => t0 + 0.22 + i * step;
+  return t => {
+    back(t, t0); const done = when(n - 1);
+    const pulseN = 0.1 * ALL.reduce((s, _, i) => i < n ? s + pulse(t, when(i), 0.25) : s, 0) + (n === 1 ? 0 : 0.12 * pulse(t, done + 0.25, 0.4));
+    items(n).forEach(([x, y, s], i) => { const sc = pop(t, when(i), 0.38); at(x, y - pulse(t, done + 0.25 + i * 0.03, 0.4) * 26, sc, 0, () => thing(n, i, 0, 0, s, t)); });
+    if (extra) extra(t, when, L);
+    if (n > 1) items(n).forEach(([x, y, s, tx, ty], i) => tag(i + 1, x + (tx === undefined ? s * 0.72 : tx), y + (ty === undefined ? -s * 0.78 : ty), NC[n], pop(t, when(i) + 0.08, 0.3)));
+    const z = pop(t, t0 - 0.05, 0.4); ctx.save(); ctx.globalAlpha = clamp(z) * 0.82; at(300, 470, z, 0, () => { circle(0, 0, 270, '#fff'); }); ctx.restore();
+    numeral(n, 300, 425, n === 10 ? 310 : 370, z + pulseN, Math.sin(t * 2.5) * 0.04); text(WORDS[n], 300, 655, 104, '#FFFFFF', NC[n], pop(t, t0 + 0.12));
+  };
+}
+const cells = (cx, cy, dx, dy, s) => n => grid(n, cx, cy, dx, dy).map(([x, y]) => [x, y, s]);
+const verses = {
+  1: verse(1, t => { sky(t, '#8FD3FF', '#FFF3CF'); hills('#A6E39A', '#7ED67A'); flowers(3); }, () => [[1220, 420, 250]], (t, w, L) => { const h = wt(L, 'hello'), s = pop(t, h); speech(1640, 230, 380, 150, s, -1); text('Hello!', 1640, 232, 84, '#FF8F1F', null, s); }),
+  2: verse(2, t => { const g = wt(3, 'ready'); TAP = [0, 1].map(i => t > g - 0.3 && t < end(3) + 0.5 ? Math.max(0, Math.sin(Math.PI * (beatAt(t) + i))) : 0); bg('#E9F7E4', '#D3EFC9'); dots(t, '#FFFFFF', 0.5); ctx.fillStyle = '#C98F5A'; ctx.fillRect(0, 760, W, 330); ctx.fillStyle = '#B87D49'; for (let i = 0; i < 5; i++) ctx.fillRect(0, 760 + i * 66, W, 5); }, () => [[960, 640, 230, 60, -215], [1500, 640, 230, 60, -215]],
+    (t, w, L) => { const g = wt(L, 'ready'); if (t > g) [960, 1500].forEach((x, i) => { const p = pulse(t, g + i * 0.39 + 0.05, 0.3) + pulse(t, g + i * 0.39 + 0.8, 0.3); if (p > 0) [-1, 1].forEach(d => { ctx.strokeStyle = NC[2]; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.globalAlpha = p; ctx.beginPath(); ctx.moveTo(x + d * 270, 740); ctx.lineTo(x + d * (300 + 30 * p), 700); ctx.stroke(); ctx.globalAlpha = 1; }); }); }),
+  3: verse(3, t => { sky(t); hills(); ctx.fillStyle = '#8A5A34'; ctx.beginPath(); ctx.moveTo(1640, H); ctx.quadraticCurveTo(1700, 700, 1670, 300); ctx.lineTo(1810, 300); ctx.quadraticCurveTo(1810, 700, 1880, H); ctx.fill(); ctx.strokeStyle = '#8A5A34'; ctx.lineCap = 'round'; ctx.lineWidth = 44; ctx.beginPath(); ctx.moveTo(1720, 590); ctx.quadraticCurveTo(1200, 660, 700, 590); ctx.stroke();
+    [[1740, 170, 240], [1520, 130, 170], [1900, 320, 200], [1560, 280, 130]].forEach(([x, y, r]) => circle(x, y, r, '#3FA855')); [[1700, 130, 150], [1840, 240, 130]].forEach(([x, y, r]) => circle(x, y, r, '#56BF6A')); [[760, 560, -0.8], [900, 655, 2.4], [1180, 660, 2.2], [1450, 645, 2.5]].forEach(([x, y, a]) => ellipse(x + 20, y, 34, 15, '#56BF6A', a)); }, () => [[830, 470, 140], [1130, 492, 140], [1420, 480, 140]]),
+  4: verse(4, t => { sky(t, '#6DBBF5', '#D9F0FF', false); hills('#8FDB86', '#6CCB68'); }, () => [[840, 300], [1370, 220], [1020, 610], [1570, 560]].map(([x, y]) => [x, y, 190, 130, -140])),
+  5: verse(5, t => { bg('#FFF0DC', '#FFD9B8'); dots(t, '#FFFFFF', 0.45); ellipse(1260, 520, 640, 390, 'rgba(120,70,30,0.15)'); ellipse(1260, 500, 630, 380, '#FFFFFF'); ellipse(1260, 500, 540, 312, '#E8F3FF'); }, () => [[925, 440], [1260, 350], [1595, 440], [1085, 655], [1435, 655]].map(([x, y]) => [x, y, 165]),
+    t => { for (let i = 0; i < 5; i++) { const x = 900 + i * 160, a = (t * 0.5 + i * 0.2) % 1; ctx.globalAlpha = 0.5 * Math.sin(Math.PI * a); ctx.strokeStyle = '#fff'; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, 250 - a * 120); ctx.bezierCurveTo(x + 30, 210 - a * 120, x - 30, 180 - a * 120, x, 140 - a * 120); ctx.stroke(); ctx.globalAlpha = 1; } }),
+  6: verse(6, t => { sky(t, '#BCE8FF', '#F1FBFF'); ctx.fillStyle = '#F3D9A4'; ctx.fillRect(0, 560, W, 520); ctx.fillStyle = '#E8C98C'; ctx.beginPath(); ctx.ellipse(1200, 575, 1100, 40, 0, 0, 7); ctx.fill(); }, () => [0, 1, 2, 3, 4, 5].map(i => [720 + i * 190, i % 2 ? 825 : 715, 92, 74, -62]),
+    (t, w) => { let k = 0; while (k < 5 && t >= w(k + 1) - 0.12) k++; const f = clamp((t - w(k) + 0.12) / 0.24), X = i => 720 + i * 190, x = k === 0 ? X(0) - 190 * (1 - f) : X(k - 1) + 190 * f; char('rory', x, 405 - Math.sin(Math.PI * f) * 70, 440, t, 1, { sing: singing(t), rot: Math.sin(t * 8) * 0.05, joy: t > w(5) + 0.4, scale: pop(t, w(0) - 0.25) }); }),
+  7: verse(7, t => { sky(t, '#A8DEFF', '#E8F7FF'); ctx.fillStyle = '#8FDB86'; ctx.fillRect(0, 430, W, 120); ['#7CC4FF', '#5FB3FB', '#46A2F2'].forEach((c, k) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W; x += 24) ctx.lineTo(x, 520 + k * 150 + Math.sin(x / 90 + t * (1.6 + k * 0.3) + k * 2) * 12); ctx.lineTo(W, H); ctx.fill(); }); for (let i = 0; i < 6; i++) { ctx.strokeStyle = '#5BAF55'; ctx.lineWidth = 9; ctx.beginPath(); const x = 1650 + i * 42; ctx.moveTo(x, 540); ctx.quadraticCurveTo(x + 6, 430, x + Math.sin(t + i) * 10, 360 + (i % 3) * 30); ctx.stroke(); ellipse(x + Math.sin(t + i) * 10, 350 + (i % 3) * 30, 11, 34, '#8A5A34'); } }, () => [0, 1, 2, 3, 4, 5, 6].map(i => [700 + i * 182, 640 - i * 8, 98, 10, -125])),
+  8: verse(8, (t, t0) => { bg('#F2FBE4', '#CDEFC2'); dots(t, '#FFFFFF', 0.5); ctx.fillStyle = '#B5713C'; ctx.beginPath(); ctx.moveTo(1060, 800); ctx.lineTo(1400, 800); ctx.lineTo(1350, 925); ctx.lineTo(1110, 925); ctx.fill(); rrect(1035, 765, 390, 55, 16); ctx.fillStyle = '#CC854B'; ctx.fill();
+    const g = clamp((t - t0 + 0.1) / 2.4); ctx.strokeStyle = '#3E9B4A'; ctx.lineWidth = 26; ctx.lineCap = 'round'; ctx.beginPath(); for (let k = 0; k <= 40 * g; k++) { const y = 770 - k * 16.5; ctx.lineTo(1230 + Math.sin(k / 6) * 26, y); } ctx.stroke(); ctx.lineWidth = 13; for (let i = 0; i < 8; i++) { const d = i % 2 ? 1 : -1, y = 640 - Math.floor(i / 2) * 158 + 66, k = (770 - y - 30) / 16.5; if (k < 40 * g) { ctx.beginPath(); ctx.moveTo(1230 + Math.sin(k / 6) * 26, y + 30); ctx.lineTo(1230 + d * 68, y); ctx.stroke(); } } }, () => [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const d = i % 2 ? 1 : -1, r = Math.floor(i / 2); return [1230 + d * 132, 640 - r * 158, 112, d * 140, 0]; }),
+    (t, w) => { char('zara', 1690, 720, 330, t, 1, { wave: true, sing: singing(t), scale: pop(t, w(0)), flip: true }); }),
+  9: verse(9, t => { bg('#3FB6E8', '#1C6FC4'); for (let i = 0; i < 5; i++) { ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.beginPath(); ctx.moveTo(300 + i * 330, 0); ctx.lineTo(420 + i * 330, 0); ctx.lineTo(300 + i * 330 + Math.sin(t + i) * 60, H); ctx.lineTo(80 + i * 330 + Math.sin(t + i) * 60, H); ctx.fill(); } ctx.fillStyle = '#F3D9A4'; ctx.beginPath(); ctx.moveTo(0, 940); ctx.quadraticCurveTo(960, 850, 1920, 940); ctx.lineTo(1920, H); ctx.lineTo(0, H); ctx.fill();
+    for (let i = 0; i < 9; i++) { const x = 560 + i * 165; ctx.strokeStyle = i % 2 ? '#2FA37A' : '#E36FA0'; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, 940); ctx.quadraticCurveTo(x + Math.sin(t * 2 + i) * 26, 880, x + Math.sin(t * 2 + i) * 18, 830 - (i % 3) * 22); ctx.stroke(); } }, () => grid(9, 1060, 440, 250, 232).map(([x, y]) => [x, y, 116]),
+    (t, w) => { char('jelly', 1700, 560, 380, t, 0, { sing: singing(t), scale: pop(t, w(0) - 0.1), wave: true }); }),
+  10: verse(10, t => { bg('#FFF3C4', '#FFD3E4'); dots(t, '#FFFFFF', 0.6); ctx.fillStyle = '#8FDB86'; ctx.beginPath(); ctx.moveTo(0, 850); ctx.quadraticCurveTo(960, 780, 1920, 850); ctx.lineTo(1920, H); ctx.lineTo(0, H); ctx.fill(); }, () => grid(10, 1250, 545, 252, 330).map(([x, y]) => [x, y, 118, 80, -130]), (t, w, L) => { const h = wt(L, 'byebye'), s = pop(t, h); text('Bye-bye!', 1250, 105, 110, '#FFFFFF', NC[10], s, Math.sin(t * 6) * 0.05); }),
+};
+/* choruses */
+function again(t, L) { return L === undefined ? null : start(L); }
+function chorusBlocks(T, L4) {
+  return t => {
+    bg('#FFF7E0', '#D9EEFF'); dots(t, '#FFFFFF', 0.7); const tl = start(L4), easy = wt(L4 - 2, 'easy');
+    ctx.fillStyle = '#F4C98B'; ctx.fillRect(0, 700, W, 400); ctx.fillStyle = '#E3B271'; ctx.fillRect(0, 700, W, 14);
+    ALL.forEach(n => { const d = t - T[n] + 0.12; if (d < 0) return; const x = 156 + (n - 1) * 178, p = clamp(d / 0.16), y = 623 - (1 - p * p) * 420 - (d > 0.16 && d < 0.4 ? Math.sin((d - 0.16) / 0.24 * Math.PI) * 26 : 0), w = pulse(t, tl + (n - 1) * 0.24, 0.4), e = t > easy && t < easy + 1.1 && n < 7 ? Math.sin((t - easy) * 14 + n) * 0.07 : 0;
+      at(x, y - w * 60, 1 + w * 0.12, e, () => cube(0, 0, 146, n)); text(WORDS[n], x, 775, 56, '#FFFFFF', NC[n], pop(t, T[n] + 0.05));
+      for (let k = 0; k < n; k++) circle(x + (n === 1 ? 0 : (k % 2 ? 24 : -24)), 480 - w * 60 - Math.floor(k / 2) * 48, 19 * pop(t, T[n] + 0.12 + k * 0.03, 0.25), NC[n]); });
+    char('max', 380, 190, 270, t, 0, { sing: singing(t), wave: true, joy: t > tl + 2.4 }); char('jelly', 660, 180, 230, t, 2, { sing: singing(t), wave: true });
+  };
+}
+function chorusStairs(T, L4) {
+  return t => {
+    sky(t, '#C9B8FF', '#FFE9F6'); const tl = start(L4), base = 850, u = 56, X = n => 262 + (n - 1) * 155; ctx.fillStyle = '#8FDB86'; ctx.fillRect(0, base, W, 300);
+    ALL.forEach(n => { const w = pulse(t, tl + (n - 1) * 0.24, 0.4); for (let k = 0; k < n; k++) { const s = pop(t, T[n] - 0.1 + k * 0.02, 0.22); if (s <= 0) continue; const y = base - u / 2 - k * u; at(X(n), y, s, 0, () => { rrect(-68, -u / 2 + 2, 136, u - 4, 14); ctx.fillStyle = w > 0 ? shade(NC[n], 1 + 0.25 * w) : NC[n]; ctx.fill(); rrect(-58, -u / 2 + 7, 116, 11, 6); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fill(); }); }
+      text(String(n), X(n), base + 42, 66 + 26 * w, '#FFFFFF', NC[n], pop(t, T[n])); });
+    let k = 0; ALL.forEach(n => { if (t >= T[n] - 0.14) k = n; }); const f = k ? clamp((t - T[k] + 0.14) / 0.28) : 0, py = n => base - n * u - 92, x0 = k > 1 ? X(k - 1) : 60, y0 = k > 1 ? py(k - 1) : base - 92, x = k ? x0 + (X(k) - x0) * f : 60, y = k ? y0 + (py(k) - y0) * f - Math.sin(Math.PI * f) * 70 : base - 92;
+    const top = k === 10 && f >= 1; char('rory', x, y - (top ? hop(t) * 34 : 0), 215, t, 0, { sing: singing(t), joy: top, wave: top });
+    if (top) { const s = pop(t, T[10] + 0.2); ctx.save(); ctx.globalAlpha = 1; [[-150, -30], [130, -60], [-90, -90]].forEach(([a, b], i) => star(X(10) + a, py(10) + b, 26 * s * (0.7 + 0.3 * Math.sin(t * 6 + i)), '#FFD21F', t + i)); ctx.restore(); }
+    text(k ? WORDS[k] : 'Hop up!', 520, 250, 150, '#FFFFFF', k ? NC[k] : '#9B4DDB', k ? pop(t, T[k], 0.3) : 1);
+  };
+}
+function hand(x, y, s, ups, c, dir) {   // ups: how far each finger is up (pointer, middle, ring, pinky, thumb)
+  at(x, y, 1, 0, () => { ctx.scale(dir, 1); const d = shade(c, 0.86), fing = [[-0.36, 0.72, -0.12], [-0.12, 0.82, -0.03], [0.12, 0.75, 0.06], [0.35, 0.58, 0.17]];
+    fing.forEach(([fx, len, r], i) => at(fx * s, -s * 0.35, 1, r, () => { const h = s * (0.2 + (len - 0.2) * ups[i]); rrect(-s * 0.115, -h, s * 0.23, h + s * 0.2, s * 0.115); ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = s * 0.03; ctx.strokeStyle = d; ctx.stroke(); }));
+    at(-s * 0.42, s * 0.12, 1, -0.95 + 0.75 * (1 - ups[4]), () => { const h = s * (0.22 + 0.5 * ups[4]); rrect(-s * 0.13, -h, s * 0.26, h + s * 0.2, s * 0.13); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = d; ctx.lineWidth = s * 0.03; ctx.stroke(); });
+    rrect(-s * 0.5, -s * 0.42, s, s * 0.98, s * 0.3); ctx.fillStyle = c; ctx.fill(); rrect(-s * 0.38, s * 0.5, s * 0.76, s * 0.3, s * 0.08); ctx.fillStyle = '#fff'; ctx.fill(); ctx.scale(dir, 1); face(0, s * 0.02, s * 0.62, performance.T || 0, 2); });
+}
+function chorusFingers(T, L4) {
+  return t => {
+    performance.T = t; bg('#E3F8F1', '#FFF2CC'); dots(t, '#FFFFFF', 0.7); let k = 0; ALL.forEach(n => { if (t >= T[n] - 0.05) k = n; }); const up = n => pop(t, T[n] - 0.1, 0.25), yay = start(L4), j = t > yay ? hop(t) * 40 : 0, w = t > yay ? Math.sin(t * 9) * 0.1 : 0;
+    at(430, 610 - j, 1, w, () => hand(0, 0, 360, [1, 2, 3, 4, 5].map(up), '#FFB057', -1)); at(1490, 610 - j, 1, -w, () => hand(0, 0, 360, [7, 8, 9, 10, 6].map(up), '#6CC4F5', 1));
+    if (k) { numeral(k, 960, 360, k === 10 ? 380 : 430, 0.7 + 0.3 * pop(t, T[k], 0.3), Math.sin(t * 2.5) * 0.04); text(WORDS[k], 960, 650, 140, '#FFFFFF', NC[k], pop(t, T[k] + 0.05, 0.3)); }
+    else text('Count on your fingers!', 960, 380, 86, '#FFFFFF', NC[7], pop(t, start(L4 - 3) - 1.2));
+    char('zara', 850, 830, 210, t, 1, { sing: singing(t), joy: t > yay, wave: true }); char('max', 1070, 830, 210, t, 0, { sing: singing(t), joy: t > yay, wave: true });
+  };
+}
+/* breaks */
+function sceneDance(t0) {
+  return t => {
+    const off = (t - t0) * 160; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); at(W / 2, H / 2, 1, -0.35, () => { ctx.globalAlpha = 0.6; for (let i = -14; i < 14; i++) { ctx.fillStyle = NC[(((i % 10) + 10) % 10) + 1]; ctx.fillRect(i * 170 + (off % 1700) - 680, -1400, 170, 2800); } }); ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(0, 0, W, H);
+    const R = rng(5); ALL.forEach(n => { const x = 100 + (n - 1) * 190, y = 1150 - (((t - t0) * 210 + R() * 1200) % 1300); numeral(n, x, y, 130, 1, Math.sin(t * 3 + n) * 0.25); });
+    ['max', 'rory', 'zara', 'jelly'].forEach((k, i) => char(k, 330 + i * 420, 640 - hop(t, i * 0.5) * 90, 440, t, i, { rot: Math.sin(Math.PI * beatAt(t) + i) * 0.12, wave: true, joy: i % 2 === Math.floor(beatAt(t)) % 2 }));
+  };
+}
+function sceneFly(t0, t1) {
+  return t => {
+    bg('#2B2A6B', '#8A5CC9'); const R = rng(21); for (let i = 0; i < 70; i++) { const x = (R() * 2300 - (t - t0) * 60 * (0.4 + R())) % 2000, y = R() * H; ctx.globalAlpha = 0.35 + 0.6 * Math.abs(Math.sin(t * 2 + R() * 6)); sparkle((x + 2000) % 2000 - 40, y, 5 + R() * 9, '#FFF8D0'); } ctx.globalAlpha = 1;
+    circle(1650, 210, 120, '#FFF3B0'); circle(1610, 180, 20, '#EEDC8A'); circle(1690, 245, 26, '#EEDC8A'); face(1650, 210, 110, t, 3);
+    const p = (t - t0) / (t1 - t0 - 0.6), X = q => -200 + q * 2350, Y = q => 560 - Math.sin(q * Math.PI * 2.2) * 210, z = clamp(p, 0, 1.2);
+    ALL.forEach(n => { const q = 0.105 + (n - 1) * 0.081, s = pop(t, t0 + (q + 0.075) * (t1 - t0 - 0.6), 0.35), x = X(q) + 20, y = Y(q); at(x, y, s, 0, () => { star(0, 0, 112, '#FFD21F', Math.sin(t * 2 + n) * 0.15); text(String(n), 0, 6, 92, NC[n], '#FFFFFF'); }); });
+    const x = X(z), y = Y(z), a = Math.atan2(Y(z + 0.01) - Y(z), X(0.01) - X(0)); for (let i = 0; i < 9; i++) { const c = (t * 5 + i / 9) % 1; ctx.globalAlpha = 1 - c; circle(x - 60 - c * 160, y + 110 + c * 90 + Math.sin(i * 7) * 24, 12 + c * 26, i % 2 ? '#FFB057' : '#FFFFFF'); } ctx.globalAlpha = 1;
+    char('zara', x, y, 330, t, 0, { rot: 0.25 + a * 0.5, wave: true });
+  };
+}
+function sceneSay(t) {
+  bg('#E5DBFF', '#FFE3EF'); dots(t, '#FFFFFF', 0.6); const L = 20, ws = CUES[L], k = ws.filter(w => t >= w[1]).length;
+  char('max', 560, 560, 720, t, 0, { sing: singing(t), scale: pop(t, start(L) - 0.35), wave: true });
+  speech(1290, 400, 760, 420, pop(t, start(L)), -1); [1, 2, 3].forEach((n, i) => numeral(n, 1080 + i * 210, 400, 230, pop(t, ws[Math.min(i * 2, ws.length - 1)][1]) + 0.1 * pulse(t, ws[Math.min(i * 2 + 1, ws.length - 1)][1])));
+  for (let i = 0; i < 3; i++) { const a = ((t * 1.6 + i / 3) % 1); ctx.globalAlpha = 1 - a; ctx.strokeStyle = '#9B4DDB'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(600, 520, 200 + a * 130, -0.35, 0.35); ctx.stroke(); } ctx.globalAlpha = 1;
+}
+function sceneLine(t) {
+  sky(t, '#FFE7A8', '#FFF9E8', false); hills('#9BDB8A', '#7CCB6C'); const L = 21, a = wt(L, 'one'), b = wt(L, 'ten'), h = wt(L, 'here'), X = n => 150 + (n - 1) * 180;
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 30; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(X(1), 640); ctx.lineTo(X(10), 640); ctx.stroke();
+  const p = clamp((t - a) / (b - a)) * 9 + 1, on = t >= a;
+  ALL.forEach(n => { const lit = on && p >= n - 0.05, s = pop(t, start(L) - 0.2 + n * 0.05); at(X(n), 640, s * (lit ? 1.08 : 0.92), 0, () => { circle(0, 0, 80, lit ? NC[n] : '#FFFFFF'); ctx.lineWidth = 10; ctx.strokeStyle = NC[n]; ctx.stroke(); text(String(n), 0, 6, 92, lit ? '#FFFFFF' : NC[n], null); }); });
+  char('max', X(on ? p : 1), 420 - (on && t < b + 0.1 ? Math.abs(Math.sin(p * Math.PI)) * 60 : hop(t) * 24), 300, t, 0, { sing: singing(t), scale: pop(t, start(L)), joy: t > b + 0.3, wave: true });
+  text('Your turn!', W / 2, 165, 140, '#FFFFFF', NC[7], pop(t, h - 0.5), Math.sin(t * 4) * 0.04);
+}
+/* the count at the end: one full screen per number */
+function scenePanels(T) {
+  return t => {
+    ctx.fillStyle = '#FFF7E0'; ctx.fillRect(0, 0, W, H);
+    ALL.forEach(n => { const d = t - T[n] + 0.08; if (d < 0 || (T[n + 2] && t > T[n + 2])) return; const p = easeOut(d / 0.2), o = W * (1 - p) * (n % 2 ? 1 : -1);
+      at(o, 0, 1, 0, () => { ctx.fillStyle = NC[n]; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 0.14; for (let i = 0; i < 9; i++) circle(i * 240, (i % 3) * 420 + 60, 130, '#fff'); ctx.globalAlpha = 1;
+        const s = 0.75 + 0.25 * pop(t, T[n], 0.3); at(440, 400, s, 0, () => { circle(0, 0, 300, '#fff'); text(String(n), 0, 18, n === 10 ? 360 : 440, NC[n], null); }); text(WORDS[n], 440, 800, 170, '#FFFFFF', shade(NC[n], 0.55), s);
+        rrect(850, 110, 1000, 780, 80); ctx.fillStyle = n === 9 ? '#7CC8F0' : n === 4 ? '#8CCBF5' : 'rgba(255,255,255,0.93)'; ctx.fill(); const sz = n === 1 ? 260 : n < 5 ? 190 : n < 7 ? 145 : n === 9 ? 118 : 108, gx = n === 10 ? 190 : n < 5 ? 460 : n < 7 ? 310 : n === 9 ? 290 : 238; grid(n, 1350, 500, gx, n === 9 ? 245 : n < 5 ? 350 : 330).forEach(([x, y], i) => thing(n, i, x, y, n === 10 ? 92 : sz, t)); });
+    });
+  };
+}
+const PLURAL = ['', 'sun', 'shoes', 'birds', 'clouds', 'cookies', 'steps', 'ducks', 'leaves', 'bubbles', 'friends'];
+function sceneRecap(t0) {
+  return t => {
+    bg('#EDE4FF', '#D9F2FF'); text('We can count to ten!', W / 2, 92, 92, '#FFFFFF', NC[7], pop(t, t0 + 0.1));
+    ALL.forEach(n => { const i = n - 1, x = 212 + (i % 5) * 374, y = i < 5 ? 340 : 760, s = pop(t, t0 + 0.15 + i * 0.16, 0.4) + 0.05 * pulse(t, t0 + 2.6 + i * 0.12, 0.3); at(x, y, s, 0, () => {
+      ctx.save(); ctx.shadowColor = 'rgba(60,40,100,0.2)'; ctx.shadowBlur = 20; rrect(-172, -190, 344, 385, 40); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore(); rrect(-172, -190, 344, 240, [40, 40, 0, 0]); ctx.fillStyle = n === 4 || n === 9 ? '#8CCBF5' : shade(NC[n], 1) + '22'; ctx.fill();
+      const q = n === 1 ? 78 : n === 2 ? 62 : n < 5 ? 48 : n < 7 ? 42 : 34; grid(n, 0, -70, n === 10 ? 64 : n < 5 ? 130 : n < 7 ? 98 : n === 9 ? 88 : 76, n === 9 ? 74 : 106).forEach(([a, b], k) => thing(n, k, a, b, n === 10 ? 30 : q, t));
+      text(String(n), -108, 122, 104, NC[n], null); ctx.font = FONT(56); text(PLURAL[n], 52, 124, n === 5 || n === 9 || n === 10 ? 46 : 54, INK, null, 1, 0, 600); }); });
+  };
+}
+function sceneGreat(t0) {
+  return t => {
+    ctx.fillStyle = '#FFE7A3'; ctx.fillRect(0, 0, W, H); at(W / 2, 430, 1, t * 0.3, () => { for (let i = 0; i < 16; i++) { ctx.rotate(Math.PI / 8); ctx.fillStyle = i % 2 ? '#FFE7A3' : '#FFD06B'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-310, -1500); ctx.lineTo(310, -1500); ctx.fill(); } });
+    const R = rng(77); for (let i = 0; i < 140; i++) { const x = R() * W, sp = 120 + R() * 200, ph = R() * 1200, y = ((t - t0) * sp + ph) % 1200 - 80; at(x + Math.sin(t * 2 + i) * 20, y, 1, t * 3 + i, () => { ctx.fillStyle = NC[i % 10 + 1]; ctx.fillRect(-10, -6, 20, 12); }); }
+    ALL.forEach(n => numeral(n, 150 + (n - 1) * 180, 178 + Math.sin(t * 3 + n) * 14, 120, pop(t, t0 + n * 0.07)));
+    text('Great counting!', W / 2, 400, 200, '#FFFFFF', '#EF3B36', pop(t, t0 + 0.1, 0.5), Math.sin(t * 3) * 0.03); text('English Online', W / 2, 545, 66, '#5B2C8F', '#FFFFFF', pop(t, t0 + 1.6));
+    ['zara', 'max', 'rory', 'jelly'].forEach((k, i) => char(k, 330 + i * 420, 830 - hop(t, i * 0.5) * 60, 400, t, i, { joy: i % 2 === Math.floor(beatAt(t) / 2) % 2, wave: true }));
+  };
+}
+
+/* ---------- timeline ---------- */
+const s0 = i => start(i) - 0.35, A = end(9) + 0.35, B = end(17) + 0.35, Z = end(27) + 0.75;
+const TITLE = sceneTitle, GREAT = sceneGreat(Z + 4.7), PANELS = scenePanels(numTimes(26, 27));
+play([
+  [0, TITLE], [5.4, sceneTrain(5.4, s0(0))], [s0(0), sceneCome], [s0(1), sceneTeam],
+  ...[1, 2, 3, 4].map(n => [s0(V[n]), verses[n]]),
+  [s0(6), chorusBlocks(numTimes(6, 7, 8), 9)], [A, sceneDance(A)],
+  ...[5, 6, 7, 8].map(n => [s0(V[n]), verses[n]]),
+  [s0(14), chorusStairs(numTimes(14, 15, 16), 17)], [B, sceneFly(B, s0(18))],
+  ...[9, 10].map(n => [s0(V[n]), verses[n]]), [s0(20), sceneSay], [s0(21), sceneLine],
+  [s0(22), chorusFingers(numTimes(22, 23, 24), 25)], [s0(26) + 0.15, PANELS], [Z, sceneRecap(Z)], [Z + 4.7, GREAT],
+].sort((a, b) => a[0] - b[0]), (t, draw) => { if (draw !== TITLE && draw !== GREAT) lyricBar(t, w => NC[WORDS.indexOf(norm(w))]); });
+</script>
+</body></html>
