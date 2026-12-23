@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.50';
+const VERSION = 'eo-v9.51';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -523,6 +523,25 @@ const FILES = [
   'audio/kids/syllables/q-claps-cat.mp3', 'audio/kids/syllables/q-claps-dinosaur.mp3', 'audio/kids/syllables/q-claps-rabbit.mp3', 'audio/kids/syllables/q-two-claps.mp3',
   'audio/kids/syllables/rabbit.mp3', 'audio/kids/syllables/song-1.mp3', 'audio/kids/syllables/song-2.mp3', 'audio/kids/syllables/song-3.mp3',
   'audio/kids/syllables/song-4.mp3', 'audio/kids/syllables/tomato.mp3',
+  'audio/kids/sight-words/and.mp3', 'audio/kids/sight-words/can.mp3', 'audio/kids/sight-words/card-and.mp3', 'audio/kids/sight-words/card-can.mp3',
+  'audio/kids/sight-words/card-go.mp3', 'audio/kids/sight-words/card-i.mp3', 'audio/kids/sight-words/card-is.mp3', 'audio/kids/sight-words/card-like.mp3',
+  'audio/kids/sight-words/card-my.mp3', 'audio/kids/sight-words/card-see.mp3', 'audio/kids/sight-words/card-the.mp3', 'audio/kids/sight-words/card-you.mp3',
+  'audio/kids/sight-words/go.mp3', 'audio/kids/sight-words/i.mp3', 'audio/kids/sight-words/is.mp3', 'audio/kids/sight-words/like.mp3',
+  'audio/kids/sight-words/my.mp3', 'audio/kids/sight-words/order-cat-big.mp3', 'audio/kids/sight-words/order-like-dog.mp3', 'audio/kids/sight-words/q-can.mp3',
+  'audio/kids/sight-words/q-like.mp3', 'audio/kids/sight-words/q-see.mp3', 'audio/kids/sight-words/see.mp3', 'audio/kids/sight-words/the.mp3',
+  'audio/kids/sight-words/you.mp3',
+  'audio/kids/body/arm.mp3', 'audio/kids/body/card-arm.mp3', 'audio/kids/body/card-ears.mp3', 'audio/kids/body/card-eyes.mp3',
+  'audio/kids/body/card-foot.mp3', 'audio/kids/body/card-hair.mp3', 'audio/kids/body/card-hand.mp3', 'audio/kids/body/card-leg.mp3',
+  'audio/kids/body/card-mouth.mp3', 'audio/kids/body/card-nose.mp3', 'audio/kids/body/card-teeth.mp3', 'audio/kids/body/ears.mp3',
+  'audio/kids/body/eyes.mp3', 'audio/kids/body/foot.mp3', 'audio/kids/body/hair.mp3', 'audio/kids/body/hand.mp3',
+  'audio/kids/body/leg.mp3', 'audio/kids/body/mouth.mp3', 'audio/kids/body/order-brush-teeth.mp3', 'audio/kids/body/q-foot.mp3',
+  'audio/kids/body/q-hear.mp3', 'audio/kids/body/q-see.mp3', 'audio/kids/body/song-1.mp3', 'audio/kids/body/song-3.mp3',
+  'audio/kids/body/teeth.mp3',
+  'audio/kids/clothes/card-coat.mp3', 'audio/kids/clothes/card-dress.mp3', 'audio/kids/clothes/card-gloves.mp3', 'audio/kids/clothes/card-hat.mp3',
+  'audio/kids/clothes/card-pants.mp3', 'audio/kids/clothes/card-scarf.mp3', 'audio/kids/clothes/card-shirt.mp3', 'audio/kids/clothes/card-shorts.mp3',
+  'audio/kids/clothes/card-sneakers.mp3', 'audio/kids/clothes/card-socks.mp3', 'audio/kids/clothes/dress.mp3', 'audio/kids/clothes/gloves.mp3',
+  'audio/kids/clothes/pants.mp3', 'audio/kids/clothes/q-cold-snowy.mp3', 'audio/kids/clothes/q-wearing.mp3', 'audio/kids/clothes/scarf.mp3',
+  'audio/kids/clothes/shirt.mp3', 'audio/kids/clothes/shorts.mp3', 'audio/kids/clothes/sneakers.mp3', 'audio/kids/clothes/socks.mp3',
   'js/app.js'
 ];
 

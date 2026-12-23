@@ -2266,6 +2266,96 @@ window.EO = window.EO || {};
     ['Chop the word and clap it out — then give yourself a clap!', 'song-4'],
   ]);
 
+  /* Kids · Sight Words — ElevenLabs kids voice "Emma". Cards are read "See… I see a dog." The single sight words
+     (I, see, can, the…) are kids-only, so adult pages that say these common words keep their own voice. */
+  add('audio/kids/sight-words/', [
+    ['I. I am happy.', 'card-i'],
+    ['see. I see a dog.', 'card-see'],
+    ['can. I can run.', 'card-can'],
+    ['like. I like cake.', 'card-like'],
+    ['the. The sun is hot.', 'card-the'],
+    ['is. It is big.', 'card-is'],
+    ['and. a cat and a dog', 'card-and'],
+    ['my. This is my bag.', 'card-my'],
+    ['go. Let’s go!', 'card-go'],
+    ['you. I love you.', 'card-you'],
+    ['I ___ a dog.', 'q-see'],
+    ['I ___ run.', 'q-can'],
+    ['I ___ cake.', 'q-like'],
+    ['I like my dog', 'order-like-dog'],
+    ['The cat is big', 'order-cat-big'],
+  ]);
+  add('audio/kids/sight-words/', [
+    ['I', 'i'],
+    ['see', 'see'],
+    ['can', 'can'],
+    ['like', 'like'],
+    ['the', 'the'],
+    ['is', 'is'],
+    ['and', 'and'],
+    ['my', 'my'],
+    ['go', 'go'],
+    ['you', 'you'],
+  ], { kids: true });
+
+  /* Kids · My Body — ElevenLabs kids voice "Emma". The song's first, second and fourth lines are the same, so they share
+     one clip. "nose" (Magic E) and "feet" (Vowel Teams) reuse earlier clips. */
+  add('audio/kids/body/', [
+    ['eyes. I see with my eyes.', 'card-eyes'],
+    ['ears. I hear with my ears.', 'card-ears'],
+    ['nose. I smell with my nose.', 'card-nose'],
+    ['mouth. I eat with my mouth.', 'card-mouth'],
+    ['teeth. I brush my teeth.', 'card-teeth'],
+    ['hair. I comb my hair.', 'card-hair'],
+    ['hand. I have two hands.', 'card-hand'],
+    ['arm. My arm is strong!', 'card-arm'],
+    ['leg. I jump with my legs.', 'card-leg'],
+    ['foot. One foot, two feet.', 'card-foot'],
+    ['eyes', 'eyes'],
+    ['ears', 'ears'],
+    ['mouth', 'mouth'],
+    ['teeth', 'teeth'],
+    ['hair', 'hair'],
+    ['hand', 'hand'],
+    ['arm', 'arm'],
+    ['leg', 'leg'],
+    ['foot', 'foot'],
+    ['Head, shoulders, knees and toes, knees and toes!', 'song-1'],
+    ['And eyes and ears and mouth and nose,', 'song-3'],
+    ['I hear with my…', 'q-hear'],
+    ['I see with my…', 'q-see'],
+    ['One foot, two…', 'q-foot'],
+    ['I brush my teeth', 'order-brush-teeth'],
+  ]);
+
+  /* Kids · Clothes — ElevenLabs kids voice "Emma". "hat" (Short Vowels) and "coat" (Vowel Teams) reuse earlier clips;
+     "pants" is kids-only, so the adult Clothes Shopping lesson keeps Roger. "In American English, 👖 are…" reads the
+     same as the Yummy Food question once the emoji is dropped, so both use the Food clip ("In American English, these are…"). */
+  add('audio/kids/clothes/', [
+    ['shirt. I’m wearing a blue shirt.', 'card-shirt'],
+    ['pants. My pants are black.', 'card-pants'],
+    ['dress. She has a pretty dress.', 'card-dress'],
+    ['shorts. I wear shorts in summer.', 'card-shorts'],
+    ['sneakers. I run in my sneakers.', 'card-sneakers'],
+    ['socks. My socks are warm.', 'card-socks'],
+    ['hat. He has a red hat.', 'card-hat'],
+    ['coat. Put on your coat. It’s cold!', 'card-coat'],
+    ['scarf. My scarf is long.', 'card-scarf'],
+    ['gloves. I wear gloves in winter.', 'card-gloves'],
+    ['shirt', 'shirt'],
+    ['dress', 'dress'],
+    ['shorts', 'shorts'],
+    ['sneakers', 'sneakers'],
+    ['socks', 'socks'],
+    ['scarf', 'scarf'],
+    ['gloves', 'gloves'],
+    ['It’s cold and snowy. ❄️ What do you put on?', 'q-cold-snowy'],
+    ['I’m ___ a blue shirt.', 'q-wearing'],
+  ]);
+  add('audio/kids/clothes/', [
+    ['pants', 'pants'],
+  ], { kids: true });
+
   /* Kids · The Alphabet — ElevenLabs voice "Roger", words from the "A to Z" song video.
      <letter>.mp3 says "A! A is for apple."; letter-<letter>.mp3 is just the letter name
      (cut from the same recording). Used by the Alphabet page, the ABC games and Egg Catch. */
