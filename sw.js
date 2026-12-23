@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.51';
+const VERSION = 'eo-v9.52';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -542,6 +542,19 @@ const FILES = [
   'audio/kids/clothes/card-sneakers.mp3', 'audio/kids/clothes/card-socks.mp3', 'audio/kids/clothes/dress.mp3', 'audio/kids/clothes/gloves.mp3',
   'audio/kids/clothes/pants.mp3', 'audio/kids/clothes/q-cold-snowy.mp3', 'audio/kids/clothes/q-wearing.mp3', 'audio/kids/clothes/scarf.mp3',
   'audio/kids/clothes/shirt.mp3', 'audio/kids/clothes/shorts.mp3', 'audio/kids/clothes/sneakers.mp3', 'audio/kids/clothes/socks.mp3',
+  'audio/kids/weather/card-cloudy.mp3', 'audio/kids/weather/card-fall.mp3', 'audio/kids/weather/card-rainy.mp3', 'audio/kids/weather/card-snowy.mp3',
+  'audio/kids/weather/card-spring.mp3', 'audio/kids/weather/card-stormy.mp3', 'audio/kids/weather/card-summer.mp3', 'audio/kids/weather/card-sunny.mp3',
+  'audio/kids/weather/card-windy.mp3', 'audio/kids/weather/card-winter.mp3', 'audio/kids/weather/cloudy.mp3', 'audio/kids/weather/fall.mp3',
+  'audio/kids/weather/q-after-summer.mp3', 'audio/kids/weather/q-snowman.mp3', 'audio/kids/weather/q-weather-like.mp3', 'audio/kids/weather/rainy.mp3',
+  'audio/kids/weather/snowy.mp3', 'audio/kids/weather/spring.mp3', 'audio/kids/weather/stormy.mp3', 'audio/kids/weather/summer.mp3',
+  'audio/kids/weather/sunny.mp3', 'audio/kids/weather/windy.mp3', 'audio/kids/weather/winter.mp3',
+  'audio/kids/feelings/angry.mp3', 'audio/kids/feelings/card-angry.mp3', 'audio/kids/feelings/card-excited.mp3', 'audio/kids/feelings/card-happy.mp3',
+  'audio/kids/feelings/card-hungry.mp3', 'audio/kids/feelings/card-sad.mp3', 'audio/kids/feelings/card-scared.mp3', 'audio/kids/feelings/card-sick.mp3',
+  'audio/kids/feelings/card-silly.mp3', 'audio/kids/feelings/card-surprised.mp3', 'audio/kids/feelings/card-tired.mp3', 'audio/kids/feelings/excited.mp3',
+  'audio/kids/feelings/hungry.mp3', 'audio/kids/feelings/order-how-feel.mp3', 'audio/kids/feelings/q-bed.mp3', 'audio/kids/feelings/q-hungry.mp3',
+  'audio/kids/feelings/q-present.mp3', 'audio/kids/feelings/scared.mp3', 'audio/kids/feelings/sick.mp3', 'audio/kids/feelings/silly.mp3',
+  'audio/kids/feelings/surprised.mp3', 'audio/kids/feelings/talk-1-zara.mp3', 'audio/kids/feelings/talk-2-rory.mp3', 'audio/kids/feelings/talk-3-zara.mp3',
+  'audio/kids/feelings/talk-4-rory.mp3', 'audio/kids/feelings/tired.mp3',
   'js/app.js'
 ];
 

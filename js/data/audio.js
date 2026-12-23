@@ -2356,6 +2356,68 @@ window.EO = window.EO || {};
     ['pants', 'pants'],
   ], { kids: true });
 
+  /* Kids · Weather & Seasons — ElevenLabs kids voice "Emma". "What’s the weather like?" is both a question and the
+     word-order answer, so one clip serves both. "fall" is kids-only: the adult US-vs-UK lesson keeps Roger's "fall". */
+  add('audio/kids/weather/', [
+    ['sunny. It’s sunny today!', 'card-sunny'],
+    ['rainy. It’s rainy. Take an umbrella.', 'card-rainy'],
+    ['cloudy. It’s cloudy and gray.', 'card-cloudy'],
+    ['snowy. It’s snowy. Let’s make a snowman!', 'card-snowy'],
+    ['windy. It’s windy. Hold your hat!', 'card-windy'],
+    ['stormy. It’s stormy. Stay inside!', 'card-stormy'],
+    ['spring. Flowers grow in spring.', 'card-spring'],
+    ['summer. It’s hot in summer.', 'card-summer'],
+    ['fall. Leaves fall in the fall.', 'card-fall'],
+    ['winter. It’s cold in winter.', 'card-winter'],
+    ['sunny', 'sunny'],
+    ['rainy', 'rainy'],
+    ['cloudy', 'cloudy'],
+    ['snowy', 'snowy'],
+    ['windy', 'windy'],
+    ['stormy', 'stormy'],
+    ['spring', 'spring'],
+    ['summer', 'summer'],
+    ['winter', 'winter'],
+    ['🌧️ What’s the weather like?', 'q-weather-like'],
+    ['In America, the season after summer is…', 'q-after-summer'],
+    ['When do we make a snowman? ⛄', 'q-snowman'],
+  ]);
+  add('audio/kids/weather/', [
+    ['fall', 'fall'],
+  ], { kids: true });
+
+  /* Kids · Feelings — ElevenLabs kids voice "Emma"; Rory's lines in the dialogue (talk-*-rory): "Josh".
+     "happy" and "sad" reuse the Dino Opposites clips. */
+  add('audio/kids/feelings/', [
+    ['happy. I feel happy!', 'card-happy'],
+    ['sad. He feels sad.', 'card-sad'],
+    ['angry. She is angry.', 'card-angry'],
+    ['scared. I’m scared of the dark.', 'card-scared'],
+    ['tired. I’m tired. Good night!', 'card-tired'],
+    ['hungry. I’m hungry. Let’s eat!', 'card-hungry'],
+    ['surprised. Wow! I’m surprised!', 'card-surprised'],
+    ['excited. I’m excited for my birthday!', 'card-excited'],
+    ['sick. I’m sick. I have a cold.', 'card-sick'],
+    ['silly. Rory is so silly!', 'card-silly'],
+    ['angry', 'angry'],
+    ['scared', 'scared'],
+    ['tired', 'tired'],
+    ['hungry', 'hungry'],
+    ['surprised', 'surprised'],
+    ['excited', 'excited'],
+    ['sick', 'sick'],
+    ['silly', 'silly'],
+    // How Are You Feeling? (Zara: Emma, Rory: Josh)
+    ['Hi, Rory! How are you feeling today?', 'talk-1-zara'],
+    ['I feel sad. I lost my ball.', 'talk-2-rory'],
+    ['Oh no! Let’s look for it together.', 'talk-3-zara'],
+    ['Look! There it is! Now I feel happy!', 'talk-4-rory'],
+    ['You get a big present! 🎁 You feel…', 'q-present'],
+    ['It’s time for bed. You feel…', 'q-bed'],
+    ['I’m ___. Let’s eat!', 'q-hungry'],
+    ['How do you feel?', 'order-how-feel'],
+  ]);
+
   /* Kids · The Alphabet — ElevenLabs voice "Roger", words from the "A to Z" song video.
      <letter>.mp3 says "A! A is for apple."; letter-<letter>.mp3 is just the letter name
      (cut from the same recording). Used by the Alphabet page, the ABC games and Egg Catch. */
