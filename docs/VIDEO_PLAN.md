@@ -36,7 +36,7 @@ That's it. The video replaces the placeholder automatically.
 | `kids/animals` | ✅ **Added** — `videos/kids/animals.mp4` (“Animal Friends” song, 2:10; 2D sing-along made in code, source in `videos/source/animals/`). Outline: Rory visits a farm and a zoo; animal sounds (woof, moo, quack); a vs. an |
 | `kids/hello` | ✅ **Added** — `videos/kids/hello.mp4` (“Hello, Hello!” song, 2:52; 2D sing-along made in code, source in `videos/source/hello/`). Outline: Zara meets Max (the lesson dialogue acted out); morning/afternoon/night greetings; please, thank you, sorry |
 | `kids/family` | ✅ **Added** — `videos/kids/family.mp4` (“My Family” song, 1:19; 2D sing-along made in code, source in `videos/source/family/`). Outline: Jelly Jo's family photo album; Mom, Dad, sister, brother, grandma, grandpa; he/she |
-| `kids/food` | Max's lunchbox; I like / I don't like; American food words (cookie, French fries, candy) |
+| `kids/food` | ✅ **Added** — `videos/kids/food.mp4` (“Food and Drinks” song, 1:53; 2D sing-along made in code, source in `videos/source/food/`). Outline: Max's lunchbox; I like / I don't like; American food words (cookie, French fries, candy) |
 | `kids/shapes` | Zara builds things with shapes; find shapes around the house |
 | `kids/opposites` | Rory shows big/small, fast/slow, hot/cold with dinosaurs and animals |
 | `kids/short-vowels` | Rory says each short vowel slowly (c-a-t), mouth close-ups, the vowel chant |
