@@ -53,6 +53,7 @@
 
     function play(key) {
       const set = setOf(key), kids = !!SETS.kids[key];
+      EO.voiceFor = kids ? 'kids' : 'adults';
       st = { key, set, kids, left: ROUND, good: 0, bad: 0, missed: 0 };
       container.innerHTML = `
         <div class="bp-game">

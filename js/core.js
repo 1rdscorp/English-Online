@@ -45,6 +45,7 @@ EO.speech = (function () {
     const a = new Audio(src);
     clip = a;
     if (EO.progress.get('slowSpeech')) a.playbackRate = 0.8;
+    if (opts.rate) a.playbackRate = Math.min(1.2, Math.max(0.6, opts.rate / 0.9));   // 0.9 is the normal speed of the browser voice
     let done = false;
     const finish = () => { if (done || clip !== a) return; done = true; clip = null; if (opts.onend) opts.onend(); };
     const fallback = () => { if (done || clip !== a) return; done = true; clip = null; synthSay(opts.text, opts); };

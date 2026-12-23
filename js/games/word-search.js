@@ -99,6 +99,7 @@
       clearInterval(timer); timer = 0; seconds = 0; hints = 0; start = null; line = [];
       $('.wsr-time').textContent = '0:00'; $('.wsr-result').innerHTML = '';
       const lv = LEVELS[levelSel.value], key = topicSel.value;
+      EO.voiceFor = KIDS[key] ? 'kids' : 'adults';
       EO.progress.set('wsChoice', { topic: key, level: levelSel.value });
       const pool = KIDS[key] ? KIDS[key].items : ADULT_SETS[key].words.map(w => ({ word: w, say: w.toLowerCase() }));
       const pick = U.sample(pool.filter(w => w.word.length <= lv.size), lv.words);
@@ -199,7 +200,7 @@
       const w = left[Math.floor(Math.random() * left.length)];
       const c = cellAt(w.cells[0][0], w.cells[0][1]);
       c.classList.remove('hint'); void c.offsetWidth; c.classList.add('hint');
-      EO.speech.say(`Look for ${w.say || w.word.toLowerCase()}. It starts with ${w.word[0]}.`);
+      EO.speech.sayList(['Look for…', w.say || w.word.toLowerCase(), 'It starts with…', { text: w.word[0], clip: EO.letterClip(w.word[0]) }], null, 60);
     });
 
     $('.wsr-print').addEventListener('click', () => {

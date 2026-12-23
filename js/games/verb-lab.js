@@ -8,6 +8,7 @@
   const ROUND = 10, SPEED_SECONDS = 60;
 
   function mount(container) {
+    EO.voiceFor = 'adults';
     const U = EO.util, V = EO.verbs;
     let timer = null, alive = true, mode = 'forms';
 

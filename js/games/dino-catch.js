@@ -21,6 +21,7 @@
   const TRICKY = { b: 'dpq', d: 'bpq', p: 'qbd', q: 'pdb', m: 'nw', n: 'mh', u: 'vn', i: 'jl', g: 'qy' };
 
   function mount(container) {
+    EO.voiceFor = 'kids';
     const U = EO.util;
     container.innerHTML = `
       <div class="game-wrap">
@@ -214,16 +215,17 @@
           if (target.pos >= target.word.length) {
             score += 20;
             EO.sfx.win();
-            EO.speech.say(target.word.toLowerCase() + '! Great job!');
-            setTimeout(() => state === 'play' && newTarget(), 900);
+            EO.speech.sayList([target.word.toLowerCase(), 'Great job!'], null, 60);
+            setTimeout(() => state === 'play' && newTarget(), 1700);
             target.letter = null;
           } else {
             target.letter = target.word[target.pos];
           }
         } else {
-          EO.speech.say(mode === 'first' ? `${target.letter} is for ${target.word}!` : `Yes! ${target.speak}`);
+          if (mode === 'first') EO.speech.sayList([{ text: target.letter, clip: EO.alphabetClip(target.letter) }, target.word], null, 40); // “A, apple!”
+          else EO.speech.say('Yes!');
           const t = target; target = Object.assign({}, t, { letter: null });
-          setTimeout(() => state === 'play' && newTarget(), 900);
+          setTimeout(() => state === 'play' && newTarget(), mode === 'first' ? 1700 : 900);
         }
         if (caught % 5 === 0) { level++; floatText('Level ' + level + '!'); }
       } else {
@@ -374,7 +376,7 @@
       const stars = score >= 200 ? 3 : score >= 100 ? 2 : 1;
       EO.progress.setStars('game-dino-catch', stars);
       if (stars >= 2) { EO.sfx.win(); U.confetti(); }
-      EO.speech.say(`Game over! You scored ${score} points!`);
+      EO.speech.say('Game over! Thanks for playing!'); // the card shows the score
       overlay.classList.add('show');
       overlay.innerHTML = `
         <div class="game-card">

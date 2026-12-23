@@ -84,6 +84,7 @@
 
     function start(level, mode) {
       s = { level, mode, list: U.shuffle(LEVELS[level]), i: -1, solved: 0, mistakes: 0, skips: 0, left: CLOCK, kids: level === 'Kids' };
+      EO.voiceFor = s.kids ? 'kids' : 'adults';
       container.innerHTML = `
         <div class="sb-game sbld-game">
           <div class="sb-top"><span class="sbld-prog"></span><span>✅ <span class="sbld-solved">0</span></span><span>❌ <span class="sbld-miss">0</span></span></div>

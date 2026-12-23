@@ -131,6 +131,7 @@
     }
 
     function start() {
+      EO.voiceFor = isKids() ? 'kids' : 'adults';
       const pool = isKids() ? kidWords(KID_LEVELS[listKey]) : adultWords(listKey);
       words = U.sample(pool, Math.min(ROUND, pool.length));
       idx = 0; score = 0; firstTry = 0; streak = 0;
@@ -204,8 +205,8 @@
       $('.sb-keys').classList.remove('off'); $('.sb-enter').classList.remove('ready');
       drawSlots();
       setTimeout(() => {
-        if (!w.sentence || isKids()) EO.speech.say(`Spell: ${w.word}.`);
-        else EO.speech.say(`Spell: ${w.word}. ${strip(w.sentence)}. ${w.word}.`);
+        if (!w.sentence || isKids()) EO.speech.sayList(['Spell…', w.word], null, 60);
+        else EO.speech.sayList(['Spell…', w.word, strip(w.sentence), w.word]);
       }, 300);
     }
 
@@ -258,7 +259,7 @@
         msg.innerHTML = `${U.sample(['Bee-autiful!', 'Correct!', 'Buzz-tastic!', 'You got it!', 'Perfect spelling!'], 1)[0]} +${pts}${w.note ? `<br><small>${U.esc(w.note)}</small>` : ''}`;
         EO.sfx.good();
         container.querySelector('.sb-stage .sb-bee').classList.add('fly');
-        EO.speech.say(`${target.split('').join(', ')}. ${w.word}. Correct!`);
+        EO.speech.sayList([w.word, 'Correct!'], null, 60);
         setTimeout(() => {
           const bee = container.querySelector('.sb-stage .sb-bee'); if (bee) bee.classList.remove('fly');
           idx++; nextWord();
@@ -285,7 +286,7 @@
         msg.className = 'sb-msg bad';
         container.querySelector('.sb-keys').classList.add('off');
         msg.innerHTML = `The word is <b>${U.esc(w.word)}</b>${w.note ? ` <small>(${U.esc(w.note)})</small>` : ''}`;
-        EO.speech.say(`The word is ${w.word}. ${target.split('').join(', ')}.`);
+        EO.speech.sayList(['The word is…', w.word].concat(target.split('').map(c => ({ text: c, clip: EO.letterClip(c) }))), null, 60);
         const next = document.createElement('button');
         next.className = 'btn primary big sb-next';
         next.textContent = idx + 1 < words.length ? 'Next word ➜' : 'See my score ⭐';

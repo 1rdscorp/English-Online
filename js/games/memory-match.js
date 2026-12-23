@@ -83,6 +83,7 @@
       clearInterval(timer); timer = 0; seconds = 0; moves = 0; found = 0; open = []; lock = false;
       $('.mm-result').innerHTML = '';
       const n = +sizeSel.value, key = topicSel.value;
+      EO.voiceFor = KIDS[key] ? 'kids' : 'adults';
       let cards = [];
       if (KIDS[key]) {
         const items = U.sample(KIDS[key].items, Math.min(n, KIDS[key].items.length));

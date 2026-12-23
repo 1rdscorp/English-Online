@@ -85,6 +85,7 @@
     function play(key) {
       stop();
       const set = setOf(key), kids = !!SETS.kids[key];
+      EO.voiceFor = kids ? 'kids' : 'adults';
       const half = PER_ROUND / 2;
       const cards = U.shuffle([
         ...U.sample(set.l, half).map(w => Object.assign(split(w), { side: 0 })),

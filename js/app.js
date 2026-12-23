@@ -667,6 +667,7 @@
   function route() {
     if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
     EO.speech.cancel();
+    EO.voiceFor = null;
     document.body.classList.remove('printing-page');
     const parts = (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean);
     const [a, b, c, d] = parts;
