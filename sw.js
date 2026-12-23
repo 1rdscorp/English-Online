@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.66';
+const VERSION = 'eo-v9.67';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -444,6 +444,23 @@ const FILES = [
   'audio/kids/stories/house-5.mp3', 'audio/kids/stories/nest.mp3', 'audio/kids/stories/park.mp3', 'audio/kids/stories/puppy.mp3',
   'audio/kids/stories/q-egg-color.mp3', 'audio/kids/stories/q-egg-out.mp3', 'audio/kids/stories/q-sandcastle.mp3', 'audio/kids/stories/q-shell.mp3',
   'audio/kids/stories/q-where-jelly.mp3', 'audio/kids/stories/q-who-comes.mp3', 'audio/kids/stories/wave.mp3',
+  'audio/kids/read-it/card-coat.mp3', 'audio/kids/read-it/card-fish.mp3', 'audio/kids/read-it/card-goat.mp3', 'audio/kids/read-it/card-kite.mp3',
+  'audio/kids/read-it/card-net.mp3', 'audio/kids/read-it/card-ship.mp3', 'audio/kids/read-it/card-train.mp3', 'audio/kids/read-it/card-tree.mp3',
+  'audio/kids/read-it/fish-1.mp3', 'audio/kids/read-it/fish-2.mp3', 'audio/kids/read-it/fish-3.mp3', 'audio/kids/read-it/fish-4.mp3',
+  'audio/kids/read-it/fish-5.mp3', 'audio/kids/read-it/goat-1.mp3', 'audio/kids/read-it/goat-2.mp3', 'audio/kids/read-it/goat-3.mp3',
+  'audio/kids/read-it/goat-4.mp3', 'audio/kids/read-it/goat-5.mp3', 'audio/kids/read-it/kite-1.mp3', 'audio/kids/read-it/kite-2.mp3',
+  'audio/kids/read-it/kite-3.mp3', 'audio/kids/read-it/kite-4.mp3', 'audio/kids/read-it/kite-5.mp3', 'audio/kids/read-it/net.mp3',
+  'audio/kids/read-it/order-net.mp3', 'audio/kids/read-it/q-coat.mp3', 'audio/kids/read-it/q-fish-color.mp3', 'audio/kids/read-it/q-kite.mp3',
+  'audio/kids/read-it/q-weather.mp3', 'audio/kids/read-it/q-where-max.mp3', 'audio/kids/read-it/q-who-helps.mp3',
+  'audio/kids/read-it-2/cake-1.mp3', 'audio/kids/read-it-2/cake-2.mp3', 'audio/kids/read-it-2/cake-3.mp3', 'audio/kids/read-it-2/cake-4.mp3',
+  'audio/kids/read-it-2/cake-5.mp3', 'audio/kids/read-it-2/card-cake.mp3', 'audio/kids/read-it-2/card-farm.mp3', 'audio/kids/read-it-2/card-horse.mp3',
+  'audio/kids/read-it-2/card-nurse.mp3', 'audio/kids/read-it-2/card-plate.mp3', 'audio/kids/read-it-2/card-shirt.mp3', 'audio/kids/read-it-2/card-smile.mp3',
+  'audio/kids/read-it-2/card-storm.mp3', 'audio/kids/read-it-2/farm-1.mp3', 'audio/kids/read-it-2/farm-2.mp3', 'audio/kids/read-it-2/farm-3.mp3',
+  'audio/kids/read-it-2/farm-4.mp3', 'audio/kids/read-it-2/farm-5.mp3', 'audio/kids/read-it-2/farm.mp3', 'audio/kids/read-it-2/nurse.mp3',
+  'audio/kids/read-it-2/plate.mp3', 'audio/kids/read-it-2/q-after-storm.mp3', 'audio/kids/read-it-2/q-barn.mp3', 'audio/kids/read-it-2/q-bite.mp3',
+  'audio/kids/read-it-2/q-lunch.mp3', 'audio/kids/read-it-2/q-mud.mp3', 'audio/kids/read-it-2/q-plate.mp3', 'audio/kids/read-it-2/storm-1.mp3',
+  'audio/kids/read-it-2/storm-2.mp3', 'audio/kids/read-it-2/storm-3.mp3', 'audio/kids/read-it-2/storm-4.mp3', 'audio/kids/read-it-2/storm-5.mp3',
+  'audio/kids/read-it-2/storm.mp3',
   'audio/kids/characters/hi-jelly.mp3', 'audio/kids/characters/hi-max.mp3', 'audio/kids/characters/hi-rory.mp3', 'audio/kids/characters/hi-zara.mp3',
   'audio/kids/numbers/card-eight.mp3', 'audio/kids/numbers/card-five.mp3', 'audio/kids/numbers/card-four.mp3', 'audio/kids/numbers/card-nine.mp3',
   'audio/kids/numbers/card-one.mp3', 'audio/kids/numbers/card-seven.mp3', 'audio/kids/numbers/card-six.mp3', 'audio/kids/numbers/card-ten.mp3',

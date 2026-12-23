@@ -2726,6 +2726,84 @@ window.EO = window.EO || {};
     ["puppy", 'puppy'],
   ], { kids: true });
 
+  /* Kids · Read It Yourself! Phonics Stories — ElevenLabs kids voice "Emma". The cards spell each word: “Ship. S H… I… P. Ship!”
+     Single words are cut from the cards; the others reuse earlier lessons' clips. <story>-<page>: fish = Max and the Fish, goat = A Goat on the Train, kite = Rory’s Kite. */
+  add('audio/kids/read-it/', [
+    ["ship. sh + i + p = ship", 'card-ship'],
+    ["net. n + e + t = net", 'card-net'],
+    ["fish. f + i + sh = fish", 'card-fish'],
+    ["train. tr + ai + n = train", 'card-train'],
+    ["goat. g + oa + t = goat", 'card-goat'],
+    ["coat. c + oa + t = coat", 'card-coat'],
+    ["kite. k + i_e + t = kite", 'card-kite'],
+    ["tree. tr + ee = tree", 'card-tree'],
+    ["Max is on a ship.", 'fish-1'],
+    ["He has a big net.", 'fish-2'],
+    ["Splash! He gets a fish.", 'fish-3'],
+    ["The fish is red and fat.", 'fish-4'],
+    ["Max lets the fish swim back.", 'fish-5'],
+    ["Jelly Jo is on a train.", 'goat-1'],
+    ["Drip, drip. It is a rainy day.", 'goat-2'],
+    ["She sees a goat in a coat!", 'goat-3'],
+    ["The goat waves at Jelly Jo.", 'goat-4'],
+    ["Jelly Jo waves back and smiles.", 'goat-5'],
+    ["Rory has a red kite.", 'kite-1'],
+    ["The wind is strong. Up, up it goes!", 'kite-2'],
+    ["Oh no! The kite is stuck in a tree.", 'kite-3'],
+    ["Zara flies up with her jetpack. She helps.", 'kite-4'],
+    ["Now Rory and Zara fly the kite.", 'kite-5'],
+    ["Max and the Fish: Where is Max?", 'q-where-max'],
+    ["What color is the fish?", 'q-fish-color'],
+    ["She sees a goat in a ___!", 'q-coat'],
+    ["What is the weather on the train day?", 'q-weather'],
+    ["Where is the kite stuck?", 'q-kite'],
+    ["Who helps Rory?", 'q-who-helps'],
+    ["Max has a big net.", 'order-net'],
+  ]);
+  add('audio/kids/read-it/', [
+    ["net", 'net'],
+  ], { kids: true });
+
+  /* Kids · Read It Yourself! 2 — ElevenLabs kids voice "Emma". The cards spell each word: “Ship. S H… I… P. Ship!”
+     Single words are cut from the cards; the others reuse earlier lessons' clips. <story>-<page>: farm = A Day at the Farm, cake = The Cake Mistake, storm = Storm at the Park. */
+  add('audio/kids/read-it-2/', [
+    ["farm. f + ar + m = farm", 'card-farm'],
+    ["horse. h + or + se = horse", 'card-horse'],
+    ["shirt. sh + ir + t = shirt", 'card-shirt'],
+    ["cake. c + a_e + k = cake", 'card-cake'],
+    ["plate. pl + a_e + t = plate", 'card-plate'],
+    ["storm. st + or + m = storm", 'card-storm'],
+    ["nurse. n + ur + se = nurse", 'card-nurse'],
+    ["smile. sm + i_e + l = smile", 'card-smile'],
+    ["Max and Zara go to a big farm.", 'farm-1'],
+    ["They see a brown horse in the barn.", 'farm-2'],
+    ["Three sheep eat green grass.", 'farm-3'],
+    ["Max picks corn for lunch.", 'farm-4'],
+    ["What a fun day on the farm!", 'farm-5'],
+    ["Jelly Jo makes a cake for Rory.", 'cake-1'],
+    ["She sets it on a big plate.", 'cake-2'],
+    ["Oh no! A pup jumps up on the table.", 'cake-3'],
+    ["The pup eats a bite of the cake.", 'cake-4'],
+    ["Rory just smiles. “I like cake with a bite in it!”", 'cake-5'],
+    ["Dark clouds fill the sky. A storm is here!", 'storm-1'],
+    ["Rory and Max run to the slide to hide.", 'storm-2'],
+    ["Max gets mud on his shirt.", 'storm-3'],
+    ["Then the sun comes back. Look, a rainbow!", 'storm-4'],
+    ["At night, the first star shines in the sky.", 'storm-5'],
+    ["A Day at the Farm: What animal is in the barn?", 'q-barn'],
+    ["What does Max pick for lunch?", 'q-lunch'],
+    ["The Cake Mistake: Who eats a bite of the cake?", 'q-bite'],
+    ["She sets it on a big ___.", 'q-plate'],
+    ["Storm at the Park: What does Max get on his shirt?", 'q-mud'],
+    ["What do they see after the storm?", 'q-after-storm'],
+  ]);
+  add('audio/kids/read-it-2/', [
+    ["farm", 'farm'],
+    ["nurse", 'nurse'],
+    ["plate", 'plate'],
+    ["storm", 'storm'],
+  ], { kids: true });
+
   /* The characters say hello (home page; the `hi` text in js/characters.js). Rory and Max: "Josh". Jelly Jo and Zara: "Emma". */
   add('audio/kids/characters/', [
     ['Roar! Hi, I’m Rory! I’m a baby dinosaur, and I love big words!', 'hi-rory'],
