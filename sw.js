@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.54';
+const VERSION = 'eo-v9.55';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -579,6 +579,13 @@ const FILES = [
   'audio/kids/toys/play-4-max.mp3', 'audio/kids/toys/puzzle.mp3', 'audio/kids/toys/q-dont.mp3', 'audio/kids/toys/q-like-kites.mp3',
   'audio/kids/toys/q-like.mp3', 'audio/kids/toys/robot.mp3', 'audio/kids/toys/teddy-bear.mp3', 'audio/kids/toys/toy-car.mp3',
   'audio/kids/toys/video-game.mp3', 'audio/kids/toys/yo-yo.mp3',
+  'audio/kids/house/bathroom.mp3', 'audio/kids/house/bedroom.mp3', 'audio/kids/house/card-bathroom.mp3', 'audio/kids/house/card-bedroom.mp3',
+  'audio/kids/house/card-dining-room.mp3', 'audio/kids/house/card-door.mp3', 'audio/kids/house/card-garage.mp3', 'audio/kids/house/card-kitchen.mp3',
+  'audio/kids/house/card-living-room.mp3', 'audio/kids/house/card-window.mp3', 'audio/kids/house/card-yard.mp3', 'audio/kids/house/dining-room.mp3',
+  'audio/kids/house/door.mp3', 'audio/kids/house/garage.mp3', 'audio/kids/house/kitchen.mp3', 'audio/kids/house/living-room.mp3',
+  'audio/kids/house/order-bathroom.mp3', 'audio/kids/house/q-car.mp3', 'audio/kids/house/q-cook.mp3', 'audio/kids/house/q-sleep.mp3',
+  'audio/kids/house/song-1.mp3', 'audio/kids/house/song-2.mp3', 'audio/kids/house/song-3.mp3', 'audio/kids/house/song-4.mp3',
+  'audio/kids/house/window.mp3', 'audio/kids/house/yard.mp3',
   'js/app.js'
 ];
 

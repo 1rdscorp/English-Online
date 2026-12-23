@@ -2526,6 +2526,36 @@ window.EO = window.EO || {};
     ["Do you want to play?", 'order-want-play'],
   ]);
 
+  /* Kids · My House — ElevenLabs kids voice "Emma". */
+  add('audio/kids/house/', [
+    ["bedroom. I sleep in my bedroom.", 'card-bedroom'],
+    ["bathroom. I take a bath in the bathroom.", 'card-bathroom'],
+    ["kitchen. Dad cooks in the kitchen.", 'card-kitchen'],
+    ["living room. We watch TV in the living room.", 'card-living-room'],
+    ["dining room. We eat dinner in the dining room.", 'card-dining-room'],
+    ["yard. I play in the backyard.", 'card-yard'],
+    ["garage. The car is in the garage.", 'card-garage'],
+    ["door. Please close the door.", 'card-door'],
+    ["window. Look out the window!", 'card-window'],
+    ["bedroom", 'bedroom'],
+    ["bathroom", 'bathroom'],
+    ["kitchen", 'kitchen'],
+    ["living room", 'living-room'],
+    ["dining room", 'dining-room'],
+    ["yard", 'yard'],
+    ["garage", 'garage'],
+    ["door", 'door'],
+    ["window", 'window'],
+    ["In the kitchen, we cook and eat,", 'song-1'],
+    ["In the bedroom, I rest my feet,", 'song-2'],
+    ["In the bathroom, splash, splash, splash,", 'song-3'],
+    ["In the yard, I run and dash!", 'song-4'],
+    ["Where do you sleep? 😴", 'q-sleep'],
+    ["Where is the car? 🚙", 'q-car'],
+    ["We cook in the ___.", 'q-cook'],
+    ["Where’s the bathroom, please?", 'order-bathroom'],
+  ]);
+
   /* Kids · The Alphabet — ElevenLabs voice "Roger", words from the "A to Z" song video.
      <letter>.mp3 says "A! A is for apple."; letter-<letter>.mp3 is just the letter name
      (cut from the same recording). Used by the Alphabet page, the ABC games and Egg Catch. */
