@@ -2556,6 +2556,67 @@ window.EO = window.EO || {};
     ["Where’s the bathroom, please?", 'order-bathroom'],
   ]);
 
+  /* Kids · I Can Move! — ElevenLabs kids voice "Emma"; Rory's lines in "What Can You Do?" (cando-*-rory): "Josh".
+     "run" and "swim" reuse the Rhyming Words and Blends clips. */
+  add('audio/kids/actions/', [
+    ["run. I can run fast!", 'card-run'],
+    ["jump. A kangaroo can jump high.", 'card-jump'],
+    ["swim. I can swim in the pool.", 'card-swim'],
+    ["dance. Let’s dance to the music!", 'card-dance'],
+    ["sing. I can sing a song.", 'card-sing'],
+    ["climb. She can climb the wall.", 'card-climb'],
+    ["ride a bike. I can ride a bike.", 'card-ride-a-bike'],
+    ["read. I can read a book.", 'card-read'],
+    ["draw. I can draw a dinosaur!", 'card-draw'],
+    ["fly. Birds can fly. I can’t fly!", 'card-fly'],
+    ["jump", 'jump'],
+    ["dance", 'dance'],
+    ["sing", 'sing'],
+    ["climb", 'climb'],
+    ["ride a bike", 'ride-a-bike'],
+    ["read", 'read'],
+    ["draw", 'draw'],
+    ["fly", 'fly'],
+    // What Can You Do? (Rory: Josh, Jelly: Emma)
+    ["Jelly, can you swim?", 'cando-1-rory'],
+    ["Yes, I can! I live in the ocean!", 'cando-2-jelly'],
+    ["Can you run?", 'cando-3-rory'],
+    ["No, I can’t. I don’t have legs! Can you swim, Rory?", 'cando-4-jelly'],
+    ["No, I can’t. But I can jump! Look!", 'cando-5-rory'],
+    ["Can a fish swim? 🐟", 'q-fish'],
+    ["Can a dog fly? 🐶", 'q-dog'],
+    ["I ___ ride a bike.", 'q-ride'],
+    ["I can jump high!", 'order-jump-high'],
+  ]);
+
+  /* Kids · Where Is It? — ElevenLabs kids voice "Emma"; Max's lines in "Lost and Found" (lost-*-max): "Josh".
+     The position words are kids-only: adult lessons keep Roger's in/on/under clips. */
+  add('audio/kids/where/', [
+    ["in. The ball is in the box.", 'card-in'],
+    ["on. The ball is on the box.", 'card-on'],
+    ["under. The ball is under the table.", 'card-under'],
+    ["next to. The ball is next to the box.", 'card-next-to'],
+    ["behind. The ball is behind the box.", 'card-behind'],
+    ["in front of. The ball is in front of the box.", 'card-in-front-of'],
+    // Lost and Found (Zara: Emma, Max: Josh)
+    ["Zara, where is my backpack?", 'lost-1-max'],
+    ["Is it under your bed?", 'lost-2-zara'],
+    ["No, it isn’t.", 'lost-3-max'],
+    ["Look! It’s behind the door!", 'lost-4-zara'],
+    ["Yay! Thank you, Zara!", 'lost-5-max'],
+    ["Where is the ball?", 'q-where-ball'],
+    ["The cat is ___ the bed. (It’s hiding below it!)", 'q-cat'],
+    ["It’s on the box.", 'order-on-box'],
+  ]);
+  add('audio/kids/where/', [
+    ["in", 'in'],
+    ["on", 'on'],
+    ["under", 'under'],
+    ["next to", 'next-to'],
+    ["behind", 'behind'],
+    ["in front of", 'in-front-of'],
+  ], { kids: true });
+
   /* Kids · The Alphabet — ElevenLabs kids voice "Emma", words from the "A to Z" song video.
      <letter>.mp3 says "A! A is for apple."; letter-<letter>.mp3 is just the letter name
      (cut from the same recording). Used by the Alphabet page, the ABC games and Egg Catch. */

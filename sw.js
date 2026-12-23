@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.56';
+const VERSION = 'eo-v9.57';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -586,6 +586,18 @@ const FILES = [
   'audio/kids/house/order-bathroom.mp3', 'audio/kids/house/q-car.mp3', 'audio/kids/house/q-cook.mp3', 'audio/kids/house/q-sleep.mp3',
   'audio/kids/house/song-1.mp3', 'audio/kids/house/song-2.mp3', 'audio/kids/house/song-3.mp3', 'audio/kids/house/song-4.mp3',
   'audio/kids/house/window.mp3', 'audio/kids/house/yard.mp3',
+  'audio/kids/actions/cando-1-rory.mp3', 'audio/kids/actions/cando-2-jelly.mp3', 'audio/kids/actions/cando-3-rory.mp3', 'audio/kids/actions/cando-4-jelly.mp3',
+  'audio/kids/actions/cando-5-rory.mp3', 'audio/kids/actions/card-climb.mp3', 'audio/kids/actions/card-dance.mp3', 'audio/kids/actions/card-draw.mp3',
+  'audio/kids/actions/card-fly.mp3', 'audio/kids/actions/card-jump.mp3', 'audio/kids/actions/card-read.mp3', 'audio/kids/actions/card-ride-a-bike.mp3',
+  'audio/kids/actions/card-run.mp3', 'audio/kids/actions/card-sing.mp3', 'audio/kids/actions/card-swim.mp3', 'audio/kids/actions/climb.mp3',
+  'audio/kids/actions/dance.mp3', 'audio/kids/actions/draw.mp3', 'audio/kids/actions/fly.mp3', 'audio/kids/actions/jump.mp3',
+  'audio/kids/actions/order-jump-high.mp3', 'audio/kids/actions/q-dog.mp3', 'audio/kids/actions/q-fish.mp3', 'audio/kids/actions/q-ride.mp3',
+  'audio/kids/actions/read.mp3', 'audio/kids/actions/ride-a-bike.mp3', 'audio/kids/actions/sing.mp3',
+  'audio/kids/where/behind.mp3', 'audio/kids/where/card-behind.mp3', 'audio/kids/where/card-in-front-of.mp3', 'audio/kids/where/card-in.mp3',
+  'audio/kids/where/card-next-to.mp3', 'audio/kids/where/card-on.mp3', 'audio/kids/where/card-under.mp3', 'audio/kids/where/in-front-of.mp3',
+  'audio/kids/where/in.mp3', 'audio/kids/where/lost-1-max.mp3', 'audio/kids/where/lost-2-zara.mp3', 'audio/kids/where/lost-3-max.mp3',
+  'audio/kids/where/lost-4-zara.mp3', 'audio/kids/where/lost-5-max.mp3', 'audio/kids/where/next-to.mp3', 'audio/kids/where/on.mp3',
+  'audio/kids/where/order-on-box.mp3', 'audio/kids/where/q-cat.mp3', 'audio/kids/where/q-where-ball.mp3', 'audio/kids/where/under.mp3',
   'js/app.js'
 ];
 
