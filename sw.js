@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.52';
+const VERSION = 'eo-v9.53';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -555,6 +555,12 @@ const FILES = [
   'audio/kids/feelings/q-present.mp3', 'audio/kids/feelings/scared.mp3', 'audio/kids/feelings/sick.mp3', 'audio/kids/feelings/silly.mp3',
   'audio/kids/feelings/surprised.mp3', 'audio/kids/feelings/talk-1-zara.mp3', 'audio/kids/feelings/talk-2-rory.mp3', 'audio/kids/feelings/talk-3-zara.mp3',
   'audio/kids/feelings/talk-4-rory.mp3', 'audio/kids/feelings/tired.mp3',
+  'audio/kids/school/backpack.mp3', 'audio/kids/school/book.mp3', 'audio/kids/school/card-backpack.mp3', 'audio/kids/school/card-book.mp3',
+  'audio/kids/school/card-crayons.mp3', 'audio/kids/school/card-desk.mp3', 'audio/kids/school/card-eraser.mp3', 'audio/kids/school/card-notebook.mp3',
+  'audio/kids/school/card-pencil.mp3', 'audio/kids/school/card-ruler.mp3', 'audio/kids/school/card-scissors.mp3', 'audio/kids/school/card-teacher.mp3',
+  'audio/kids/school/crayons.mp3', 'audio/kids/school/desk.mp3', 'audio/kids/school/eraser.mp3', 'audio/kids/school/notebook.mp3',
+  'audio/kids/school/order-open-book.mp3', 'audio/kids/school/q-borrow.mp3', 'audio/kids/school/q-cut-paper.mp3', 'audio/kids/school/q-mistake.mp3',
+  'audio/kids/school/ruler.mp3', 'audio/kids/school/scissors.mp3', 'audio/kids/school/teacher.mp3',
   'js/app.js'
 ];
 

@@ -2418,6 +2418,33 @@ window.EO = window.EO || {};
     ['How do you feel?', 'order-how-feel'],
   ]);
 
+  /* Kids · At School — ElevenLabs kids voice "Emma". "pencil" reuses the Syllables clip. */
+  add('audio/kids/school/', [
+    ['backpack. My backpack is heavy.', 'card-backpack'],
+    ['book. Open your book, please.', 'card-book'],
+    ['pencil. I write with a pencil.', 'card-pencil'],
+    ['eraser. Oops! I need an eraser.', 'card-eraser'],
+    ['crayons. I color with crayons.', 'card-crayons'],
+    ['scissors. Cut the paper with scissors.', 'card-scissors'],
+    ['ruler. Draw a line with a ruler.', 'card-ruler'],
+    ['notebook. Write in your notebook.', 'card-notebook'],
+    ['teacher. My teacher is nice.', 'card-teacher'],
+    ['desk. Sit at your desk.', 'card-desk'],
+    ['backpack', 'backpack'],
+    ['book', 'book'],
+    ['eraser', 'eraser'],
+    ['crayons', 'crayons'],
+    ['scissors', 'scissors'],
+    ['ruler', 'ruler'],
+    ['notebook', 'notebook'],
+    ['teacher', 'teacher'],
+    ['desk', 'desk'],
+    ['Oops! A mistake! What do you need?', 'q-mistake'],
+    ['What do you cut paper with?', 'q-cut-paper'],
+    ['Can I ___ a pencil, please?', 'q-borrow'],
+    ['Open your book, please', 'order-open-book'],
+  ]);
+
   /* Kids · The Alphabet — ElevenLabs voice "Roger", words from the "A to Z" song video.
      <letter>.mp3 says "A! A is for apple."; letter-<letter>.mp3 is just the letter name
      (cut from the same recording). Used by the Alphabet page, the ABC games and Egg Catch. */
