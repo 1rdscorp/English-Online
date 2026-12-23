@@ -34,7 +34,7 @@ That's it. The video replaces the placeholder automatically.
 | `kids/colors` | ✅ **Added** — `videos/kids/colors.mp4` (“Colors All Around Us” song, 1:55; 2D lyric video made in code, source in `videos/source/colors/`). Outline: Jelly Jo shows colored objects; "What color is it?"; sing-along song from the lesson |
 | `kids/numbers` | ✅ **Added** — `videos/kids/numbers.mp4` (“Count With Me” song, 2:01; 2D counting video made in code, source in `videos/source/numbers/`). Outline: Max counts objects 1–10; "How many?"; finger counting |
 | `kids/animals` | ✅ **Added** — `videos/kids/animals.mp4` (“Animal Friends” song, 2:10; 2D sing-along made in code, source in `videos/source/animals/`). Outline: Rory visits a farm and a zoo; animal sounds (woof, moo, quack); a vs. an |
-| `kids/hello` | Zara meets Max (the lesson dialogue acted out); morning/afternoon/night greetings; please, thank you, sorry |
+| `kids/hello` | ✅ **Added** — `videos/kids/hello.mp4` (“Hello, Hello!” song, 2:52; 2D sing-along made in code, source in `videos/source/hello/`). Outline: Zara meets Max (the lesson dialogue acted out); morning/afternoon/night greetings; please, thank you, sorry |
 | `kids/family` | Jelly Jo's family photo album; Mom, Dad, sister, brother, grandma, grandpa; he/she |
 | `kids/food` | Max's lunchbox; I like / I don't like; American food words (cookie, French fries, candy) |
 | `kids/shapes` | Zara builds things with shapes; find shapes around the house |

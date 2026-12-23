@@ -49,7 +49,8 @@ function sparkle(x, y, r, fill) {
 
 /* ---------- characters: the site's own mascots, with blinking, singing, waving and happy faces ---------- */
 const IMG = {};
-const EYES = { open: '', shut: '.c-eyes{transform:scaleY(.08)}', joy: '.c-eyes,.c-brow{display:none}.c-joy{display:inline}' };
+const EYES = { open: '', shut: '.c-eyes{transform:scaleY(.08)}', joy: '.c-eyes,.c-brow{display:none}.c-joy{display:inline}',
+  sleep: '.c-eyes,.c-brow{display:none}.c-joy{display:inline;transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(-1)}' };
 const MOUTH = { open: '', mid: '.c-mouth{transform:scaleY(.5)}' };
 const ARM = [-14, -7, 0, 7, 14];
 async function loadChars() {
@@ -62,11 +63,11 @@ async function loadChars() {
   })());
   await Promise.all(jobs);
 }
-/** opts: rot, scale, joy, wave (arm), sing (mouth moves), flip */
+/** opts: rot, scale, joy, sleep, wave (arm), sing (mouth moves), flip */
 function char(k, x, y, size, t, phase = 0, opts = {}) {
   const sc = opts.scale === undefined ? 1 : opts.scale; if (sc <= 0.001) return;
   const blink = ((t + phase * 1.3 + 1) % 3.4) < 0.13;
-  const e = opts.joy ? 'joy' : blink ? 'shut' : 'open', m = opts.sing && Math.sin(t * 22) > 0 ? 'mid' : 'open';
+  const e = opts.sleep ? 'sleep' : opts.joy ? 'joy' : blink ? 'shut' : 'open', m = opts.sing && Math.sin(t * 22) > 0 ? 'mid' : 'open';
   const a = opts.wave ? ARM[Math.round(2 + 2 * Math.sin(t * 9 + phase))] : 0;
   ctx.save(); ctx.translate(x, y + Math.sin(t * 3 + phase) * size * 0.025); ctx.rotate(opts.rot || 0); ctx.scale(sc * (opts.flip ? -1 : 1), sc);
   ctx.drawImage(IMG[k + e + m + a], -size / 2, -size / 2, size, size); ctx.restore();
@@ -83,7 +84,11 @@ function hills(c1 = '#7ED67A', c2 = '#5CC25A') {
 }
 function dots(t, c, a = 0.5) { ctx.globalAlpha = a; for (let i = -1; i < 14; i++) for (let j = -1; j < 8; j++) circle(i * 150 + (j % 2) * 75 + (t * 20) % 150, j * 150 + (t * 20) % 150, 16, c); ctx.globalAlpha = 1; }
 
-/* ---------- karaoke lyric bar: CUES = lines of [word, start, end]; wordColor(word) may return a color ---------- */
+function say(str, x, y, t, t0, c, tail = -1, size = 84) { const s = pop(t, t0, 0.35); if (s <= 0) return; ctx.font = FONT(size); const w = ctx.measureText(str).width + 110; speech(x, y, w, size * 1.75, s * (1 + 0.03 * Math.sin(t * 9)), tail); text(str, x, y + 4, size, c, null, s); }
+function heart(x, y, s, c) { ctx.beginPath(); ctx.moveTo(x, y + s * 0.9); ctx.bezierCurveTo(x - s * 1.3, y, x - s * 0.8, y - s * 0.95, x, y - s * 0.3); ctx.bezierCurveTo(x + s * 0.8, y - s * 0.95, x + s * 1.3, y, x, y + s * 0.9); ctx.fillStyle = c; ctx.fill(); }
+function floatUp(n, t, t0, x, y, w, draw, d = 1.8) { const R = rng(Math.round(x + y)); for (let i = 0; i < n; i++) { const a = (t - t0) / d - i / n, dx = (R() - 0.5) * w; if (a < 0) continue; const p = a % 1; ctx.save(); ctx.globalAlpha *= Math.sin(Math.PI * p); draw(x + dx + Math.sin(p * 6 + i) * 18, y - p * 230, i); ctx.restore(); } }
+
+/* ---------- karaoke lyric bar: CUES = lines of [word, start, end]; wordColor(word, i, line) may return a color ---------- */
 function lyricBar(t, wordColor) {
   let L = null, a = 0;
   for (let i = 0; i < CUES.length; i++) {
@@ -99,7 +104,7 @@ function lyricBar(t, wordColor) {
   ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; let x = W / 2 - total / 2;
   L.forEach(([word, st, en], i) => {
     const sung = t >= st, cur = sung && t < Math.max(en, st + 0.25);
-    at(x + ws[i] / 2, 991 - (cur ? 7 : 0), cur ? 1.07 : 1, 0, () => { ctx.fillStyle = sung ? (wordColor(word) || '#5B2C8F') : '#A29BB3'; ctx.fillText(word, 0, 0); });
+    at(x + ws[i] / 2, 991 - (cur ? 7 : 0), cur ? 1.07 : 1, 0, () => { ctx.fillStyle = sung ? (wordColor(word, i, L) || '#5B2C8F') : '#A29BB3'; ctx.fillText(word, 0, 0); });
     x += ws[i] + sp;
   });
   ctx.restore();

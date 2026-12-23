@@ -26,9 +26,6 @@ const RAINBOW = ['#EF3B36', '#FF8F1F', '#F5B400', '#35B44A', '#2E86FF', '#9B4DDB
 /* ---------- labels and small things ---------- */
 /** the animal's name, big, growing each time it is sung */
 function name(kind, x, y, size, t, times) { let s = pop(t, times[0] - 0.05, 0.4); times.slice(1).forEach(a => s += 0.2 * pulse(t, a, 0.35)); text(kind, x, y, size, '#FFFFFF', AC[kind], s, Math.sin(t * 2.5) * 0.02); }
-function say(str, x, y, t, t0, c, tail = -1, size = 84) { const s = pop(t, t0, 0.35); if (s <= 0) return; ctx.font = FONT(size); const w = ctx.measureText(str).width + 110; speech(x, y, w, size * 1.75, s * (1 + 0.03 * Math.sin(t * 9)), tail); text(str, x, y + 4, size, c, null, s); }
-function heart(x, y, s, c) { ctx.beginPath(); ctx.moveTo(x, y + s * 0.9); ctx.bezierCurveTo(x - s * 1.3, y, x - s * 0.8, y - s * 0.95, x, y - s * 0.3); ctx.bezierCurveTo(x + s * 0.8, y - s * 0.95, x + s * 1.3, y, x, y + s * 0.9); ctx.fillStyle = c; ctx.fill(); }
-function floatUp(n, t, t0, x, y, w, draw, d = 1.8) { const R = rng(Math.round(x + y)); for (let i = 0; i < n; i++) { const a = (t - t0) / d - i / n, dx = (R() - 0.5) * w; if (a < 0) continue; const p = a % 1; ctx.save(); ctx.globalAlpha *= Math.sin(Math.PI * p); draw(x + dx + Math.sin(p * 6 + i) * 18, y - p * 230, i); ctx.restore(); } }
 const note = (x, y, i) => text('♪', x, y, 88, RAINBOW[i % 7], '#FFFFFF');
 function flowers(seed, n = 10, y0 = 950) { const R = rng(seed); for (let i = 0; i < n; i++) { const x = 60 + R() * 1800, y = y0 + R() * 100, c = RAINBOW[Math.floor(R() * 7)]; for (let k = 0; k < 5; k++) circle(x + Math.cos(k * 1.257) * 12, y + Math.sin(k * 1.257) * 12, 9, c); circle(x, y, 7, '#FFF3B0'); } }
 const cardBg = k => AC[k] + '26';
