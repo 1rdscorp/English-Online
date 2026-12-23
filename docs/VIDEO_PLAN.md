@@ -31,7 +31,7 @@ That's it. The video replaces the placeholder automatically.
 | File / key | Outline |
 |---|---|
 | `kids/alphabet` | ✅ **Added** — `videos/kids/alphabet.mp4` (“A to Z” song, 2:38). Outline: Rory sings and says A–Z; each letter with its picture word (A is for apple…); show uppercase + lowercase; point out "Z = zee" |
-| `kids/colors` | Jelly Jo shows colored objects; "What color is it?"; sing-along song from the lesson |
+| `kids/colors` | ✅ **Added** — `videos/kids/colors.mp4` (“Colors All Around Us” song, 1:55; 2D lyric video made in code, source in `videos/source/colors/`). Outline: Jelly Jo shows colored objects; "What color is it?"; sing-along song from the lesson |
 | `kids/numbers` | Max counts objects 1–10; "How many?"; finger counting |
 | `kids/animals` | Rory visits a farm and a zoo; animal sounds (woof, moo, quack); a vs. an |
 | `kids/hello` | Zara meets Max (the lesson dialogue acted out); morning/afternoon/night greetings; please, thank you, sorry |
