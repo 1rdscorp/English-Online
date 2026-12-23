@@ -51,7 +51,7 @@ function sparkle(x, y, r, fill) {
 const IMG = {};
 const EYES = { open: '', shut: '.c-eyes{transform:scaleY(.08)}', joy: '.c-eyes,.c-brow{display:none}.c-joy{display:inline}',
   sleep: '.c-eyes,.c-brow{display:none}.c-joy{display:inline;transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(-1)}' };
-const MOUTH = { open: '', mid: '.c-mouth{transform:scaleY(.5)}' };
+const MOUTH = { open: '', mid: '.c-mouth{transform:scaleY(.5)}', oops: '.c-mouth{display:none}.c-oops{display:inline}' };
 const ARM = [-14, -7, 0, 7, 14];
 async function loadChars() {
   const jobs = [];
@@ -63,11 +63,11 @@ async function loadChars() {
   })());
   await Promise.all(jobs);
 }
-/** opts: rot, scale, joy, sleep, wave (arm), sing (mouth moves), flip */
+/** opts: rot, scale, joy, sleep, sad, wave (arm), sing (mouth moves), flip */
 function char(k, x, y, size, t, phase = 0, opts = {}) {
   const sc = opts.scale === undefined ? 1 : opts.scale; if (sc <= 0.001) return;
   const blink = ((t + phase * 1.3 + 1) % 3.4) < 0.13;
-  const e = opts.sleep ? 'sleep' : opts.joy ? 'joy' : blink ? 'shut' : 'open', m = opts.sing && Math.sin(t * 22) > 0 ? 'mid' : 'open';
+  const e = opts.sleep ? 'sleep' : opts.joy ? 'joy' : blink ? 'shut' : 'open', m = opts.sad ? 'oops' : opts.sing && Math.sin(t * 22) > 0 ? 'mid' : 'open';
   const a = opts.wave ? ARM[Math.round(2 + 2 * Math.sin(t * 9 + phase))] : 0;
   ctx.save(); ctx.translate(x, y + Math.sin(t * 3 + phase) * size * 0.025); ctx.rotate(opts.rot || 0); ctx.scale(sc * (opts.flip ? -1 : 1), sc);
   ctx.drawImage(IMG[k + e + m + a], -size / 2, -size / 2, size, size); ctx.restore();

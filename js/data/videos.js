@@ -21,7 +21,7 @@ EO.videos = {
   'kids/family':    'videos/kids/family.mp4',
   'kids/food':      'videos/kids/food.mp4',
   'kids/shapes':    'videos/kids/shapes.mp4',
-  'kids/opposites': null,
+  'kids/opposites': 'videos/kids/opposites.mp4',
   'kids/short-vowels':  null,
   'kids/word-families': null,
   'kids/magic-e':       null,
