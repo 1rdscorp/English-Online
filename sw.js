@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.64';
+const VERSION = 'eo-v9.65';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
