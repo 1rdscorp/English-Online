@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.46';
+const VERSION = 'eo-v9.47';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -440,6 +440,22 @@ const FILES = [
   'audio/kids/hello/meet-4-max.mp3', 'audio/kids/hello/meet-5-zara.mp3', 'audio/kids/hello/meet-6-max.mp3', 'audio/kids/hello/order-how-are-you.mp3',
   'audio/kids/hello/order-my-name.mp3', 'audio/kids/hello/please.mp3', 'audio/kids/hello/q-gift.mp3', 'audio/kids/hello/q-morning.mp3',
   'audio/kids/hello/q-nice-to-blank.mp3', 'audio/kids/hello/sorry.mp3', 'audio/kids/hello/thank-you.mp3',
+  'audio/kids/family/baby.mp3', 'audio/kids/family/brother.mp3', 'audio/kids/family/card-baby.mp3', 'audio/kids/family/card-brother.mp3',
+  'audio/kids/family/card-dad.mp3', 'audio/kids/family/card-family.mp3', 'audio/kids/family/card-grandma.mp3', 'audio/kids/family/card-grandpa.mp3',
+  'audio/kids/family/card-mom.mp3', 'audio/kids/family/card-sister.mp3', 'audio/kids/family/dad.mp3', 'audio/kids/family/family.mp3',
+  'audio/kids/family/grandma.mp3', 'audio/kids/family/grandpa.mp3', 'audio/kids/family/mom.mp3', 'audio/kids/family/order-love-family.mp3',
+  'audio/kids/family/q-he-brother.mp3', 'audio/kids/family/q-moms-mom.mp3', 'audio/kids/family/q-she-sister.mp3', 'audio/kids/family/sister.mp3',
+  'audio/kids/food/apple.mp3', 'audio/kids/food/banana.mp3', 'audio/kids/food/candy.mp3', 'audio/kids/food/card-apple.mp3',
+  'audio/kids/food/card-banana.mp3', 'audio/kids/food/card-candy.mp3', 'audio/kids/food/card-cookie.mp3', 'audio/kids/food/card-french-fries.mp3',
+  'audio/kids/food/card-juice.mp3', 'audio/kids/food/card-milk.mp3', 'audio/kids/food/card-pancakes.mp3', 'audio/kids/food/card-pizza.mp3',
+  'audio/kids/food/card-sandwich.mp3', 'audio/kids/food/cookie.mp3', 'audio/kids/food/french-fries.mp3', 'audio/kids/food/juice.mp3',
+  'audio/kids/food/milk.mp3', 'audio/kids/food/order-milk-please.mp3', 'audio/kids/food/pancakes.mp3', 'audio/kids/food/pizza.mp3',
+  'audio/kids/food/q-cookie.mp3', 'audio/kids/food/q-fries.mp3', 'audio/kids/food/q-i-blank-pizza.mp3', 'audio/kids/food/sandwich.mp3',
+  'audio/kids/shapes/card-circle.mp3', 'audio/kids/shapes/card-diamond.mp3', 'audio/kids/shapes/card-heart.mp3', 'audio/kids/shapes/card-oval.mp3',
+  'audio/kids/shapes/card-rectangle.mp3', 'audio/kids/shapes/card-square.mp3', 'audio/kids/shapes/card-star.mp3', 'audio/kids/shapes/card-triangle.mp3',
+  'audio/kids/shapes/circle.mp3', 'audio/kids/shapes/diamond.mp3', 'audio/kids/shapes/heart.mp3', 'audio/kids/shapes/order-egg-oval.mp3',
+  'audio/kids/shapes/oval.mp3', 'audio/kids/shapes/q-ball.mp3', 'audio/kids/shapes/q-door.mp3', 'audio/kids/shapes/q-pizza-slice.mp3',
+  'audio/kids/shapes/rectangle.mp3', 'audio/kids/shapes/square.mp3', 'audio/kids/shapes/star.mp3', 'audio/kids/shapes/triangle.mp3',
   'js/app.js'
 ];
 

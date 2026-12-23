@@ -14,9 +14,14 @@ window.EO = window.EO || {};
 
 (function () {
   const clips = {};
-  function add(folder, list) {
-    list.forEach(([text, file]) => { clips[EO.audioKey(text)] = folder + file + '.mp3'; });
+  /* Kids-only versions of phrases that an adult lesson also records ("cookie", "banana"…):
+     on kids pages (#/kids/…) these win, everywhere else the shared clip plays. */
+  const kidsClips = {};
+  function add(folder, list, opts) {
+    const into = opts && opts.kids ? kidsClips : clips;
+    list.forEach(([text, file]) => { into[EO.audioKey(text)] = folder + file + '.mp3'; });
   }
+  const onKidsPage = () => typeof location !== 'undefined' && /^#\/kids(\/|$)/.test(location.hash || '');
 
   /** Normalize a phrase to its lookup key: lowercase words only. */
   EO.audioKey = function (text) {
@@ -30,7 +35,8 @@ window.EO = window.EO || {};
 
   /** Path of the recorded clip for a phrase, or null. */
   EO.audioClip = function (text) {
-    return clips[EO.audioKey(text)] || null;
+    const key = EO.audioKey(text);
+    return (onKidsPage() && kidsClips[key]) || clips[key] || null;
   };
 
   /* Adults · Greetings & Introductions — ElevenLabs voices (American English):
@@ -1885,6 +1891,86 @@ window.EO = window.EO || {};
     ['Nice to ___ you!', 'q-nice-to-blank'],
     ['My name is Max', 'order-my-name'],
     ['How are you?', 'order-how-are-you'],
+  ]);
+
+  /* Kids · My Family — ElevenLabs kids voice "Emma". */
+  add('audio/kids/family/', [
+    ['mom. This is my mom.', 'card-mom'],
+    ['dad. This is my dad.', 'card-dad'],
+    ['sister. She is my sister.', 'card-sister'],
+    ['brother. He is my brother.', 'card-brother'],
+    ['baby. The baby is cute.', 'card-baby'],
+    ['grandma. I love my grandma.', 'card-grandma'],
+    ['grandpa. My grandpa is funny.', 'card-grandpa'],
+    ['family. I love my family!', 'card-family'],
+    ['mom', 'mom'],
+    ['dad', 'dad'],
+    ['sister', 'sister'],
+    ['brother', 'brother'],
+    ['baby', 'baby'],
+    ['grandma', 'grandma'],
+    ['grandpa', 'grandpa'],
+    ['family', 'family'],
+    ['Your mom’s mom is your…', 'q-moms-mom'],
+    ['___ is my brother.', 'q-he-brother'],
+    ['___ is my sister.', 'q-she-sister'],
+    ['I love my family', 'order-love-family'],
+  ]);
+
+  /* Kids · Yummy Food — ElevenLabs kids voice "Emma". The questions with a picture
+     ("In American English, 🍪 is a…") are read as "…this is a…" / "…these are…". */
+  add('audio/kids/food/', [
+    ['apple. I like apples.', 'card-apple'],
+    ['banana. Monkeys like bananas.', 'card-banana'],
+    ['pizza. Pizza is yummy!', 'card-pizza'],
+    ['cookie. Can I have a cookie, please?', 'card-cookie'],
+    ['pancakes. I eat pancakes for breakfast.', 'card-pancakes'],
+    ['French fries. I like French fries.', 'card-french-fries'],
+    ['sandwich. This is my sandwich.', 'card-sandwich'],
+    ['milk. I drink milk.', 'card-milk'],
+    ['juice. Apple juice, please!', 'card-juice'],
+    ['candy. Don’t eat too much candy!', 'card-candy'],
+    ['apple', 'apple'],
+    ['pizza', 'pizza'],
+    ['pancakes', 'pancakes'],
+    ['sandwich', 'sandwich'],
+    ['milk', 'milk'],
+    ['juice', 'juice'],
+    ['candy', 'candy'],
+    ['In American English, is a…', 'q-cookie'],
+    ['In American English, are…', 'q-fries'],
+    ['I ___ pizza.', 'q-i-blank-pizza'],
+    ['Can I have milk, please?', 'order-milk-please'],
+  ]);
+  // "banana", "cookie" and "French fries" are also adult clips (Roger): kids pages get Emma's.
+  add('audio/kids/food/', [
+    ['banana', 'banana'],
+    ['cookie', 'cookie'],
+    ['French fries', 'french-fries'],
+  ], { kids: true });
+
+  /* Kids · Shapes — ElevenLabs kids voice "Emma". */
+  add('audio/kids/shapes/', [
+    ['circle. A ball is a circle.', 'card-circle'],
+    ['square. A window can be a square.', 'card-square'],
+    ['triangle. A slice of pizza is a triangle.', 'card-triangle'],
+    ['rectangle. A door is a rectangle.', 'card-rectangle'],
+    ['oval. An egg is an oval.', 'card-oval'],
+    ['star. I see a star in the sky.', 'card-star'],
+    ['heart. I love you!', 'card-heart'],
+    ['diamond. A kite can be a diamond.', 'card-diamond'],
+    ['circle', 'circle'],
+    ['square', 'square'],
+    ['triangle', 'triangle'],
+    ['rectangle', 'rectangle'],
+    ['oval', 'oval'],
+    ['star', 'star'],
+    ['heart', 'heart'],
+    ['diamond', 'diamond'],
+    ['A slice of pizza looks like a…', 'q-pizza-slice'],
+    ['A ball is a…', 'q-ball'],
+    ['A door is a…', 'q-door'],
+    ['An egg is an oval', 'order-egg-oval'],
   ]);
 
   /* Kids · The Alphabet — ElevenLabs voice "Roger", words from the "A to Z" song video.
