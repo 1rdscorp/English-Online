@@ -1750,8 +1750,22 @@ window.EO = window.EO || {};
     ['Yes. It’s a deal!', 'deadline-10'],
   ]);
 
-  /* Kids · Colors — ElevenLabs voice "Roger". card-<color> is the word card ("red. The apple is red.");
-     <color>.mp3 is the word alone, cut from the same recording (practice games). */
+  /* Kids · praise in kids practice (exercises.js PRAISE list and the results message) — ElevenLabs kids voice "Emma". */
+  add('audio/kids/common/', [
+    ['Great job!', 'great-job'],
+    ['Awesome!', 'awesome'],
+    ['You got it!', 'you-got-it'],
+    ['Super!', 'super'],
+    ['Way to go!', 'way-to-go'],
+    ['Excellent!', 'excellent'],
+    ['Fantastic!', 'fantastic'],
+    ['Perfect! You are a superstar!', 'result-perfect'],
+    ['Great work! Almost perfect!', 'result-great'],
+    ['Good try! Practice makes perfect.', 'result-good-try'],
+  ]);
+
+  /* Kids · Colors — ElevenLabs kids voice "Emma". card-<color> is the word card ("red. The apple is red.");
+     <color>.mp3 is the word alone (practice games). */
   add('audio/kids/colors/', [
     ['red. The apple is red.', 'card-red'],
     ['orange. The orange is orange.', 'card-orange'],

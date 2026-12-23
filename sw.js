@@ -9,7 +9,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.43';
+const VERSION = 'eo-v9.44';
 const FONTS = 'eo-fonts';
 const FILES = [
   './',
@@ -417,6 +417,9 @@ const FILES = [
   'audio/kids/colors/q-banana-blank.mp3', 'audio/kids/colors/q-frog-blank.mp3', 'audio/kids/colors/red.mp3', 'audio/kids/colors/song-1.mp3',
   'audio/kids/colors/song-2.mp3', 'audio/kids/colors/song-3.mp3', 'audio/kids/colors/song-4.mp3', 'audio/kids/colors/white.mp3',
   'audio/kids/colors/yellow.mp3',
+  'audio/kids/common/awesome.mp3', 'audio/kids/common/excellent.mp3', 'audio/kids/common/fantastic.mp3', 'audio/kids/common/great-job.mp3',
+  'audio/kids/common/result-good-try.mp3', 'audio/kids/common/result-great.mp3', 'audio/kids/common/result-perfect.mp3', 'audio/kids/common/super.mp3',
+  'audio/kids/common/way-to-go.mp3', 'audio/kids/common/you-got-it.mp3',
   'js/app.js'
 ];
 
