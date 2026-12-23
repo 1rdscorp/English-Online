@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../js/characters.js"></script>
+<script src="cues.js"></script>
+<script src="../lib.js"></script>
+<script src="animals.js"></script>
+<script>
+/* "Animal Friends" — 2D sing-along for English Online (kids · Animals).
+   renderAt(t) draws the frame at t seconds; everything is drawn in code. */
+const LIST = ['dog', 'cat', 'cow', 'pig', 'duck', 'horse', 'frog', 'lion', 'monkey', 'bird'];
+const AC = { dog: '#EF3B36', cat: '#9B4DDB', cow: '#2E6FD9', pig: '#FF5FA2', duck: '#F0A000', horse: '#A9602E', frog: '#35A846', lion: '#F2701B', monkey: '#12A08F', bird: '#2D9CF0' };
+const SOUND = { dog: 'woof!', cat: 'meow!', cow: 'moo!', pig: 'oink!', duck: 'quack!', horse: 'neigh!', frog: 'ribbit!', lion: 'ROAR!', monkey: 'ooh ooh!', bird: 'tweet!' };
+const norm = w => w.toLowerCase().replace(/[^a-z]/g, '');
+/** when `word` is sung in line i (k = 0 first time, 1 second time) */
+const wt = (i, word, k = 0) => CUES[i].filter(w => norm(w[0]) === word)[k][1];
+const start = i => CUES[i][0][1], end = i => CUES[i][CUES[i].length - 1][2];
+const singing = t => CUES.some(L => L.some(w => t >= w[1] && t < w[2]));
+const beatAt = t => (t - BEAT.offset) / BEAT.period;
+const hop = (t, ph = 0) => Math.abs(Math.sin(Math.PI * (beatAt(t) + ph)));
+const talk = (t, t0, d = 0.7) => t >= t0 && t < t0 + d ? 0.35 + 0.5 * Math.abs(Math.sin((t - t0) * 9)) : 0;
+const RAINBOW = ['#EF3B36', '#FF8F1F', '#F5B400', '#35B44A', '#2E86FF', '#9B4DDB', '#FF5FA2'];
+
+/* ---------- labels and small things ---------- */
+/** the animal's name, big, growing each time it is sung */
+function name(kind, x, y, size, t, times) { let s = pop(t, times[0] - 0.05, 0.4); times.slice(1).forEach(a => s += 0.2 * pulse(t, a, 0.35)); text(kind, x, y, size, '#FFFFFF', AC[kind], s, Math.sin(t * 2.5) * 0.02); }
+function say(str, x, y, t, t0, c, tail = -1, size = 84) { const s = pop(t, t0, 0.35); if (s <= 0) return; ctx.font = FONT(size); const w = ctx.measureText(str).width + 110; speech(x, y, w, size * 1.75, s * (1 + 0.03 * Math.sin(t * 9)), tail); text(str, x, y + 4, size, c, null, s); }
+function heart(x, y, s, c) { ctx.beginPath(); ctx.moveTo(x, y + s * 0.9); ctx.bezierCurveTo(x - s * 1.3, y, x - s * 0.8, y - s * 0.95, x, y - s * 0.3); ctx.bezierCurveTo(x + s * 0.8, y - s * 0.95, x + s * 1.3, y, x, y + s * 0.9); ctx.fillStyle = c; ctx.fill(); }
+function floatUp(n, t, t0, x, y, w, draw, d = 1.8) { const R = rng(Math.round(x + y)); for (let i = 0; i < n; i++) { const a = (t - t0) / d - i / n, dx = (R() - 0.5) * w; if (a < 0) continue; const p = a % 1; ctx.save(); ctx.globalAlpha *= Math.sin(Math.PI * p); draw(x + dx + Math.sin(p * 6 + i) * 18, y - p * 230, i); ctx.restore(); } }
+const note = (x, y, i) => text('♪', x, y, 88, RAINBOW[i % 7], '#FFFFFF');
+function flowers(seed, n = 10, y0 = 950) { const R = rng(seed); for (let i = 0; i < n; i++) { const x = 60 + R() * 1800, y = y0 + R() * 100, c = RAINBOW[Math.floor(R() * 7)]; for (let k = 0; k < 5; k++) circle(x + Math.cos(k * 1.257) * 12, y + Math.sin(k * 1.257) * 12, 9, c); circle(x, y, 7, '#FFF3B0'); } }
+const cardBg = k => AC[k] + '26';
+
+/* ---------- places ---------- */
+function barn(x, y, s) {
+  at(x, y, s, 0, () => { ctx.fillStyle = '#D9443A'; ctx.beginPath(); ctx.moveTo(-200, 0); ctx.lineTo(-200, -230); ctx.lineTo(-130, -330); ctx.lineTo(0, -390); ctx.lineTo(130, -330); ctx.lineTo(200, -230); ctx.lineTo(200, 0); ctx.fill(); ctx.strokeStyle = '#8B2F2A'; ctx.lineWidth = 26; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(-222, -215); ctx.lineTo(-140, -338); ctx.lineTo(0, -402); ctx.lineTo(140, -338); ctx.lineTo(222, -215); ctx.stroke();
+    rrect(-90, -190, 180, 190, 8); ctx.fillStyle = '#7A2621'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 12; ctx.strokeRect(-90, -190, 180, 190); ctx.beginPath(); ctx.moveTo(-90, -190); ctx.lineTo(90, 0); ctx.moveTo(90, -190); ctx.lineTo(-90, 0); ctx.stroke(); circle(0, -275, 34, '#FFE9A8'); ctx.lineWidth = 9; ctx.stroke(); });
+}
+function fence(y, h = 90) { ctx.fillStyle = '#FFFFFF'; ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.12)'; ctx.shadowBlur = 8; for (let x = 20; x < W; x += 120) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - h); ctx.lineTo(x + 18, y - h - 20); ctx.lineTo(x + 36, y - h); ctx.lineTo(x + 36, y); ctx.fill(); } ctx.fillRect(0, y - h * 0.8, W, 16); ctx.fillRect(0, y - h * 0.38, W, 16); ctx.restore(); }
+function farm(t) { sky(t); circle(1165, 120, 78, '#FFE066'); hills('#9BE08E', '#72CE6B'); barn(300, 800, 0.95); fence(850); ctx.fillStyle = '#72CE6B'; ctx.fillRect(0, 845, W, 235); flowers(4); }
+function meadow(t, kind) {
+  const eve = kind === 'sunset', g = eve ? '#A3D98C' : '#7FD577'; sky(t, eve ? '#FFC38A' : '#A8DEFF', eve ? '#FFEFC9' : '#E8F7FF'); if (kind !== 'rainbow') circle(1740, 160, 84, eve ? '#FFF0B0' : '#FFE066');
+  else RAINBOW.forEach((c, i) => { ctx.strokeStyle = c; ctx.globalAlpha = 0.75; ctx.lineWidth = 34; ctx.beginPath(); ctx.arc(960, 900, 800 - i * 34, Math.PI, 2 * Math.PI); ctx.stroke(); ctx.globalAlpha = 1; });
+  if (kind === 'barn') barn(960, 612, 0.98); if (kind === 'sunset') fence(612, 60); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, 604); ctx.quadraticCurveTo(960, 570, W, 604); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill(); flowers(3);
+}
+function room(t, night) {
+  bg(night ? '#54478F' : '#FFE6D5', night ? '#7E6BB8' : '#FFD3C2'); for (let i = 0; i < 13; i++) { ctx.fillStyle = 'rgba(255,255,255,0.10)'; ctx.fillRect(i * 160, 0, 70, 800); }
+  ctx.fillStyle = night ? '#6A4A6E' : '#D9A066'; ctx.fillRect(0, 790, W, 300); ctx.fillStyle = night ? '#8A6590' : '#FFF4E6'; ctx.fillRect(0, 772, W, 22);
+  rrect(1370, 120, 380, 380, 30); ctx.fillStyle = '#fff'; ctx.fill(); rrect(1392, 142, 336, 336, 18); ctx.fillStyle = night ? '#2B2A6B' : '#A8DEFF'; ctx.fill(); if (night) { circle(1630, 230, 50, '#FFF3B0'); circle(1652, 215, 42, '#2B2A6B'); [[1450, 210], [1520, 330], [1440, 400], [1660, 390]].forEach(([x, y], i) => { ctx.globalAlpha = 0.5 + 0.5 * Math.sin(t * 3 + i); sparkle(x, y, 13, '#FFF8D0'); ctx.globalAlpha = 1; }); } else { ctx.save(); rrect(1392, 142, 336, 336, 18); ctx.clip(); cloud(1480 + (t * 12) % 200, 240, 50); ctx.restore(); } ctx.fillStyle = '#fff'; ctx.fillRect(1551, 142, 18, 336); ctx.fillRect(1392, 301, 336, 18);
+}
+function pond(t) {
+  sky(t); ctx.fillStyle = '#8FDB86'; ctx.fillRect(0, 440, W, 200); [[160, 440, 120], [330, 450, 90], [1780, 440, 130]].forEach(([x, y, r]) => circle(x, y, r, '#6CC56A'));
+  ['#8ED2FF', '#66B9FB', '#4AA6F2'].forEach((c, k) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W; x += 24) ctx.lineTo(x, 610 + k * 140 + Math.sin(x / 95 + t * (1.5 + k * 0.3) + k * 2) * 11); ctx.lineTo(W, H); ctx.fill(); });
+  for (let i = 0; i < 6; i++) { const x = 1610 + i * 46, h = 380 + (i % 3) * 34, dx = Math.sin(t + i) * 9; ctx.strokeStyle = '#4FA350'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, 640); ctx.quadraticCurveTo(x, 500, x + dx, h); ctx.stroke(); ellipse(x + dx, h - 6, 13, 40, '#8A5A34'); }
+}
+const pad = (x, y, r, t, i) => { const b = Math.sin(t * 2 + i) * 4; ellipse(x, y + b + 8, r, r * 0.34, 'rgba(20,70,130,0.25)'); ellipse(x, y + b, r, r * 0.34, '#3FA855'); ellipse(x, y + b - 4, r * 0.86, r * 0.27, '#5CC56C'); ctx.fillStyle = '#4AA6F2'; };
+function stage(t) {
+  bg('#4B2A86', '#8A3F9E'); for (let i = 0; i < 5; i++) { const a = Math.sin(t * 1.3 + i * 1.3) * 0.28; at(200 + i * 380, -40, 1, a, () => { const g = ctx.createLinearGradient(0, 0, 0, 1000); const c = RAINBOW[(i * 2) % 7]; g.addColorStop(0, c + 'AA'); g.addColorStop(1, c + '00'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(26, 0); ctx.lineTo(190, 1000); ctx.lineTo(-190, 1000); ctx.fill(); }); }
+  ctx.fillStyle = '#E8A04C'; ctx.beginPath(); ctx.moveTo(0, 800); ctx.quadraticCurveTo(960, 760, W, 800); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill(); ctx.strokeStyle = 'rgba(140,80,30,0.35)'; ctx.lineWidth = 5; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(0, 850 + i * 62); ctx.quadraticCurveTo(960, 815 + i * 62, W, 850 + i * 62); ctx.stroke(); }
+  [0, 1].forEach(q => { ctx.save(); if (q) { ctx.translate(W, 0); ctx.scale(-1, 1); } for (let i = 0; i < 4; i++) { ctx.fillStyle = i % 2 ? '#C9263B' : '#E8364B'; ctx.beginPath(); ctx.moveTo(i * 44, 0); ctx.lineTo(i * 44 + 46, 0); ctx.quadraticCurveTo(i * 26 + 60, 500, i * 30 + 36 + Math.sin(t + i) * 6, 860); ctx.lineTo(i * 30, 860); ctx.fill(); } ctx.restore(); });
+  for (let i = 0; i < 12; i++) { ctx.fillStyle = i % 2 ? '#C9263B' : '#E8364B'; ctx.beginPath(); ctx.arc(80 + i * 160, 0, 84, 0, Math.PI); ctx.fill(); } for (let i = 0; i < 24; i++) circle(40 + i * 80, 96 - (i % 2) * 14, 9, (Math.floor(beatAt(t) * 2) + i) % 2 ? '#FFF3B0' : '#FFB057');
+}
+
+/* ---------- opening ---------- */
+function sceneTitle(t) {
+  bg('#C9EEFF', '#E6F9D8'); dots(t, '#FFFFFF', 0.6); const str = 'Animal Friends', cols = Object.values(AC); ctx.font = FONT(190); const ws = [...str].map(c => ctx.measureText(c).width); let x = W / 2 - ws.reduce((a, b) => a + b, 0) / 2, k = 0;
+  [...str].forEach((c, i) => { if (c !== ' ') text(c, x + ws[i] / 2, 235 - hop(t, i * 0.12) * 16, 190, cols[k++ % 10], '#FFFFFF', pop(t, 0.2 + i * 0.06), Math.sin(t * 2 + i) * 0.05); x += ws[i]; });
+  text('Sing along with Rory!', W / 2, 400, 66, '#2F7D3B', '#FFFFFF', pop(t, 1.2)); ctx.fillStyle = '#7FD577'; ctx.beginPath(); ctx.moveTo(0, 905); ctx.quadraticCurveTo(960, 830, W, 905); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+  LIST.forEach((q, i) => { const t0 = 1.58 + i * 0.375, a = easeOut((t - t0) / 0.3), y = i < 5 ? 610 : 810, X = i < 5 ? 520 + i * 220 : 520 + (i - 5) * 220; if (a > 0) head(q, X, y - Math.sin(Math.PI * clamp((t - t0) / 0.35)) * 60, 74, t, { scale: pop(t, t0, 0.35), m: talk(t, t0, 0.5), rot: Math.sin(t * 3 + i) * 0.08 }); });
+  char('rory', 230, 745, 470, t, 0, { scale: pop(t, 0.6), wave: true }); char('jelly', 1690, 720, 430, t, 1.5, { scale: pop(t, 0.9), wave: true });
+}
+function sceneHello(t) {
+  farm(t); char('rory', 960, 600 - hop(t) * 30, 640, t, 0, { wave: true, sing: singing(t), scale: pop(t, start(0) - 0.35, 0.5) }); [['zara', 520, 690, 'hello', 0], ['max', 1400, 690, 'hello', 1], ['jelly', 1720, 560, 'come', 0]].forEach(([k, x, y, w, q], i) => char(k, x, y - hop(t, 0.5) * 24, 400, t, i, { wave: true, sing: singing(t), scale: pop(t, wt(0, w, q) - 0.05) }));
+  say('Hello!', 560, 330, t, wt(0, 'hello'), AC.frog, 1, 100);
+}
+function sceneMeet(t) {
+  sky(t); hills('#9BE08E', '#72CE6B'); flowers(8); const o = easeOut((t - wt(1, 'three')) / 0.4), cols = ['#EF3B36', '#F5B400', '#2E86FF']; at(960, 880, 1.95, 0, () => {
+    ctx.fillStyle = '#D9443A'; ctx.beginPath(); ctx.moveTo(-250, 0); ctx.lineTo(-250, -230); ctx.lineTo(-160, -340); ctx.lineTo(0, -400); ctx.lineTo(160, -340); ctx.lineTo(250, -230); ctx.lineTo(250, 0); ctx.fill(); ctx.strokeStyle = '#8B2F2A'; ctx.lineWidth = 22; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(-272, -212); ctx.lineTo(-170, -348); ctx.lineTo(0, -412); ctx.lineTo(170, -348); ctx.lineTo(272, -212); ctx.stroke(); rrect(-190, -230, 380, 230, 6); ctx.fillStyle = '#FFE3A1'; ctx.fill(); });
+  if (o > 0) ['cow', 'dog', 'pig', 'cat', 'duck'].forEach((k, i) => head(k, 960 + (i - 2) * 108, 775 - (i % 2) * 175, 76, t, { scale: pop(t, wt(1, 'three') + 0.05 + i * 0.05, 0.35), m: 0.6 }));
+  [-1, 1].forEach(d => { const w = 370 * (1 - o * 0.86); ctx.save(); ctx.translate(960 + d * 370, 0); ctx.scale(-d, 1); rrect(0, 432, w, 448, 8); ctx.fillStyle = '#A8352D'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 16; ctx.strokeRect(8, 440, Math.max(4, w - 16), 432); ctx.beginPath(); ctx.moveTo(8, 440); ctx.lineTo(w - 8, 872); ctx.moveTo(w - 8, 440); ctx.lineTo(8, 872); ctx.stroke(); ctx.restore(); });
+  ['one', 'two', 'three'].forEach((w, i) => text(String(i + 1), 960 + (i - 1) * 170, 270 - hop(t, i * 0.3) * 14, 170, '#FFFFFF', cols[i], pop(t, wt(1, w) - 0.03, 0.3)));
+  char('rory', 230, 700, 400, t, 0, { wave: true, sing: singing(t) }); char('zara', 1690, 700, 380, t, 1, { wave: true, sing: singing(t) });
+}
+
+/* ---------- chorus 1: one animal at a time ---------- */
+const wagAt = (t, t0) => t > t0 ? Math.sin(t * 22) * 0.55 : Math.sin(t * 8) * 0.2;
+const wagDog = a => t => {
+  farm(t); const y = 870, tw = wt(a, 'wag'); full('dog', 940, y, 185, t, { wag: wagAt(t, tw), m: t > tw ? 0.5 : 0, lively: true, scale: pop(t, start(a) - 0.25), jump: hop(t) * 18 });
+  if (t > tw) [0, 1, 2].forEach(i => { ctx.strokeStyle = '#fff'; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.globalAlpha = 0.5 + 0.5 * Math.sin(t * 22 + i); ctx.beginPath(); ctx.arc(770, 610, 165 + i * 30, Math.PI * 0.95, Math.PI * 1.2); ctx.stroke(); ctx.globalAlpha = 1; }); if (t > tw) floatUp(5, t, tw, 1220, 380, 420, (x, y, i) => heart(x, y, 26, '#FF7F98'));
+  name('dog', 1610, 330, 210, t, [wt(a, 'dog'), wt(a, 'dog', 1)]);
+};
+const softCat = a => t => { room(t); ellipse(960, 880, 620, 80, '#F28FB1'); ellipse(960, 876, 520, 60, '#FFB9CF'); const ts = wt(a, 'soft'); full('cat', 900, 872, 200, t, { wag: Math.sin(t * 3) * 0.25, eye: t > ts ? 'happy' : 'open', scale: pop(t, start(a) - 0.25), noShadow: true }); if (t > ts) floatUp(8, t, ts, 1000, 560, 900, (x, y, i) => i % 2 ? heart(x, y, 24, '#FF7FAE') : sparkle(x, y, 34, '#FFFFFF')); name('cat', 330, 300, 210, t, [wt(a, 'cat'), wt(a, 'cat', 1)]); };
+const cowPig = a => t => {
+  farm(t); const c = wt(a, 'cow'), m = wt(a, 'moo'), p = wt(a, 'pig'), o = wt(a, 'oink'); full('cow', 470, 880, 128, t, { m: talk(t, m, 0.65), scale: pop(t, c - 0.2) }); full('pig', 1290, 880, 136, t, { m: talk(t, o, 0.65), scale: pop(t, p - 0.2), jump: 30 * pulse(t, o, 0.3) });
+  name('cow', 480, 150, 160, t, [c]); name('pig', 1400, 150, 160, t, [p]); say('moo!', 860, 330, t, m, AC.cow, -1, 96); say('oink!', 1690, 350, t, o, AC.pig, -1, 90);
+};
+const duckPond = a => t => {
+  pond(t); const q = wt(a, 'quack'), po = wt(a, 'pond'); full('duck', 960, 845 + Math.sin(t * 2.5) * 8, 175, t, { m: talk(t, q, 0.8), flap: 0.35 * pulse(t, q, 0.6), scale: pop(t, start(a) - 0.25), noShadow: true });
+  ctx.fillStyle = '#66B9FB'; ctx.beginPath(); ctx.moveTo(640, 960); for (let x = 640; x <= 1290; x += 20) ctx.lineTo(x, 822 + Math.sin(x / 60 + t * 3) * 9); ctx.lineTo(1290, 960); ctx.fill(); ctx.fillStyle = '#4AA6F2'; ctx.fillRect(560, 925, 800, 160); [0, 1].forEach(i => { const p = (t * 0.7 + i / 2) % 1; ctx.globalAlpha = 1 - p; ctx.strokeStyle = '#fff'; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(960, 838, 190 + p * 240, 26 + p * 34, 0, 0.1, Math.PI - 0.1); ctx.stroke(); ctx.globalAlpha = 1; }); pad(330, 800, 120, t, 1); pad(1560, 860, 130, t, 3);
+  name('duck', 400, 240, 190, t, [wt(a, 'duck')]); say('quack!', 1400, 280, t, q, AC.duck, -1, 104);
+};
+const FIVE = ['dog', 'cat', 'cow', 'pig', 'duck'];
+function sayNames(a, kinds = FIVE) {
+  return t => {
+    bg('#FFF0C9', '#FFD9E6'); dots(t, '#FFFFFF', 0.65); const ts = [wt(a, 'say'), wt(a, 'names') - 0.1, wt(a, 'say', 1), wt(a, 'them') - 0.05, wt(a, 'clear')];
+    kinds.forEach((k, i) => { const x = 210 + i * 375, y = 520, s = pop(t, ts[i] - 0.05, 0.4); at(x, y - hop(t, i * 0.5) * 16, s, Math.sin(t * 2 + i) * 0.03, () => { ctx.save(); ctx.shadowColor = 'rgba(80,40,90,0.22)'; ctx.shadowBlur = 24; rrect(-165, -235, 330, 480, 46); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore(); rrect(-165, -235, 330, 320, [46, 46, 0, 0]); ctx.fillStyle = cardBg(k); ctx.fill(); head(k, 0, -62, 108, t, { m: talk(t, ts[i], 0.6), eye: t > ts[i] + 0.7 ? 'happy' : 'open' }); text(k, 0, 168, 104, AC[k], null); }); });
+    text('Say the names!', W / 2, 150, 110, '#FFFFFF', '#2F9E44', pop(t, ts[0]), Math.sin(t * 3) * 0.02);
+  };
+}
+/** everybody together; more animals each time */
+const SPOT5 = { cow: [250, 690, 78], pig: [1560, 690, 82], dog: [185, 890, 92], cat: [525, 892, 90], duck: [1390, 890, 80] };
+const SPOT = { cow: [240, 640, 70], horse: [650, 650, 70], lion: [1230, 640, 76], pig: [1625, 645, 72], dog: [215, 885, 86], cat: [555, 890, 86], duck: [1290, 885, 74], frog: [1480, 890, 78], monkey: [1690, 885, 76], bird: [975, 385, 66] };
+function gathered(a, kinds, place) {
+  return t => {
+    place(t); if (!kinds.includes('horse')) { char('zara', 665, 545, 270, t, 1, { sing: singing(t), wave: true }); char('max', 1235, 550, 280, t, 2, { sing: singing(t), wave: true }); }
+    const t0 = start(a), h = wt(a, 'here'), order = LIST.filter(k => kinds.includes(k)); ['cow', 'horse', 'lion', 'pig', 'bird', 'dog', 'cat', 'duck', 'frog', 'monkey'].filter(k => kinds.includes(k)).forEach(k => { const [x, y, s] = (kinds.length === 5 ? SPOT5 : SPOT)[k], i = order.indexOf(k); full(k, x, y, s, t, { scale: pop(t, t0 - 0.3 + i * 0.09, 0.4), jump: hop(t, i * 0.5) * 24, eye: i % 2 ? 'happy' : 'open', m: singing(t) ? 0.3 + 0.3 * Math.sin(t * 15 + i) : 0.2, wag: Math.sin(t * 16) * 0.3, flap: k === 'bird' ? 0.5 + 0.5 * Math.sin(t * 18) : 0.2, noShadow: k === 'bird' }); if (k === 'horse') ['rory'].forEach(q => char(q, 940, 700 - hop(t) * 30, 420, t, 0, { sing: singing(t), wave: true, joy: t > h })); });
+    if (!kinds.includes('horse')) { char('rory', 940, 650 - hop(t) * 30, 500, t, 0, { sing: singing(t), wave: true, joy: t > h }); }
+    text('Animal friends!', W / 2, 135, 120, '#FFFFFF', '#2F9E44', pop(t, wt(a, 'animal')), Math.sin(t * 3) * 0.02);
+  };
+}
+/* ---------- chorus 2: picture strips that open one by one ---------- */
+function strips(a) {
+  const T = { dog: [wt(a, 'dog'), wt(a, 'dog', 1), wt(a, 'wag')], cat: [wt(a + 1, 'cat'), wt(a + 1, 'cat', 1), wt(a + 1, 'soft')], cow: [wt(a + 2, 'cow'), wt(a + 2, 'moo'), wt(a + 2, 'moo')], pig: [wt(a + 2, 'pig'), wt(a + 2, 'oink'), wt(a + 2, 'oink')], duck: [wt(a + 3, 'duck'), wt(a + 3, 'quack'), wt(a + 3, 'quack')] };
+  const nm = [wt(a + 4, 'say'), wt(a + 4, 'names') - 0.1, wt(a + 4, 'say', 1), wt(a + 4, 'them') - 0.05, wt(a + 4, 'clear')];
+  return t => {
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); const w = W / 5; FIVE.forEach((k, i) => {
+      const o = easeOut((t - T[k][0] + 0.12) / 0.3); ctx.fillStyle = '#EDE9F6'; ctx.fillRect(i * w + 6, 0, w - 12, H); if (o <= 0) { text('?', i * w + w / 2, 460, 200, '#D6CFE6', null, 1 + 0.05 * Math.sin(t * 4 + i)); return; }
+      ctx.save(); ctx.beginPath(); ctx.rect(i * w + 6, H * (1 - o) * (i % 2 ? 1 : 0), w - 12, H * o); ctx.clip(); const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, AC[k] + 'EE'); g.addColorStop(1, AC[k] + '88'); ctx.fillStyle = '#fff'; ctx.fillRect(i * w, 0, w, H); ctx.fillStyle = g; ctx.fillRect(i * w, 0, w, H); circle(i * w + w / 2, 480, 178, 'rgba(255,255,255,0.85)');
+      const p = pulse(t, nm[i], 0.45), act = t < T[k][2] + 1.3; head(k, i * w + w / 2, 490 - p * 70 - (act ? hop(t) * 20 : 0), 118 * (1 + p * 0.12), t, { m: Math.max(talk(t, T[k][2], 0.8), p * 0.6), lively: true, rot: act && t > T[k][2] ? Math.sin(t * 14) * 0.1 : Math.sin(t * 2 + i) * 0.04, eye: k === 'cat' && t > T.cat[2] ? 'happy' : 'open' });
+      text(k, i * w + w / 2, 780, 118 * (1 + 0.25 * p), '#FFFFFF', AC[k], pop(t, T[k][0]) + 0.15 * pulse(t, k === 'dog' || k === 'cat' ? T[k][1] : 0)); ctx.restore();
+      if (t > T[k][2]) { const word = { dog: 'wag, wag!', cat: 'soft!', cow: 'moo!', pig: 'oink!', duck: 'quack!' }[k], s = pop(t, T[k][2], 0.35); speech(i * w + w / 2, 215, 290, 120, s, i % 2 ? 1 : -1); text(word, i * w + w / 2, 218, k === 'dog' ? 50 : 66, AC[k], null, s); }
+    });
+  };
+}
+/* ---------- chorus 3: the show ---------- */
+function show(a) {
+  const T = { dog: wt(a, 'dog'), cat: wt(a + 1, 'cat'), cow: wt(a + 2, 'cow'), pig: wt(a + 2, 'pig'), duck: wt(a + 3, 'duck') }, S = { dog: wt(a, 'wag'), cat: wt(a + 1, 'soft'), cow: wt(a + 2, 'moo'), pig: wt(a + 2, 'oink'), duck: wt(a + 3, 'quack') }, X = { dog: 330, cat: 660, cow: 1010, pig: 1370, duck: 1690 }, Z = { dog: 88, cat: 88, cow: 78, pig: 82, duck: 86 }, nm = [wt(a + 4, 'say'), wt(a + 4, 'names') - 0.1, wt(a + 4, 'say', 1), wt(a + 4, 'them') - 0.05, wt(a + 4, 'clear')];
+  return t => {
+    stage(t); floatUp(7, t, start(a), 960, 420, 1500, note, 2.4); FIVE.forEach((k, i) => {
+      const x = X[k], q = Q[k] ? 0.45 * Z[k] : 0, s = pop(t, T[k] - 0.2, 0.4), y = 860, p = pulse(t, nm[i], 0.45), solo = t > T[k] - 0.1 && t < S[k] + 1.2; if (solo) { const g = ctx.createRadialGradient(x + q * 0.4, y - 150, 20, x + q * 0.4, y - 150, 300); g.addColorStop(0, 'rgba(255,250,200,0.6)'); g.addColorStop(1, 'rgba(255,250,200,0)'); ctx.fillStyle = g; ctx.fillRect(x - 320, y - 470, 640, 620); }
+      full(k, x - q, y, Z[k], t, { scale: s, jump: hop(t, i * 0.5) * 30 + p * 50, wag: k === 'dog' && t > S.dog ? Math.sin(t * 22) * 0.55 : Math.sin(t * 5) * 0.2, m: Math.max(talk(t, S[k], 0.8), p * 0.6), eye: (k === 'cat' && t > S.cat) || (i + Math.floor(beatAt(t))) % 4 === 0 ? 'happy' : 'open', flap: 0.2 + 0.4 * pulse(t, S.duck, 0.8), run: t * 8, amp: 0.18 });
+      text(k, x, 455 - p * 30, 96 * (1 + 0.3 * p), '#FFFFFF', AC[k], pop(t, T[k]) + 0.2 * pulse(t, k === 'dog' ? wt(a, 'dog', 1) : k === 'cat' ? wt(a + 1, 'cat', 1) : 0));
+      if (t > S[k] && t < S[k] + 1.9) say({ dog: 'woof!', cat: 'meow!', cow: 'moo!', pig: 'oink!', duck: 'quack!' }[k], clamp(x + 20, 300, 1640), 285, t, S[k], AC[k], i < 3 ? -1 : 1, 78);
+    });
+  };
+}
+/* ---------- verse 1 ---------- */
+function dogRun(t) {
+  const a = 8, sp = 620, off = t * sp; bg('#A8DEFF', '#E8F7FF'); for (let i = 0; i < 4; i++) cloud(((i * 620 - t * 60) % 2480 + 2480) % 2480 - 250, 140 + (i % 2) * 90, 70); ctx.fillStyle = '#B6E9A6'; ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W; x += 40) ctx.lineTo(x, 640 + Math.sin((x + off * 0.25) / 260) * 40); ctx.lineTo(W, H); ctx.fill();
+  for (let i = 0; i < 6; i++) { const x = ((i * 440 - off * 0.5) % 2640 + 2640) % 2640 - 260; ctx.fillStyle = '#9A6B43'; ctx.fillRect(x - 17, 600, 34, 160); circle(x, 540, 105, '#6CC56A'); circle(x - 60, 590, 70, '#6CC56A'); circle(x + 62, 590, 74, '#6CC56A'); } ctx.fillStyle = '#7FD577'; ctx.fillRect(0, 745, W, 400); for (let i = 0; i < 14; i++) { const x = ((i * 170 - off) % 2380 + 2380) % 2380 - 200; ctx.strokeStyle = '#5DB85A'; ctx.lineWidth = 7; ctx.lineCap = 'round'; [-1, 0, 1].forEach(d => { ctx.beginPath(); ctx.moveTo(x, 800 + (i % 3) * 50); ctx.lineTo(x + d * 13, 776 + (i % 3) * 50); ctx.stroke(); }); }
+  const b = Math.abs(Math.sin(t * 5.2)); at(1440, 830 - b * 260, 1, t * 7, () => { circle(0, 0, 62, '#EF3B36'); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, 62, -0.35, 0.35); ctx.arc(0, 0, 62, Math.PI - 0.35, Math.PI + 0.35); ctx.fill(); circle(-20, -22, 11, 'rgba(255,255,255,0.7)'); }); ellipse(1440, 900, 60 - b * 26, 11, 'rgba(0,0,0,0.15)');
+  const e = easeOut((t - start(a) + 0.35) / 0.6); full('dog', -350 + 1150 * e, 890, 150, t, { run: t * 17, amp: 0.75, wag: Math.sin(t * 20) * 0.35, pant: true, lively: true }); floatUp(3, t, start(a), 520, 900, 60, (x, y, i) => circle(x - 60, y + 100, 20, 'rgba(255,255,255,0.7)'), 0.9);
+  name('dog', 960, 190, 210, t, [wt(a, 'dog'), wt(a, 'dog', 1)]); say('woof woof!', 1530, 400, t, wt(a, 'play'), AC.dog, -1, 80);
+}
+function catNap(t) {
+  const a = 9; room(t, true); const br = Math.sin(t * 2.2) * 0.025; ellipse(960, 860, 560, 130, '#C54B7C'); ellipse(960, 820, 540, 125, '#F07FA8'); ellipse(960, 800, 460, 92, '#FF9FC0');
+  at(960, 800, 1, 0, () => { ctx.scale(1 + br, 1 - br); ellipse(60, -120, 330, 185, '#FBEBD3'); ctx.strokeStyle = '#EBC08C'; ctx.lineWidth = 26; ctx.lineCap = 'round'; [80, 160, 240].forEach((x, i) => { ctx.beginPath(); ctx.moveTo(x, -298 + i * i * 9); ctx.lineTo(x + 10, -225 + i * 12); ctx.stroke(); }); ctx.strokeStyle = '#F3D9B2'; ctx.lineWidth = 52; ctx.beginPath(); ctx.moveTo(350, -80); ctx.bezierCurveTo(380, 60, 120, 60, -20, 20); ctx.stroke(); });
+  head('cat', 745, 700 + br * 200, 165, t, { eye: 'sleep', rot: -0.12 }); ellipse(700, 868, 68, 34, '#fff'); ellipse(850, 872, 68, 34, '#fff');
+  const tn = wt(a, 'nap'); [0, 1, 2].forEach(i => { const p = ((t - start(a)) * 0.45 + i / 3) % 1; if (t < start(a) + i * 0.3) return; ctx.globalAlpha = Math.sin(Math.PI * p); text('z', 900 + p * 260, 560 - p * 330, 70 + p * 90, '#FFFFFF', AC.cat, 1, 0.2); ctx.globalAlpha = 1; }); name('cat', 330, 290, 210, t, [wt(a, 'cat'), wt(a, 'cat', 1)]);
+}
+function cowField(t) {
+  const a = 10; sky(t); circle(1690, 170, 95, '#FFE066'); hills('#9BE08E', '#7FD577'); barn(1650, 800, 0.62); full('cow', 860, 880, 165, t, { m: Math.max(talk(t, wt(a, 'field'), 0.7), 0.12 + 0.12 * Math.sin(t * 7)), wag: Math.sin(t * 4) * 0.35, scale: pop(t, start(a) - 0.25) }); ctx.fillStyle = '#5DBB58'; for (let i = 0; i < 60; i++) { const x = i * 34, h = 60 + (i * 37 % 40), s = Math.sin(t * 2 + i) * 9; ctx.beginPath(); ctx.moveTo(x - 14, 1000); ctx.quadraticCurveTo(x, 950 - h * 0.4, x + s, 940 - h); ctx.quadraticCurveTo(x + 10, 950 - h * 0.3, x + 18, 1000); ctx.fill(); } ctx.fillRect(0, 985, W, 100); flowers(6, 12, 900);
+  const bx = 1430 + Math.sin(t * 1.3) * 160, by = 560 + Math.sin(t * 2.3) * 90, f = Math.abs(Math.sin(t * 13)); [-1, 1].forEach(d => { ellipse(bx + d * 26 * f, by - 12, 26 * f + 3, 34, '#FF8F1F', d * 0.3); ellipse(bx + d * 20 * f, by + 22, 18 * f + 3, 22, '#FFC04D', d * 0.3); }); rrect(bx - 5, by - 28, 10, 58, 5); ctx.fillStyle = INK; ctx.fill();
+  name('cow', 330, 240, 210, t, [wt(a, 'cow'), wt(a, 'cow', 1)]); say('moo!', 1470, 260, t, wt(a, 'field'), AC.cow, -1, 100);
+}
+function pigMud(t) {
+  const a = 11, m = wt(a, 'muddy'), h = wt(a, 'heel'); farm(t); ellipse(960, 905, 620, 105, '#7A4A24'); ellipse(950, 893, 560, 82, '#96602F'); ellipse(780, 880, 120, 16, 'rgba(255,255,255,0.18)'); const fall = m, inMud = t > fall, j = inMud ? 90 * Math.abs(Math.sin((t - fall) * 5.5)) * (t < h + 0.6 ? 1 : 0.4) : hop(t) * 20;
+  full('pig', 890, 900, 185, t, { mud: inMud, jump: j, m: talk(t, h, 0.7), eye: inMud && t < h ? 'happy' : 'open', scale: pop(t, start(a) - 0.25), noShadow: true });
+  if (inMud) { const k = ((t - fall) % 0.571) / 0.571, R = rng(9); for (let i = 0; i < 18; i++) { const v = (R() - 0.5) * 1000, u = 300 + R() * 380; ctx.globalAlpha = 1 - k; circle(930 + v * (0.35 + k * 0.6), 880 - u * k + 620 * k * k, 10 + R() * 20, i % 3 ? '#7A4A24' : '#96602F'); } ctx.globalAlpha = 1; } name('pig', 1610, 250, 210, t, [wt(a, 'pig'), wt(a, 'pig', 1)]); say('oink oink!', 1560, 480, t, h, AC.pig, -1, 78);
+}
+/* ---------- verse 2 ---------- */
+function duckFlap(t) {
+  const a = 18, f0 = wt(a, 'flap'); pond(t); const on = clamp((t - f0) / 0.3), up = on * (110 + Math.sin((t - f0) * 5) * 26), fl = on ? 0.5 + 0.5 * Math.sin(t * 20) : 0.08; full('duck', 960, 860 - up + (1 - on) * Math.sin(t * 2.5) * 8, 170, t, { flap: fl, m: talk(t, wt(a, 'wings'), 0.8), eye: on && t < wt(a, 'wings') ? 'happy' : 'open', scale: pop(t, start(a) - 0.25), noShadow: true });
+  if (on < 1) { ctx.fillStyle = '#66B9FB'; ctx.beginPath(); ctx.moveTo(640, 960); for (let x = 640; x <= 1290; x += 20) ctx.lineTo(x, 836 + Math.sin(x / 60 + t * 3) * 9); ctx.lineTo(1290, 960); ctx.globalAlpha = 1 - on; ctx.fill(); ctx.globalAlpha = 1; } else floatUp(9, t, f0, 960, 930, 520, (x, y) => { ctx.fillStyle = '#DFF3FF'; circle(x, y + 60, 14, '#DFF3FF'); }, 0.8); [0, 1].forEach(i => { const p = (t * 0.7 + i / 2) % 1; ctx.globalAlpha = 1 - p; ctx.strokeStyle = '#fff'; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(960, 868, 170 + p * 260, 24 + p * 36, 0, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; });
+  if (on) [-1, 1].forEach(d => [0, 1].forEach(i => { ctx.strokeStyle = '#fff'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.globalAlpha = fl; ctx.beginPath(); ctx.arc(960, 600 - up, 370 + i * 45, d > 0 ? -0.3 : Math.PI + 0.02, d > 0 ? -0.02 : Math.PI + 0.3); ctx.stroke(); ctx.globalAlpha = 1; })); pad(300, 800, 120, t, 1); name('duck', 370, 240, 200, t, [wt(a, 'duck'), wt(a, 'duck', 1)]); say('quack quack!', 1500, 250, t, wt(a, 'wings'), AC.duck, -1, 76);
+}
+function horseRing(t) {
+  const a = 19; sky(t, '#FFD9A0', '#FFF3D6'); hills('#A9E29B', '#86D27A'); const cx = 960, cy = 690, rx = 640, ry = 165; ellipse(cx, cy, rx + 150, ry + 95, '#C99A5E'); ellipse(cx, cy - 6, rx + 135, ry + 84, '#EBC98F'); ellipse(cx, cy, rx - 170, ry - 70, '#86D27A'); const post = front => { for (let i = 0; i < 28; i++) { const q = i * Math.PI / 14, y = cy + Math.sin(q) * (ry + 110); if ((Math.sin(q) > 0.02) !== front) continue; const x = cx + Math.cos(q) * (rx + 180); rrect(x - 9, y - 78, 18, 92, 7); ctx.fillStyle = '#fff'; ctx.fill(); } ctx.strokeStyle = '#fff'; ctx.lineWidth = 11; [-60, -26].forEach(o => { ctx.beginPath(); ctx.ellipse(cx, cy + o, rx + 180, ry + 110, 0, front ? 0 : Math.PI, front ? Math.PI : 2 * Math.PI); ctx.stroke(); }); };
+  post(false); const q = Math.PI * 0.95 - (t - start(a)) * 2.1, x = cx + Math.cos(q) * rx * 0.88, y = cy + Math.sin(q) * ry * 0.9, dep = 0.8 + 0.28 * Math.sin(q), dir = Math.sin(q) > 0; const horse = () => { for (let i = 1; i < 5; i++) { const p = q + i * 0.13; ctx.globalAlpha = 0.6 - i * 0.12; circle(cx + Math.cos(p) * rx * 0.88, cy + Math.sin(p) * ry * 0.9 - 10, 16 + i * 8, '#FFF6E2'); } ctx.globalAlpha = 1; full('horse', x, y + 10, 104 * dep, t, { run: -t * 13, amp: 0.75, flip: !dir, m: talk(t, wt(a, 'rings'), 0.8) }); };
+  if (!dir) { horse(); char('zara', cx, cy + 6, 220, t, 1, { wave: true, joy: true }); } else { char('zara', cx, cy + 6, 220, t, 1, { wave: true, joy: true }); horse(); } post(true); name('horse', 960, 180, 200, t, [wt(a, 'horse'), wt(a, 'horse', 1)]); say('neigh!', 1620, 260, t, wt(a, 'rings'), AC.horse, -1, 88);
+}
+function frogJump(t) {
+  const a = 20, P = [[330, 800], [690, 850], [1050, 800], [1400, 850]], T = [wt(a, 'frog') - 0.1, wt(a, 'frog', 1) - 0.1, wt(a, 'jump') - 0.05, wt(a, 'up') + 0.1]; pond(t); P.forEach(([x, y], i) => pad(x, y, 150, t, i)); [[330, 800], [1400, 850]].forEach(([x, y], i) => { for (let k = 0; k < 6; k++) ellipse(x + 100 + Math.cos(k) * 22, y - 18 + Math.sin(k) * 9, 22, 11, i ? '#FFB9D2' : '#FFFFFF', k); circle(x + 100, y - 20, 9, '#FFD21F'); });
+  let k = 0; while (k < 3 && t >= T[k + 1]) k++; const d = k === 3 ? 0.75 : 0.42, f = clamp((t - T[k]) / d), from = k ? P[k - 1] : [-250, 700], to = P[k], hgt = k === 3 ? 430 : 170, x = from[0] + (to[0] - from[0]) * f, y = from[1] + (to[1] - from[1]) * f, air = Math.sin(Math.PI * f); full('frog', x, y - 8, 118, t, { jump: air * hgt, air: f < 1 ? air : 0, eye: f < 1 ? 'happy' : 'open', m: talk(t, wt(a, 'high') + 0.15, 0.7), noShadow: f < 1 });
+  name('frog', 400, 240, 210, t, [wt(a, 'frog'), wt(a, 'frog', 1)]); say('ribbit!', 1610, 330, t, wt(a, 'high') + 0.15, AC.frog, -1, 88);
+}
+function lionRoar(t) {
+  const a = 21, r = wt(a, 'mighty') - 0.05, on = t > r && t < end(a) + 0.4, sh = on ? Math.sin(t * 60) * 5 : 0; ctx.save(); ctx.translate(sh, 0); bg('#FFB45E', '#FFE3A1'); circle(1450, 560, 230, '#FFF0B0'); ctx.fillStyle = '#E8A24A'; ctx.beginPath(); ctx.moveTo(-20, 740); ctx.quadraticCurveTo(500, 660, 1000, 730); ctx.quadraticCurveTo(1500, 790, W + 20, 700); ctx.lineTo(W + 20, H); ctx.lineTo(-20, H); ctx.fill();
+  ctx.fillStyle = '#7A4A2A'; ctx.beginPath(); ctx.moveTo(1688, 760); ctx.lineTo(1705, 500); ctx.lineTo(1735, 500); ctx.lineTo(1758, 760); ctx.fill(); [[1720, 450, 190, 44], [1620, 490, 130, 34], [1820, 480, 130, 36]].forEach(([x, y, a, b]) => ellipse(x, y, a, b, '#6E9A3C')); ctx.fillStyle = '#B98A5A'; ctx.beginPath(); ctx.moveTo(300, 960); ctx.quadraticCurveTo(360, 770, 560, 770); ctx.lineTo(1220, 760); ctx.quadraticCurveTo(1400, 780, 1450, 960); ctx.fill(); ctx.fillStyle = '#A37547'; ctx.fillRect(-20, 940, W + 40, 200);
+  const hx = 780 + (Q.lion.L / 2 + 0.12) * 165, hy = 775 - (Q.lion.leg + Q.lion.H - Q.lion.hy) * 165; if (on) [0, 1, 2].forEach(i => { const p = ((t - r) * 1.6 + i / 3) % 1; ctx.globalAlpha = 1 - p; ctx.strokeStyle = '#fff'; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(hx, hy + 60, 230 + p * 320, -0.5, 0.5); ctx.stroke(); ctx.globalAlpha = 1; });
+  full('lion', 780, 775, 165, t, { m: on ? 0.85 + 0.15 * Math.sin(t * 20) : 0, nod: on ? -0.12 : 0, scale: pop(t, start(a) - 0.25) }); ctx.restore(); name('lion', 340, 240, 210, t, [wt(a, 'lion'), wt(a, 'lion', 1)]); if (t > r) text('ROAR!', 1510, 215, 190, '#FFFFFF', AC.lion, pop(t, r, 0.3) * (1 + (on ? 0.05 * Math.sin(t * 30) : 0)), -0.06);
+}
+/* ---------- verse 3 ---------- */
+function jungle(t) { bg('#BDEBC0', '#E9F9D2'); [[0, '#8FD693'], [1, '#63BE74']].forEach(([k, c]) => { for (let i = 0; i < 9; i++) circle(i * 250 - 60 + k * 120, 930 - k * -40, 190 - k * 30, c); }); [90, 1830].forEach(x => { ctx.fillStyle = '#94653C'; ctx.fillRect(x - 55, 0, 110, H); ctx.fillStyle = 'rgba(0,0,0,0.08)'; ctx.fillRect(x + 15, 0, 40, H); }); for (let i = 0; i < 12; i++) { circle(i * 180, 0 + (i % 2) * 14, 120, i % 2 ? '#3FA855' : '#56BF6A'); } ctx.fillStyle = '#4FB062'; ctx.fillRect(0, 960, W, 140); }
+function monkeySwing(t) {
+  const a = 28; jungle(t); const e = easeOut((t - start(a) + 0.4) / 0.6), g = Math.sin((t - start(a)) * 2 * Math.PI / 1.5 + 0.6) * 0.42 * e - (1 - e) * 1.1, px = 960, py = -120, L = 540; [[420, 330], [1520, 280]].forEach(([x, l], i) => { ctx.strokeStyle = '#4C8F45'; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(x, 0); ctx.quadraticCurveTo(x + Math.sin(t + i) * 30, l / 2, x + Math.sin(t + i) * 18, l); ctx.stroke(); ellipse(x + Math.sin(t + i) * 18, l + 12, 16, 30, '#56BF6A'); });
+  at(px, py, 1, -g, () => { ctx.strokeStyle = '#4C8F45'; ctx.lineWidth = 20; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, L + 60); ctx.stroke(); [160, 330, 470].forEach((y, i) => ellipse(i % 2 ? 26 : -26, y, 30, 13, '#56BF6A', i % 2 ? -0.5 : 0.5)); full('monkey', -12, L + 495, 145, t, { hang: true, m: talk(t, wt(a, 'swing'), 1.6), eye: Math.floor(beatAt(t)) % 2 ? 'happy' : 'open', noShadow: true }); });
+  name('monkey', 450, 270, 170, t, [wt(a, 'monkey'), wt(a, 'monkey', 1)]); say('ooh ooh ah ah!', 1450, 270, t, wt(a, 'swing'), AC.monkey, -1, 72);
+}
+function birdSing(t) {
+  const a = 29, s0 = wt(a, 'sing'); sky(t, '#FFD6E8', '#FFF6DE'); hills('#A9E29B', '#86D27A'); flowers(12); ctx.strokeStyle = '#8A5A34'; ctx.lineCap = 'round'; ctx.lineWidth = 58; ctx.beginPath(); ctx.moveTo(1960, 640); ctx.quadraticCurveTo(1300, 790, 420, 730); ctx.stroke(); ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(1420, 730); ctx.quadraticCurveTo(1520, 560, 1640, 520); ctx.stroke(); [[1640, 500], [1580, 560], [1760, 620], [560, 700], [470, 760], [1700, 540]].forEach(([x, y], i) => { for (let k = 0; k < 5; k++) circle(x + Math.cos(k * 1.257 + i) * 24, y + Math.sin(k * 1.257 + i) * 24, 19, '#FF9EC4'); circle(x, y, 11, '#FFE066'); });
+  const e = easeOut((t - start(a) + 0.4) / 0.6), on = t > s0; full('bird', 900, 742 - (1 - e) * 500, 195, t, { flap: e < 1 ? 0.5 + 0.5 * Math.sin(t * 24) : on ? 0.25 + 0.2 * Math.sin(t * 8) : 0.05, m: on ? 0.4 + 0.5 * Math.abs(Math.sin(t * 7)) : 0, eye: on ? 'happy' : 'open', noShadow: true, jump: on ? hop(t) * 18 : 0 }); if (on) floatUp(6, t, s0, 1180, 520, 420, note, 1.5); name('bird', 370, 260, 210, t, [wt(a, 'bird'), wt(a, 'bird', 1)]); say('tweet tweet!', 1420, 250, t, s0, AC.bird, -1, 78);
+}
+function trio(t) {
+  const a = 30; bg('#D8F3FF', '#FFF3D1'); dots(t, '#FFFFFF', 0.7); [['horse', 360, 82], ['frog', 960, 122], ['lion', 1530, 104]].forEach(([k, x, s], i) => { const t0 = wt(a, k), z = pop(t, t0 - 0.08, 0.4); at(x, 560, z, 0, () => { circle(0, -30, 285, AC[k] + '40'); circle(0, -30, 250, '#FFFFFF'); }); full(k, x - (Q[k] ? s * 0.45 : 0), 745, s, t, { scale: z, jump: hop(t, i * 0.5) * 26, m: talk(t, t0, 0.6), noShadow: true, run: t * 8, amp: 0.15 }); text(k, x, 850, 120, '#FFFFFF', AC[k], z); }); text('Who is here?', 960, 135, 110, '#FFFFFF', '#2F9E44', pop(t, start(a) - 0.1));
+}
+function quiz(t) {
+  const a = 31, me = wt(a, 'i'), you = wt(a, 'can', 2); bg('#E5DBFF', '#FFE3EF'); dots(t, '#FFFFFF', 0.6); ['horse', 'frog', 'lion', 'monkey', 'bird'].forEach((k, i) => { const x = 780 + (i % 3) * 370 + (i > 2 ? 185 : 0), y = i < 3 ? 330 : 700, s = pop(t, start(a) - 0.2 + i * 0.1); at(x, y - hop(t, i * 0.5) * 14, s, 0, () => { circle(0, 0, 158, '#FFFFFF'); head(k, 0, k === 'horse' ? 14 : 4, k === 'lion' ? 86 : 98, t, { eye: t > you ? 'happy' : 'open' }); at(118, -112, 1 + 0.12 * Math.sin(t * 7 + i), 0, () => { circle(0, 0, 48, AC[k]); text('?', 0, 3, 66, '#FFFFFF', null); }); }); });
+  char('rory', 330, 610, 580, t, 0, { sing: singing(t), wave: true, joy: t > me && t < you, scale: pop(t, start(a) - 0.3) }); if (t > you - 0.05) say('Can you?', 350, 185, t, you, AC.frog, -1, 88); else if (t > me - 0.05) say('I can!', 350, 185, t, me, AC.frog, -1, 88);
+}
+/* ---------- the list, twice ---------- */
+const listTimes = a => { const T = {}; [a, a + 1].forEach(i => CUES[i].forEach(w => { const k = norm(w[0]); if (AC[k]) T[k] = w[1]; })); return T; };
+function panels(T) {
+  return t => { ctx.fillStyle = '#FFF7E0'; ctx.fillRect(0, 0, W, H); LIST.forEach((k, i) => { const d = t - T[k] + 0.07; if (d < 0 || (LIST[i + 2] && t > T[LIST[i + 2]])) return; const o = W * (1 - easeOut(d / 0.16)) * (i % 2 ? -1 : 1); at(o, 0, 1, 0, () => { ctx.fillStyle = AC[k]; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 0.14; for (let q = 0; q < 9; q++) circle(q * 240, (q % 3) * 420 + 60, 130, '#fff'); ctx.globalAlpha = 1; const s = 0.8 + 0.2 * pop(t, T[k], 0.25); at(590, 470, s, 0, () => { circle(0, 0, 370, '#fff'); head(k, 0, k === 'horse' ? 20 : 0, k === 'lion' ? 205 : 235, t, { m: talk(t, T[k], 0.5), rot: Math.sin(t * 8) * 0.05 }); }); text(k, 1430, 480, k === 'monkey' ? 220 : 280, '#FFFFFF', 'rgba(50,30,70,0.55)', s); }); }); };
+}
+function parade(t0, t1) {
+  return t => {
+    sky(t); circle(1700, 170, 90, '#FFE066'); hills('#9BE08E', '#72CE6B'); ctx.fillStyle = '#E9CE9B'; ctx.fillRect(0, 790, W, 125); ctx.fillStyle = '#D9B97E'; ctx.fillRect(0, 905, W, 12); for (let i = 0; i < 17; i++) { ctx.strokeStyle = '#fff'; } const p = (t - t0) / (t1 - t0), front = 250 + p * 5450;
+    ctx.strokeStyle = '#8A7AA8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 90); for (let i = 0; i < 6; i++) ctx.quadraticCurveTo(i * 320 + 160, 200, (i + 1) * 320, 90); ctx.stroke(); for (let i = 0; i < 24; i++) { const x = i * 80 + 40, u = ((x % 320) / 320), y = 90 + 110 * 2 * u * (1 - u); ctx.fillStyle = RAINBOW[i % 7]; ctx.beginPath(); ctx.moveTo(x - 24, y); ctx.lineTo(x + 24, y); ctx.lineTo(x, y + 52); ctx.fill(); }
+    char('rory', front, 680 - hop(t) * 34, 430, t, 0, { sing: singing(t), wave: true }); let x = front - 330; LIST.forEach((k, i) => { const s = { horse: 88, cow: 92, lion: 100, monkey: 100, bird: 92, frog: 104 }[k] || 104, w = (Q[k] ? Q[k].L + 2.0 : 2.7) * s; x -= w / 2; if (x > -400 && x < W + 400) full(k, x - (Q[k] ? s * 0.45 : 0), 885, s, t, { run: t * 9 + i, amp: 0.4, jump: Q[k] ? 0 : hop(t, i * 0.5) * 46, air: k === 'frog' ? hop(t, i * 0.5) * 0.7 : 0, m: singing(t) ? 0.3 + 0.3 * Math.sin(t * 14 + i) : 0.15, eye: (i + Math.floor(beatAt(t))) % 3 ? 'open' : 'happy', wag: Math.sin(t * 14) * 0.3, flap: 0.3 + 0.3 * Math.sin(t * 14) }); x -= w / 2; });
+    text('Once more!', 960, 330, 150, '#FFFFFF', '#2F9E44', pop(t, wt(34, 'once') - 0.05), Math.sin(t * 3) * 0.03);
+  };
+}
+function cards(T, t0) {
+  return t => { bg('#FFF1C9', '#CDEBFF'); dots(t, '#FFFFFF', 0.6); LIST.forEach((k, i) => { const x = 212 + (i % 5) * 374, y = i < 5 ? 235 : 675, on = t >= T[k] - 0.04, p = pulse(t, T[k], 0.4), s = pop(t, t0 - 0.1 + i * 0.03, 0.3) * (1 + 0.12 * p); at(x, y - p * 14, s, 0, () => { ctx.save(); ctx.shadowColor = 'rgba(60,40,100,0.22)'; ctx.shadowBlur = 20; rrect(-172, -205, 344, 415, 42); ctx.fillStyle = on ? AC[k] : '#FFFFFF'; ctx.fill(); ctx.restore(); circle(0, -50, 134, on ? '#FFFFFF' : AC[k] + '26'); head(k, 0, k === 'horse' ? -40 : -48, k === 'lion' ? 76 : 88, t, { m: talk(t, T[k], 0.45), eye: on && t > T[k] + 0.6 ? 'happy' : 'open' }); if (on) text(k, 0, 146, k === 'monkey' ? 80 : 96, '#FFFFFF', null, pop(t, T[k] - 0.04, 0.25)); else text('?', 0, 146, 84, '#CFC7E0', null); }); }); };
+}
+function sceneGreat(t0) {
+  return t => {
+    ctx.fillStyle = '#FFE7A3'; ctx.fillRect(0, 0, W, H); at(W / 2, 430, 1, t * 0.3, () => { for (let i = 0; i < 16; i++) { ctx.rotate(Math.PI / 8); ctx.fillStyle = i % 2 ? '#FFE7A3' : '#FFD06B'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-310, -1500); ctx.lineTo(310, -1500); ctx.fill(); } }); const R = rng(77); for (let i = 0; i < 140; i++) { const x = R() * W, sp = 120 + R() * 200, ph = R() * 1200, y = ((t - t0) * sp + ph) % 1200 - 80; at(x + Math.sin(t * 2 + i) * 20, y, 1, t * 3 + i, () => { ctx.fillStyle = RAINBOW[i % 7]; ctx.fillRect(-10, -6, 20, 12); }); }
+    ctx.fillStyle = '#7FD577'; ctx.beginPath(); ctx.moveTo(0, 900); ctx.quadraticCurveTo(960, 850, W, 900); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+    LIST.forEach((k, i) => head(k, 130 + i * 184, 605 - hop(t, i * 0.5) * 34 - Math.sin(Math.PI * i / 9) * 26, k === 'lion' ? 60 : 72, t, { scale: pop(t, t0 + 0.5 + i * 0.07), eye: (i + Math.floor(beatAt(t))) % 2 ? 'happy' : 'open', m: 0.4 })); ['zara', 'rory', 'jelly', 'max'].forEach((k, i) => char(k, 390 + i * 380, 850 - hop(t, i * 0.5) * 40, 320, t, i, { joy: i % 2 === Math.floor(beatAt(t) / 2) % 2, wave: true, sing: singing(t) }));
+    text('Great job!', W / 2, 240, 230, '#FFFFFF', '#EF3B36', pop(t, wt(37, 'great'), 0.5), Math.sin(t * 3) * 0.03); text('everybody!', W / 2, 425, 100, '#FFFFFF', '#2F9E44', pop(t, wt(37, 'everybody'))); if (t > 126) text('English Online', W / 2, 1036, 60, '#5B2C8F', '#FFFFFF', pop(t, 126));
+  };
+}
+
+/* ---------- timeline ---------- */
+const s0 = i => start(i) - 0.32, TITLE = sceneTitle, GREAT = sceneGreat(start(37) - 0.2), CARDS = Object.assign(cards(listTimes(35), start(35) - 0.2), { noMark: true }), STAGE = show(22), STRIPS = strips(12), C1 = FIVE, C2 = [...FIVE, 'horse', 'lion', 'bird'].slice(0, 8);
+play([
+  [0, TITLE], [s0(0), sceneHello], [s0(1), sceneMeet],
+  [s0(2), wagDog(2)], [s0(3), softCat(3)], [s0(4), cowPig(4)], [s0(5), duckPond(5)], [s0(6), sayNames(6)], [s0(7), gathered(7, C1, t => meadow(t, 'barn'))],
+  [s0(8), dogRun], [s0(9), catNap], [s0(10), cowField], [s0(11), pigMud],
+  [s0(12), STRIPS], [s0(17), gathered(17, [...FIVE, 'horse', 'lion', 'bird'], t => meadow(t, 'sunset'))],
+  [s0(18), duckFlap], [s0(19), horseRing], [s0(20), frogJump], [s0(21), lionRoar],
+  [s0(22), STAGE], [s0(27), gathered(27, LIST, t => meadow(t, 'rainbow'))],
+  [s0(28), monkeySwing], [s0(29), birdSing], [s0(30), trio], [s0(31), quiz],
+  [start(32) - 0.15, panels(listTimes(32))], [s0(34), parade(s0(34), start(35) - 0.25)], [start(35) - 0.25, CARDS], [start(37) - 0.2, GREAT],
+], (t, draw) => { if (draw !== TITLE && draw !== GREAT) lyricBar(t, w => { const n = norm(w); return AC[n] || AC[{ moo: 'cow', oink: 'pig', quack: 'duck' }[n]]; }); }, 0.25);
+</script>
+</body></html>

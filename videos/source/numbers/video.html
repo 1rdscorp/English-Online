@@ -121,15 +121,7 @@ function cube(x, y, s, n) {   // toy block, x/y = center of the front
   text(String(n), x, y + s * 0.03, s * (n === 10 ? 0.52 : 0.62), c, null);
 }
 function tag(i, x, y, c, sc) { at(x, y, sc, 0, () => { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 10; circle(0, 0, 34, '#fff'); ctx.restore(); ctx.lineWidth = 6; ctx.strokeStyle = c; ctx.stroke(); text(String(i), 0, 3, 42, c, null); }); }
-function speech(x, y, w, h, sc, tail = -1) { at(x, y, sc, 0, () => { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.15)'; ctx.shadowBlur = 16; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2.2); ctx.moveTo(tail * w * 0.22, h * 0.42); ctx.lineTo(tail * w * 0.46, h * 0.74); ctx.lineTo(tail * w * 0.02, h * 0.42); ctx.fill(); ctx.restore(); }); }
-
 /* ---------- places ---------- */
-function sky(t, c1 = '#A8DEFF', c2 = '#E8F7FF', clouds = true) { bg(c1, c2); if (clouds) [[30, 0, 150, 90], [18, 900, 250, 70], [24, 1500, 110, 60]].forEach(([v, o, y, s]) => cloud(((t * v + o) % (W + 600)) - 300, y, s, 0.9)); }
-function hills(c1 = '#7ED67A', c2 = '#5CC25A') {
-  ctx.fillStyle = c1; ctx.beginPath(); ctx.moveTo(0, 820); ctx.quadraticCurveTo(480, 700, 980, 800); ctx.quadraticCurveTo(1480, 900, 1920, 760); ctx.lineTo(1920, 1080); ctx.lineTo(0, 1080); ctx.fill();
-  ctx.fillStyle = c2; ctx.beginPath(); ctx.moveTo(0, 900); ctx.quadraticCurveTo(700, 820, 1300, 900); ctx.quadraticCurveTo(1650, 950, 1920, 880); ctx.lineTo(1920, 1080); ctx.lineTo(0, 1080); ctx.fill();
-}
-function dots(t, c, a = 0.5) { ctx.globalAlpha = a; for (let i = -1; i < 14; i++) for (let j = -1; j < 8; j++) circle(i * 150 + (j % 2) * 75 + (t * 20) % 150, j * 150 + (t * 20) % 150, 16, c); ctx.globalAlpha = 1; }
 function flowers(seed, n = 9) { const R = rng(seed); for (let i = 0; i < n; i++) { const x = 60 + R() * 1800, y = 960 + R() * 90, c = NC[1 + Math.floor(R() * 10)]; for (let k = 0; k < 5; k++) circle(x + Math.cos(k * 1.257) * 12, y + Math.sin(k * 1.257) * 12, 9, c); circle(x, y, 7, '#FFF3B0'); } }
 
 /* ---------- scenes ---------- */

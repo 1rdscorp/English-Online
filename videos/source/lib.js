@@ -73,6 +73,16 @@ function char(k, x, y, size, t, phase = 0, opts = {}) {
 }
 function at(x, y, sc, rot, draw) { if (sc <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc); draw(); ctx.restore(); }
 
+/* ---------- backgrounds and speech bubbles ---------- */
+function speech(x, y, w, h, sc, tail = -1) { at(x, y, sc, 0, () => { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.15)'; ctx.shadowBlur = 16; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2.2); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.beginPath(); ctx.moveTo(tail * w * 0.22, h * 0.42); ctx.lineTo(tail * w * 0.46, h * 0.74); ctx.lineTo(tail * w * 0.02, h * 0.42); ctx.fill(); ctx.restore(); }); }
+
+function sky(t, c1 = '#A8DEFF', c2 = '#E8F7FF', clouds = true) { bg(c1, c2); if (clouds) [[30, 0, 150, 90], [18, 900, 250, 70], [24, 1500, 110, 60]].forEach(([v, o, y, s]) => cloud(((t * v + o) % (W + 600)) - 300, y, s, 0.9)); }
+function hills(c1 = '#7ED67A', c2 = '#5CC25A') {
+  ctx.fillStyle = c1; ctx.beginPath(); ctx.moveTo(0, 820); ctx.quadraticCurveTo(480, 700, 980, 800); ctx.quadraticCurveTo(1480, 900, 1920, 760); ctx.lineTo(1920, 1080); ctx.lineTo(0, 1080); ctx.fill();
+  ctx.fillStyle = c2; ctx.beginPath(); ctx.moveTo(0, 900); ctx.quadraticCurveTo(700, 820, 1300, 900); ctx.quadraticCurveTo(1650, 950, 1920, 880); ctx.lineTo(1920, 1080); ctx.lineTo(0, 1080); ctx.fill();
+}
+function dots(t, c, a = 0.5) { ctx.globalAlpha = a; for (let i = -1; i < 14; i++) for (let j = -1; j < 8; j++) circle(i * 150 + (j % 2) * 75 + (t * 20) % 150, j * 150 + (t * 20) % 150, 16, c); ctx.globalAlpha = 1; }
+
 /* ---------- karaoke lyric bar: CUES = lines of [word, start, end]; wordColor(word) may return a color ---------- */
 function lyricBar(t, wordColor) {
   let L = null, a = 0;
@@ -111,7 +121,7 @@ function play(SCENES, after, fade = 0.3) {
       back.getContext('2d').drawImage(ctx.canvas, 0, 0); draw(t);
       ctx.save(); ctx.globalAlpha = 1 - (t - t0) / fade; ctx.drawImage(back, 0, 0); ctx.restore();
     } else draw(t);
-    ctx.globalAlpha = 1; after(t, draw); watermark();
+    ctx.globalAlpha = 1; after(t, draw); if (!draw.noMark) watermark();
   };
   (async () => {
     const f = new FontFace('Fredoka', 'url(https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWu89U.woff2)', { weight: '300 700' });
