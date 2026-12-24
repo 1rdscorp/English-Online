@@ -431,3 +431,36 @@ EO.videoHTML = function (video, title, charId) {
   }
   return `<div class="video-slot"><video controls playsinline preload="metadata"${EO.videoPosters && EO.videoPosters[video] ? ` poster="${EO.util.esc(EO.videoPosters[video])}"` : ''} src="${EO.util.esc(video)}"></video></div>`;
 };
+/* A video that fails to load is tried again by itself a few times; then there is a "Try again" button. */
+(function () {
+  const WAITS = [3, 8, 20];
+  function reload(v) {
+    const at = v.currentTime || v._at || 0;
+    v._at = at;
+    v.load();
+    if (at) v.addEventListener('loadedmetadata', () => { v.currentTime = at; }, { once: true });
+  }
+  function note(v, html) {
+    let n = v.parentNode.querySelector('.video-note');
+    if (!n) { n = document.createElement('div'); n.className = 'video-note'; n.setAttribute('role', 'status'); v.parentNode.appendChild(n); }
+    n.innerHTML = html;
+    return n;
+  }
+  document.addEventListener('error', e => {
+    const v = e.target;
+    if (!v || v.tagName !== 'VIDEO' || !v.closest('.video-slot')) return;
+    const n = v._tries = (v._tries || 0) + 1;
+    if (n <= WAITS.length && navigator.onLine !== false) {
+      note(v, '<p>🎬 The video is on its way…</p>');
+      setTimeout(() => { if (v.isConnected) reload(v); }, WAITS[n - 1] * 1000);
+    } else {
+      note(v, `<p>${navigator.onLine === false ? '📴 Videos need the internet.' : '😕 The video didn’t load.'}</p><button class="btn primary">🔄 Try again</button>`)
+        .querySelector('button').addEventListener('click', () => { v._tries = 0; note(v, '<p>🎬 The video is on its way…</p>'); reload(v); });
+    }
+  }, true);
+  document.addEventListener('loadeddata', e => {
+    const v = e.target, n = v && v.tagName === 'VIDEO' && v.parentNode && v.parentNode.querySelector('.video-note');
+    if (n) n.remove();
+    if (v) v._tries = 0;
+  }, true);
+})();

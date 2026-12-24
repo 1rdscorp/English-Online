@@ -237,6 +237,11 @@ body[data-theme="adults"] .btn { border-radius: 10px; }
   aspect-ratio: 16 / 9; background: #000; box-shadow: var(--shadow);
 }
 .video-slot iframe, .video-slot video { width: 100%; height: 100%; border: 0; display: block; }
+.video-note {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 16px; text-align: center; background: #EAF6FF; color: var(--ink); font-size: 1.3rem; font-weight: 600;
+}
+.video-note p { margin: 0; }
 .video-slot.placeholder {
   aspect-ratio: auto; display: flex; align-items: center; gap: 16px; padding: 16px 22px;
   background: repeating-linear-gradient(45deg, #F7FAFD, #F7FAFD 12px, #EEF4FA 12px, #EEF4FA 24px);

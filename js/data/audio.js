@@ -6,7 +6,7 @@
  * listed here still uses the browser voice, so clips can be added lesson by lesson.
  *
  * To add a clip: put the mp3 in audio/<audience>/<lesson-id>/, add a line below
- * with the phrase exactly as the lesson shows it, and add the file to sw.js FILES.
+ * with the phrase exactly as the lesson shows it.
  * Matching ignores case, punctuation, curly/straight quotes and emoji, and a
  * blank "___" in a sentence matches the word "blank".
  */
@@ -3696,8 +3696,9 @@ window.EO = window.EO || {};
   EO.letterClip = L => (onKidsPage() ? EO.alphabetClip(L) : /^[A-Z]$/i.test(L || '') ? 'audio/adults/letters/' + L.toLowerCase() + '.mp3' : null);
   EO.alphabetLineClip = L => (/^[A-Z]$/i.test(L || '') ? ABC + L.toLowerCase() + '.mp3' : null);
 
+  /** Every recording the site can play (for "Save all sounds"). */
   EO.audioClipList = function () {
-    const abc = 'abcdefghijklmnopqrstuvwxyz'.split('').flatMap(l => [ABC + l + '.mp3', ABC + 'letter-' + l + '.mp3']);
-    return Object.values(clips).concat(abc);
+    const abc = 'abcdefghijklmnopqrstuvwxyz'.split('').flatMap(l => [ABC + l + '.mp3', ABC + 'letter-' + l + '.mp3', 'audio/adults/letters/' + l + '.mp3']);
+    return [...new Set(Object.values(clips).concat(Object.values(kidsClips), abc))];
   };
 })();

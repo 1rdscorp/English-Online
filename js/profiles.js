@@ -84,6 +84,10 @@ EO.mePage = (function () {
           <li><b>iPhone / iPad (Safari):</b> tap <b>Share</b> <span aria-hidden="true">⬆️</span>, then <b>Add to Home Screen</b>.${ios ? ' ← that’s you!' : ''}</li>
         </ul>`}
         <p class="muted small me-offline"></p>
+        <h3>🔊 Sounds without the internet</h3>
+        <p>Every recording you play is saved on this device. To have <b>all</b> of them (about 120 MB), save them once on Wi-Fi. Without a saved recording, the lesson uses your device’s own voice.</p>
+        <button class="btn me-sounds">⬇️ Save all sounds</button>
+        <p class="muted small me-sounds-msg" role="status"></p>
       </section>`;
 
     const msg = t => { app.querySelector('.me-msg').innerHTML = t; };
@@ -151,10 +155,58 @@ EO.mePage = (function () {
         inst.disabled = true;
       }
     });
+    const snd = app.querySelector('.me-sounds');
+    if (!('caches' in window) || !/^https?:$/.test(location.protocol)) {
+      snd.disabled = true;
+      app.querySelector('.me-sounds-msg').textContent = 'This needs the site to be opened from a web address (https://…).';
+    } else snd.addEventListener('click', saveSounds);
+    if (saving) showSaving();
     const off = app.querySelector('.me-offline');
     if ('serviceWorker' in navigator && navigator.serviceWorker.controller) off.textContent = '✅ Offline copy is ready on this device.';
     else if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) off.textContent = 'Offline mode needs the site to be opened from a web address (https://…).';
     else off.textContent = 'Preparing the offline copy… it will be ready the next time you open the site.';
+  }
+
+  /* Save every recording, a few at a time: asking for all of them at once makes the server refuse (429).
+     It goes on while other pages of the site are open, and a second press continues where it stopped. */
+  let saving = null;
+  function showSaving() {
+    const b = document.querySelector('.me-sounds'), m = document.querySelector('.me-sounds-msg');
+    if (!b || !saving) return;
+    b.disabled = !saving.over;
+    m.textContent = !saving.over ? `Saving… ${saving.done} of ${saving.all}. Keep the site open; you can use other pages.`
+      : saving.failed ? `Saved ${saving.done} of ${saving.all}. Press the button again to save the rest.` : `✅ All ${saving.all} recordings are saved on this device.`;
+  }
+  async function saveSounds() {
+    if (saving && !saving.over) return;
+    const list = EO.audioClipList(), wait = ms => new Promise(r => setTimeout(r, ms));
+    saving = { all: list.length, done: 0, failed: 0, over: false };
+    showSaving();
+    try {
+      const cache = await caches.open('eo-sounds'), have = new Set((await cache.keys()).map(r => r.url));
+      const todo = list.filter(f => !have.has(new URL(f, document.baseURI).href));
+      saving.done = list.length - todo.length;
+      const worker = async () => {
+        while (todo.length && saving.failed < 20) {
+          const url = new URL(todo.shift(), document.baseURI).href;
+          let ok = false;
+          for (let i = 0; i < 4 && !ok; i++) {
+            try {
+              const res = await fetch(url);
+              if (res.status === 200) { await cache.put(url, res); ok = true; }
+              else await wait(res.status === 429 ? 10000 : 1000);
+            } catch (e) { await wait(2000); }
+          }
+          if (ok) saving.done++; else saving.failed++;
+          showSaving();
+          await wait(200);
+        }
+      };
+      await Promise.all([1, 2, 3, 4].map(worker));
+      if (saving.done < saving.all) saving.failed = saving.all - saving.done;
+    } catch (e) { saving.failed = 1; }
+    saving.over = true;
+    showSaving();
   }
 
   return { page };

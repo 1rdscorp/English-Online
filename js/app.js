@@ -735,7 +735,7 @@
     const note = document.createElement('div');
     note.className = 'offline-note';
     note.setAttribute('role', 'status');
-    note.textContent = '📴 You’re offline. Lessons, quizzes and games still work; videos need the internet.';
+    note.textContent = '📴 You’re offline. Lessons, quizzes and games still work; videos and new sounds need the internet.';
     const paint = () => document.body.classList.toggle('is-offline', navigator.onLine === false);
     document.body.appendChild(note);
     window.addEventListener('online', paint); window.addEventListener('offline', paint);
