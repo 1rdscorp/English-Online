@@ -36,7 +36,7 @@ EO.videos = {
   'kids/clothes':       'videos/kids/clothes.mp4',
   'kids/weather':       'videos/kids/weather.mp4',
   'kids/months':    'videos/kids/months.mp4',
-  'kids/feelings':      null,
+  'kids/feelings':      'videos/kids/feelings.mp4',
   'kids/school':        null,
   'kids/numbers-100':   null,
   'kids/toys':          null,

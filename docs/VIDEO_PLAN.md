@@ -51,7 +51,7 @@ That's it. The video replaces the placeholder automatically.
 | `kids/clothes` | ✅ **Added** — `videos/kids/clothes.mp4` (“Clothes We Wear” song, 1:59; 2D sing-along made in code, source in `videos/source/clothes/`). Outline: Jelly Jo gets dressed for each season; pants and sneakers (American words) |
 | `kids/weather` | ✅ **Added** — `videos/kids/weather.mp4` (weather and seasons song, 2:30; 2D sing-along made in code, source in `videos/source/weather/`). Outline: Rory's weather report for each season; "What's the weather like?"; °F |
 | `kids/months` | ✅ **Added** — `videos/kids/months.mp4` (“Twelve Months in a Year” song, 2:44; supplied finished). A bear sings the months through the seasons, a month train, a year wheel, four questions and a full calendar |
-| `kids/feelings` | Faces game: Zara shows a feeling, kids copy it and say the word |
+| `kids/feelings` | ✅ **Added** — `videos/kids/feelings.mp4` (“How Do You Feel?” song, 2:14; 2D sing-along made in code, source in `videos/source/feelings/`). Outline: Mia and Leo act out ten feelings, with ten round “feeling friends”; take a breath when angry, check when scared, kind words when sick; all feelings are okay |
 | `kids/school` | Max empties his backpack; classroom phrases; eraser, recess, first grade |
 | `kids/numbers-100` | Max counts by tens with blocks; thirTEEN vs. THIRty listening game; "fifty states" map |
 | `kids/toys` | Zara opens her toy box; I like / I don't like; Do you want to play? |
