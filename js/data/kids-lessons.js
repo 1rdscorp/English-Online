@@ -1042,7 +1042,7 @@ EO.kidsLessons = [
           { word: 'July',      svg: EO.monthSVG(7),  sentence: 'Fireworks on July 4th!' },
           { word: 'August',    svg: EO.monthSVG(8),  sentence: 'A hot month for the beach.' },
           { word: 'September', svg: EO.monthSVG(9),  sentence: 'Back to school!' },
-          { word: 'October',   svg: EO.monthSVG(10), sentence: 'Pumpkins and Halloween!' },
+          { word: 'October',   svg: EO.monthSVG(10), sentence: 'Pumpkins and falling leaves!' },
           { word: 'November',  svg: EO.monthSVG(11), sentence: 'Thanksgiving dinner!' },
           { word: 'December',  svg: EO.monthSVG(12), sentence: 'Winter holidays!' }
         ]
@@ -1470,7 +1470,7 @@ EO.kidsLessons = [
           { word: 'July',      pic: '🎆', sentence: 'Fireworks on July 4th!' },
           { word: 'August',    pic: '🏖️', sentence: 'A hot month for the beach.' },
           { word: 'September', pic: '🎒', sentence: 'Back to school!' },
-          { word: 'October',   pic: '🎃', sentence: 'Pumpkins and Halloween!' },
+          { word: 'October',   pic: '🎃', sentence: 'Pumpkins and falling leaves!' },
           { word: 'November',  pic: '🦃', sentence: 'Thanksgiving dinner!' },
           { word: 'December',  pic: '🎄', sentence: 'Winter holidays!' }
         ]
