@@ -6,7 +6,7 @@
  *   id, title, icon, level, minutes (suggested time — the clock does not stop the exam)
  *   sections: [{ title, kind: 'grammar' | 'reading' | 'listening' | 'writing' | 'speaking', passage?, audio?, questions: [...] }]
  *   Reading:   passage { title, text }      — use a blank line between paragraphs
- *   Listening: audio { title, lines: [[speaker, text], ...], plays: 2 } — read by the speech voice
+ *   Listening: audio { title, lines: [[speaker, text], ...], plays: 2 } — each line plays its recording from js/data/audio.js, or the speech voice
  *   Speaking: 'say' (read a sentence aloud) and 'speak' (answer a question out loud for 45–75 seconds).
  *   Questions use the normal exercise types (choice, fill, match, order, write, say, speak…), see js/exercises.js.
  *   advanced: true  → counts for the Advanced exam certificate instead of “Exam Ready”.

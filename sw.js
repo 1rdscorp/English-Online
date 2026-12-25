@@ -12,7 +12,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.78';
+const VERSION = 'eo-v9.79';
 const FONTS = 'eo-fonts';
 const SOUNDS = 'eo-sounds';   // same name in js/profiles.js; kept when VERSION changes
 const FILES = [

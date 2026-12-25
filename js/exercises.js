@@ -153,7 +153,7 @@ EO.exercises = (function () {
       }));
     }
 
-    /** Called once per question with whether it was right. `said` = a word or sentence to read aloud first. */
+    /** Called once per question with whether it was right. `said` = a word or sentence (or { text, clip }) to read aloud first. */
     function answered(ok, correctText, said) {
       if (ok) { correct++; EO.sfx.good(); } else { EO.sfx.bad(); }
       if (opts.onAnswer) opts.onAnswer(questions[idx], ok);
@@ -330,6 +330,9 @@ EO.exercises = (function () {
           const lefts = U.shuffle(q.pairs.map((p, i) => ({ t: p[0], i })));
           const rights = U.shuffle(q.pairs.map((p, i) => ({ t: p[1], i })));
           let sel = null, mistakes = 0, done = 0;
+          // big and small letters: say the letter's name
+          const letters = q.pairs.every(p => /^[A-Z]$/.test(p[0]) && p[1] === p[0].toLowerCase());
+          const spoken = t => (letters ? { text: t, clip: EO.letterClip(t) } : { text: speakable(t) });
           shell(`<div class="ex-q"><p class="ex-label">${U.esc(q.title || 'Match the pairs')}</p><small>Tap one on the left, then its partner on the right.</small></div>
             <div class="match-grid">
               <div class="col left">${lefts.map(l => `<button class="m-item" data-side="L" data-i="${l.i}">${U.esc(l.t)}</button>`).join('')}</div>
@@ -340,7 +343,7 @@ EO.exercises = (function () {
             if (!sel || sel.dataset.side === b.dataset.side) {
               if (sel) sel.classList.remove('sel');
               sel = b; b.classList.add('sel'); EO.sfx.pop();
-              if (b.dataset.side === 'R') EO.speech.say(speakable(b.textContent));
+              if (b.dataset.side === 'R') { const t = spoken(b.textContent); EO.speech.say(t.text, { clip: t.clip }); }
               return;
             }
             if (sel.dataset.i === b.dataset.i) {
@@ -348,8 +351,8 @@ EO.exercises = (function () {
               sel.classList.add('matched'); b.classList.add('matched');
               EO.sfx.good(); done++;
               const r = sel.dataset.side === 'R' ? sel : b;
-              const word = speakable(r.textContent);
-              if (done === q.pairs.length) answered(mistakes <= 1, '', word); else EO.speech.say(word);
+              const word = spoken(r.textContent);
+              if (done === q.pairs.length) answered(mistakes <= 1, '', word); else EO.speech.say(word.text, { clip: word.clip });
             } else {
               mistakes++; EO.sfx.bad();
               const s = sel; s.classList.add('shake'); b.classList.add('shake');

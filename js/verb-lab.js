@@ -68,7 +68,7 @@ EO.verbLab = (function () {
           </div>
           <div class="vl-forms">
             ${[['Base', [v.base]], ['He / she / it', [v.s]], ['Past', v.past], ['Past participle', v.pp], ['-ing', [v.ing]]].map(([label, f]) =>
-              `<button class="vl-form" data-say="${U.esc(f.join(', '))}"><small>${label}</small><b>${forms(f)}</b> <span class="spk">🔊</span></button>`).join('')}
+              `<button class="vl-form" data-say="${U.esc(f.join(', '))}"${v.base === 'read' && /^Past/.test(label) ? ' data-clip="audio/adults/verbs/read-past.mp3"' : ''}><small>${label}</small><b>${forms(f)}</b> <span class="spk">🔊</span></button>`).join('')}
           </div>
           ${v.note ? `<p class="vl-note">${U.esc(v.note)}</p>` : ''}
           <div class="vl-modes no-print" role="group" aria-label="Sentence type">
@@ -78,7 +78,7 @@ EO.verbLab = (function () {
             <div class="vl-tense"><h3>${U.esc(t.name)}</h3><small class="muted">${U.esc(t.use)}</small>
               <ul>${t.rows.map(r => `<li data-say="${U.esc(r)}">${U.esc(r)}</li>`).join('')}</ul></div>`).join('')}</div>
         </section>`;
-      panel.querySelectorAll('[data-say]').forEach(el => el.addEventListener('click', () => EO.speech.say(el.dataset.say.replace('he / she / it', 'she'))));
+      panel.querySelectorAll('[data-say]').forEach(el => el.addEventListener('click', () => EO.speech.say(el.dataset.say.replace('he / she / it', 'she'), { clip: el.dataset.clip })));
       panel.querySelectorAll('.vl-modes .btn').forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; show(current); }));
       panel.querySelector('.vl-close').addEventListener('click', () => {
         current = null; panel.innerHTML = '';

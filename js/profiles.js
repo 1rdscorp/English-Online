@@ -85,7 +85,7 @@ EO.mePage = (function () {
         </ul>`}
         <p class="muted small me-offline"></p>
         <h3>🔊 Sounds without the internet</h3>
-        <p>Every recording you play is saved on this device. To have <b>all</b> of them (about 120 MB), save them once on Wi-Fi. Without a saved recording, the lesson uses your device’s own voice.</p>
+        <p>Every recording you play is saved on this device. To have <b>all</b> of them (about 140 MB), save them once on Wi-Fi. Without a saved recording, the lesson uses your device’s own voice.</p>
         <button class="btn me-sounds">⬇️ Save all sounds</button>
         <p class="muted small me-sounds-msg" role="status"></p>
       </section>`;
