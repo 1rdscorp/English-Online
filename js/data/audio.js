@@ -4617,6 +4617,22 @@ window.EO = window.EO || {};
     ["The sun is hot.", 'the-sun-is-hot'],
   ], { kids: true });
 
+  /* Word Party — "Roger"; on kids topics "Emma". */
+  add('audio/adults/games/', [
+    ["Spin the wheel!", 'spin-the-wheel'],
+    ["Pick a box!", 'pick-a-box'],
+    ["Catch the right word!", 'catch-the-right-word'],
+    ["You are a word star!", 'you-are-a-word-star'],
+    ["Great job! Keep playing!", 'great-job-keep-playing'],
+  ]);
+  add('audio/kids/games/', [
+    ["Spin the wheel!", 'spin-the-wheel'],
+    ["Pick a box!", 'pick-a-box'],
+    ["Catch the right word!", 'catch-the-right-word'],
+    ["You are a word star!", 'you-are-a-word-star'],
+    ["Great job! Keep playing!", 'great-job-keep-playing'],
+  ], { kids: true });
+
   /* The characters say hello (home page; the `hi` text in js/characters.js). Rory and Max: "Josh". Jelly Jo and Zara: "Emma". */
   add('audio/kids/characters/', [
     ['Roar! Hi, I’m Rory! I’m a baby dinosaur, and I love big words!', 'hi-rory'],

@@ -55,6 +55,7 @@ They blink and wave, move their mouths while they talk, cheer after a right answ
 | add a **certificate** | `js/certificates.js` (new lesson levels get one automatically) |
 | add a **practice exam** | `js/data/exams.js` (sections: grammar, reading passage, listening script, writing, speaking) |
 | add **Sort It!** topics | `js/games/sort-it.js` (`SETS`: two basket names and the words for each) |
+| add **Word Party** topics | nothing to do: it uses the kids lessons and the adult pairs of Memory Match (`ADULT_SETS` in `js/games/memory-match.js`); add the question for a new adult topic to `ASK` in `js/games/word-party.js` |
 | add **Bubble Pop** rounds | `js/games/bubble-pop.js` (`SETS`: a rule, the right words and the wrong words) |
 | add **Word Search / Sentence Builder** words | `js/games/word-search.js` (`ADULT_SETS`) and `js/games/sentence-builder.js` (`ADULT`); kids words and sentences come from the kids lessons automatically |
 | add a **new file** (script, image) | also add it to `FILES` in `sw.js` and change `VERSION`, so the offline app includes it. Don’t list recordings (`audio/`) or videos there: sounds are saved when they are played, and asking GitHub for thousands of files at once makes it refuse requests |
@@ -94,7 +95,7 @@ js/profiles.js        learners, backup / transfer code, install the app
 js/teacher.js         Teacher & Parent Corner: class progress, homework links
 js/app.js             pages and router
 js/data/*.js          alphabet, lessons, quizzes, exams, videos, verbs, writing tasks, recorded-audio list  ← content lives here
-js/games/*.js         games registry + Rory's Egg Catch, Memory Match, Spelling Bee, Verb Lab, Word Search, Sentence Builder, Bubble Pop, Sort It!
+js/games/*.js         games registry + Rory's Egg Catch, Memory Match, Spelling Bee, Verb Lab, Word Search, Sentence Builder, Bubble Pop, Sort It!, Word Party
 docs/                 curriculum and video plan
 sw.js, manifest.webmanifest, icons/   offline app (service worker, app name and icons)
 videos/  images/  audio/   your media files (audio/ holds recorded voice clips)

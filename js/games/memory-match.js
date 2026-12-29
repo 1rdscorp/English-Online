@@ -44,6 +44,8 @@
     return sets;
   }
 
+  EO.matchSets = { kids: kidSets, adults: ADULT_SETS };   // also used by Word Party
+
   function mount(container) {
     const U = EO.util;
     const KIDS = kidSets();

@@ -12,7 +12,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.81';
+const VERSION = 'eo-v9.82';
 const FONTS = 'eo-fonts';
 const SOUNDS = 'eo-sounds';   // same name in js/profiles.js; kept when VERSION changes
 const FILES = [
@@ -30,7 +30,7 @@ const FILES = [
   'js/games/registry.js', 'js/games/dino-catch.js', 'js/games/memory-match.js', 'js/games/spelling-bee.js', 'js/games/verb-lab.js',
   'js/games/word-search.js',
   'js/games/sentence-builder.js',
-  'js/games/bubble-pop.js', 'js/games/sort-it.js',
+  'js/games/bubble-pop.js', 'js/games/sort-it.js', 'js/games/word-party.js',
   'images/kids/kitchen/cup.jpg', 'images/kids/kitchen/fork.jpg',
   'images/kids/kitchen/knife.jpg', 'images/kids/kitchen/pan.jpg', 'images/kids/kitchen/plate.jpg', 'images/kids/kitchen/poster.jpg', 'images/kids/kitchen/spoon.jpg',
   'images/kids/kitchen/tongs.jpg', 'images/kids/kitchen/whisk.jpg',
