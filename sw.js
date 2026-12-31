@@ -12,7 +12,7 @@
  *
  * When you ADD a new file (a new game script, an image…), add it to FILES and change VERSION.
  */
-const VERSION = 'eo-v9.83';
+const VERSION = 'eo-v9.84';
 const FONTS = 'eo-fonts';
 const SOUNDS = 'eo-sounds';   // same name in js/profiles.js; kept when VERSION changes
 const FILES = [
@@ -116,7 +116,10 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === self.location.origin) {
-    if (/\/videos\//.test(url.pathname)) return; // videos: always from the network
+    // the videos moved to Cloudflare (js/data/videos.js): a page saved before that still asks for them here
+    const old = /\/videos\/(kids\/[a-z0-9-]+\.mp4)$/.exec(url.pathname);
+    if (old) return event.respondWith(Response.redirect('https://english-videos.1rdscorp.workers.dev/' + old[1], 302));
+    if (/\/videos\//.test(url.pathname)) return; // anything else there: always from the network
     if (/\/audio\/.+\.mp3$/.test(url.pathname)) return event.respondWith(sound(event));
     if (req.headers.get('range')) return;
     const page = req.mode === 'navigate';

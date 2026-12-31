@@ -98,5 +98,5 @@ js/data/*.js          alphabet, lessons, quizzes, exams, videos, verbs, writing 
 js/games/*.js         games registry + Rory's Egg Catch, Memory Match, Spelling Bee, Verb Lab, Word Search, Sentence Builder, Bubble Pop, Sort It!, Word Party
 docs/                 curriculum and video plan
 sw.js, manifest.webmanifest, icons/   offline app (service worker, app name and icons)
-videos/  images/  audio/   your media files (audio/ holds recorded voice clips)
+videos/source/  images/  audio/   how the videos are made, pictures, recorded voice clips (the videos themselves are on Cloudflare)
 ```

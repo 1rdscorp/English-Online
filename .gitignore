@@ -3,3 +3,6 @@
 *.epub
 *.zip
 .DS_Store
+# Finished videos go to Cloudflare, not here (see docs/VIDEO_PLAN.md)
+videos/kids/*.mp4
+videos/adults/*.mp4
