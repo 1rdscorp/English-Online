@@ -4,7 +4,7 @@
  * HOW TO ADD A LESSON: copy one object below and change it.
  *   id         unique, used in the URL (#/kids/lesson/<id>) and video file name
  *   character  rory | jelly | max | zara
- *   video      null for now → later 'videos/kids/<id>.mp4' or a YouTube link
+ *   video      set in js/data/videos.js
  *   sections   vocab | tip | dialogue | song | story | gallery (big pictures with a sentence)
  *              a vocab section with extra: true gives extra words that the auto questions skip
  *   autoMode   'text' → auto questions show words instead of pictures (good for sight words)

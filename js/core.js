@@ -410,7 +410,7 @@ EO.util = {
 /*
  * A lesson's `video` field can be:
  *   - null / missing                → shows a "video coming soon" placeholder
- *   - 'videos/kids/colors.mp4'      → a local video file
+ *   - EO.videoHome + 'kids/colors.mp4' → a video file (any .mp4 address works)
  *   - 'https://www.youtube.com/watch?v=XXXX' or youtu.be link → YouTube embed
  *   - 'https://vimeo.com/123456'    → Vimeo embed
  */

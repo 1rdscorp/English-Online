@@ -1,7 +1,7 @@
 /*
  * ADULT LESSONS — American English, beginner → intermediate.
  * Same format as kids lessons (see kids-lessons.js for the field list).
- * Videos: put files in videos/adults/<id>.mp4 or use a YouTube link.
+ * Videos: see js/data/videos.js.
  */
 window.EO = window.EO || {};
 

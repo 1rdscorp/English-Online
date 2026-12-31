@@ -30,7 +30,7 @@ Audio uses the browser's built-in text-to-speech with an American (`en-US`) voic
 | 👨‍👩‍👧 **Learners & backup** | Several learners on one device, each with their own stars, certificates and drafts (tap the character next to the ⭐ stars). Move progress to another device with a **transfer code** or a **backup file** |
 | 👩‍🏫 **Teachers & parents** | `#/teacher`: a progress table for every learner on the device and for students who send in their transfer code or backup file; tap a learner to see each lesson, test, certificate and their writing (with the automatic check). Make a **homework link**: pick activities, send the link, and the table shows who finished. Students see a checklist, can pin it to their home page, and send their code back when done. Print a class report |
 | 📴 **Offline app** | Install it from the browser (Chrome/Edge: *Install app*; iPhone/iPad: *Share → Add to Home Screen*). Lessons, quizzes, games and writing work without the internet |
-| 🎬 **Videos** | Every lesson has a video slot, ready for your videos. Added so far: The Alphabet, Colors, Numbers 1–10, Animals, Hello & Goodbye, My Family, Yummy Food, Shapes, Dino Opposites, My Body, Clothes, Weather & Seasons, Kitchen Words, Feelings, At School and Twelve Months in a Year (all but the first and last are drawn in code, see `videos/source/`) |
+| 🎬 **Videos** | Every lesson has a video slot, ready for your videos. Added so far: The Alphabet, Colors, Numbers 1–10, Animals, Hello & Goodbye, My Family, Yummy Food, Shapes, Dino Opposites, My Body, Clothes, Weather & Seasons, Kitchen Words, Feelings, At School and Twelve Months in a Year (all but the first and last are drawn in code, see `videos/source/`). The video files are on Cloudflare R2 |
 
 Each lesson has: a picture for every word (tap to hear it) → tips, dialogues or songs → **Practice** (an interactive exercise with listening, pictures, fill in the blank, build the sentence, spell the word, matching, typing) → up to 3 ⭐ stars, saved in the browser → **Speaking practice**.
 
@@ -47,7 +47,7 @@ They blink and wave, move their mouths while they talk, cheer after a right answ
 | add or change a **kids lesson** | `js/data/kids-lessons.js` (copy an existing lesson) |
 | add or change an **adult lesson** | `js/data/adult-lessons.js` |
 | add a **quiz** | `js/data/quizzes.js` |
-| add a **video** | `js/data/videos.js` (see `docs/VIDEO_PLAN.md`) |
+| add a **video** | upload it to Cloudflare, then add it to `js/data/videos.js` (see `docs/VIDEO_PLAN.md`) |
 | add a **game** | create `js/games/<name>.js`, then add a `<script>` line to `index.html` (see `js/games/registry.js`) |
 | add a **verb** | `js/data/verbs.js` (one line per verb; spelling rules are automatic) |
 | add a **writing task** | `js/data/writing.js` (prompt, word goal, required words, model answer) |

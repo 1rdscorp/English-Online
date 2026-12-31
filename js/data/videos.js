@@ -1,28 +1,34 @@
 /*
  * VIDEOS — one place to add your videos.
  *
- * When a video is ready, put its link (or file path) next to the lesson:
- *   'kids/colors': 'videos/kids/colors.mp4',
- *   'kids/colors': 'https://www.youtube.com/watch?v=XXXXXXXXXXX',
- *   'adults/to-be': 'https://vimeo.com/123456789',
+ * The video files are on Cloudflare (R2 bucket "english-videos"), not on GitHub. To add one:
+ *   1. In the Cloudflare dashboard, upload the file to the folder kids/ (or adults/) of the bucket,
+ *      named like the lesson: kids/toys.mp4
+ *   2. Put it next to the lesson below:  'kids/toys': EO.videoHome + 'kids/toys.mp4',
+ * A YouTube or Vimeo link works too:
+ *   'kids/toys': 'https://www.youtube.com/watch?v=XXXXXXXXXXX',
  *
- * Leave it as null to show the "Video coming soon" box.
+ * If you replace a video under the same name, browsers may show the old one for up to a day.
+ * Leave a lesson as null to show the "Video coming soon" box.
  * A video set here replaces the `video` field inside the lesson file.
  */
 window.EO = window.EO || {};
 
+/* Where the video files are: the Cloudflare Worker in docs/cloudflare-video-worker.js */
+EO.videoHome = 'https://english-videos.1rdscorp.workers.dev/';
+
 EO.videos = {
   /* ---- Kids ---- */
-  'kids/alphabet':  'videos/kids/alphabet.mp4',
-  'kids/colors':    'videos/kids/colors.mp4',
-  'kids/numbers':   'videos/kids/numbers.mp4',
-  'kids/animals':   'videos/kids/animals.mp4',
-  'kids/hello':     'videos/kids/hello.mp4',
-  'kids/family':    'videos/kids/family.mp4',
-  'kids/food':      'videos/kids/food.mp4',
-  'kids/kitchen':   'videos/kids/kitchen.mp4',
-  'kids/shapes':    'videos/kids/shapes.mp4',
-  'kids/opposites': 'videos/kids/opposites.mp4',
+  'kids/alphabet':  EO.videoHome + 'kids/alphabet.mp4',
+  'kids/colors':    EO.videoHome + 'kids/colors.mp4',
+  'kids/numbers':   EO.videoHome + 'kids/numbers.mp4',
+  'kids/animals':   EO.videoHome + 'kids/animals.mp4',
+  'kids/hello':     EO.videoHome + 'kids/hello.mp4',
+  'kids/family':    EO.videoHome + 'kids/family.mp4',
+  'kids/food':      EO.videoHome + 'kids/food.mp4',
+  'kids/kitchen':   EO.videoHome + 'kids/kitchen.mp4',
+  'kids/shapes':    EO.videoHome + 'kids/shapes.mp4',
+  'kids/opposites': EO.videoHome + 'kids/opposites.mp4',
   'kids/short-vowels':  null,
   'kids/word-families': null,
   'kids/magic-e':       null,
@@ -32,12 +38,12 @@ EO.videos = {
   'kids/bossy-r':       null,
   'kids/syllables':     null,
   'kids/sight-words':   null,
-  'kids/body':          'videos/kids/body.mp4',
-  'kids/clothes':       'videos/kids/clothes.mp4',
-  'kids/weather':       'videos/kids/weather.mp4',
-  'kids/months':    'videos/kids/months.mp4',
-  'kids/feelings':      'videos/kids/feelings.mp4',
-  'kids/school':        'videos/kids/school.mp4',
+  'kids/body':          EO.videoHome + 'kids/body.mp4',
+  'kids/clothes':       EO.videoHome + 'kids/clothes.mp4',
+  'kids/weather':       EO.videoHome + 'kids/weather.mp4',
+  'kids/months':    EO.videoHome + 'kids/months.mp4',
+  'kids/feelings':      EO.videoHome + 'kids/feelings.mp4',
+  'kids/school':        EO.videoHome + 'kids/school.mp4',
   'kids/numbers-100':   null,
   'kids/toys':          null,
   'kids/house':         null,
@@ -103,8 +109,8 @@ EO.videos = {
 
 /* Optional: a picture to show before a video plays (default: the video's first frame). */
 EO.videoPosters = {
-  'videos/kids/kitchen.mp4': 'images/kids/kitchen/poster.jpg',
-  'videos/kids/months.mp4': 'images/kids/months/poster.jpg'
+  [EO.videoHome + 'kids/kitchen.mp4']: 'images/kids/kitchen/poster.jpg',
+  [EO.videoHome + 'kids/months.mp4']: 'images/kids/months/poster.jpg'
 };
 
 /* Apply the table above to the lessons. */

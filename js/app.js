@@ -619,7 +619,7 @@
   /* ---------------- VIDEOS ---------------- */
   function videosPage() {
     setTheme('home');
-    const row = (aud, l) => `<tr><td>${l.icon} ${U.esc(l.title)}</td><td><code>videos/${aud}/${l.id}.mp4</code></td><td>${l.video ? '✅ added' : '⏳ coming soon'}</td></tr>`;
+    const row = (aud, l) => `<tr><td>${l.icon} ${U.esc(l.title)}</td><td><code>${aud}/${l.id}.mp4</code></td><td>${l.video ? '✅ added' : '⏳ coming soon'}</td></tr>`;
     app.innerHTML = `
       ${crumbs([['Home', '#/'], ['Videos', '']])}
       <div class="intro-card">
@@ -629,7 +629,7 @@
       <table class="grammar wide">
         <tr><th>Lesson</th><th>Video file</th><th>Status</th></tr>
         <tr><td colspan="3"><b>Kids</b></td></tr>
-        <tr><td>🔤 The Alphabet</td><td><code>videos/kids/alphabet.mp4</code></td><td>${EO.alphabetVideo ? '✅ added' : '⏳ coming soon'}</td></tr>
+        <tr><td>🔤 The Alphabet</td><td><code>kids/alphabet.mp4</code></td><td>${EO.alphabetVideo ? '✅ added' : '⏳ coming soon'}</td></tr>
         ${EO.kidsLessons.map(l => row('kids', l)).join('')}
         <tr><td colspan="3"><b>Adults</b></td></tr>
         ${EO.adultLessons.map(l => row('adults', l)).join('')}

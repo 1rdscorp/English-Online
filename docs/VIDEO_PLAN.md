@@ -5,16 +5,19 @@ you add a video. You can see the full list on the website at `#/videos`.
 
 ## How to add a video (2 steps)
 
-1. **Upload** the video:
-   - YouTube or Vimeo (recommended: free hosting, works well on phones). Copy the link.
-   - **or** put an `.mp4` file in the `videos/kids/` or `videos/adults/` folder.
-     Keep files small (under 50 MB; GitHub refuses files over 100 MB).
-2. **Paste** the link or file path into `js/data/videos.js` next to the lesson:
+1. **Upload** the `.mp4` file to Cloudflare: *Storage & databases → R2 → english-videos*, in the
+   folder `kids` (or `adults`), named like the lesson, for example `toys.mp4`.
+   (A YouTube or Vimeo link works too; then skip this step.)
+2. **Add** it to `js/data/videos.js` next to the lesson:
 
 ```js
-'kids/colors': 'https://www.youtube.com/watch?v=XXXXXXXXXXX',
-'adults/to-be': 'videos/adults/to-be.mp4',
+'kids/toys': EO.videoHome + 'kids/toys.mp4',
+'adults/to-be': 'https://www.youtube.com/watch?v=XXXXXXXXXXX',
 ```
+
+The videos play through a small Cloudflare Worker (`docs/cloudflare-video-worker.js`, already set up:
+`https://english-videos.1rdscorp.workers.dev/kids/colors.mp4`). The free plan holds 10 GB and answers
+100,000 requests a day. In the list below, `videos/kids/colors.mp4` means `kids/colors.mp4` in the bucket.
 
 That's it. The video replaces the placeholder automatically.
 
@@ -23,7 +26,7 @@ That's it. The video replaces the placeholder automatically.
 - **Kids:** 2–4 minutes, 16:9, bright, slow and clear American accent, the characters on screen (the SVG files are in `js/characters.js`), repeat each word 2–3 times, end with "Now let's practice!" (leads into the exercise).
 - **Adults:** 4–8 minutes, 16:9: (1) situation, (2) key phrases, (3) grammar point, (4) culture tip, (5) "Now practice below."
 - Add captions (subtitles). YouTube can auto-generate them; fix the mistakes.
-- Name files with the lesson id: `videos/kids/<id>.mp4`.
+- Name files with the lesson id: `kids/<id>.mp4`.
 
 ## Video list and outlines
 
